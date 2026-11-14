@@ -19,6 +19,9 @@ stdenv.mkDerivation rec {
       --replace-fail 'strings-static' ""
   '';
 
+  # Old-style function declarations are incompatible with C23 (GCC 15 default)
+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
+
   makeFlags = [
     "CC=${stdenv.cc.targetPrefix}cc"
     "sense"
