@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     postFetch = "cp $out/node_modules/.package-lock.json $out/package-lock.json";
   };
 
-  buildInputs = [
+  nativeBuildInputs = [
     nodejs
     gettext
     (writeShellScriptBin "git" "true")
