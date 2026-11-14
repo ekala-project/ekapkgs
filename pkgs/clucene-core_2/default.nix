@@ -17,19 +17,23 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1arffdwivig88kkx685pldr784njm0249k0rb1f1plwavlrw9zfx";
   };
 
-  nativeBuildInputs = [ cmake ];
+  nativeBuildInputs = [
+    cmake
+    cmake.configurePhaseHook
+  ];
 
   buildInputs = [
     boost
     zlib
   ];
 
-  cmakeFlags = [
-    "-DBUILD_CONTRIBS=ON"
-    "-DBUILD_CONTRIBS_LIB=ON"
-    "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
-  ]
-  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+  cmakeEntries = {
+    BUILD_CONTRIBS = true;
+    BUILD_CONTRIBS_LIB = true;
+    CMAKE_BUILD_WITH_INSTALL_NAME_DIR = true;
+  };
+
+  cmakeFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
     "-D_CL_HAVE_GCC_ATOMIC_FUNCTIONS=0"
     "-D_CL_HAVE_NAMESPACES_EXITCODE=0"
     "-D_CL_HAVE_NAMESPACES_EXITCODE__TRYRUN_OUTPUT="
