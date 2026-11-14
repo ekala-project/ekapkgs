@@ -30,7 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = if stdenv.cc.isClang then "${perl}/bin/perl ./nomacro.pl" else null;
 
-  nativeBuildInputs = [ autoreconfHook ];
+  nativeBuildInputs = [
+    autoreconfHook
+    curl # libcurl.m4 for LIBCURL_CHECK_CONFIG
+  ];
 
   buildInputs = [
     curl
