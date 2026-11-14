@@ -60,16 +60,14 @@ stdenv.mkDerivation rec {
       ln -s $out/lib/libinchi.so.${versionOneDot}.00 $out/lib/libinchi.so
       install -m 644 INCHI_BASE/src/*.h $out/include/inchi
 
+      unzip '${src-doc}'
+      install -m 644 INCHI-1-DOC/*.pdf $doc/share
+
       runHook postInstall
     '';
 
   preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
     fixDarwinDylibNames $(find "$out" -name "*.so.*")
-  '';
-
-  postInstall = ''
-    unzip '${src-doc}'
-    install -m 644 INCHI-1-DOC/*.pdf $doc/share
   '';
 
   meta = {
