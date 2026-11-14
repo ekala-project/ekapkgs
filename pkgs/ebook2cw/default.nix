@@ -26,10 +26,11 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  nativeBuildInputs = [ gettext ];
+
   buildInputs = [
     lame
     libvorbis
-    gettext
   ];
 
   makeFlags = [ "DESTDIR=$(out)" ];
