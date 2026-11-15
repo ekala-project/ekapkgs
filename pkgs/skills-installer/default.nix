@@ -46,7 +46,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-5dRGbVsBQ5ZFjfpg1lxlTSATBLxwaZlQtyUXh+bYOE4=";
+    outputHash = "sha256-r7ej0vPnFqVPUiHdqOj06HihzBd2PvO8UB2Klol/4E0=";
 
     outputHashAlgo = "sha256";
 
