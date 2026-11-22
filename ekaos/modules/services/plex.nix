@@ -290,11 +290,12 @@ in
     # Create plex user and group
     users.users.${cfg.user} = {
       isSystemUser = true;
-      home = cfg.dataDir;
+      uid = mkIf (cfg.user == "plex") (mkDefault config.ids.uids.plex);
+      homeDirectory = cfg.dataDir;
       group = cfg.group;
       description = "Plex Media Server user";
     };
-    users.groups.${cfg.group} = { };
+    users.groups.${cfg.group}.gid = mkIf (cfg.group == "plex") (mkDefault config.ids.gids.plex);
 
     # Install plex package
     environment.systemPackages = [ cfg.package ];

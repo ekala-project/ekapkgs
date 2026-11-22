@@ -105,11 +105,12 @@ in
 
     users.users.gdm = {
       isSystemUser = true;
+      uid = mkDefault config.ids.uids.gdm;
       group = "gdm";
-      home = "/run/gdm";
+      homeDirectory = "/run/gdm";
       description = "GDM user";
     };
-    users.groups.gdm = { };
+    users.groups.gdm.gid = mkDefault config.ids.gids.gdm;
 
     # GDM settings
     services.xserver.displayManager.gdm.settings = {

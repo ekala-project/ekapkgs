@@ -160,12 +160,13 @@ in
     # Create ollama user and group
     users.users.${cfg.user} = {
       isSystemUser = true;
-      home = cfg.dataDir;
+      uid = mkIf (cfg.user == "ollama") (mkDefault config.ids.uids.ollama);
+      homeDirectory = cfg.dataDir;
       group = cfg.group;
       description = "Ollama AI model runner user";
       extraGroups = [ "video" ];
     };
-    users.groups.${cfg.group} = { };
+    users.groups.${cfg.group}.gid = mkIf (cfg.group == "ollama") (mkDefault config.ids.gids.ollama);
 
     # Install ollama CLI
     environment.systemPackages = [ cfg.package ];

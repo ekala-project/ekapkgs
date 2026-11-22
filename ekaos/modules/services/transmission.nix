@@ -260,11 +260,14 @@ in
     # Create transmission user and group
     users.users.${cfg.user} = {
       isSystemUser = true;
-      home = cfg.home;
+      uid = mkIf (cfg.user == "transmission") (mkDefault config.ids.uids.transmission);
+      homeDirectory = cfg.home;
       group = cfg.group;
       description = "Transmission BitTorrent daemon user";
     };
-    users.groups.${cfg.group} = { };
+    users.groups.${cfg.group}.gid = mkIf (cfg.group == "transmission") (
+      mkDefault config.ids.gids.transmission
+    );
 
     # Add transmission CLI tools to system packages
     environment.systemPackages = [ cfg.package ];

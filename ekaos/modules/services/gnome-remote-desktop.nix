@@ -33,10 +33,11 @@ in
 
     users.users.gnome-remote-desktop = {
       isSystemUser = true;
+      uid = mkDefault config.ids.uids.gnome-remote-desktop;
       group = "gnome-remote-desktop";
-      home = "/var/lib/gnome-remote-desktop";
+      homeDirectory = "/var/lib/gnome-remote-desktop";
       description = "GNOME Remote Desktop user";
     };
-    users.groups.gnome-remote-desktop = { };
+    users.groups.gnome-remote-desktop.gid = mkDefault config.ids.gids.gnome-remote-desktop;
   };
 }

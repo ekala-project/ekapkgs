@@ -290,6 +290,7 @@ in
       users.users.bluealsa = {
         description = "BlueALSA daemons user";
         isSystemUser = true;
+        uid = mkDefault config.ids.uids.bluealsa;
         group = "audio";
       };
 
