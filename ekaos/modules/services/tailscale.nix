@@ -99,6 +99,24 @@ in
       description = "Whether to open the firewall for Tailscale UDP port.";
     };
 
+    useRoutingFeatures = mkOption {
+      type = types.enum [
+        "none"
+        "client"
+        "server"
+        "both"
+      ];
+      default = "none";
+      example = "server";
+      description = ''
+        Kernel settings for subnet routers and exit nodes. `client` loosens
+        reverse-path filtering so traffic from routes accepted with
+        `--accept-routes` or an exit node is not dropped; `server` enables IP
+        forwarding for advertising routes or acting as an exit node; `both`
+        does both.
+      '';
+    };
+
     trustInterface = mkOption {
       type = types.bool;
       default = true;
@@ -143,5 +161,15 @@ in
     };
 
     environment.systemPackages = [ cfg.package ];
+
+    boot.kernel.sysctl =
+      optionalAttrs (cfg.useRoutingFeatures == "client" || cfg.useRoutingFeatures == "both") {
+        "net.ipv4.conf.all.rp_filter" = mkOverride 900 2;
+        "net.ipv4.conf.default.rp_filter" = mkOverride 900 2;
+      }
+      // optionalAttrs (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
+        "net.ipv4.conf.all.forwarding" = mkOverride 900 true;
+        "net.ipv6.conf.all.forwarding" = mkOverride 900 true;
+      };
   };
 }
