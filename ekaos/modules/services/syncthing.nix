@@ -189,11 +189,14 @@ in
 
     users.users.${cfg.user} = {
       isSystemUser = true;
-      home = cfg.dataDir;
+      uid = mkIf (cfg.user == "syncthing") (mkDefault config.ids.uids.syncthing);
+      homeDirectory = cfg.dataDir;
       group = cfg.group;
       description = "Syncthing file synchronization user";
     };
-    users.groups.${cfg.group} = { };
+    users.groups.${cfg.group}.gid = mkIf (cfg.group == "syncthing") (
+      mkDefault config.ids.gids.syncthing
+    );
 
     environment.systemPackages = [ cfg.package ];
 

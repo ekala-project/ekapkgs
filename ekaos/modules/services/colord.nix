@@ -26,10 +26,11 @@ with lib;
 
     users.users.colord = {
       isSystemUser = true;
-      home = "/var/lib/colord";
+      uid = mkDefault config.ids.uids.colord;
+      homeDirectory = "/var/lib/colord";
       group = "colord";
     };
 
-    users.groups.colord = { };
+    users.groups.colord.gid = mkDefault config.ids.gids.colord;
   };
 }

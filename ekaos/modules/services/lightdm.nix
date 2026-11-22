@@ -109,11 +109,12 @@ in
 
     users.users.lightdm = {
       isSystemUser = true;
-      home = "/var/lib/lightdm";
+      uid = mkDefault config.ids.uids.lightdm;
+      homeDirectory = "/var/lib/lightdm";
       group = "lightdm";
       description = "LightDM display manager user";
     };
-    users.groups.lightdm = { };
+    users.groups.lightdm.gid = mkDefault config.ids.gids.lightdm;
 
     environment.systemPackages = [
       cfg.package

@@ -168,12 +168,13 @@ in
     # Create ipfs user and group
     users.users.${cfg.user} = {
       isSystemUser = true;
+      uid = mkIf (cfg.user == "ipfs") (mkDefault config.ids.uids.ipfs);
       group = cfg.group;
-      home = cfg.dataDir;
+      homeDirectory = cfg.dataDir;
       description = "IPFS daemon user";
     };
 
-    users.groups.${cfg.group} = { };
+    users.groups.${cfg.group}.gid = mkIf (cfg.group == "ipfs") (mkDefault config.ids.gids.ipfs);
 
     # Set the service contract fields
     services.kubo = {

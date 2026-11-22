@@ -256,8 +256,9 @@ in
         extraGroups = [ "audio" ];
         description = "JACK Audio system service user";
         isSystemUser = true;
+        uid = mkDefault config.ids.uids.jackaudio;
       };
-      users.groups.jackaudio = { };
+      users.groups.jackaudio.gid = mkDefault config.ids.gids.jackaudio;
 
       security.pam.loginLimits = [
         {
