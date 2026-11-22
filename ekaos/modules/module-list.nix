@@ -43,6 +43,7 @@
   ./programs/msmtp.nix
   ./programs/mutt.nix
   ./programs/ncmpcpp.nix
+  ./programs/nix-ld.nix
   ./programs/newsboat.nix
   ./programs/nnn.nix
   ./programs/oh-my-posh.nix
