@@ -318,6 +318,27 @@ buildGoModule (
 
     passthru = {
       inherit moby-src;
+
+      # runc and containerd follow the versions moby's Dockerfile pins for
+      # each docker release. tini is pinned to a commit.
+      ekapkgs-update.components = lib.optionalAttrs (!clientOnly) {
+        runc = {
+          src = "docker-runc.src";
+          pinned-by = {
+            source = "moby-src";
+            file = "Dockerfile";
+            regex = "ARG RUNC_VERSION=(.+)";
+          };
+        };
+        containerd = {
+          src = "docker-containerd.src";
+          pinned-by = {
+            source = "moby-src";
+            file = "Dockerfile";
+            regex = "ARG CONTAINERD_VERSION=(.+)";
+          };
+        };
+      };
     };
 
     meta = {
