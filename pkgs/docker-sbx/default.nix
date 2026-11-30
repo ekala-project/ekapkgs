@@ -17,7 +17,7 @@
 let
   inherit (stdenvNoCC.hostPlatform) isLinux;
 
-  version = "0.46.0";
+  version = "0.54.1";
 
   platformMap = {
     x86_64-linux = "linux-amd64";
@@ -29,9 +29,9 @@ let
   platform = platformMap.${system} or (throw "docker-sbx: unsupported system ${system}");
 
   hashes = {
-    x86_64-linux = "sha256-7dhuLyFVnhkHI/2ITDodztFhpVWv3/hcWSHtRefW1W4=";
-    aarch64-linux = "sha256-sg2i5eK6emcVGhmCGWDGV8CNj6jc/fXpdR8oTW5V/6g=";
-    aarch64-darwin = "sha256-HaoHenk7wEjvaayzPLidJ84Glu+t9E32RmRj8qeditw=";
+    x86_64-linux = "sha256-mOvzfvrI3vYyQ5rlSpCoy3a9YC7EcOg5d5SHgohXrq4=";
+    aarch64-linux = "sha256-m35HiKjvgwSiv1x4GtsKpbZULG+dYxilO9R24eCZi/I=";
+    aarch64-darwin = "sha256-BCcwj6rOvzbDK8fes9ZY5TXOgq+Bj485p1RChPYE21I=";
   };
 in
 stdenvNoCC.mkDerivation {
