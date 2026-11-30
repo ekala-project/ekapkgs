@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "doctl";
-  version = "1.177.0";
+  version = "2.11.0";
 
   vendorHash = null;
 
@@ -40,7 +40,7 @@ buildGoModule (finalAttrs: {
     owner = "digitalocean";
     repo = "doctl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mDMRnITR379eAfc2iuhfPX7KKs/xVhHZ8v6tNDeVNuk=";
+    hash = "sha256-KehSjgW3mfV9D+AaunhkSIx75WOGA+5i829cllEUmLA=";
   };
 
   meta = {
