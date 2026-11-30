@@ -5,14 +5,14 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "4.30.0";
+  version = "4.31.0";
   pname = "modsecurity-crs";
 
   src = fetchFromGitHub {
     owner = "coreruleset";
     repo = "coreruleset";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-fwy6LwwccZ7wrcmXZdWkkwmprfd7PhikQToO4mdEfFE=";
+    sha256 = "sha256-jyhPin4jM3uLQ/JUPPsUL0I4Mn+NvmLhOuVLRAZVAo0=";
   };
 
   installPhase = ''
