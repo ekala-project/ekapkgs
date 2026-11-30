@@ -6,18 +6,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "goose";
-  version = "3.28.0";
+  version = "3.30.2";
 
   src = fetchFromGitHub {
     owner = "pressly";
     repo = "goose";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-V7kpDIJOyWB0O6uGQmxO1lgfdUYXIGJ3ycmXGu20H94=";
+    hash = "sha256-6DK92Dcm7EBlSxkUXRTyFELW8boh/hfCGY48r46bYS4=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-phtM6ClEwszIE7TQVXJbRLvSk0uSbng6h/pQsjHmjGU=";
+  vendorHash = "sha256-P++7aP2OB2tVc/wm3eipfk+R3lmk5byBi8cU6/ngbX8=";
 
   postPatch = ''
     rm -r tests/gomigrations
