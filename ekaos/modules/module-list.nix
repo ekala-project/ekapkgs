@@ -129,6 +129,7 @@
   ./security/acme.nix
   ./security/audit.nix
   ./security/hardening.nix
+  ./security/polkit.nix
 
   # Language modules
   ./languages/bun.nix

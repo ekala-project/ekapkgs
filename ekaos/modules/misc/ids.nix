@@ -28,6 +28,7 @@
   config.ids = {
     uids = {
       gpsd = 23; # NixOS's
+      polkituser = 28; # NixOS's
       bind = 53; # NixOS's, before it went dynamic
       scanner = 59; # NixOS's
       transmission = 70; # NixOS's
@@ -102,6 +103,7 @@
     # lp, audio and the other base groups are builtins in users-groups.nix
     gids = {
       jackaudio = 17; # NixOS's
+      polkituser = 28; # NixOS leaves the group dynamic
       bind = 53;
       scanner = 59;
       transmission = 70;
