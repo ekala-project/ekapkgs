@@ -248,6 +248,10 @@ final: prev: {
     ;
   electron = final.electron_44;
 
+  # Ollama GPU variants
+  ollama-vulkan = final.ollama.override { acceleration = "vulkan"; };
+  ollama-cuda = final.ollama.override { acceleration = "cuda"; };
+
   # Deluge variants
   deluged = final.deluge.override { withGUI = false; };
 

@@ -75,10 +75,33 @@ in
       description = "Port contracts for this service.";
     };
 
+    acceleration = mkOption {
+      type = types.nullOr (
+        types.enum [
+          false
+          "vulkan"
+          "cuda"
+          "rocm"
+        ]
+      );
+      default = null;
+      example = "vulkan";
+      description = ''
+        GPU acceleration backend to build Ollama with. `null` uses the
+        package default (CPU, or CUDA when `config.cudaSupport` is set),
+        `false` forces CPU-only. ROCm is not available in ekapkgs yet.
+      '';
+    };
+
     package = mkOption {
       type = types.package;
-      default = pkgs.ollama;
-      description = "Ollama package to use.";
+      default =
+        if cfg.acceleration == null then
+          pkgs.ollama
+        else
+          pkgs.ollama.override { inherit (cfg) acceleration; };
+      defaultText = literalExpression "pkgs.ollama.override { inherit (config.services.ollama) acceleration; }";
+      description = "Ollama package to use. Overrides `acceleration` when set.";
     };
 
     dataDir = mkOption {
