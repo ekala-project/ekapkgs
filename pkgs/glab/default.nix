@@ -12,13 +12,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "glab";
-  version = "1.120.0";
+  version = "1.133.0";
 
   src = fetchFromGitLab {
     owner = "gitlab-org";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5zwZ80nAoUZUT8+I+myYz1jsJnGFvvXt+arn7QiNjgE=";
+    hash = "sha256-OulzmWESsShovSNHr91a7k+Obu/zCjWrztkksrhldUI=";
     leaveDotGit = true;
     postFetch = ''
       cd "$out"
@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-8csdDvCsmulEP7SB/GLzf8CGHaufBts8A4W2rKFYekw=";
+  vendorHash = "sha256-GYRTtX79Cah1i7pa7JuFgMeOLkls1w8d9bzjvxC3a3s=";
 
   ldflags = [
     "-s"
