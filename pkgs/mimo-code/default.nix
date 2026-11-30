@@ -12,7 +12,7 @@
 }:
 
 let
-  version = "0.1.15";
+  version = "0.1.18";
 
   platformMap = {
     x86_64-linux = {
@@ -33,9 +33,9 @@ let
   platform = platformMap.${system} or (throw "mimo-code: unsupported system ${system}");
 
   hashes = {
-    x86_64-linux = "sha256-NTCSei1p6w+AnBH2Y+zWk5uCwLWY/w++H4L0Mddkygw=";
-    aarch64-linux = "sha256-dJ6ocEzpjTAOHRYvr5gu0KN5X6tIvZhMHlyA8ucrAQE=";
-    aarch64-darwin = "sha256-mAVobY4Upb/wkYM+wCGroOf31BNhzr+QFSSC5cOOQLM=";
+    x86_64-linux = "sha256-iXdNQKpbnCmLJTJ4Gp9oK4lWY1NO+JQ/k0ceQ2o62FQ=";
+    aarch64-linux = "sha256-/2CKhUklhIiaAOA2yIP65rn6tahlgu8QizihNt58S/c=";
+    aarch64-darwin = "sha256-5G3CyAa3mgbWbUqqzehg1XT5SIP2gOWR2N0cHyClHSY=";
   };
 in
 stdenv.mkDerivation {
