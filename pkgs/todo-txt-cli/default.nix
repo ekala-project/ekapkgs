@@ -4,7 +4,7 @@
   fetchurl,
 }:
 let
-  version = "2.14.0";
+  version = "2.15.0";
 in
 stdenv.mkDerivation {
   pname = "todo.txt-cli";
@@ -12,7 +12,7 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/ginatrapani/todo.txt-cli/releases/download/v${version}/todo.txt_cli-${version}.tar.gz";
-    sha256 = "sha256-cacD7L95oWPxqpuDHn6g5gNs27Bv38a1w1ArYn77hz0=";
+    sha256 = "sha256-97XajlxDz8IX79Yrh0p6sqS02dt8NWehvbVMgHIB7OI=";
   };
 
   installPhase = ''
