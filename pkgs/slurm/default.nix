@@ -39,13 +39,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "slurm";
-  version = "26-05-4-1";
+  version = "26-11-0-1";
 
   src = fetchFromGitHub {
     owner = "SchedMD";
     repo = "slurm";
     tag = "slurm-${builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
-    hash = "sha256-R3kHM9CohiJljffYKEe4CdNltKNQkcRuPFqOT0y+3n0=";
+    hash = "sha256-ZEol4naJcbpHqQYNQPuAIKKCvCMDToRFIPe48FybxoA=";
   };
 
   outputs = [
