@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "smarty3";
-  version = "5.8.5";
+  version = "5.9.1";
 
   src = fetchFromGitHub {
     owner = "smarty-php";
     repo = "smarty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MKLrToUVpLDWH9UkwtnAlYyPY2ow7TskITQKNRLGXjc=";
+    hash = "sha256-EP5VNNS5XhYLN3l0JesMxKLV/kVPF8a+3NMMDR3xrCo=";
   };
 
   installPhase = ''
