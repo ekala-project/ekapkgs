@@ -83,4 +83,7 @@
 
   # Per-user program modules (alacritty, neovim, vscode, waybar, ...)
   home-programs = (import ./home-programs.nix { inherit pkgs; }).all;
+
+  # services.fprintd unit installation and D-Bus activation
+  fprintd = import ./fprintd.nix { inherit pkgs; };
 }
