@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fselect";
-  version = "0.10.3";
+  version = "0.10.5";
 
   src = fetchFromGitHub {
     owner = "jhspetersson";
     repo = "fselect";
     tag = finalAttrs.version;
-    sha256 = "sha256-NWEfJypalib/gSTas4TdFyHUmvqUTXm3WPKNFXQaFlI=";
+    sha256 = "sha256-r/4M9Tthnf2UECa5Pq0Z4K4eGkcnXLHpVQrK1Ju5r8o=";
   };
 
-  cargoHash = "sha256-BZKNLOv4PtEyZUETxh4JPL0mXyV2PRrtmg4ROvVLHRY=";
+  cargoHash = "sha256-M8R5uqmz4169WYtpJf/AQ4LM2V24DGlaCu1bIkiBfr8=";
 
   nativeBuildInputs = [ installShellFiles ];
 
