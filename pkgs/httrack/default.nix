@@ -10,14 +10,14 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "3.50.5";
+  version = "3.52.0";
   pname = "httrack";
 
   src = fetchFromGitHub {
     owner = "xroche";
     repo = "httrack";
     tag = finalAttrs.version;
-    hash = "sha256-vS1LgKw+TWGsr1rjmZDRtb+vE63jrlwvkTZSgx8tCGc=";
+    hash = "sha256-zv8TIVdca6w9og18W3WO/KBCK0jZH51luPiBkxn4yxs=";
     fetchSubmodules = true;
   };
 
