@@ -7,19 +7,19 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "du-dust";
-  version = "1.2.6";
+  version = "1.2.8";
 
   src = fetchFromGitHub {
     owner = "bootandy";
     repo = "dust";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BHlasERvwS/mr6EUfgItvrL/oozFta4/XwwI3hYyMGo=";
+    hash = "sha256-xwhC4Aly1Lnsu5T6NZV7Rbe8JWPRj429ynC7HiTteFE=";
     postFetch = ''
       rm -r $out/tests/test_dir_unicode/
     '';
   };
 
-  cargoHash = "sha256-oIR10K/vn9sexW+m9vOuGJDqXRk2gjB0WoPj71cT+eg=";
+  cargoHash = "sha256-5mv4fVf0b6hraVaUe1pCobXk1yQu8Gy+GW/uVm85TCo=";
 
   nativeBuildInputs = [ installShellFiles ];
 
