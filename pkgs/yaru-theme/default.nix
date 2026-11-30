@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "yaru";
-  version = "25.10.3";
+  version = "27.04.0ubuntu";
 
   src = fetchFromGitHub {
     owner = "ubuntu";
     repo = "yaru";
     tag = finalAttrs.version;
-    hash = "sha256-3cSVPObfmr62S6yTD2c8AO3s7lxb9KFVuYSydTIJ1jE=";
+    hash = "sha256-Ofuki+wuhFQBcoHPzJWoWKz/2np6nz1kNtG4joq6H3w=";
   };
 
   nativeBuildInputs = [
