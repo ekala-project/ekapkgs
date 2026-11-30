@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "micronaut";
-  version = "5.2.1";
+  version = "5.2.8";
 
   src = fetchzip {
     url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v${finalAttrs.version}/micronaut-cli-${finalAttrs.version}.zip";
-    hash = "sha256-6RzaLOIunbnTYQgrNGLDSw6oQzjsk4fAYDgdGadrSLo=";
+    hash = "sha256-DUH4Zg+JR3f4nSbjxe1tHCKgYPiTx8z06QauU+gwJPc=";
   };
 
   nativeBuildInputs = [
