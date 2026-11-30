@@ -89,9 +89,52 @@ in
     # Graphical target as default
     systemd.defaultUnit = mkDefault "graphical.target";
 
-    # PAM service for SDDM
+    # PAM services for SDDM
+    #
+    # `sddm` is the interactive login prompt and keeps the default stack, so
+    # it picks up u2f/fprintd when those are enabled globally.
     security.pam.services.sddm = { };
-    security.pam.services.sddm-greeter = { };
-    security.pam.services.sddm-autologin = { };
+
+    # The greeter runs as the sddm user and never authenticates anyone; it
+    # must not prompt for a security key or fingerprint.
+    security.pam.services.sddm-greeter = {
+      u2fAuth = mkDefault false;
+      fprintAuth = mkDefault false;
+      text = mkDefault ''
+        # PAM configuration for sddm-greeter
+        auth      required    pam_succeed_if.so audit quiet_success user = sddm
+        auth      optional    pam_permit.so
+
+        account   required    pam_succeed_if.so audit quiet_success user = sddm
+        account   sufficient  pam_unix.so
+
+        password  required    pam_deny.so
+
+        session   required    pam_succeed_if.so audit quiet_success user = sddm
+        session   required    pam_env.so
+        session   optional    pam_systemd.so
+        session   optional    pam_keyinit.so force revoke
+        session   optional    pam_permit.so
+      '';
+    };
+
+    # Autologin skips authentication entirely (for regular users only); the
+    # remaining stacks are shared with the interactive sddm service.
+    security.pam.services.sddm-autologin = {
+      u2fAuth = mkDefault false;
+      fprintAuth = mkDefault false;
+      text = mkDefault ''
+        # PAM configuration for sddm-autologin
+        auth      requisite   pam_nologin.so
+        auth      required    pam_succeed_if.so uid >= 1000 quiet
+        auth      required    pam_permit.so
+
+        account   include     sddm
+
+        password  include     sddm
+
+        session   include     sddm
+      '';
+    };
   };
 }
