@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "way-displays";
-  version = "2.0.0";
+  version = "2.0.2";
 
   src = fetchFromGitHub {
     owner = "alex-courtis";
     repo = "way-displays";
     tag = finalAttrs.version;
-    sha256 = "sha256-HncxKLByhGy9huyFQscmieaof/dxV6qVhXl7xKo6aVM=";
+    sha256 = "sha256-O6oVTGP4fWXH+QJ6HDuaKgYwtm9pju1IPFKYVHD9flA=";
   };
 
   strictDeps = true;
