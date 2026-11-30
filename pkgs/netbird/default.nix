@@ -7,18 +7,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "netbird";
-  version = "0.80.0";
+  version = "0.84.0";
 
   src = fetchFromGitHub {
     owner = "netbirdio";
     repo = "netbird";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oZgDYmNzf8UESUEbwn0Br0CaPTNLaEpuiKR2wW5zeGw=";
+    hash = "sha256-lzusWIC9d1yyQ994ZdbPrB5+bp3iW3RjxlN4hBJchCY=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-2lM0KtyU3RxA7KJtM10JslMpyHmgqxQ23B1Ieq986Y8=";
+  vendorHash = "sha256-PVwfCc3U3Px1IYafpkoC9GRdurwFlysmokO7IQWxbiE=";
 
   nativeBuildInputs = [
     installShellFiles
