@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mxml";
-  version = "4.0.6";
+  version = "4.0.7";
 
   src = fetchFromGitHub {
     owner = "michaelrsweet";
     repo = "mxml";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-POenTa+7/JLATEN2cjAVFQ72MdZnS2XVNdHDJPjBBrg=";
+    sha256 = "sha256-sCPuNguH0IFq63JKyFqzAzMo1ZHE2HPQ+tlKY5/KnJk=";
   };
 
   configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [
