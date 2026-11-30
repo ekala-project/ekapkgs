@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pixi";
-  version = "0.81.0";
+  version = "0.85.0";
 
   src = fetchFromGitHub {
     owner = "prefix-dev";
     repo = "pixi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wolTqPWvTVt2bc5yN03cJ0feP68e7c2LACN2ZbEciR8=";
+    hash = "sha256-Bni+fOrJuLTUKPFKMaNKbI/rbSk6GujtdGJwcCaUWJA=";
   };
 
-  cargoHash = "sha256-BX3H9WCqgXRdQr8Lh6iJ/VLOExTgxYq3d6HNNs7lBBo=";
+  cargoHash = "sha256-KPgvrCy5kFTAj+qbQoHP8mPNDEbjbA6h8Yj7If1X1AQ=";
 
   nativeBuildInputs = [
     pkg-config
