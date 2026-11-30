@@ -10,6 +10,60 @@ with lib;
 
 let
   cfg = config.services.sddm;
+
+  systemctl = "${config.systemd.package}/bin/systemctl";
+
+  # INI values: lists become comma-separated, as SDDM expects for
+  # QStringList entries such as SessionDir and HideShells.
+  mkValueString =
+    v:
+    if isList v then
+      concatMapStringsSep "," (generators.mkValueStringDefault { }) v
+    else
+      generators.mkValueStringDefault { } v;
+
+  defaultSettings = {
+    General = {
+      HaltCommand = "${systemctl} poweroff";
+      RebootCommand = "${systemctl} reboot";
+      Numlock = if cfg.autoNumlock then "on" else "none";
+      DisplayServer = if cfg.wayland.enable then "wayland" else "x11";
+    };
+
+    Theme = {
+      ThemeDir = "/run/current-system/sw/share/sddm/themes";
+      FacesDir = "/run/current-system/sw/share/sddm/faces";
+    }
+    // optionalAttrs (cfg.theme != "") { Current = cfg.theme; };
+
+    Users = {
+      DefaultPath = "/run/current-system/sw/bin";
+      HideShells = "/run/current-system/sw/bin/nologin";
+    };
+
+    Wayland = {
+      SessionDir = "/run/current-system/sw/share/wayland-sessions";
+    }
+    // optionalAttrs cfg.wayland.enable { CompositorCommand = cfg.wayland.compositorCommand; };
+
+    X11 = {
+      SessionDir = "/run/current-system/sw/share/xsessions";
+    }
+    // optionalAttrs (!cfg.wayland.enable) { ServerPath = "${pkgs.xorg-server}/bin/X"; };
+  }
+  // optionalAttrs (cfg.autoLogin.user != null) {
+    Autologin = {
+      User = cfg.autoLogin.user;
+      Relogin = cfg.autoLogin.relogin;
+    }
+    // optionalAttrs (cfg.autoLogin.session != null) { Session = cfg.autoLogin.session; };
+  };
+
+  configText =
+    generators.toINI { mkKeyValue = generators.mkKeyValueDefault { inherit mkValueString; } "="; } (
+      recursiveUpdate defaultSettings cfg.settings
+    )
+    + optionalString (cfg.extraConfig != "") ("\n" + cfg.extraConfig);
 in
 
 {
@@ -25,7 +79,42 @@ in
     wayland.enable = mkOption {
       type = types.bool;
       default = true;
-      description = "Whether to run SDDM under Wayland.";
+      description = "Whether to run the SDDM greeter under Wayland (General.DisplayServer).";
+    };
+
+    wayland.compositorCommand = mkOption {
+      type = types.str;
+      default = "${pkgs.weston}/bin/weston --shell=kiosk";
+      defaultText = literalExpression ''"''${pkgs.weston}/bin/weston --shell=kiosk"'';
+      description = "Wayland compositor that hosts the greeter (Wayland.CompositorCommand).";
+    };
+
+    autoLogin = {
+      user = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "alice";
+        description = ''
+          User to log in automatically at boot, through the sddm-autologin
+          PAM service. Must have a uid of at least 1000.
+        '';
+      };
+
+      session = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "hyprland.desktop";
+        description = ''
+          Session file used for autologin, looked up in the wayland-sessions
+          and xsessions directories. If null, SDDM uses the last session.
+        '';
+      };
+
+      relogin = mkOption {
+        type = types.bool;
+        default = false;
+        description = "Whether to log the user back in when the session exits.";
+      };
     };
 
     theme = mkOption {
@@ -43,16 +132,23 @@ in
     extraConfig = mkOption {
       type = types.lines;
       default = "";
-      description = "Extra SDDM configuration appended to sddm.conf.";
+      description = "Extra SDDM configuration appended verbatim to /etc/sddm.conf.";
     };
 
     settings = mkOption {
       type = types.attrsOf (types.attrsOf types.anything);
       default = { };
       description = ''
-        SDDM configuration as a nested attribute set.
-        Keys are INI sections, values are key-value pairs.
+        SDDM configuration as a nested attribute set, rendered to
+        /etc/sddm.conf. Keys are INI sections, values are key-value pairs;
+        lists are joined with commas. Merged over the module's defaults.
       '';
+      example = {
+        Autologin = {
+          User = "alice";
+          Session = "hyprland.desktop";
+        };
+      };
     };
   };
 
@@ -65,6 +161,9 @@ in
 
     (mkIf cfg.enable {
       environment.systemPackages = [ cfg.package ];
+
+      # SDDM reads /etc/sddm.conf, then /etc/sddm.conf.d/*.conf.
+      environment.etc."sddm.conf".text = configText;
 
       # The daemon runs the greeter as the hardcoded user "sddm" and keeps
       # state.conf in that user's home directory, so it must exist and be
@@ -83,6 +182,7 @@ in
       environment.pathsToLink = [
         "/share/wayland-sessions"
         "/share/xsessions"
+        "/share/sddm"
       ];
 
       # SDDM systemd service
@@ -96,14 +196,12 @@ in
         conflicts = [ "getty@tty1.service" ];
         wantedBy = [ "graphical.target" ];
 
+        restartTriggers = [ configText ];
+
         serviceConfig = {
           ExecStart = "${cfg.package}/bin/sddm";
           Restart = "always";
         };
-
-        environment = mkMerge [
-          (mkIf (cfg.theme != "") { SDDM_THEME = cfg.theme; })
-        ];
       };
 
       # Graphical target as default
