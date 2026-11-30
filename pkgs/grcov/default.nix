@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "grcov";
-  version = "0.10.8";
+  version = "0.10.9";
 
   src = fetchFromGitHub {
     owner = "mozilla";
     repo = "grcov";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-P9JOd2Dw3MDQ6Kr9m85JiqQScYdJzEVPtIfTOAc21rs=";
+    hash = "sha256-M9oZb1E0YjkOgQQapwxHt8ghl+FacmIlPrPeisRHKMc=";
   };
 
-  cargoHash = "sha256-HZXH4sirjaZmHUiVr9A3ZnyqPoMaDTJnMD54/iUYQtg=";
+  cargoHash = "sha256-ZGrVjMB/71KCMc4a3m4wULaunlkj4/Z11raaZ1aTi0U=";
 
   # tests do not find grcov path correctly
   checkFlags =
