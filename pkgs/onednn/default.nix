@@ -11,13 +11,13 @@
 # https://github.com/oneapi-src/oneDNN#oneapi-deep-neural-network-library-onednn
 stdenv.mkDerivation (finalAttrs: {
   pname = "onednn";
-  version = "3.13.3";
+  version = "3.15-pc";
 
   src = fetchFromGitHub {
     owner = "uxlfoundation";
     repo = "oneDNN";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DD2PnDWDF5WMjBe1UK6X6saOmP6cWytqvRshKchZRGg=";
+    hash = "sha256-+avJLFgQ+gl8W3UzIsh6jX0BQKGiP1Fzktv02rEgLhw=";
   };
 
   outputs = [
