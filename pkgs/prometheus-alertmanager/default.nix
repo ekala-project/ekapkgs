@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "alertmanager";
-  version = "0.34.1";
+  version = "0.35.1";
 
   src = fetchFromGitHub {
     owner = "prometheus";
     repo = "alertmanager";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wJqhQHhkdG8IIybTbPv+TAsSF9TuGnSrD3VnXADNTLc=";
+    hash = "sha256-PGGZCdamxZjsINnVxbHQZQ0uJ93XVn+7f6mOvDTX3Sg=";
   };
 
-  vendorHash = "sha256-lQumsW7g3ALqeXrpgPbjniUnX8hqeKkhYIcYy/4qAXo=";
+  vendorHash = "sha256-0pqugpISejz+OGSFShD/pGQQGloGvbiVUaW8Pv/rqpk=";
 
   postPatch = ''
     # Create minimal UI dist directory so Go embed directive succeeds
