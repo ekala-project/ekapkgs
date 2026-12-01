@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation rec {
   pname = "tesseract";
-  version = "5.5.3";
+  version = "5.5.5";
 
   src = fetchFromGitHub {
     owner = "tesseract-ocr";
     repo = "tesseract";
     tag = version;
-    sha256 = "sha256-n+ZtLAVi6+dOusK040i/sSjJqw58Ef62uTeimYbMUHk=";
+    sha256 = "sha256-eK+BDUcwEay7Irev35Byl3YdDuGoYbyRHTe3hulT0H8=";
   };
 
   nativeBuildInputs = [
