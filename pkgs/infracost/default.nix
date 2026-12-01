@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "infracost";
-  version = "0.10.46";
+  version = "0.10.51";
 
   src = fetchFromGitHub {
     owner = "infracost";
     tag = "v${finalAttrs.version}";
     repo = "infracost";
-    sha256 = "sha256-4a29Lu5ShQpM3TfCXh0rA5gtO22MyT6/G2y3C4F3iyo=";
+    sha256 = "sha256-ppQGhQvuxzlDq4aBT/BZTcIRZiT4aXYjXdWxcAkmeys=";
   };
 
-  vendorHash = "sha256-4s6SAVgEmkwGvt08vsTw+qc0yFK+HtpCUkPkVUZzQUg=";
+  vendorHash = "sha256-lZiTj5gfUG6QjPBu11Ls/o8MixlCU7lPsLt9Cex85cU=";
 
   ldflags = [
     "-s"
