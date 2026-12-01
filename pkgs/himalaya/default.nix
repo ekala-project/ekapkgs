@@ -11,7 +11,7 @@
 }:
 
 let
-  version = "2.2.1";
+  version = "3.0.0";
   withOpenssl = stdenv.hostPlatform.isLinux && builtins.elem "native-tls" buildFeatures;
 in
 rustPlatform.buildRustPackage {
@@ -26,10 +26,10 @@ rustPlatform.buildRustPackage {
     owner = "pimalaya";
     repo = "himalaya";
     tag = "v${version}";
-    hash = "sha256-fYspChAGb0PLdsgP5GViAwp4NdmDXDyait0mpqIkGfQ=";
+    hash = "sha256-cFWCnXgFFQ8ciyhGhJXRKaOvCRBDtuUMBjZSsgLAQio=";
   };
 
-  cargoHash = "sha256-KDsvF8wHMIEw+rjBJpUTgX6QIhcCMVjLWcPWklpxG3Q=";
+  cargoHash = "sha256-uMdU0l5A/BYPNyJt1Oh2MH+0xTxwwpZ9W6u/mH8a+Zk=";
 
   env.OPENSSL_NO_VENDOR = 1;
 
