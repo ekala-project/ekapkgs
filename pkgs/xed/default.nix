@@ -33,13 +33,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "xed";
-  version = "2026.08.23";
+  version = "2026.11.29";
 
   src = fetchFromGitHub {
     owner = "intelxed";
     repo = "xed";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Lhy7q41PM3TXOHJNco/vyTqDtdmE0S+BQJkd7r/vm3c=";
+    hash = "sha256-oJ9KqX8aMumh8NNrkSwZk/2fctO8ByEefvqtBst8Q/c=";
   };
 
   postPatch = ''
