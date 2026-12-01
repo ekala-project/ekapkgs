@@ -5,15 +5,15 @@
   autoreconfHook,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "shine";
-  version = "3.1.1";
+  version = "4.0.0";
 
   src = fetchFromGitHub {
     owner = "toots";
     repo = "shine";
-    rev = "ab5e3526b64af1a2eaa43aa6f441a7312e013519";
-    hash = "sha256-rlKWVgIl/WVIzwwMuPyWaiwvbpZi5HvKXU3S6qLoN3I=";
+    rev = "${finalAttrs.version}";
+    hash = "sha256-DMj0Kj/qQduC313KPFGCahffTX0U9JZdqFgG628OBx8=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
@@ -24,4 +24,4 @@ stdenv.mkDerivation {
     homepage = "https://github.com/toots/shine";
     license = lib.licenses.lgpl2Only;
   };
-}
+})
