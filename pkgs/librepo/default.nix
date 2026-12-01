@@ -17,7 +17,7 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "1.21.2";
+  version = "1.22.1";
   pname = "librepo";
 
   outputs = [
@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "rpm-software-management";
     repo = "librepo";
     tag = finalAttrs.version;
-    hash = "sha256-txNE6GjXjflUpB5Sija068MxQ+q1ESqdNtaMLEQsgJ0=";
+    hash = "sha256-bh0JCLX9ltFJYuAFRaW+yxMOGw2nMtECh98ihE2MseQ=";
   };
 
   nativeBuildInputs = [
