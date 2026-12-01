@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bootterm";
-  version = "0.5";
+  version = "0.6";
 
   src = fetchFromGitHub {
     owner = "wtarreau";
     repo = "bootterm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AYpO2Xcd51B2qVUWoyI190BV0pIdA3HfuQJPzJ4yT/U=";
+    hash = "sha256-26kqP/iL0jFrtBLoerDTYbWMxU2xkGA8RRPwj6G++zY=";
   };
 
   makeFlags = [ "PREFIX=$(out)" ];
