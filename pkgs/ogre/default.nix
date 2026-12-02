@@ -44,13 +44,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ogre";
-  version = "14.6.0";
+  version = "14.6.4";
 
   src = fetchFromGitHub {
     owner = "OGRECave";
     repo = "ogre";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dgMSn3kwgcToAhFDWRfL+E8zz/4rF4qqc7lCSiyeV68=";
+    hash = "sha256-l82zpSl2Vg5YW5bv/ZxPtZVbfh2Vg3GtIk47FzOLSPw=";
   };
 
   postPatch = ''
