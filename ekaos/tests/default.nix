@@ -5,6 +5,7 @@
 #   nix-build ekaos/tests -A alsa
 #   nix-build ekaos/tests -A jack
 #   nix-build ekaos/tests -A caddy
+#   nix-build ekaos/tests -A ekapkgs-serve
 
 {
   pkgs ? import ../../. { },
@@ -22,4 +23,7 @@
 
   # Caddy reverse proxy
   caddy = pkgs.ekaosTest ./caddy.nix;
+
+  # ekapkgs-serve binary cache behind Caddy
+  ekapkgs-serve = pkgs.ekaosTest ./ekapkgs-serve.nix;
 }

@@ -89,6 +89,7 @@
   ./services/at-spi2-core.nix
   ./services/caddy.nix
   ./services/colord.nix
+  ./services/ekapkgs-serve.nix
   ./services/evolution-data-server.nix
   ./services/gcr-ssh-agent.nix
   ./services/gdm.nix

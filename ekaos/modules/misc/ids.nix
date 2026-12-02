@@ -9,10 +9,12 @@
   config.ids = {
     uids = {
       caddy = 239; # NixOS's
+      ekapkgs = 950;
     };
 
     gids = {
       caddy = 239; # NixOS's
+      ekapkgs = 950;
     };
   };
 }
