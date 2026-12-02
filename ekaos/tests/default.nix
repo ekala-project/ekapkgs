@@ -4,6 +4,7 @@
 #   nix-build ekaos/tests -A pipewire
 #   nix-build ekaos/tests -A alsa
 #   nix-build ekaos/tests -A jack
+#   nix-build ekaos/tests -A monitoring
 
 {
   pkgs ? import ../../. { },
@@ -18,4 +19,7 @@
 
   # JACK Audio Connection Kit test
   jack = pkgs.ekaosTest ./jack.nix;
+
+  # Prometheus, node exporter and Grafana
+  monitoring = pkgs.ekaosTest ./monitoring.nix;
 }
