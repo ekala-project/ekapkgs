@@ -4,6 +4,7 @@
 #   nix-build ekaos/tests -A pipewire
 #   nix-build ekaos/tests -A alsa
 #   nix-build ekaos/tests -A jack
+#   nix-build ekaos/tests -A caddy
 
 {
   pkgs ? import ../../. { },
@@ -18,4 +19,7 @@
 
   # JACK Audio Connection Kit test
   jack = pkgs.ekaosTest ./jack.nix;
+
+  # Caddy reverse proxy
+  caddy = pkgs.ekaosTest ./caddy.nix;
 }
