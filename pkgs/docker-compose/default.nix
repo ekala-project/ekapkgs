@@ -6,20 +6,20 @@
 
 buildGoModule rec {
   pname = "docker-compose";
-  version = "5.6.0";
+  version = "5.8.1";
 
   src = fetchFromGitHub {
     owner = "docker";
     repo = "compose";
     tag = "v${version}";
-    hash = "sha256-yhaJA7dxNMLt0Bo7Hv6lo/FXpOoOcgs8hNLU+pM1C1w=";
+    hash = "sha256-hleIeo97e1dQpiaJtuiZWt67kr8iK3QlosalOhT/mHk=";
   };
 
   postPatch = ''
     rm -rf pkg/e2e/ relay/
   '';
 
-  vendorHash = "sha256-XuS1Fe3SVPxLzxnOMbn79Q4HqcZvpspgLa+CBNYyDzE=";
+  vendorHash = "sha256-vlS51bjx0td8sAQM7iUjuK+0S652AXBt1shVyn9igbE=";
 
   ldflags = [
     "-X github.com/docker/compose/v5/internal.Version=${version}"
