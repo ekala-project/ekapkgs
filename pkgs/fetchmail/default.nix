@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fetchmail";
-  version = "6.6.9";
+  version = "6.6.10";
 
   src = fetchurl {
     url = "mirror://sourceforge/fetchmail/fetchmail-${finalAttrs.version}.tar.xz";
-    hash = "sha256-PfxHGS52CZtWFPKypCGYy0H6BdfKm1Bz4IwFHpvoFDU=";
+    hash = "sha256-8y8ez9uZokO29/710bX1rqwrsKRc4BYlUtYGPbO0gHM=";
   };
 
   buildInputs = [
