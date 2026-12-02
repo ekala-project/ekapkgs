@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "beads-viewer";
-  version = "0.25.1";
+  version = "0.29.1";
 
   src = fetchFromGitHub {
     owner = "Dicklesworthstone";
     repo = "beads_viewer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-19JqPj/Gae7VR7iM4B8KeHdW2HBhZVptrnNhHrtYrGQ=";
+    hash = "sha256-+SYSbNfppgNwUWNXdU+raHwiNLuf4+N9M8Al62/H3WA=";
   };
 
   vendorHash = null;
