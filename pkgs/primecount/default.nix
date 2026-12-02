@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "primecount";
-  version = "8.8";
+  version = "9.1";
 
   src = fetchFromGitHub {
     owner = "kimwalisch";
     repo = "primecount";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pG1kJ2Q5+fS9Ny7ARWlXVNHsHACRWkUJLhOmrehywMg=";
+    hash = "sha256-11Np+TY5Kgx7p/FDPTSSpHzWC1AZm8xxYtogzDq4X7c=";
   };
 
   outputs = [
