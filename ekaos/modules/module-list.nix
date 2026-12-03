@@ -77,6 +77,9 @@
   ./programs/zoxide.nix
   ./programs/zsh.nix
 
+  # Misc
+  ./misc/ids.nix
+
   # Config
   ./config/xdg/portals/wlr.nix
 
@@ -84,7 +87,9 @@
   ./services/accounts-daemon.nix
   ./services/alsa.nix
   ./services/at-spi2-core.nix
+  ./services/caddy.nix
   ./services/colord.nix
+  ./services/ekapkgs-serve.nix
   ./services/evolution-data-server.nix
   ./services/gcr-ssh-agent.nix
   ./services/gdm.nix
