@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "netscanner";
-  version = "0.6.43";
+  version = "0.7.4";
 
   nativeBuildInputs = [ makeWrapper ];
 
@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Chleba";
     repo = "netscanner";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LLzv8+wAlZgXrj1Ldc+uGDfhvDYDtRU25R7UbmGb+ok=";
+    hash = "sha256-FDBMxKdhGxmFaMbICqmGkwLo+HPyMdl5G7r1sHn7QWE=";
   };
 
-  cargoHash = "sha256-47bvcj+0ZRcHjyt0cpZ0PT+NRvYdvBQcTTf9tZHci2Q=";
+  cargoHash = "sha256-LZwd4U+EfJYTUwfm7BfRVB5ro+N7hwQSwGm4FTStFRo=";
 
   postFixup = ''
     wrapProgram $out/bin/netscanner \
