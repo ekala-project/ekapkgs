@@ -11,12 +11,12 @@
 }:
 
 stdenv.mkDerivation rec {
-  version = "3.2.15";
+  version = "3.2.16";
   pname = "gmime";
 
   src = fetchurl {
     url = "https://github.com/jstedfast/gmime/releases/download/${version}/gmime-${version}.tar.xz";
-    sha256 = "sha256-hM0qSBonlw7Dm1yV9y2wJnIpBKLM8/29V7KAzy0CtcQ=";
+    sha256 = "sha256-xjO3nkN18nSuTfsZp8ehqNaH69UC3jnuNSEFIGgZU0I=";
   };
 
   outputs = [
