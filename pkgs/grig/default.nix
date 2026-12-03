@@ -11,19 +11,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "grig";
-  version = "0.9.0";
+  version = "0.9.1";
 
   src = fetchFromGitHub {
     owner = "fillods";
     repo = "grig";
     rev = "GRIG-${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-    sha256 = "sha256-OgIgHW9NMW/xSSti3naIR8AQWUtNSv5bYdOcObStBlM=";
+    sha256 = "sha256-LnK9MJJKl9HyoHkgh7Z630v/gqz8HJftfhbPgPW6UhU=";
   };
-
-  patches = [
-    # https://github.com/fillods/grig/issues/22
-    ./0001-Fix-grig-for-hamlib-4.6.2.patch
-  ];
 
   nativeBuildInputs = [
     autoreconfHook
