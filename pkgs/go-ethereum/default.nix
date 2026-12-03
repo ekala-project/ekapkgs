@@ -13,18 +13,18 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "go-ethereum";
-  version = "1.17.7";
+  version = "1.17.11";
 
   src = fetchFromGitHub {
     owner = "ethereum";
     repo = "go-ethereum";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FaVO1p7eZsXQN1Ikq2CcgiugHkSyETGagZLw6hIF7to=";
+    hash = "sha256-0RFIawnGas1UUgZ6PlLAuQ4fnKuzuh+hoUBbsqjlfRc=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-AsKicppcvr7xZ2sZ1pvsu8inXBRM1W3lFMlWAvV/EL0=";
+  vendorHash = "sha256-OUrjDuHqAReKTue35JXOfAx/y8cTEvQSXSrhuGSADnE=";
 
   outputs = [ "out" ] ++ bins;
 
