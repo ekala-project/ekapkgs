@@ -17,16 +17,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "strata";
-  version = "1.1.1";
+  version = "1.2.2";
 
   src = fetchFromGitHub {
     owner = "lgse";
     repo = "strata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mWFYDKlVR6/LytRBGmgZlWX70N+Qlt3Ev5W5TmJ8UdE=";
+    hash = "sha256-V5FcVvY099hyylEcTWkPckslHhXsYIJLfgh3zlO+dGY=";
   };
 
-  cargoHash = "sha256-+8Ztfdf/523VTH4nozy9b5Fde+GTk0xWRMbBUBA5rKs=";
+  cargoHash = "sha256-Rju62A+SzBo03iD82iwCK2s5nogeyE8yMhpZ0svKxDs=";
 
   nativeBuildInputs = [
     pkg-config
