@@ -12,14 +12,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "conan";
-  version = "2.33.0";
+  version = "2.35.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "conan-io";
     repo = "conan";
     tag = finalAttrs.version;
-    hash = "sha256-FDJjesqvPiAUAEjeqQt088Vnet/KXHbUyEPytP9MyG4=";
+    hash = "sha256-iVeJVctbUdpa5NNc/rRvTJiQx0W+rysPDHTricfOuKk=";
   };
 
   pythonRelaxDeps = [
