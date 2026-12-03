@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "diffoci";
-  version = "0.1.8";
+  version = "0.2.0";
 
   src = fetchFromGitHub {
     owner = "reproducible-containers";
     repo = "diffoci";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rOgnFqjA78JhW3oo3tHDsIjz8GzwK6Og7BqOTEj5fn4=";
+    hash = "sha256-rQHH6fv/2zMVDmIoyIvX4Zf/VnMB73cdkw4vnmM5Mr8=";
   };
 
-  vendorHash = "sha256-IQrPFZPL6KOnU75tT/YWUGN1oasCOTLzVG2ZllgWhJE=";
+  vendorHash = "sha256-bO5hIvS8ZMsNppLzmPMQ1jl5t+8yEGzL2u0RTR/FSnU=";
 
   ldflags = [
     "-s"
