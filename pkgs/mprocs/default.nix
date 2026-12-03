@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mprocs";
-  version = "0.10.0";
+  version = "0.11.0";
 
   src = fetchFromGitHub {
     owner = "pvolok";
     repo = "dekit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Kj+iWiRyRavCHgpZLPUPWqeItlD079OTO0lkaS3qpsc=";
+    hash = "sha256-QFC0yarqanw9+8uphxOEDM0+XNtZufUUxQPkWGO3Lyw=";
   };
 
-  cargoHash = "sha256-g7RJa3wOv4tr7IW3SWHie78t3qTqHV3HMHobgQW2jS8=";
+  cargoHash = "sha256-DaqS4fdLL4KkbKtVk0WYR8hvaznf4BJp+R43euSqyEk=";
 
   meta = {
     description = "TUI tool to run multiple commands in parallel and show the output of each command separately";
