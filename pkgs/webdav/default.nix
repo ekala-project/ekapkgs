@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "webdav";
-  version = "5.17.0";
+  version = "5.18.0";
 
   src = fetchFromGitHub {
     owner = "hacdias";
     repo = "webdav";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rH/4xQkfHEtMG4BhpUacqlUzuhbgDgj3ZwleuE4A9M0=";
+    hash = "sha256-sG3q81B9Nj6dcCDWUiHG1f0k35Of5jcnTyKPMIWBCJE=";
   };
 
-  vendorHash = "sha256-igZa18NV7L3aj2CGhhn7LvnqnpVrMQJLhxZ7A321SXE=";
+  vendorHash = "sha256-j6SnaYOloE7l684DI9KyqPASbOuvq7DJN8IYNmm9GNg=";
 
   meta = {
     description = "Simple WebDAV server";
