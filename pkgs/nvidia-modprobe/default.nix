@@ -6,13 +6,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "nvidia-modprobe";
-  version = "620.73.04";
+  version = "620.85.02";
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "nvidia-modprobe";
     tag = finalAttrs.version;
-    hash = "sha256-wJLKJLcZYFQSI5Jnj97Dbou2X0AE/xGJNVqjD2FnaHc=";
+    hash = "sha256-RgiTZbB9YJDztAMEOS7EDLg6uoEZPHWgaC2Q2txuTkA=";
   };
 
   nativeBuildInputs = [ m4 ];
