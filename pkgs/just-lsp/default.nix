@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "just-lsp";
-  version = "0.12.0";
+  version = "0.13.0";
 
   src = fetchFromGitHub {
     owner = "terror";
     repo = "just-lsp";
     tag = finalAttrs.version;
-    hash = "sha256-0nYjiIrp30p4Rdo9f/Y/ZCOwgd8UsmhiqOZzzQDkHtM=";
+    hash = "sha256-FkmFZI68q402ix5oL+wpQugIveeXV2cZLJrQTRV6T/0=";
   };
 
-  cargoHash = "sha256-wMK+Wwmf6h4kdCBIyT84djpVCHgCNeKPuFEay7ZeCe8=";
+  cargoHash = "sha256-6WtVh37BPIIlDRjPQG8pLUm7nsIvTS8HHl2wrwB166M=";
 
   meta = {
     description = "Language server for just";
