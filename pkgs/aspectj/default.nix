@@ -6,7 +6,7 @@
 }:
 
 let
-  version = "1.9.24";
+  version = "1.9.27";
   versionSnakeCase = builtins.replaceStrings [ "." ] [ "_" ] version;
 in
 stdenvNoCC.mkDerivation {
@@ -15,7 +15,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/eclipse/org.aspectj/releases/download/V${versionSnakeCase}/aspectj-${version}.jar";
-    hash = "sha256-p+UOtuP8hNymfvmL/SPg99YrhU7m5GDudtLISqL5TWQ=";
+    hash = "sha256-kD3XDd8uoqyB76KaL71e1H12r3EVV/won0Zkx3y/HKs=";
   };
 
   dontUnpack = true;
