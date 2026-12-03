@@ -9,16 +9,16 @@
 
 buildGoModule {
   pname = "terraform";
-  version = "1.16.5";
+  version = "1.17.3";
 
   src = fetchFromGitHub {
     owner = "hashicorp";
     repo = "terraform";
-    tag = "v1.16.5";
-    hash = "sha256-lGgwneshh+edUl2taJWTAIkst84FTn07Df9tRKNQi/s=";
+    tag = "v1.17.3";
+    hash = "sha256-BAaRGiCmRVt2iiB3jDM3oKs4FWFdNtT5llpMmiNTMQ8=";
   };
 
-  vendorHash = "sha256-1NR5xhfZrHvG8VUwAJMgKCRvfs2AA8y5KPB/IYQiQB0=";
+  vendorHash = "sha256-HhMhWl3EqlI/SytJiS8Bd2AGL+twN8QSqIhV/Dgam7I=";
 
   # Set CGO_ENABLED based on platform:
   # - Linux: CGO_ENABLED=0 for static linking (avoids LTO plugin issues)
