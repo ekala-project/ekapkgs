@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "0.4.0";
+  version = "0.5.0";
 in
 bun.buildPackage {
   pname = "zaly";
@@ -15,10 +15,10 @@ bun.buildPackage {
     owner = "folke";
     repo = "zaly";
     tag = "v${version}";
-    hash = "sha256-OjaghdbR5xpmBvMyqurfAO3pxq8K/RzVwylPVPsVzPg=";
+    hash = "sha256-rTvF0HWS7gSpkI6CsrZFDWOVVbA7OJlMe6Us95IUlmA=";
   };
 
-  node_modulesHash = "sha256-JOMz9vOD93lwUqfuqu1rR72y0VUdmP8SQb1px1rlivU=";
+  node_modulesHash = "sha256-ngRPz5xoBwoK4EShFG2XaZD249MznMdQpvcms+zheNs=";
 
   node_modulesCopyMode = "overlay";
 
