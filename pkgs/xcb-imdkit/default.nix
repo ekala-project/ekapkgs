@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xcb-imdkit";
-  version = "1.0.10";
+  version = "1.0.11";
 
   src = fetchFromGitHub {
     owner = "fcitx";
     repo = "xcb-imdkit";
     tag = finalAttrs.version;
-    hash = "sha256-ERGdtSxi6082V2Fahr6oxFerYpYbX2jY4bB6xkD4C/I=";
+    hash = "sha256-yREbXFt+O1v4y3iYjhmecQWDWA/2UufjjwwaQoEUqZA=";
   };
 
   strictDeps = true;
