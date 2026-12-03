@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "hugo";
-  version = "0.170.1";
+  version = "0.171.0";
 
   src = fetchFromGitHub {
     owner = "gohugoio";
     repo = "hugo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1zE/qVOWdLvxAFiRBLyTPVC/WQCmBNO+55aOO4m4Y0s=";
+    hash = "sha256-9/X/mOJWbxSdjB41xisTtIuj7tvVV4gM684q/0Rm1TA=";
   };
 
-  vendorHash = "sha256-/V+JOA9TioksRWouV34Shf2PWX0+t4D1qfAetUghkGg=";
+  vendorHash = "sha256-TGGLTuqhuwhiLflTEsWTQI+15KNsCtg+/3AKMcMvGNM=";
 
   checkFlags =
     let
