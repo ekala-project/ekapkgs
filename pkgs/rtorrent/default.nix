@@ -19,13 +19,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rtorrent";
-  version = "0.16.24";
+  version = "0.16.29";
 
   src = fetchFromGitHub {
     owner = "rakshasa";
     repo = "rtorrent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Hkd6MtPn0Np96KAhO9psuGMLo1yEcp73b1xg7gwaLwY=";
+    hash = "sha256-bIcGnJhkds4gigWNmg7rSrL2wP8GxkDZ7X/JywIbP1A=";
   };
 
   outputs = [
