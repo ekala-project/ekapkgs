@@ -80,6 +80,9 @@
   # Config
   ./config/xdg/portals/wlr.nix
 
+  # Misc
+  ./misc/ids.nix
+
   # Services
   ./services/accounts-daemon.nix
   ./services/alsa.nix
@@ -105,6 +108,10 @@
   ./services/kubo.nix
   ./services/lightdm.nix
   ./services/localsearch.nix
+  ./services/monitoring/grafana.nix
+  ./services/monitoring/prometheus/default.nix
+  ./services/monitoring/prometheus/alertmanager.nix
+  ./services/monitoring/prometheus/exporters.nix
   ./services/ollama.nix
   ./services/pipewire.nix
   ./services/plex.nix
