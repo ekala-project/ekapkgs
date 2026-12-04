@@ -9,12 +9,12 @@
 }:
 
 let
-  version = "3.6.0";
+  version = "3.9.0";
 
   hashes = {
-    x86_64-linux = "sha256-7RR/f0BpzY4NfeTndpTCFIgvDCaTxf4wtBljBBALm+A=";
-    aarch64-linux = "sha256-7RR/f0BpzY4NfeTndpTCFIgvDCaTxf4wtBljBBALm+A=";
-    aarch64-darwin = "sha256-7RR/f0BpzY4NfeTndpTCFIgvDCaTxf4wtBljBBALm+A=";
+    x86_64-linux = "sha256-YeVg8dh+5eKGIW3dOvTcNraCR1ZkwbfDyyEpyaOJBCc=";
+    aarch64-linux = "sha256-YeVg8dh+5eKGIW3dOvTcNraCR1ZkwbfDyyEpyaOJBCc=";
+    aarch64-darwin = "sha256-YeVg8dh+5eKGIW3dOvTcNraCR1ZkwbfDyyEpyaOJBCc=";
   };
 in
 stdenv.mkDerivation {
