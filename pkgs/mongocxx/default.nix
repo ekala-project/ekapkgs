@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mongocxx";
-  version = "4.6.0";
+  version = "4.6.2-1";
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "mongo-cxx-driver";
-    tag = "r${finalAttrs.version}";
-    hash = "sha256-zdmZQeAaxxAl9TDFOA2x0DJIfs8Xfjugr0EWSa43nrg=";
+    tag = "debian/${finalAttrs.version}";
+    hash = "sha256-5pXwhccqBtnPkGc4Q2AOn/SwohYSPgruDwM1yo+qkeA=";
   };
 
   postPatch = ''
