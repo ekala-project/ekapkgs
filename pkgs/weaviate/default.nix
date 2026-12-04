@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "weaviate";
-  version = "1.41.0";
+  version = "1.41.1";
 
   src = fetchFromGitHub {
     owner = "weaviate";
     repo = "weaviate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lEInQfp9h5ndWvXJVj4BSmlDRvTf2/Li/bY2JU/nX8E=";
+    hash = "sha256-5q6/euxre18NJJspfeaY8cH23J2Ova9BG9AdN3xnFeA=";
   };
 
   vendorHash = "sha256-jfEiEkMu+v+cWxUwqfTpxtqEQB4kzLhrSh1DVny58rY=";
