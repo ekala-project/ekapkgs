@@ -23,6 +23,7 @@
 
   # Hardware
   ./hardware/firmware.nix
+  ./hardware/graphics.nix
   ./hardware/facter
   ./hardware/cpu.nix
   ./hardware/hackrf.nix
