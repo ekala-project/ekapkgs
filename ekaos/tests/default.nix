@@ -60,6 +60,9 @@
   # hardware.graphics /run/opengl-driver wiring (pure eval, no VM)
   graphics = (import ./graphics.nix { inherit pkgs; }).eval;
 
+  # Assertion and warning enforcement (pure eval, no VM)
+  assertions = import ./assertions.nix { inherit pkgs; };
+
   # Lightweight boot tests (no disk image, 9p nix store)
   boot-to-multiuser = import ./boot-to-multiuser.nix { inherit pkgs; };
 
