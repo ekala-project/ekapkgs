@@ -7,13 +7,13 @@
 }:
 
 let
-  version = "2.1.2";
+  version = "2.2.1";
 
   src = fetchFromGitHub {
     owner = "Willxup";
     repo = "cpa-usage-keeper";
     tag = "v${version}";
-    hash = "sha256-3dJvoMoJcFJchO2aJ2fL2gdfSGaUxrMLSPmsDMSiCiU=";
+    hash = "sha256-7mE7OFsLdVWonO7CEDL7jsYohWMXEj1YjTDobnyfPIg=";
   };
 
   frontend = buildNpmPackage {
@@ -22,7 +22,7 @@ let
 
     sourceRoot = "${src.name}/web";
 
-    npmDepsHash = "sha256-Fy8eVMC+6YhSDjzsphdqu3Wg8fqQGzMWw55dayN4XMI=";
+    npmDepsHash = "sha256-069XYQL9Di3LZc7oALFzS5JefSi3MFtKGZ6hzq4ihmU=";
 
     npmDepsFetcherVersion = 2;
 
@@ -37,7 +37,7 @@ buildGoModule {
   pname = "cpa-usage-keeper";
   inherit version src;
 
-  vendorHash = "sha256-kUPQ41UsZX86WNdeYGy914G3Pk/v/WcOfVw8Unb9SE4=";
+  vendorHash = "sha256-RPGBmmStTRjCAjFrszkKw5Z6BDZe5vC7Tb5qqaLmdN4=";
 
   subPackages = [ "cmd/server" ];
 
