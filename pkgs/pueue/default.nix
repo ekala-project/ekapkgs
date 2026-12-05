@@ -27,7 +27,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   checkFlags = [
-    "--test client_tests"
     "--skip=test_single_huge_payload"
     "--skip=test_create_unix_socket"
   ];
