@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "xurls";
-  version = "2.6.0";
+  version = "2.7.0";
 
   src = fetchFromGitHub {
     owner = "mvdan";
     repo = "xurls";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cfiMrJuzm5wpVKSyhta4ovARbp5B6K30l3+I/KOsZM4=";
+    hash = "sha256-fWpIPIRpWcMiAzkj1IWJ4KXCDBzA1Z9EpvROnHMcv4A=";
   };
 
-  vendorHash = "sha256-Bks47kusGgVsbNiLq3QxP/dhIp72HGYeMhdifFwY340=";
+  vendorHash = "sha256-Y6h7CSpm8YM5QJlZhasMQFpM/ElBBL3bh0aCXfN6beU=";
 
   patches = [
     (fetchpatch {
