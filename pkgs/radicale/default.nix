@@ -1,6 +1,7 @@
 {
   fetchFromGitHub,
   lib,
+  openssl,
   python3,
 }:
 
@@ -36,10 +37,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
-  nativeCheckInputs = with python3.pkgs; [
+  nativeCheckInputs = [
+    # test_client_certificate_and_handshake_failure generates certificates
+    openssl
+  ]
+  ++ (with python3.pkgs; [
     pytestCheckHook
     waitress
-  ];
+  ]);
 
   # skip tests which try to measure how long something takes; makes the build fail sometimes
   disabledTests = [ "delay" ];
