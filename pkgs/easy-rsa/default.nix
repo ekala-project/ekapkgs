@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "easy-rsa";
-  version = "3.2.2";
+  version = "3.2.8";
 
   src = fetchFromGitHub {
     owner = "OpenVPN";
     repo = "easy-rsa";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gNuVijMAHVKEHU0Z6INKUZt68qSg5ssxSaXOH/+MU1I=";
+    hash = "sha256-D/kc6qJxVBR3HSC2LoRGdhYC7J8jar/x/MKccFOgcw4=";
   };
 
   buildInputs = [ openssl ];
