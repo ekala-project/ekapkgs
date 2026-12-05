@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvr";
-  version = "2.15.6";
+  version = "2.19.6";
 
   src = fetchFromGitHub {
     owner = "ValveSoftware";
     repo = "openvr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xtCqro73fWQ6i0PiVmWYCK30DUSq1WeALoUolUjuWlE=";
+    hash = "sha256-HVQw1OQ+UQzrvGXnS+vbRiq0DM+FgNqsdYXguq3LDYc=";
   };
 
   postUnpack = ''
