@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "easyrsa";
-  version = "3.2.7";
+  version = "3.2.8";
 
   src = fetchFromGitHub {
     owner = "OpenVPN";
     repo = "easy-rsa";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3uGAFb5nrW+35hdwMoESi3Xu8SIuwZ22B9ZAfyd9MSY=";
+    hash = "sha256-D/kc6qJxVBR3HSC2LoRGdhYC7J8jar/x/MKccFOgcw4=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
