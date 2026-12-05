@@ -1,5 +1,6 @@
 {
   lib,
+  runtimeShell,
   buildGoModule,
   fetchFromGitHub,
   installShellFiles,
@@ -32,6 +33,12 @@ buildGoModule (finalAttrs: {
       --bash ./completions/fabric.bash \
       --zsh ./completions/_fabric \
       --fish ./completions/fabric.fish
+  '';
+
+  # tests write scripts with /bin/bash and /usr/bin/env shebangs, which do not exist in the sandbox
+  preCheck = ''
+    grep -rlE '#!(/bin/bash|/usr/bin/env bash)' --include='*_test.go' . \
+      | xargs -r sed -i -E 's@#!(/bin/bash|/usr/bin/env bash)@#!${runtimeShell}@'
   '';
 
   meta = {
