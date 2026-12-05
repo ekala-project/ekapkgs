@@ -1,4 +1,5 @@
 {
+  git,
   lib,
   buildGoModule,
   fetchFromGitHub,
@@ -32,6 +33,15 @@ buildGoModule rec {
     ln -s $out/libexec/docker/cli-plugins/docker-buildx $out/bin/docker-buildx
     runHook postInstall
   '';
+
+  # tests run git
+  nativeCheckInputs = [ git ];
+
+  # integration tests that need BuildKit workers
+  excludedPackages = [ "tests" ];
+
+  # clones from github.com
+  checkFlags = [ "-skip=^TestGitRemoteURL$" ];
 
   meta = {
     description = "Docker CLI plugin for extended build capabilities with BuildKit";
