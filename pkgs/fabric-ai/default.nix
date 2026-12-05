@@ -1,5 +1,6 @@
 {
   lib,
+  runtimeShell,
   buildGoModule,
   fetchFromGitHub,
   installShellFiles,
@@ -7,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "fabric-ai";
-  version = "1.4.509";
+  version = "1.4.593";
 
   src = fetchFromGitHub {
     owner = "danielmiessler";
     repo = "fabric";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iJXf/+DChxBQBpUiwc54LB9H7knMHOY9s592RScTxpQ=";
+    hash = "sha256-9ybvlYINs7MEjvO+7Bl7W2iSgywW4JHiBOrgwGgbzA0=";
   };
 
-  vendorHash = "sha256-Y/6RURwsm2V4ssKC74izxwLK/GyI+yrIHeXHTrjjrA8=";
+  vendorHash = "sha256-xOX7fpvJxVvcfgWYRhA93FyXhT2lSsPLB+/MryMqv00=";
 
   # Fabric introduced plugin tests that fail in the nix build sandbox.
 
@@ -32,6 +33,12 @@ buildGoModule (finalAttrs: {
       --bash ./completions/fabric.bash \
       --zsh ./completions/_fabric \
       --fish ./completions/fabric.fish
+  '';
+
+  # tests write scripts with /bin/bash and /usr/bin/env shebangs, which do not exist in the sandbox
+  preCheck = ''
+    grep -rlE '#!(/bin/bash|/usr/bin/env bash)' --include='*_test.go' . \
+      | xargs -r sed -i -E 's@#!(/bin/bash|/usr/bin/env bash)@#!${runtimeShell}@'
   '';
 
   meta = {
