@@ -19,6 +19,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-T5XRRjay9wlTj4S2fpl2H/A7YWQukDLtMalwpu9LFBE=";
   };
 
+  # upstream did not bump the scripts' version strings for this release
+  postPatch = ''
+    sed -i -E 's/^version="?[0-9.]+"?$/version="${finalAttrs.version}"/' distrobox distrobox-* install
+  '';
+
   dontConfigure = true;
 
   dontBuild = true;
