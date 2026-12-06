@@ -1,9 +1,13 @@
 {
+  git,
+  curl,
+  procps,
   lib,
   fetchFromGitHub,
   rustPlatform,
   makeWrapper,
   jq,
+  runtimeShell,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -31,6 +35,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
         --prefix PATH : ${lib.makeBinPath [ jq ]}:$out/bin
     done
   '';
+
+  # test stubs use a /usr/bin/env shebang, which does not exist in the sandbox
+  preCheck = ''
+    grep -rlF '#!/usr/bin/env bash' tests | xargs -r sed -i 's@#!/usr/bin/env bash@#!${runtimeShell}@'
+  '';
+
+  # run /usr/bin/printf, /bin/echo and /bin/true, which do not exist in the sandbox
+  checkFlags = [
+    "--skip=unix::positional_arguments_are_not_interpreted_by_a_shell"
+    "--skip=unix::summary_arguments_are_not_interpreted_by_a_shell"
+    "--skip=unix::a_passthrough_keeps_its_own_shell_flag"
+  ];
+
+  # tests run git, curl, kill and the jq-based hooks
+  nativeCheckInputs = [
+    git
+    curl
+    jq
+    procps
+  ];
 
   meta = {
     description = "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands";
