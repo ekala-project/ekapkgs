@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gmap";
-  version = "0.3.3";
+  version = "0.6.1";
 
   src = fetchFromGitHub {
     owner = "seeyebe";
     repo = "gmap";
-    tag = finalAttrs.version;
-    hash = "sha256-+klVySOgI/M57f98Cx3omkEBx/NcaWD4FuIW6cz1aN8=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-C9n8ohlL+MWYPiVe4rca7MKumSu19zuPKQ47Dke2hzk=";
   };
 
-  cargoHash = "sha256-WjYCwGyFjBjITqsMPsD4kkeuSGPXtSKOFKaEfznMryI=";
+  cargoHash = "sha256-sFzXG2UO+eLAZkDTwsv635+P9QdBMMF7yEELyiYdyTc=";
 
   nativeBuildInputs = [ pkg-config ];
 
