@@ -6,16 +6,13 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "black";
-  version = "26.10.0";
+  version = "26.12.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-s0ds5xtJT8bjnXfnVIjoM5qHWDApu/YIQW6VXINYK9Y=";
+    hash = "sha256-K2DNnmPz0+eSdmOS/O/GMZpdBh0IepI+TXlN+QjFOCQ=";
   };
-
-  patches = [
-  ];
 
   # pytokens is not yet packaged
   pythonRemoveDeps = [ "pytokens" ];
