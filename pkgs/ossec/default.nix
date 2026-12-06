@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation rec {
   pname = "ossec";
-  version = "4.5.0";
+  version = "4.5.1";
 
   src = fetchFromGitHub {
     owner = "ossec";
     repo = "ossec-hids";
     tag = version;
-    hash = "sha256-YFqtcj1xnjKrEz1e9UWf1eO4kftgrxr9+6geqtbLQno=";
+    hash = "sha256-ESe+2fiU4ouifzlgD3TKvMOb4W7Kp3bTDNYl9a8Wt3o=";
   };
 
   buildInputs = [
