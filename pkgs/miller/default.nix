@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "miller";
-  version = "6.23.1";
+  version = "6.24.0";
 
   src = fetchFromGitHub {
     owner = "johnkerl";
     repo = "miller";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-cjvWu8DzJFw+WcIt0prtqr3kIfjvAi81YUJn2txKRqQ=";
+    sha256 = "sha256-FtqmGsL7L4JH0mebidqEQrxtc9C69o8bkCRhjN1Anzk=";
   };
 
   outputs = [
@@ -20,7 +20,7 @@ buildGoModule (finalAttrs: {
     "man"
   ];
 
-  vendorHash = "sha256-UEkaU1GT8zbHG0sxkRBgt0WP1PxI0eWhRRD+gdEJuYc=";
+  vendorHash = "sha256-Y4IfqkFBSu/5L/3HKXpZEcuyk8Gb9GM/OqZEU4E2574=";
 
   postInstall = ''
     mkdir -p $man/share/man/man1
