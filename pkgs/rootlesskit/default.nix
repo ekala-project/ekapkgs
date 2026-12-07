@@ -17,6 +17,10 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-IY9dj0juFfTXmi+01RY3G+WXi5cO/idcdvSUmWAJ/kY=";
 
+  # needs nsenter and USER+NET namespaces, which the sandbox does not offer:
+  # its port-forwarding subtest skips, so the backend is never resolved
+  checkFlags = [ "-skip=^TestSourceIPTransparentBackend$" ];
+
   meta = {
     homepage = "https://github.com/rootless-containers/rootlesskit";
     description = ''Kind of Linux-native "fake root" utility, made for mainly running Docker and Kubernetes as an unprivileged user'';
