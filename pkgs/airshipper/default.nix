@@ -26,7 +26,7 @@
   patchelf,
 }:
 let
-  version = "0.17.0";
+  version = "0.18.1";
   # Patch for airshipper to install veloren
   patch =
     let
@@ -65,10 +65,10 @@ rustPlatform.buildRustPackage {
     owner = "Veloren";
     repo = "airshipper";
     tag = "v${version}";
-    hash = "sha256-M89RswC08MZnNfk2T1+rtDajTpDGTnJoZ2U8bU5U2+0=";
+    hash = "sha256-eENEbnWsArpijCfAbmuxPKoUpZ6T4wa9Wt6LZBS824M=";
   };
 
-  cargoHash = "sha256-ry0hFvMDnotDQu6mqgyt+6hKOvGRJLmZKs3SxEVtDRg=";
+  cargoHash = "sha256-7heRS7LhSlr+pC46A/FUL6x4rUWMsetVjixV7KzmNvw=";
 
   buildInputs = [
     fontconfig
