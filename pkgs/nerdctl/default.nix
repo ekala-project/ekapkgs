@@ -11,16 +11,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "nerdctl";
-  version = "2.4.1";
+  version = "2.4.3";
 
   src = fetchFromGitHub {
     owner = "containerd";
     repo = "nerdctl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zsYVV34ud1yegNm67Aq+rBNb4C0tjToHOuCVGyr2Pjo=";
+    hash = "sha256-6u1sBPBSrPTxuFxga2rrtXXF01RgRxL+wBBDhkxuKmA=";
   };
 
-  vendorHash = "sha256-MI+SpB9xFWMOQES5rL3nwLbFctwsvkyy7yoyxRCHc7M=";
+  vendorHash = "sha256-qFZ7r8vnl0DTTlUj8LcD5ulRGSd4nE0vjjqimoX09m4=";
 
   nativeBuildInputs = [
     makeWrapper
@@ -39,6 +39,30 @@ buildGoModule (finalAttrs: {
     ];
 
   excludedPackages = [ "mod/tigron" ];
+
+  # Only run the unit tests (upstream's `make test-unit`): the tests under
+  # cmd/nerdctl are integration tests that run the nerdctl binary against a
+  # running (rootless) containerd, which the sandbox doesn't have
+  preCheck = ''
+    getGoDirs() {
+      go list ./pkg/...
+    }
+  '';
+
+  checkFlags =
+    let
+      skippedTests = [
+        # stat host paths (/mnt/foo, /test/volume) missing in the sandbox
+        "TestProcessFlagV"
+        "TestProcessFlagMountVolumeNoCopy"
+        # allocate host ports, which the sandbox's network namespace doesn't allow
+        "TestParseFlagP"
+        "TestParseFlagPHostRangePool"
+        # compares against /run/systemd/resolve/resolv.conf of the host
+        "TestGet"
+      ];
+    in
+    [ "-skip=^(${builtins.concatStringsSep "|" skippedTests})$" ];
 
   postInstall =
     let
