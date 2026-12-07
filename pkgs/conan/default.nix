@@ -88,6 +88,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test_conan_new_compiles"
     # 'clang' tool chains
     "test_detect_clang_gcc_toolchain"
+    # Parses `env` output; coreutils >= 9.12 quotes values containing spaces
+    "test_rosenv"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Rejects paths containing nix
