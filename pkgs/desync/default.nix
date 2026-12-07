@@ -34,6 +34,10 @@ buildGoModule (finalAttrs: {
         "TestExtractCommand/extract_with_single_seed,_explicit_data_directory_and_unexpected_seed_options" # block cloning fails on ZFS
         "TestExtractCommand/extract_with_single_seed_and_explicit_data_directory" # block cloning fails on ZFS
         "TestExtractWithNonStaticSeeds" # block cloning fails on ZFS
+        # seeds that can be reflinked are preferred, so on a reflink-capable build
+        # filesystem (btrfs, XFS) the valid seed covers the target and the
+        # corrupted one is never read; passes when /build cannot reflink
+        "TestExtractWithInvalidSeeds/extract_with_corrupted_blob1_seed_and_a_valid_seed"
         "TestLocalFSDirSetgidWhilePopulated" # setgid/chmod not permitted in sandbox
         "TestMountIndex" # FUSE does not work in sandbox
         "TestSeed/extract_repetitive_file" # block cloning fails on ZFS
