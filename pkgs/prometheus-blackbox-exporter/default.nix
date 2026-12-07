@@ -19,7 +19,6 @@ buildGoModule rec {
 
   vendorHash = "sha256-o1jii1wblOZqB6OW7ygsBGc8wy0QFzZv19wS4Sehgk0=";
 
-  # dns-lookup is performed for the tests
   ldflags = [
     "-s"
     "-w"
@@ -29,6 +28,10 @@ buildGoModule rec {
     "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
     "-X github.com/prometheus/common/version.BuildDate=unknown"
   ];
+
+  # -short skips the tests upstream marks as network dependent (DNS lookups of
+  # ipv6.google.com, redirects to https://prometheus.io); the sandbox has no network
+  checkFlags = [ "-short" ];
 
   meta = {
     description = "Blackbox probing of endpoints over HTTP, HTTPS, DNS, TCP and ICMP";
