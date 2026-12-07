@@ -17,6 +17,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-zPiJEcvDxkTcA7H1xwKOxZRowKhOTir/3oBFFuIG4es=";
 
+  # The Nix builder's stdout is a terminal, so jql colors its output; the
+  # tests in crates/jql/src/main.rs compare against plain JSON
+  preCheck = ''
+    export NO_COLOR=1
+  '';
+
   meta = {
     description = "JSON Query Language CLI tool built with Rust";
     homepage = "https://github.com/yamafaktory/jql";
