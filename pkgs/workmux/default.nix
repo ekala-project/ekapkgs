@@ -3,6 +3,7 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
+  git,
   installShellFiles,
   testers,
   versionCheckHook,
@@ -33,6 +34,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --zsh <($out/bin/workmux completions zsh)
   '';
 
+  # tests create git repositories
+  nativeCheckInputs = [
+    git
+    writableTmpDirAsHomeHook
+  ];
+
   doInstallCheck = true;
 
   nativeInstallCheckInputs = [
@@ -42,6 +49,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   passthru.tests.version = testers.testVersion {
     package = finalAttrs.finalPackage;
+    # workmux creates its log directory under $HOME on startup
+    command = "HOME=$TMPDIR workmux --version";
     version = finalAttrs.version;
   };
 
