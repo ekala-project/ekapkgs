@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "jql";
-  version = "9.0.3";
+  version = "9.0.6";
 
   src = fetchFromGitHub {
     owner = "yamafaktory";
     repo = "jql";
     tag = "jql-v${finalAttrs.version}";
-    hash = "sha256-rGrwph8+A2Fjw7klt5iUIH7mS26/rhu+Yp/63AywQk8=";
+    hash = "sha256-XiWhvY6xTxGsM92nL0RfTUJND0dCKIRfHVPMyHfnpss=";
   };
 
-  cargoHash = "sha256-Lc6OD/C0ChXR30OQK56yMaEOGa3xAmJ6wAPLGqKmO38=";
+  cargoHash = "sha256-98BVDVinXPyAqbucLEnmYICNrdyD2MYesGWiLH/gIKU=";
 
   meta = {
     description = "JSON Query Language CLI tool built with Rust";
