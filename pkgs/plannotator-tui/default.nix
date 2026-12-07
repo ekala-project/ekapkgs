@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  gitMinimal,
   rustPlatform,
   testers,
   versionCheckHook,
@@ -18,6 +19,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-qsOWUc4ozL3B6grPpu/vCCYpJ64/+nxMT9r/n0OM650=";
+
+  # the review tests create and read git repositories
+  nativeCheckInputs = [ gitMinimal ];
 
   preCheck = ''
     export HOME=$(mktemp -d)
