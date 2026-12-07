@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "chawan";
-  version = "0.3.3";
+  version = "0.5.4";
 
   src = fetchFromSourcehut {
     owner = "~bptato";
     repo = "chawan";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GVDh94pgdMlwHMyqtT8q2yM+rwioodBYQfA+AOZ/CsU=";
+    hash = "sha256-xGPK3HP9mdAqJL1OezznuNwmoco/NtUwm+eqXCn4tkg=";
   };
 
   nativeBuildInputs = [
