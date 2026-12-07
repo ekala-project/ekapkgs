@@ -12,7 +12,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "omerbenamram";
     repo = "evtx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mSN/4XfXp2cAfITWSyM4b48VsaPGmft0IfS3QdVg6II=";
+    # samples/dlls/*.dll are Git LFS objects that the tests parse
+    forceFetchGit = true;
+    fetchLFS = true;
+    hash = "sha256-HeKkhSPQhLJV20WZrvhvG4Z1u872bH8r8CKxjg6E3Wk=";
   };
 
   cargoHash = "sha256-v0Areav/CHwmV9FoEzzMT2lnsOUyO/L62OmdoVR+ieQ=";
@@ -21,13 +24,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # CLI tests will fail in the sandbox
     rm tests/test_cli_interactive.rs
   '';
-
-  checkFlags = [
-    "--skip=wevt_templates_research::wevt_dll_adtschema"
-    "--skip=wevt_templates_research::wevt_dll_lsasrv"
-    "--skip=wevt_templates_research::wevt_dll_services"
-    "--skip=wevt_templates_research::wevt_dll_wevtsvc"
-  ];
 
   meta = {
     description = "Parser for the Windows XML Event Log (EVTX) format";
