@@ -16,18 +16,28 @@
 
 buildGoModule (finalAttrs: {
   pname = "cliamp";
-  version = "2.3.0";
+  version = "2.5.0";
 
   src = fetchFromGitHub {
     owner = "bjarneo";
     repo = "cliamp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+q3/AfxHtEYH/gzaiimn0gDx98vlytVsJFfYnq04U9Y=";
+    hash = "sha256-ESxIsVzJvtgvyHKldb7wlQnfrTnavUT6/oqal4KWCs0=";
   };
 
-  vendorHash = "sha256-cythuV9J/Iu+ibRVza8dQ6RHjYKa0hVllc2t6dh3hhs=";
+  vendorHash = "sha256-pjIjLm8pnegxk5+FI9zElYKf7AHitSrc4AKMD67kOwQ=";
 
   env.CGO_ENABLED = "1";
+
+  # The fake notify-send in this test dumps its environment with `env`, which
+  # (coreutils 9.12) shell-quotes values containing `=`:
+  # DBUS_SESSION_BUS_ADDRESS='unix:path=...'. The test then misses the
+  # unquoted variable. `env -0` prints the raw values; the test only does
+  # substring checks, so the NUL separators don't matter.
+  postPatch = ''
+    substituteInPlace luaplugin/api_notify_test.go \
+      --replace-fail '\nenv > %q\n' '\nenv -0 > %q\n'
+  '';
 
   ldflags = [
     "-s"
