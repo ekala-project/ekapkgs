@@ -2,6 +2,8 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  bash,
+  git,
   pkg-config,
   less,
   installShellFiles,
@@ -31,6 +33,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     zlib
   ];
+
+  nativeCheckInputs = [
+    # The integration tests' mocked pagers are bash scripts
+    bash
+    # src/diff.rs tests create git repositories
+    git
+  ];
+
+  # ...through #!/usr/bin/env, which the sandbox lacks
+  preCheck = ''
+    patchShebangs --build tests/mocked-pagers
+  '';
 
   postInstall = ''
     installManPage $releaseDir/build/bat-*/out/assets/manual/bat.1
