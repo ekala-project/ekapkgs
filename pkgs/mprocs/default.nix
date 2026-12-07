@@ -21,6 +21,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # `dekit update` tests download the install script and release from file:// URLs
   nativeCheckInputs = [ curl ];
 
+  # Release builds only log errors by default; `commands_that_cannot_run_are_reported`
+  # counts the warnings in dekit.log, which debug builds log by default
+  preCheck = ''
+    export DEKIT_LOG=warn
+  '';
+
   checkFlags = [
     # Compares the runtime `std` JS members with the docs, but `std.tui` is
     # only registered in debug builds (`#[cfg(debug_assertions)]`), and the
