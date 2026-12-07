@@ -6,7 +6,7 @@
 
 buildGoModule rec {
   pname = "blackbox_exporter";
-  version = "0.28.0";
+  version = "0.30.0";
 
   rev = "v${version}";
 
@@ -14,12 +14,11 @@ buildGoModule rec {
     inherit rev;
     owner = "prometheus";
     repo = "blackbox_exporter";
-    sha256 = "sha256-Wt4AVBDptGJ4BlPzdaym5YyXRo0ApBDGEhoSrX7oRf4=";
+    sha256 = "sha256-csnbOoetuBWgG59wAHuEhEdOvUluPsMaNKABf0vlA3I=";
   };
 
-  vendorHash = "sha256-WhXKBG1eCbXFQZmLwKsxjVV6uAfCMEIqco8Jr+vNdPI=";
+  vendorHash = "sha256-o1jii1wblOZqB6OW7ygsBGc8wy0QFzZv19wS4Sehgk0=";
 
-  # dns-lookup is performed for the tests
   ldflags = [
     "-s"
     "-w"
@@ -29,6 +28,10 @@ buildGoModule rec {
     "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
     "-X github.com/prometheus/common/version.BuildDate=unknown"
   ];
+
+  # -short skips the tests upstream marks as network dependent (DNS lookups of
+  # ipv6.google.com, redirects to https://prometheus.io); the sandbox has no network
+  checkFlags = [ "-short" ];
 
   meta = {
     description = "Blackbox probing of endpoints over HTTP, HTTPS, DNS, TCP and ICMP";
