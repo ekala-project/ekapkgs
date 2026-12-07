@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
+  gitMinimal,
 }:
 
 buildGoModule (finalAttrs: {
@@ -23,9 +24,24 @@ buildGoModule (finalAttrs: {
     "-X main.version=${finalAttrs.version}"
   ];
 
-  # cmd tests create the config directory under $HOME
+  checkFlags = [
+    # upstream's switch for the integration tests that need docker and network
+    "-short"
+    # TestHandler* get the cache server's address from the outbound IP, and the
+    # sandbox has no global unicast address; the clone and action cache tests
+    # fetch from github.com
+    "-skip=^(TestHandler|TestHandler_gcCache|TestHandler_UnauthorizedAccess|TestGitCloneExecutor|TestCloneIfRequired|TestActionCache)$"
+  ];
+
+  # the git tests create repositories
+  nativeCheckInputs = [ gitMinimal ];
+
+  # cmd tests create the config directory under $HOME, and the git tests
+  # commit (upstream only sets an identity on GitHub Actions)
   preCheck = ''
     export HOME=$(mktemp -d)
+    git config --global user.name "Unit Test"
+    git config --global user.email test@test.com
   '';
 
   meta = {
