@@ -73,7 +73,7 @@ let
 in
 buildRebar3 (finalAttrs: {
   pname = "khepri";
-  version = "0.19.3";
+  version = "0.19.4";
 
   name = "khepri";
 
@@ -81,7 +81,7 @@ buildRebar3 (finalAttrs: {
     owner = "rabbitmq";
     repo = "khepri";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-Wu/yuQXfX0gsFJ6SoavF+AbW4Elw5gRto5WxzjRWxUI=";
+    sha256 = "sha256-ONcvmYNlG53yxlLOT3I5jGplzzpyTnRN20MQH2bmiX4=";
   };
 
   beamDeps = [
