@@ -6,16 +6,20 @@
 
 buildGoModule (finalAttrs: {
   pname = "rootlesskit";
-  version = "3.2.0";
+  version = "3.4.0";
 
   src = fetchFromGitHub {
     owner = "rootless-containers";
     repo = "rootlesskit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L/0YW5mRSHgBQEA6R1bR21iKEEuy95IWdNN2SFLv6zo=";
+    hash = "sha256-YOVUj5XuZrkNnCub223bafa873sXrz7wfHvgBOUMvJ8=";
   };
 
-  vendorHash = "sha256-LbC8kAAF9nbkyzw+nmleaVuD8kEayDBCX4/i4UV21bQ=";
+  vendorHash = "sha256-IY9dj0juFfTXmi+01RY3G+WXi5cO/idcdvSUmWAJ/kY=";
+
+  # needs nsenter and USER+NET namespaces, which the sandbox does not offer:
+  # its port-forwarding subtest skips, so the backend is never resolved
+  checkFlags = [ "-skip=^TestSourceIPTransparentBackend$" ];
 
   meta = {
     homepage = "https://github.com/rootless-containers/rootlesskit";
