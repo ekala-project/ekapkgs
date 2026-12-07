@@ -6,13 +6,13 @@
 
 buildGoModule rec {
   pname = "consul";
-  version = "2.0.4";
+  version = "2.1.1";
 
   src = fetchFromGitHub {
     owner = "hashicorp";
     repo = "consul";
     tag = "v${version}";
-    hash = "sha256-vjGlxmruHuIfBjmw/KHOm6xoKMAsZ+fVpfx+93nFJc8=";
+    hash = "sha256-PRQLOMJoayju4qcBFoXQeSdZ2ll4P7FHBaEmisR5Wfc=";
   };
 
   subPackages = [
@@ -20,7 +20,7 @@ buildGoModule rec {
     "connect/certgen"
   ];
 
-  vendorHash = "sha256-rUYjQqEoZ4RzhJIGYot7LXbwLFmfWEie8F7F6Oczh4Q=";
+  vendorHash = "sha256-vOqeucanPgA9/x+lspcpLV0g4ylhxZefMCKsNVRDB0w=";
 
   ldflags = [
     "-X github.com/hashicorp/consul/version.GitDescribe=v${version}"
