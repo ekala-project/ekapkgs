@@ -17,6 +17,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-DaqS4fdLL4KkbKtVk0WYR8hvaznf4BJp+R43euSqyEk=";
 
+  checkFlags = [
+    # Compares the runtime `std` JS members with the docs, but `std.tui` is
+    # only registered in debug builds (`#[cfg(debug_assertions)]`), and the
+    # tests are built in release mode
+    "--skip=help::tests::every_js_member_has_a_record"
+  ];
+
   meta = {
     description = "TUI tool to run multiple commands in parallel and show the output of each command separately";
     homepage = "https://github.com/pvolok/dekit";
