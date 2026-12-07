@@ -4,26 +4,36 @@
   fetchFromGitHub,
   pkg-config,
   openssl,
+  cacert,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "trunk";
-  version = "0.21.14";
+  version = "0.22.2";
 
   src = fetchFromGitHub {
     owner = "trunk-rs";
     repo = "trunk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0T8ZkBA1Zf4z2HXYeBwJ+2EGoUpxGrqSb4fS4CnL28A=";
+    hash = "sha256-gQaUAY3A8LSIMjhO+9ch8yrswxkl+NqUrjeLekDR1ec=";
   };
 
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ openssl ];
 
+  # tests::tls_provider_is_configured_for_reqwest loads the system CA certificates
+  nativeCheckInputs = [ cacert ];
+
+  # The builder exports an empty RUST_LOG, which silences trunk's log output;
+  # tests/node_packages.rs checks for its "skipping link" warnings
+  preCheck = ''
+    unset RUST_LOG
+  '';
+
   checkFlags = [ "--skip=tools::tests::download_and_install_binaries" ];
 
-  cargoHash = "sha256-/5zvbSlMzZHxnAwuu0Jd6WVVjxJtIAQpRwZZHgYyPbs=";
+  cargoHash = "sha256-VkRN5kUQODutEu8uS495lLu5o5KlIaP6ATpA1/ugI0w=";
 
   meta = {
     homepage = "https://github.com/trunk-rs/trunk";
