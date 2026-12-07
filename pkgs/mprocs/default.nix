@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   rustPlatform,
+  curl,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -16,6 +17,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-DaqS4fdLL4KkbKtVk0WYR8hvaznf4BJp+R43euSqyEk=";
+
+  # `dekit update` tests download the install script and release from file:// URLs
+  nativeCheckInputs = [ curl ];
 
   checkFlags = [
     # Compares the runtime `std` JS members with the docs, but `std.tui` is
