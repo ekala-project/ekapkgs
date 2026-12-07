@@ -21,7 +21,8 @@ buildGoModule (finalAttrs: {
     "-X main.version=${finalAttrs.version}"
   ];
 
-  # network required
+  # TestLookupHost resolves cloudflare.com, which needs network access
+  checkFlags = [ "-skip=^TestLookupHost$" ];
 
   meta = {
     homepage = "https://github.com/jeessy2/ddns-go";
