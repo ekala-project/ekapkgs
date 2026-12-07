@@ -17,6 +17,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-6WtVh37BPIIlDRjPQG8pLUm7nsIvTS8HHl2wrwB166M=";
 
+  checkFlags = [
+    # Expects the panic of a `debug_assert!`, which is compiled out of the
+    # release-mode test build
+    "--skip=tree_walker::tests::find_unknown_kind"
+  ];
+
   meta = {
     description = "Language server for just";
     homepage = "https://github.com/terror/just-lsp";
