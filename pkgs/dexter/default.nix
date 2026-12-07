@@ -3,21 +3,22 @@
   fetchFromGitHub,
   installShellFiles,
   lib,
+  procps,
   stdenv,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "dexter";
-  version = "0.7.2";
+  version = "0.8.1";
 
   src = fetchFromGitHub {
     owner = "remoteoss";
     repo = "dexter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4LAcV29ypn56UDt8RN+UdwR1ZMlGUixj+rwALo9a84g=";
+    hash = "sha256-gDW7CiHO/MHpKXVaXXWm8oecFYVQJjglaKYRhC4P7X4=";
   };
 
-  vendorHash = "sha256-1mJ4HdDCsZl/g8F+L+NrW2ACuiHe2aSheJO/1XfKAb4=";
+  vendorHash = "sha256-HETWmlMx0bUp33z398IgRKgdiDSmxxqY2LHyk06+IpA=";
 
   proxyVendor = true;
 
@@ -27,6 +28,9 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+
+  # integration tests locate workspace daemons with `ps`
+  nativeCheckInputs = [ procps ];
 
   postInstall = ''
     mv $out/bin/cmd $out/bin/dexter
