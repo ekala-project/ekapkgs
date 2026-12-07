@@ -34,7 +34,10 @@ buildGoModule (finalAttrs: {
 
   nativeCheckInputs = [
     git # Required for TestGitCloner
-    protobuf # Required for buftesting.GetProtocFilePaths
+    # Required for buftesting.GetProtocFilePaths; the tests compare buf's
+    # output with protoc's, so it must match upstream's PROTOC_VERSION
+    # (make/go/dep_protoc.mk)
+    protobuf.v36
   ];
 
   checkFlags = [
