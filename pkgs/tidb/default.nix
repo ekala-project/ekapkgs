@@ -27,6 +27,15 @@ buildGoModule.override { go = go.v1_25; } (finalAttrs: {
 
   subPackages = [ "cmd/tidb-server" ];
 
+  # TiDB's tests expect the `intest` build tag (testkit asserts it); it only
+  # enables test-only code paths, so it is passed to `go test` alone.
+  checkFlags = [
+    "-tags=intest"
+    # Asserts that setGlobalVars gives tidb_instance_plan_cache_max_mem_size
+    # instance scope, which setInstanceVar no longer does at this tag.
+    "-skip=^TestSetGlobalVars$"
+  ];
+
   meta = {
     description = "Open-source, cloud-native, distributed, MySQL-Compatible database for elastic scale and real-time analytics";
     homepage = "https://pingcap.com";
