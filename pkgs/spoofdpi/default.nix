@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "SpoofDPI";
-  version = "1.6.0";
+  version = "1.8.1";
 
   src = fetchFromGitHub {
     owner = "xvzc";
     repo = "SpoofDPI";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-htCEjuQwm9su8WasBC1gOWw10O601uI4l73oMZKt5lY=";
+    hash = "sha256-Fy2DnfTVzjv3SOhS+swuGNLULRrInIEeX16zenel1OU=";
   };
 
-  vendorHash = "sha256-EJBkjT/JqVap/vuL4yp3Jm+6lnHnnYtwmvi8uTvrZsE=";
+  vendorHash = "sha256-mncO0J2jJU2DsYWxGSYupjzKD2PrZRLZMTrk7LSvbOE=";
 
   meta = {
     homepage = "https://github.com/xvzc/SpoofDPI";
