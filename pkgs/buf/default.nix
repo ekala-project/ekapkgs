@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "buf";
-  version = "1.73.0";
+  version = "1.76.0";
 
   src = fetchFromGitHub {
     owner = "bufbuild";
     repo = "buf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L4d37MQL2pVpt8nV8lxWlUYqxCAkl9KRz2hmJNuOu+o=";
+    hash = "sha256-+Sg5Ae8jYKwP+h5vW39zlj5cNzjpjkIYamrMdwjhPao=";
   };
 
-  vendorHash = "sha256-3ijHv25dS62wzqw+yPxlsZ34GALNIf3Azdjm9hVenW8=";
+  vendorHash = "sha256-G9A+D7kCMGjxCRyN7gzYEGIcAehItq+57gd3nBLDSw0=";
 
   patches = [
     # Skip a test that requires networking to be available to work.
@@ -34,7 +34,10 @@ buildGoModule (finalAttrs: {
 
   nativeCheckInputs = [
     git # Required for TestGitCloner
-    protobuf # Required for buftesting.GetProtocFilePaths
+    # Required for buftesting.GetProtocFilePaths; the tests compare buf's
+    # output with protoc's, so it must match upstream's PROTOC_VERSION
+    # (make/go/dep_protoc.mk)
+    protobuf.v36
   ];
 
   checkFlags = [
