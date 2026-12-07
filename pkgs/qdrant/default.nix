@@ -8,6 +8,7 @@
   rust-jemalloc-sys,
   rust-jemalloc-sys-unprefixed,
   versionCheckHook,
+  cacert,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -42,6 +43,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   auditable = false;
 
   __darwinAllowLocalNetworking = true;
+
+  # The TLS client tests build reqwest/tonic clients that load the system CA
+  # store, which the sandbox lacks.
+  nativeCheckInputs = [ cacert ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
