@@ -7,16 +7,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-leptos";
-  version = "0.3.11";
+  version = "0.3.13";
 
   src = fetchFromGitHub {
     owner = "leptos-rs";
     repo = "cargo-leptos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UxiV9nahz3Ir49pNr9hDC9FBikkeUHp7L4Rv9Cz8K4Q=";
+    hash = "sha256-6GGfy6zaWBGSDu/BIpPSUfy3QottSjf5iXdra9TNvTQ=";
   };
 
-  cargoHash = "sha256-DHx9AdntHObn5cQCGE1U0pXcLI4E7tz4Z1S2HIrxTqQ=";
+  cargoHash = "sha256-LDD7C1QrCDG63+HnyMYa7cpBszhdJkj+PoccgVkBZr8=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -28,6 +28,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # https://github.com/leptos-rs/cargo-leptos#dependencies
   buildFeatures = [ "no_downloads" ];
+
+  checkFlags = [
+    # Run `cargo metadata` on the example projects, which resolves their own
+    # dependencies (leptos, actix-files, ...) from crates.io: needs network
+    "--skip=compile::tests::test_extra_build_args"
+    "--skip=compile::tests::test_extra_cargo_args"
+    "--skip=compile::tests::test_project_dev"
+    "--skip=compile::tests::test_project_release"
+    "--skip=compile::tests::test_workspace_project1"
+    "--skip=compile::tests::test_workspace_project2"
+    "--skip=config::tests::test_workspace"
+    "--skip=config::tests::test_workspace_bin_args_project2"
+    "--skip=config::tests::test_workspace_in_subdir_project2"
+    "--skip=config::tests::test_workspace_project1"
+    "--skip=config::tests::test_workspace_project2"
+  ];
 
   meta = {
     description = "Build tool for the Leptos web framework";
