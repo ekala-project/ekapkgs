@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "hcloud";
-  version = "1.71.0";
+  version = "1.72.1";
 
   src = fetchFromGitHub {
     owner = "hetznercloud";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-REMyUyJl9DqI2NTDBW84OLxWWalWwtOUzJuWhmYO5eA=";
+    hash = "sha256-UtiJI9jElrud1KlPMhFS/z/4KgFZKMAfma+AJcWWr8g=";
   };
 
-  vendorHash = "sha256-uxzMOcFwafH7nwx84DxJFA3m1CVHhCXZ4cDngxGbVU8=";
+  vendorHash = "sha256-RHc9eKdgWOgl9Q7oz4tP9Eq6SqJzuG2DGEmkkKX2+mU=";
 
   ldflags = [
     "-s"
