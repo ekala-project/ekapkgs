@@ -5,6 +5,7 @@
   fetchFromGitHub,
   writableTmpDirAsHomeHook,
   exiftool,
+  zoxide,
 }:
 let
   version = "1.6.1";
@@ -30,7 +31,17 @@ buildGoModule {
 
   nativeBuildInputs = [ exiftool ];
 
-  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+  # TestZoxide runs the zoxide CLI
+  nativeCheckInputs = [
+    writableTmpDirAsHomeHook
+    zoxide
+  ];
+
+  # TestLayout opens new file panels in $HOME and expects a valid cursor,
+  # which an empty directory does not have
+  preCheck = ''
+    touch "$HOME/file"
+  '';
 
   # Upstream notes that this could be flaky, and it consistently fails for me.
   checkFlags = [
