@@ -23,6 +23,11 @@ buildGoModule (finalAttrs: {
     "-X main.version=${finalAttrs.version}"
   ];
 
+  # cmd tests create the config directory under $HOME
+  preCheck = ''
+    export HOME=$(mktemp -d)
+  '';
+
   meta = {
     description = "Run your GitHub Actions locally";
     mainProgram = "act";
