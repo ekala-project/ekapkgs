@@ -87,13 +87,13 @@ assert extrasSupport -> python3 != null;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "conky";
-  version = "1.26.3";
+  version = "1.27.1";
 
   src = fetchFromGitHub {
     owner = "brndnmtthws";
     repo = "conky";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-21HqfgGMQv+HgZ+f4ebRiqaaYKTzR+JivZw7zozlkns=";
+    hash = "sha256-PkqF/BJk4mjUuc7c5tmt7ee0Tx7znRO0YAHb6hJ8QGY=";
   };
 
   # pkg-config doesn't detect wayland-scanner in cross-compilation for some reason
