@@ -2,6 +2,7 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  procps,
   testers,
   versionCheckHook,
 }:
@@ -24,6 +25,15 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-W3bHgeD4Q1p5X7XZmOAq4FyrtJF3684EmJV9ZaFnZxE=";
 
   ldflags = [ "-X main.version=${finalAttrs.version}" ];
+
+  # The daemon stop tests inspect processes with `ps` and spawn `/bin/sleep`,
+  # which does not exist in the sandbox.
+  nativeCheckInputs = [ procps ];
+
+  postPatch = ''
+    substituteInPlace cmd/multica/cmd_daemon_stop_completion_unix_test.go \
+      --replace-fail '"/bin/sleep"' '"sleep"'
+  '';
 
   doInstallCheck = true;
 
