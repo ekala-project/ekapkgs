@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  gitMinimal,
   pkg-config,
   sqlite,
   versionCheckHook,
@@ -24,6 +25,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ sqlite ];
+
+  # tests/cli.rs builds throwaway repositories with the git CLI
+  nativeCheckInputs = [ gitMinimal ];
 
   doInstallCheck = true;
 
