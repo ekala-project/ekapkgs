@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   openssl,
+  cacert,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -20,6 +21,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ openssl ];
+
+  # tests::tls_provider_is_configured_for_reqwest loads the system CA certificates
+  nativeCheckInputs = [ cacert ];
+
+  # The builder exports an empty RUST_LOG, which silences trunk's log output;
+  # tests/node_packages.rs checks for its "skipping link" warnings
+  preCheck = ''
+    unset RUST_LOG
+  '';
 
   checkFlags = [ "--skip=tools::tests::download_and_install_binaries" ];
 
