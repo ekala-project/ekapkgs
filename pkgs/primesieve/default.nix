@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "primesieve";
-  version = "12.16";
+  version = "13.0";
 
   src = fetchFromGitHub {
     owner = "kimwalisch";
     repo = "primesieve";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+k8L2+A2W5v5QmlzGHdNyEKT16yajl+G8ZkhhS6ivIE=";
+    hash = "sha256-hwHtQ6cS0TNeA1eUaJAQNP0C/ryWXloJojnp5ZtysgQ=";
   };
 
   outputs = [
