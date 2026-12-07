@@ -31,7 +31,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ZSTD_SYS_USE_PKG_CONFIG = true;
   };
 
-  # tests require internet access
+  # The integration tests in tests/ resolve example crates against crates.io,
+  # git repositories and the advisory database, which needs network access;
+  # only run the unit tests
+  cargoTestFlags = [
+    "--lib"
+    "--bins"
+  ];
 
   meta = {
     description = "Cargo plugin for linting your dependencies";
