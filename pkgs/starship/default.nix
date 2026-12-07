@@ -8,6 +8,7 @@
   gitMinimal,
   buildPackages,
   tzdata,
+  bashInteractive,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -49,6 +50,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-JaybKwuF/XlJn9kckEgcs7uYhFUrsG6a2tAC+n4PvS4=";
 
   nativeCheckInputs = [
+    # utils::tests::bash_draws_a_prompt_as_the_terminal_is_given_it expands
+    # `\[`/`\]` prompt markers, which needs a readline-enabled bash
+    bashInteractive
     gitMinimal
     writableTmpDirAsHomeHook
   ];
