@@ -4,6 +4,7 @@
   buildGoModule,
   fetchFromGitHub,
   installShellFiles,
+  writableTmpDirAsHomeHook,
 }:
 
 buildGoModule (finalAttrs: {
@@ -28,6 +29,14 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+
+  # plugin tests create a wazero compilation cache under $HOME/.cache
+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+
+  # test plugins are run through their `#!/usr/bin/env sh` shebangs
+  preCheck = ''
+    patchShebangs pkg/cmd/testdata
+  '';
 
   postInstall = ''
     installShellCompletion --cmd helm \
