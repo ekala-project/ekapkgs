@@ -22,7 +22,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdl3-mixer";
-  version = "3.2.4";
+  version = "3.2.6";
 
   outputs = [
     "dev"
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libsdl-org";
     repo = "SDL_mixer";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-mPk6xU1/GkBtWgF8S9ttha7/PNxcBEiSxpzo6ARLC9I=";
+    hash = "sha256-a8yueiMq+nwvhgGCP2zzzYQiba1nkJMrhmpQ1BR2KKU=";
   };
 
   strictDeps = true;
