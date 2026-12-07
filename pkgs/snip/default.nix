@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
+  coreutils,
   gitMinimal,
 }:
 
@@ -19,6 +20,12 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-gfCZn2B4o4nz/NL8QIrl76yUc4g66RDCr1RVlGsI9rk=";
 
   nativeCheckInputs = [ gitMinimal ];
+
+  # The source-install test runs its scripts with PATH limited to FHS dirs
+  postPatch = ''
+    substituteInPlace tests/source-install/test.sh \
+      --replace-fail 'test_path="$fake_bin:/usr/bin:/bin"' 'test_path="$fake_bin:${lib.makeBinPath [ coreutils ]}"'
+  '';
 
   ldflags = [
     "-s"
