@@ -27,6 +27,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
   ];
 
+  # the fake rustc of the sccache_rustc tests is a `#!/usr/bin/env sh` script
+  postPatch = ''
+    substituteInPlace tests/sccache_rustc.rs \
+      --replace-fail '#!/usr/bin/env sh' '#!/bin/sh'
+  '';
+
+  checkFlags = [
+    # spawns /usr/bin/env, which does not exist in the sandbox
+    "--skip=compiler::compiler::test::test_single_compile_command_uses_only_client_env"
+    # build tests/test-crate, whose dependency (itoa 0.3.4) is fetched from
+    # crates.io and not vendored
+    "--skip=test_cache_hit_rate"
+    "--skip=test_adv_cache_hit_rate"
+    "--skip=test_rust_cargo"
+  ];
+
   # Tests fail because of client server setup which is not possible inside the
   # pure environment, see https://github.com/mozilla/sccache/issues/460
 
