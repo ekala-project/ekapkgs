@@ -1,5 +1,6 @@
 {
   lib,
+  coreutils,
   fetchFromGitHub,
   rustPlatform,
   versionCheckHook,
@@ -8,22 +9,40 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cc-switch-cli";
-  version = "5.10.5";
+  version = "5.11.4";
 
   src = fetchFromGitHub {
     owner = "SaladDay";
     repo = "cc-switch-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RreuW2hlJFH2ETQPwUOB/DE3CtyK8+sEqjbb5cWbR0g=";
+    hash = "sha256-qrkvHhvKLQVkCfcwsHr/IPPXL9Jp7fFjR6oel65K/Do=";
   };
 
   cargoRoot = "src-tauri";
 
   buildAndTestSubdir = "src-tauri";
 
-  cargoHash = "sha256-OiK0PN1ILtMzl9+QndPnYa1PdFM2Y3BmE7MYJjAWnDc=";
+  cargoHash = "sha256-2shi1FVCTmVY/9oJuXWj9QX/ATGG9Fs4T1TmNLMgb8o=";
 
-  # Tests require network access and runtime configuration
+  # Many tests swap process-wide environment variables (HOME, PATH, ...) and
+  # race each other when run in parallel
+  dontUseCargoParallelTests = true;
+
+  # Upstream CI only runs the unit tests and a few integration tests; many of
+  # the other integration tests are out of date (they assert behaviour the code
+  # no longer has, e.g. $EDITOR being used for prompts), so run the same set.
+  # tui_terminal_hangup is left out: it needs a terminal.
+  cargoTestFlags = [
+    "--lib"
+    "--bins"
+    "--test=proxy_database"
+  ];
+
+  preCheck = ''
+    # there is no /bin/cat in the sandbox
+    substituteInPlace src-tauri/src/cli/tui/clipboard.rs \
+      --replace-fail '"/bin/cat"' '"${coreutils}/bin/cat"'
+  '';
 
   doInstallCheck = true;
 
