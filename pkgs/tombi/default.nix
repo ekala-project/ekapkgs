@@ -50,10 +50,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --zsh <($out/bin/tombi completion zsh)
   '';
 
+  checkFlags = [
+    # The postPatch above replaces the 0.0.0-dev workspace version, which this
+    # test expects in the dist archive names.
+    "--skip=command::dist::tests::unix_targets_always_use_tar_gz"
+  ]
   # These tests load the default schemastore catalog and schemas
   # (https://www.schemastore.org, json.schemastore.org) over the network, which
   # the sandbox does not have.
-  checkFlags = map (t: "--skip=${t}") [
+  ++ map (t: "--skip=${t}") [
     "cargo_lint::missing_path_dependency_severity_can_be_downgraded"
     "cargo_schema::test_deprecated_all_of_branch_disabled_does_not_report_unused_noqa"
     "cargo_schema::test_deprecated_all_of_non_deprecated_branches_disabled_reports_unused_noqa_once"
