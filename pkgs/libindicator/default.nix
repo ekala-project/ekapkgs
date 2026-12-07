@@ -47,6 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
     "localstatedir=\${TMPDIR}"
   ];
 
+  # The headers are listed twice in install-libindicator3includeHEADERS, so
+  # parallel installs race on them ("cannot change permissions ... No such file").
+  enableParallelInstalling = false;
+
   meta = {
     description = "Set of symbols and convenience functions for Ayatana indicators";
     homepage = "https://launchpad.net/libindicator";
