@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   gitMinimal,
+  procps,
   rustPlatform,
   testers,
   versionCheckHook,
@@ -20,8 +21,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-qsOWUc4ozL3B6grPpu/vCCYpJ64/+nxMT9r/n0OM650=";
 
-  # the review tests create and read git repositories
-  nativeCheckInputs = [ gitMinimal ];
+  # the review tests create and read git repositories, and stopped jobs are
+  # found with `ps`
+  nativeCheckInputs = [
+    gitMinimal
+    procps
+  ];
+
+  # The rex/hc integration tests run the binary with PATH set to the fakes
+  # followed by /usr/bin:/bin; keep the build's PATH so it still finds git.
+  postPatch = ''
+    substituteInPlace crates/plannotator-tui/tests/rex_hc_review.rs \
+      --replace-fail 'format!("{}:/usr/bin:/bin", fake.display())' \
+                     'format!("{}:{}", fake.display(), std::env::var("PATH").unwrap_or_default())'
+  '';
 
   preCheck = ''
     export HOME=$(mktemp -d)
