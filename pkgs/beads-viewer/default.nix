@@ -1,5 +1,7 @@
 {
+  git,
   lib,
+  runtimeShell,
   buildGoModule,
   fetchFromGitHub,
   testers,
@@ -8,13 +10,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "beads-viewer";
-  version = "0.25.1";
+  version = "0.29.1";
 
   src = fetchFromGitHub {
     owner = "Dicklesworthstone";
     repo = "beads_viewer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-19JqPj/Gae7VR7iM4B8KeHdW2HBhZVptrnNhHrtYrGQ=";
+    hash = "sha256-+SYSbNfppgNwUWNXdU+raHwiNLuf4+N9M8Al62/H3WA=";
   };
 
   vendorHash = null;
@@ -42,6 +44,19 @@ buildGoModule (finalAttrs: {
     package = finalAttrs.finalPackage;
     version = "v${finalAttrs.version}";
   };
+
+  # tests run git
+  nativeCheckInputs = [ git ];
+
+  preCheck = ''
+    # bv takes "now" from SOURCE_DATE_EPOCH (1980 in the sandbox), which breaks
+    # the tests comparing against the current time
+    unset SOURCE_DATE_EPOCH
+    # fake cass/br executables written by the tests use /usr/bin/env
+    substituteInPlace cmd/bv/main_test.go \
+      --replace-fail 'Sprintf(`#!/usr/bin/env bash' 'Sprintf(`#!${runtimeShell}' \
+      --replace-fail '[]byte("#!/usr/bin/env bash' '[]byte("#!${runtimeShell}'
+  '';
 
   meta = {
     description = "Graph-aware TUI for the Beads issue tracker";
