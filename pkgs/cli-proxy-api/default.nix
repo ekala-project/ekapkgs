@@ -39,6 +39,9 @@ buildGoModule (finalAttrs: {
 
   passthru.tests.version = testers.testVersion {
     package = finalAttrs.finalPackage;
+    # There is no -version flag: the version is printed on startup, and -help
+    # is the only invocation that exits successfully right after it.
+    command = "cli-proxy-api -help";
     version = finalAttrs.version;
   };
 
