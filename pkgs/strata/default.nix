@@ -48,6 +48,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     gstreamer.plugins-good
   ];
 
+  # The unit tests need the test hooks of the workspace crates
+  # (`compile_error!` otherwise); upstream CI tests with this feature too
+  checkFeatures = [ "test-support" ];
+
   meta = {
     description = "A fast, keyboard-first file manager for Linux";
     homepage = "https://github.com/lgse/strata";
