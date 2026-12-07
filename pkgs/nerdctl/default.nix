@@ -40,6 +40,30 @@ buildGoModule (finalAttrs: {
 
   excludedPackages = [ "mod/tigron" ];
 
+  # Only run the unit tests (upstream's `make test-unit`): the tests under
+  # cmd/nerdctl are integration tests that run the nerdctl binary against a
+  # running (rootless) containerd, which the sandbox doesn't have
+  preCheck = ''
+    getGoDirs() {
+      go list ./pkg/...
+    }
+  '';
+
+  checkFlags =
+    let
+      skippedTests = [
+        # stat host paths (/mnt/foo, /test/volume) missing in the sandbox
+        "TestProcessFlagV"
+        "TestProcessFlagMountVolumeNoCopy"
+        # allocate host ports, which the sandbox's network namespace doesn't allow
+        "TestParseFlagP"
+        "TestParseFlagPHostRangePool"
+        # compares against /run/systemd/resolve/resolv.conf of the host
+        "TestGet"
+      ];
+    in
+    [ "-skip=^(${builtins.concatStringsSep "|" skippedTests})$" ];
+
   postInstall =
     let
       runtimePath = lib.makeBinPath (lib.optional (buildkit != null) buildkit ++ extraPackages);
