@@ -1,5 +1,6 @@
 {
   lib,
+  coreutils,
   fetchFromGitHub,
   rustPlatform,
   versionCheckHook,
@@ -23,7 +24,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-2shi1FVCTmVY/9oJuXWj9QX/ATGG9Fs4T1TmNLMgb8o=";
 
-  # Tests require network access and runtime configuration
+  # Many tests swap process-wide environment variables (HOME, PATH, ...) and
+  # race each other when run in parallel
+  dontUseCargoParallelTests = true;
+
+  # Upstream CI only runs the unit tests and a few integration tests; many of
+  # the other integration tests are out of date (they assert behaviour the code
+  # no longer has, e.g. $EDITOR being used for prompts), so run the same set.
+  # tui_terminal_hangup is left out: it needs a terminal.
+  cargoTestFlags = [
+    "--lib"
+    "--bins"
+    "--test=proxy_database"
+  ];
+
+  preCheck = ''
+    # there is no /bin/cat in the sandbox
+    substituteInPlace src-tauri/src/cli/tui/clipboard.rs \
+      --replace-fail '"/bin/cat"' '"${coreutils}/bin/cat"'
+  '';
 
   doInstallCheck = true;
 
