@@ -2,6 +2,8 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  bash,
+  git,
   pkg-config,
   less,
   installShellFiles,
@@ -11,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bat";
-  version = "0.26.1";
+  version = "0.27.0";
 
   src = fetchFromGitHub {
     owner = "sharkdp";
     repo = "bat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IbTvFT37BFo0tKOiApDL9sT+/nMD33MO3TXuho+lF2c=";
+    hash = "sha256-dluJZMmz7aQTp0OQTBwoCoTn7Bd/D+CoIqlaLl9rrss=";
   };
 
-  cargoHash = "sha256-WRLCs1hrwFT3tya9CzKUuh5g+6fYqKDtv3yvDx8Wws8=";
+  cargoHash = "sha256-GWafeaone1k8EB+6s6HutVIAC4E1odc+5qRYZuaEopA=";
 
   nativeBuildInputs = [
     pkg-config
@@ -31,6 +33,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     zlib
   ];
+
+  nativeCheckInputs = [
+    # The integration tests' mocked pagers are bash scripts
+    bash
+    # src/diff.rs tests create git repositories
+    git
+  ];
+
+  # ...through #!/usr/bin/env, which the sandbox lacks
+  preCheck = ''
+    patchShebangs --build tests/mocked-pagers
+  '';
 
   postInstall = ''
     installManPage $releaseDir/build/bat-*/out/assets/manual/bat.1
