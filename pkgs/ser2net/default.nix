@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ser2net";
-  version = "4.6.8";
+  version = "4.6.9";
 
   src = fetchFromGitHub {
     owner = "cminyard";
     repo = "ser2net";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9PK+P9LO5X4M1q1ExiWngkqRRflJbg70rCoSJ0fqdWk=";
+    hash = "sha256-IboIHuCPlpulzJ7+HjxNBzD5zZMg/qM73kETnOr+G84=";
   };
 
   nativeBuildInputs = [
