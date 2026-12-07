@@ -29,6 +29,16 @@ buildGoModule (finalAttrs: {
 
   env.CGO_ENABLED = "1";
 
+  # The fake notify-send in this test dumps its environment with `env`, which
+  # (coreutils 9.12) shell-quotes values containing `=`:
+  # DBUS_SESSION_BUS_ADDRESS='unix:path=...'. The test then misses the
+  # unquoted variable. `env -0` prints the raw values; the test only does
+  # substring checks, so the NUL separators don't matter.
+  postPatch = ''
+    substituteInPlace luaplugin/api_notify_test.go \
+      --replace-fail '\nenv > %q\n' '\nenv -0 > %q\n'
+  '';
+
   ldflags = [
     "-s"
     "-X main.version=v${finalAttrs.version}"
