@@ -3,6 +3,7 @@
   fetchFromGitHub,
   installShellFiles,
   lib,
+  procps,
   stdenv,
 }:
 
@@ -27,6 +28,9 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+
+  # integration tests locate workspace daemons with `ps`
+  nativeCheckInputs = [ procps ];
 
   postInstall = ''
     mv $out/bin/cmd $out/bin/dexter
