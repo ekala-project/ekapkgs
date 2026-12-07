@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation rec {
   pname = "libsrtp";
-  version = "2.8.2";
+  version = "2.8.3";
 
   src = fetchFromGitHub {
     owner = "cisco";
     repo = "libsrtp";
     tag = "v${version}";
-    sha256 = "sha256-d4PMMtIMd5mRuJs60OyY5Rlf2DYYjLP+ZyjBmoygzYU=";
+    sha256 = "sha256-liSxl0a6MZnJU5qG3SEMoc4OYkxppOw2hGe5VVEHF1M=";
   };
 
   outputs = [
