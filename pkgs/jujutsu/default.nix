@@ -5,6 +5,9 @@
   fetchFromGitHub,
   installShellFiles,
   buildPackages,
+  gitMinimal,
+  gnupg,
+  openssh,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -22,6 +25,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     installShellFiles
+  ];
+
+  # The CLI tests run git (fetch/push/colocation), gpg and ssh-keygen (signing)
+  nativeCheckInputs = [
+    gitMinimal
+    gnupg
+    openssh
   ];
 
   cargoBuildFlags = [
