@@ -4,22 +4,23 @@
   rustPlatform,
   pkg-config,
   openssl,
+  procps,
   testers,
   versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tokscale";
-  version = "4.17.0";
+  version = "4.24.0";
 
   src = fetchFromGitHub {
     owner = "junhoyeo";
     repo = "tokscale";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YgJxly0r0p8iGu2dLuMmsfHR/Br0Wbq4Tjkj3SbzR8Q=";
+    hash = "sha256-7OsuFS1QZI1kk7wM88dMJMCPsq7oP689IWHw9jh/GC8=";
   };
 
-  cargoHash = "sha256-sJ9sSDP5AYEbRwZMEawNQZMC4/z91PfTqx6beOqVO28=";
+  cargoHash = "sha256-NLJabMhve2L7vX4bYFmZci9Z1hSTf1+em+eEXCEV6BQ=";
 
   env.OPENSSL_NO_VENDOR = "1";
 
@@ -27,7 +28,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [ openssl ];
 
-  # Tests need network access.
+  # A report test checks with the `kill` program that a timed-out child is gone
+  nativeCheckInputs = [ procps ];
+
+  # Tests share process-wide state without isolation: antigravity tests narrow
+  # PATH to /usr/bin:/bin (so concurrent tests cannot find `kill`), and tests
+  # using the current time purge the in-memory cooldowns the claude cooldown
+  # tests assert on
+  dontUseCargoParallelTests = true;
+
+  # These set TZ to a zone name, which chrono only resolves from
+  # /usr/share/zoneinfo and similar FHS paths missing in the sandbox
+  checkFlags = map (t: "--skip=${t}") [
+    "test_auto_pinning_never_overwrites_a_settings_file_it_could_not_read"
+    "test_auto_pinning_recovers_from_a_bucket_timezone_that_names_no_zone"
+    "test_first_run_pins_the_host_timezone_without_changing_its_own_output"
+    "test_graph_single_day_filter_uses_local_timezone_boundaries"
+    "test_submit_dry_run_preserves_local_date_ahead_of_utc"
+    "test_unpinned_first_scan_still_buckets_by_the_host_timezone"
+  ];
 
   doInstallCheck = true;
 
