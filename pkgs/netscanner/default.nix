@@ -21,6 +21,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-LZwd4U+EfJYTUwfm7BfRVB5ro+N7hwQSwGm4FTStFRo=";
 
+  checkFlags = [
+    # Create an ICMPv6 ping socket, which the build sandbox doesn't permit
+    "--skip=scan_core::discovery::tests::ping_sweep_v6_aborts_on_raw_permission_denied"
+    "--skip=scan_core::discovery::tests::ping_sweep_v6_tolerates_other_raw_errors"
+  ];
+
   postFixup = ''
     wrapProgram $out/bin/netscanner \
       --prefix PATH : "${lib.makeBinPath [ iw ]}"
