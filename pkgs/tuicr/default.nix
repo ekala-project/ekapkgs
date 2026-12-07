@@ -4,6 +4,9 @@
   rustPlatform,
   pkg-config,
   libgit2,
+  git,
+  procps,
+  writableTmpDirAsHomeHook,
   testers,
   versionCheckHook,
 }:
@@ -24,6 +27,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ libgit2 ];
+
+  # Many tests create scratch repositories with the git CLI; a clipboard
+  # timeout test checks with `ps` that the command's children were killed
+  nativeCheckInputs = [
+    git
+    procps
+    writableTmpDirAsHomeHook
+  ];
 
   doInstallCheck = true;
 
