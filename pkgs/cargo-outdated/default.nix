@@ -22,6 +22,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [ openssl ];
 
+  # The integration tests create cargo projects with a local registry under
+  # target/; the vendoring config in /build/.cargo (an ancestor directory)
+  # would replace that registry, so move it into CARGO_HOME instead.
+  preCheck = ''
+    export CARGO_HOME=$(mktemp -d)
+    mv ../.cargo/config.toml "$CARGO_HOME/config.toml"
+  '';
+
   meta = {
     description = "Cargo subcommand for displaying when Rust dependencies are out of date";
     mainProgram = "cargo-outdated";
