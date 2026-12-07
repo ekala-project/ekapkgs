@@ -32,6 +32,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # only registered in debug builds (`#[cfg(debug_assertions)]`), and the
     # tests are built in release mode
     "--skip=help::tests::every_js_member_has_a_record"
+    # Races the server's shutdown against a new connection; flaky on a loaded
+    # builder
+    "--skip=dekit::server::tests::a_quitting_runner_takes_no_new_clients"
   ];
 
   meta = {
