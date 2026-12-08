@@ -2,7 +2,7 @@
   lib,
   stdenv,
   buildPackages,
-  buildGo126Module,
+  go,
   fetchFromGitHub,
   installShellFiles,
 }:
@@ -10,7 +10,7 @@
 # The golden tests pin manifest digests of gzip-compressed layers, and Go 1.27's
 # compress/flate produces different bytes. Build with Go 1.26 (upstream's go.mod
 # and CI toolchain) so the expected outputs match.
-buildGo126Module (finalAttrs: {
+go.v1_26.buildModule (finalAttrs: {
   pname = "diffoci";
   version = "0.2.0";
 
