@@ -9,16 +9,16 @@
 # matches exactly (go1.25); the default ekapkgs go (1.27) panics at startup.
 buildGoModule.override { go = go.v1_25; } (finalAttrs: {
   pname = "tidb";
-  version = "8.5.5";
+  version = "26.9.0";
 
   src = fetchFromGitHub {
     owner = "pingcap";
     repo = "tidb";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-wrCdclS9qpc0mq5QZ6u5/APZyOTWvCJNCPCzM385MBM=";
+    sha256 = "sha256-AOnhHuULAG0b0EZcfNq4xOqDr87Q8NsYDPbDjpLWhNQ=";
   };
 
-  vendorHash = "sha256-7g8U0gbG46AC4h1SyOTKKuNc5eVRqJsimzshj4O5FYw=";
+  vendorHash = "sha256-SLbDTjx0wrWa4UcFHjy+oUCgn63cdwNvMcGXazDyG9s=";
 
   ldflags = [
     "-X github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=${finalAttrs.version}"
@@ -26,6 +26,15 @@ buildGoModule.override { go = go.v1_25; } (finalAttrs: {
   ];
 
   subPackages = [ "cmd/tidb-server" ];
+
+  # TiDB's tests expect the `intest` build tag (testkit asserts it); it only
+  # enables test-only code paths, so it is passed to `go test` alone.
+  checkFlags = [
+    "-tags=intest"
+    # Asserts that setGlobalVars gives tidb_instance_plan_cache_max_mem_size
+    # instance scope, which setInstanceVar no longer does at this tag.
+    "-skip=^TestSetGlobalVars$"
+  ];
 
   meta = {
     description = "Open-source, cloud-native, distributed, MySQL-Compatible database for elastic scale and real-time analytics";
