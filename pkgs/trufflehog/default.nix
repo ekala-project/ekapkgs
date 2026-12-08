@@ -2,7 +2,9 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
+  git,
   makeWrapper,
+  zip,
 }:
 
 buildGoModule (finalAttrs: {
@@ -28,7 +30,36 @@ buildGoModule (finalAttrs: {
     "-X=github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=${finalAttrs.version}"
   ];
 
-  # Test cases run git clone and require network access
+  # Test like upstream's `make test-community`: the source and analyzer tests
+  # fetch credentials from GCP Secret Manager and talk to live services.
+  preCheck = ''
+    exclude="''${exclude%'\)'}"'\|/pkg/sources\|/pkg/analyzer/analyzers\)'
+  '';
+
+  # The git parser tests create repositories; a handler test pipes zip.
+  nativeCheckInputs = [
+    git
+    zip
+  ];
+
+  checkFlags =
+    let
+      # These download test assets, clone repositories from GitHub, resolve
+      # google.com or call Google Cloud Storage (TestScanGCS hangs until the
+      # test timeout).
+      skippedTests = [
+        "TestAPKHandler"
+        "TestArchiveHandler"
+        "TestGitEngine"
+        "TestGitEngineWithMirrorAndBareClones"
+        "TestHandleHTTPJson"
+        "TestHandleLargeHTTPJson"
+        "TestOpenValidZipInvalidAPK"
+        "TestScanGCS"
+        "TestWithNoLocalIP"
+      ];
+    in
+    [ "-skip=^(${lib.concatStringsSep "|" skippedTests})$" ];
 
   postInstall = ''
     rm $out/bin/{generate,snifftest}
