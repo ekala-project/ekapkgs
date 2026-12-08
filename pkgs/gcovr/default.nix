@@ -1,22 +1,24 @@
 {
-  stdenv,
   lib,
   python3Packages,
   fetchFromGitHub,
   writableTmpDirAsHomeHook,
   gitMinimal,
+  gcc14,
+  cmake,
+  ninja,
 }:
 
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "gcovr";
-  version = "8.6";
+  version = "8.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gcovr";
     repo = "gcovr";
     tag = finalAttrs.version;
-    hash = "sha256-DugV3Pcu6VKT/ID1iWFuajQpo+D3h8zpZmKe9Or8BGw=";
+    hash = "sha256-+Td58+YAOYv35d+OKnHBF2lYEkWHqVoHOqmPAY6zezg=";
   };
 
   build-system = with python3Packages; [
@@ -50,17 +52,31 @@ python3Packages.buildPythonPackage (finalAttrs: {
   preCheck = ''
     rm -rf src # this causes some pycache issues
     rm -rf admin/bump_version.py
-    export CC_REFERENCE="gcc-${lib.versions.major stdenv.cc.version}"
+    # The reference outputs only go up to gcc 14 (gcov output differs between
+    # versions), and the tests look for gcov next to $CC, which the cc wrapper
+    # doesn't ship.
+    mkdir -p "$TMPDIR/cc-bin"
+    ln -s ${gcc14}/bin/gcc ${gcc14}/bin/g++ ${lib.getBin gcc14.cc}/bin/gcov "$TMPDIR/cc-bin/"
+    export CC="$TMPDIR/cc-bin/gcc"
+    # The references were generated without hardening flags
+    export NIX_HARDENING_ENABLE=
+    # gcov stubs use #!/usr/bin/env
+    patchShebangs tests
   '';
 
   nativeCheckInputs = with python3Packages; [
     writableTmpDirAsHomeHook
     pytestCheckHook
+    pytest-check
+    pytest-env
+    pytest-xdist
     pytest-timeout
     yaxmldiff
     nox
     requests
     gitMinimal
+    cmake
+    ninja
   ];
 
   disabledTests = [
@@ -70,6 +86,10 @@ python3Packages.buildPythonPackage (finalAttrs: {
     # assert 40 == 30 on log levels
     "test_multiple_output_formats_to_stdout"
     "test_multiple_output_formats_to_stdout_1"
+    # Reference output differs with ekapkgs' gcc 14 (branch block ids)
+    "test_decisions"
+    # Reference data source names hash the build directory
+    "test_different_branches"
   ];
 
   meta = {
