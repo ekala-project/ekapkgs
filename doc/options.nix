@@ -70,12 +70,6 @@ let
     }) filteredOpts
   );
 in
-pkgs.runCommand "ekaos-options-json"
-  {
-    passAsFile = [ "options" ];
-    options = builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix);
-  }
-  ''
-    mkdir -p $out
-    cp "$optionsPath" $out/options.json
-  ''
+# writeTextDir rather than runCommand + passAsFile: corepkgs builds with
+# structured attributes and rejects passAsFile.
+pkgs.writeTextDir "options.json" (builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix))
