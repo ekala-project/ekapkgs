@@ -24,6 +24,13 @@ buildGoModule (finalAttrs: {
     "-w"
   ];
 
+  checkFlags = [
+    # TestDiscovery sends mDNS multicast queries; the WebRTC tests connect two
+    # peers over ICE, which leaves out loopback candidates, and the sandbox has
+    # no other interface.
+    "-skip=^(TestDiscovery|TestKeyframeRequest|TestRenegotiationBackchannel)$"
+  ];
+
   meta = {
     description = "Ultimate camera streaming application with support RTSP, RTMP, HTTP-FLV, WebRTC, MSE, HLS, MJPEG, HomeKit, FFmpeg, etc";
     homepage = "https://github.com/AlexxIT/go2rtc";
