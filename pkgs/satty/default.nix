@@ -10,22 +10,23 @@
   libadwaita,
   libepoxy,
   libGL,
+  libxkbcommon,
   copyDesktopItems,
   installShellFiles,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "satty";
-  version = "0.22.0";
+  version = "0.23.0";
 
   src = fetchFromGitHub {
     owner = "Satty-org";
     repo = "Satty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-76J4ZlBKeow2sWs1SeSkE8R2fKRTFD+B+7Vx3nbbQxY=";
+    hash = "sha256-TYGbFSME0CEdezN5yEB2OXrq8WQ3Wvv9Eb0NIUSCaE4=";
   };
 
-  cargoHash = "sha256-R8I8eZ8vy6w1DGNrkP9Os2tAOIetqXCyn0cxWpk9F+w=";
+  cargoHash = "sha256-V/lk+wodk3/FNvcIK5JLGqk3P3iruaPRRuT+a3VWP+k=";
 
   buildFeatures = [ "ci-release" ];
 
@@ -44,6 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libepoxy
     libGL
   ];
+
+  # The keybinding tests link libxkbcommon (dev-dependency since 0.23.0).
+  checkInputs = [ libxkbcommon ];
 
   postInstall = ''
     install -Dt $out/share/icons/hicolor/scalable/apps/ assets/satty.svg
