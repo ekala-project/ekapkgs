@@ -14,7 +14,7 @@ buildGoModule (finalAttrs: {
   src = fetchFromGitHub {
     owner = "remotemobprogramming";
     repo = "mob";
-    tag = "v${finalAttrs.version}";
+    tag = finalAttrs.version;
     hash = "sha256-WVT0VI7aZTROW1dgwFl0JerlFZZZVVCG/RAlXtvofZs=";
   };
 
