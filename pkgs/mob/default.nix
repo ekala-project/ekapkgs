@@ -3,6 +3,8 @@
   buildGoModule,
   fetchFromGitHub,
   makeWrapper,
+  gitMinimal,
+  writableTmpDirAsHomeHook,
   espeak-ng ? null,
   withSpeech ? (espeak-ng != null),
 }:
@@ -22,6 +24,12 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [
     makeWrapper
+  ];
+
+  # The tests drive git in temporary repositories.
+  nativeCheckInputs = [
+    gitMinimal
+    writableTmpDirAsHomeHook
   ];
 
   ldflags = [
