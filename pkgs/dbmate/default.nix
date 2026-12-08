@@ -2,6 +2,7 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  sqlite,
 }:
 
 buildGoModule (finalAttrs: {
@@ -18,6 +19,9 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-xsOz0OtvgDi9ztEMMuraVIlAq3EoqVFiwfImfmWRuz8=";
 
   tags = [ "fts5" ];
+
+  # The schema dump/load tests shell out to the sqlite3 CLI.
+  nativeCheckInputs = [ sqlite ];
 
   meta = {
     description = "Database migration tool";
