@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ddns-go";
-  version = "6.18.0";
+  version = "6.18.1";
 
   src = fetchFromGitHub {
     owner = "jeessy2";
     repo = "ddns-go";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vLhvQbgntH0pQLuvhVeoHTUP5FKq0wDOlnMhTcD5OFY=";
+    hash = "sha256-H6NGJrv8P11npeLRaCVlK/WIFhhUyxZ3YG6puocpjvw=";
   };
 
-  vendorHash = "sha256-FBEby1Tcdhb0BkHKiy9CCQwmTIisKSS2ykrHz0PpvkM=";
+  vendorHash = "sha256-MY7ApeylUS+lyTIOBtb1dmHVpvOBYJn+QodVLnwNy5c=";
 
   ldflags = [
     "-X main.version=${finalAttrs.version}"
