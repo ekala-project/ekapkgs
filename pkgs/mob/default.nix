@@ -3,25 +3,33 @@
   buildGoModule,
   fetchFromGitHub,
   makeWrapper,
+  gitMinimal,
+  writableTmpDirAsHomeHook,
   espeak-ng ? null,
   withSpeech ? (espeak-ng != null),
 }:
 
 buildGoModule (finalAttrs: {
   pname = "mob";
-  version = "5.4.2";
+  version = "5.4.4";
 
   src = fetchFromGitHub {
     owner = "remotemobprogramming";
     repo = "mob";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-zb2/uTFlzaR0AFElsYSjwYP2H4p05fDLK02A3awzIFY=";
+    tag = finalAttrs.version;
+    hash = "sha256-WVT0VI7aZTROW1dgwFl0JerlFZZZVVCG/RAlXtvofZs=";
   };
 
   vendorHash = null;
 
   nativeBuildInputs = [
     makeWrapper
+  ];
+
+  # The tests drive git in temporary repositories.
+  nativeCheckInputs = [
+    gitMinimal
+    writableTmpDirAsHomeHook
   ];
 
   ldflags = [
