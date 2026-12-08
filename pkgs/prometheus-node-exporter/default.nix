@@ -17,7 +17,16 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-6NhxA/aQJT8t19+Pb21HL0TOTxU729bqGpmq3IO8IVQ=";
 
-  # FIXME: tests fail due to read-only nix store
+  # The collector tests read fixtures from these archives (upstream's
+  # `make test` unpacks them the same way).
+  preCheck = ''
+    bash ./ttar -C collector/fixtures -x -f collector/fixtures/sys.ttar
+    bash ./ttar -C collector/fixtures -x -f collector/fixtures/udev.ttar
+  '';
+
+  # These tests start the built node_exporter, whose default collectors need
+  # /sys, which the build sandbox does not have.
+  checkFlags = [ "-skip=^(TestFileDescriptorLeak|TestHandlingOfDuplicatedMetrics)$" ];
 
   excludedPackages = [ "docs/node-mixin" ];
 
