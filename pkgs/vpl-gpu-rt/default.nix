@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vpl-gpu-rt";
-  version = "26.4.3";
+  version = "26.4.4";
 
   outputs = [
     "out"
@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "intel";
     repo = "vpl-gpu-rt";
     tag = "intel-onevpl-${finalAttrs.version}";
-    hash = "sha256-7waFwJD2BPzstMDxS/XWdu25QTseqcA1NTxVtAchn/4=";
+    hash = "sha256-yardN/+ZLkstrZfc0Bvw/c7ONeq9daVMN+lAfb3W8Ew=";
   };
 
   nativeBuildInputs = [
