@@ -6,22 +6,29 @@
 
 buildGoModule (finalAttrs: {
   pname = "go2rtc";
-  version = "1.9.14";
+  version = "1.10.0";
 
   src = fetchFromGitHub {
     owner = "AlexxIT";
     repo = "go2rtc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LwMQeRUIIsbsxaX9EItmlGSab4ssidI2Eklw39hXEHQ=";
+    hash = "sha256-Z39GfKxBGPvcOU2Adfu+LL29eb0+z2zW5KKg1Y7edtQ=";
   };
 
-  vendorHash = "sha256-fbDHuLuajAMOQwqyvLdQJYglcygjo4EDqPEjeiSWz2Y=";
+  vendorHash = "sha256-wnEh1w2/G+vVtc/9upayIV5EhzTQdJ2FoZp3E4hm/5M=";
 
   env.CGO_ENABLED = 0;
 
   ldflags = [
     "-s"
     "-w"
+  ];
+
+  checkFlags = [
+    # TestDiscovery sends mDNS multicast queries; the WebRTC tests connect two
+    # peers over ICE, which leaves out loopback candidates, and the sandbox has
+    # no other interface.
+    "-skip=^(TestDiscovery|TestKeyframeRequest|TestRenegotiationBackchannel)$"
   ];
 
   meta = {
