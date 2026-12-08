@@ -12,14 +12,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "conan";
-  version = "2.33.0";
+  version = "2.35.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "conan-io";
     repo = "conan";
     tag = finalAttrs.version;
-    hash = "sha256-FDJjesqvPiAUAEjeqQt088Vnet/KXHbUyEPytP9MyG4=";
+    hash = "sha256-iVeJVctbUdpa5NNc/rRvTJiQx0W+rysPDHTricfOuKk=";
   };
 
   pythonRelaxDeps = [
@@ -88,6 +88,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test_conan_new_compiles"
     # 'clang' tool chains
     "test_detect_clang_gcc_toolchain"
+    # Parses `env` output; coreutils >= 9.12 quotes values containing spaces
+    "test_rosenv"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Rejects paths containing nix
