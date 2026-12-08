@@ -5,6 +5,10 @@
   cmake,
   pkg-config,
   openssl,
+  git,
+  openssh,
+  procps,
+  python3,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }:
@@ -37,6 +41,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [ openssl ];
 
   env.JCODE_RELEASE_BUILD = "1";
+
+  nativeCheckInputs = [
+    git
+    openssh # ssh-keygen
+    procps # ps, pgrep
+    python3
+    writableTmpDirAsHomeHook
+  ];
+
+  # The cloud tests run their fixture scripts with PATH=<mocks>:/usr/bin:/bin;
+  # keep the mocks first and append the build's PATH instead.
+  preCheck = ''
+    substituteInPlace src/cli/cloud_managed_tests.rs src/cli/cloud_move/transport/tests.rs \
+      --replace-fail ':/usr/bin:/bin"' ":$PATH\""
+    substituteInPlace src/cli/cloud_managed_tests.rs \
+      --replace-fail /usr/bin/mv "$(command -v mv)"
+  '';
 
   doInstallCheck = true;
 
