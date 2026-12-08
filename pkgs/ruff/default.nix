@@ -6,6 +6,7 @@
   installShellFiles,
   rust-jemalloc-sys,
   buildPackages,
+  writableTmpDirAsHomeHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -28,6 +29,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     rust-jemalloc-sys
   ];
+
+  # ty's language server materializes vendored typeshed stubs in
+  # $XDG_CACHE_HOME/ty (the type hierarchy tests reach `object` through them).
+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+
+  # Upstream runs the tests with nextest, one process per test: ty_server's e2e
+  # test servers install a process-wide panic hook that reports any panic to a
+  # live test server, so under `cargo test` one panicking test (including the
+  # expected `should_panic` ones) fails unrelated tests running in parallel.
+  useNextest = true;
 
   postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
     let
