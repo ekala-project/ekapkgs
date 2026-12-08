@@ -2,28 +2,38 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  procps,
   testers,
   versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "multica";
-  version = "0.6.0";
+  version = "0.14.1";
 
   src = fetchFromGitHub {
     owner = "multica-ai";
     repo = "multica";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yAE0+IIHpckYOi0jhdQLeyGIpoXA7jPrLfVAFjbj50I=";
+    hash = "sha256-VT3JUI4U9C9zWJhDFGU62n/lo6bSjckiB2CdOG6f430=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/server";
 
   subPackages = [ "cmd/multica" ];
 
-  vendorHash = "sha256-b6elV4j+7R6L29q8tbCI3MAOY8X63ndzlmCMv7jo7mM=";
+  vendorHash = "sha256-W3bHgeD4Q1p5X7XZmOAq4FyrtJF3684EmJV9ZaFnZxE=";
 
   ldflags = [ "-X main.version=${finalAttrs.version}" ];
+
+  # The daemon stop tests inspect processes with `ps` and spawn `/bin/sleep`,
+  # which does not exist in the sandbox.
+  nativeCheckInputs = [ procps ];
+
+  postPatch = ''
+    substituteInPlace cmd/multica/cmd_daemon_stop_completion_unix_test.go \
+      --replace-fail '"/bin/sleep"' '"sleep"'
+  '';
 
   doInstallCheck = true;
 
