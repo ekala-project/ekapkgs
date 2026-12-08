@@ -51,5 +51,6 @@ go.v1_26.buildModule (finalAttrs: {
     homepage = "https://github.com/reproducible-containers/diffoci/";
     license = lib.licenses.asl20;
     mainProgram = "diffoci";
+    platforms = lib.platforms.unix;
   };
 })
