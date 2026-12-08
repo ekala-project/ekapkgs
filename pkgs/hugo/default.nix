@@ -9,13 +9,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "hugo";
-  version = "0.171.1";
+  version = "0.172.0";
 
   src = fetchFromGitHub {
     owner = "gohugoio";
     repo = "hugo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qmL6SsgwkwIsbdeQl14bN86wBukR13leEwoOzEZ5/VU=";
+    hash = "sha256-CCaCmF/xnybm/WWykNQZn/af5Fo4Hyc09FF1ukoy5rA=";
   };
 
   vendorHash = "sha256-n7IQLHus14p6QHAnJ06wFYvDvw+Ktd7CJB4/lyrdOvk=";
