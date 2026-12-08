@@ -6,7 +6,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "sesh";
-  version = "2.35.0";
+  version = "2.36.0";
 
   nativeBuildInputs = [
     writableTmpDirAsHomeHook
@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
     owner = "joshmedeski";
     repo = "sesh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-51Qm7Us4+JPscVQwKnilxysYOsLP5U6e4LuhfFCKbGs=";
+    hash = "sha256-55M+bOQv8XzeHsoqZ/Z8NcutX0XK1EUb8kzdNwJCoLM=";
   };
 
   # NOTE: prevent crash when getting vendor deps/hash
@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
     go tool mockery
   '';
 
-  vendorHash = "sha256-c+pdDu+WDmbBZep/Aqv8urSeIPDYN6K6klVBgs/B5uw=";
+  vendorHash = "sha256-l7q2N97OYcb8ycUzyt2R40Tg6DXE1SQwjydUOlOgRZo=";
 
   ldflags = [
     "-s"
