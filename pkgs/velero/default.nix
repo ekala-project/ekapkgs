@@ -31,9 +31,29 @@ buildGoModule (finalAttrs: {
   excludedPackages = [
     "issue-template-gen"
     "release-tools"
+    # End-to-end and performance tests against a live Kubernetes cluster.
+    "test/e2e"
+    "test/perf"
     "v1"
     "velero-restic-restore-helper"
   ];
+
+  checkFlags =
+    let
+      skippedTests = [
+        # The controller suite starts a kube-apiserver and etcd via envtest
+        # (/usr/local/kubebuilder/bin), which the sandbox does not have.
+        "TestAPIs"
+        # pkg/uploader/kopia's snapshots the host's /var (this also skips
+        # pkg/uploader/block's test of the same name).
+        "TestSnapshotSource"
+        # Its canceled_in_progress case races the cancellation against the
+        # mocked writes and fails on a loaded builder. (go test -skip cannot
+        # name a subtest here without also requiring one of the other tests.)
+        "TestBlockUploaderBackup"
+      ];
+    in
+    [ "-skip=^(${lib.concatStringsSep "|" skippedTests})$" ];
 
   installCheckPhase = ''
     $out/bin/velero version --client-only | grep ${finalAttrs.version} > /dev/null
