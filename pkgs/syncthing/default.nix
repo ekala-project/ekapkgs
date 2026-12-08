@@ -18,16 +18,16 @@ assert builtins.elem target [
 
 buildGoModule (finalAttrs: {
   pname = "syncthing";
-  version = "2.1.5";
+  version = "2.2.0";
 
   src = fetchFromGitHub {
     owner = "syncthing";
     repo = "syncthing";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8rrOfX6C96YEbvUh1IZP1V8x4RB99O0mC+y5h8579Vo=";
+    hash = "sha256-UgWt6yWsxcZ2gaKIScm7UpPN1kFBmabx2oKrr93UAF8=";
   };
 
-  vendorHash = "sha256-YXzTGtALTC9HQTAeZtweS+GONdgyqrHOJdLZt0QhnJM=";
+  vendorHash = "sha256-iriQ4Z5zWiMVnUSmC6Fs+Jtdr9DcuyVct8MHn9S88EE=";
 
   env = {
     BUILD_USER = "nix";
