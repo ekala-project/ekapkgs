@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "typos";
-  version = "1.50.3";
+  version = "5.0.8";
 
   src = fetchFromGitHub {
     owner = "crate-ci";
     repo = "typos";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-MpdNcWOs8WsiWp9RLwplPQAvjUPld33/eoAValt9oCQ=";
+    tag = "varcon-core-v${finalAttrs.version}";
+    hash = "sha256-KXg8g7IbP1jS9Cw5AOcDXmQU4dgkS9QRu25x3l/4MnE=";
   };
 
-  cargoHash = "sha256-aCm6GXpYIvCI1OyMZVOLXnYhjfLuqd5PFfy7t7RZ8DQ=";
+  cargoHash = "sha256-bCTjUixGRHUC7yXKXL5axRLm+Q+vEy3g+dkPjhbs6K8=";
 
   preCheck = ''
     export LC_ALL=C.UTF-8
