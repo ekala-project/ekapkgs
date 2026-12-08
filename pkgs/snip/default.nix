@@ -2,23 +2,39 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
+  coreutils,
+  gnumake,
+  runtimeShellPackage,
   gitMinimal,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "snip";
-  version = "0.25.2";
+  version = "0.27.0";
 
   src = fetchFromGitHub {
     owner = "edouard-claude";
     repo = "snip";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Uyd8GcHX1HhdSdcRtYyygxkfYXBcU3RuAUqNwHMFRmE=";
+    hash = "sha256-ClyXBMGc1tQa7wAA4k9ysTmBmIcoDdyhO3f+SQKYnt8=";
   };
 
   vendorHash = "sha256-gfCZn2B4o4nz/NL8QIrl76yUc4g66RDCr1RVlGsI9rk=";
 
   nativeCheckInputs = [ gitMinimal ];
+
+  # The source-install test runs its scripts with PATH limited to FHS dirs;
+  # make (which looks up sh on PATH) runs under that PATH too
+  postPatch = ''
+    substituteInPlace tests/source-install/test.sh \
+      --replace-fail 'test_path="$fake_bin:/usr/bin:/bin"' 'test_path="$fake_bin:${
+        lib.makeBinPath [
+          coreutils
+          gnumake
+          runtimeShellPackage
+        ]
+      }"'
+  '';
 
   ldflags = [
     "-s"
