@@ -3,6 +3,8 @@
   fetchFromGitHub,
   buildGoModule,
   coreutils,
+  gnumake,
+  runtimeShellPackage,
   gitMinimal,
 }:
 
@@ -21,10 +23,17 @@ buildGoModule (finalAttrs: {
 
   nativeCheckInputs = [ gitMinimal ];
 
-  # The source-install test runs its scripts with PATH limited to FHS dirs
+  # The source-install test runs its scripts with PATH limited to FHS dirs;
+  # make (which looks up sh on PATH) runs under that PATH too
   postPatch = ''
     substituteInPlace tests/source-install/test.sh \
-      --replace-fail 'test_path="$fake_bin:/usr/bin:/bin"' 'test_path="$fake_bin:${lib.makeBinPath [ coreutils ]}"'
+      --replace-fail 'test_path="$fake_bin:/usr/bin:/bin"' 'test_path="$fake_bin:${
+        lib.makeBinPath [
+          coreutils
+          gnumake
+          runtimeShellPackage
+        ]
+      }"'
   '';
 
   ldflags = [
