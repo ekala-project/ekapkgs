@@ -8,14 +8,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "blink1";
-  version = "2.6.0";
+  version = "2.7.0";
 
   src = fetchFromGitHub {
     owner = "todbot";
     repo = "blink1-tool";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-jcx6cvq9fpwkHa6qTOOiXgzl09vVw23kXo8IYeAx9TI=";
+    hash = "sha256-QkfcO3tnB5FpdoJ3KEpgEV5w0/gyaJBoCh7H1ZfKtpk=";
   };
 
   postPatch = ''
