@@ -33,7 +33,9 @@ buildGoModule (finalAttrs: {
   '';
 
   passthru = {
-    tests.cross-aarch64 = pkgsCross.aarch64-multiplatform.moor;
+    # Disabled: corepkgs' aarch64 cross toolchain currently fails to build
+    # (cross glibc 2.42: "invalid use of undefined type 'struct fpsimd_context'").
+    # tests.cross-aarch64 = pkgsCross.aarch64-multiplatform.moor;
   };
 
   meta = {
