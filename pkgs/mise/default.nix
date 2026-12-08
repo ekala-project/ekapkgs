@@ -7,20 +7,22 @@
   cmake,
   pkg-config,
   openssl,
+  git,
+  tzdata,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.10.2";
+  version = "2026.12.5";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZMrPP9GcEW8r7Txn5+FLByH98qBOkU3C/csC5vLQIN8=";
+    hash = "sha256-r8wv79oQnApZ17EYDErD3bA3DecorPNoHDerrWNQB1c=";
   };
 
-  cargoHash = "sha256-MV1vSGthpVHznFVUBjkRgxfj1r6HAZZF8XVDyjIlGt0=";
+  cargoHash = "sha256-vTaIdY2zx8jYaUKxCYpbaQT025Fk3RFe+itFBvqXnf4=";
 
   nativeBuildInputs = [
     cmake
@@ -33,7 +35,47 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # disable warnings as errors for aws-lc-sys in checkPhase
   env.NIX_CFLAGS_COMPILE = "-Wno-error";
 
-  # Many tests require network access or specific env setup
+  nativeCheckInputs = [ git ];
+
+  # The tests share one fixture tree (upstream runs each in its own process
+  # with nextest), so they race each other when run as threads.
+  dontUseCargoParallelTests = true;
+
+  # Only the unit tests: the two integration tests in tests/ run the built
+  # binary with PATH=/usr/bin:/bin (task scripts calling sleep and grep) or a
+  # HOME it cannot write; upstream's own Nix build skips the second too.
+  cargoTestFlags = [
+    "--lib"
+    "--bins"
+  ];
+
+  checkFlags = map (t: "--skip=${t}") [
+    # Copy the host's /usr/bin/sleep or /bin/sleep.
+    "toolset::running::tests::"
+    # Require every directory up to / to be owned by root or the build user
+    # and not group/world writable, which the sandbox's /build is not.
+    "plugins::system_plugins::tests::"
+    "config::config_file::typed_consent::tests::ownership_checks_"
+    # Sets the setuid bit, which the sandbox forbids.
+    "system_install::tests::archive_boundary"
+    # Finds the vendored-sources registry cargoSetupHook writes to
+    # /build/.cargo/config.toml.
+    "backend::cargo::native_binstall::tests::cargo_registry_config_sends_the_install_to_cargo"
+    # Run generated wrapper scripts through interpreters at host paths
+    # (also skipped by upstream's own Nix build for spm).
+    "backend::gem::tests::unix_wrapper_quotes_paths_with_shell_metacharacters"
+    "backend::spm::tests::test_inline_install_command_uses_install_environment"
+    # Runs its completers with PATH=<stub dir>:/usr/bin:/bin, so their `awk`
+    # is missing.
+    "cli::completion::shell_name_tests::a_run_completer_does_not_evaluate_the_words_it_is_given"
+  ];
+
+  preCheck = ''
+    # Fixture plugins use #!/usr/bin/env bash.
+    patchShebangs test/data
+    # tera's now() looks the UTC zone up by name.
+    export TZDIR=${tzdata}/share/zoneinfo
+  '';
 
   postInstall = ''
     installManPage ./man/man1/mise.1
