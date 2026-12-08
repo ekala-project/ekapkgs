@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
-    tag = "vfox-v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-r8wv79oQnApZ17EYDErD3bA3DecorPNoHDerrWNQB1c=";
   };
 
