@@ -10,6 +10,18 @@ with lib;
 
 let
   cfg = config.services.tailscale;
+
+  settingsFormat = pkgs.formats.json { };
+
+  # tailscaled's declarative config (ipn.ConfigVAlpha). Unlocked by default so
+  # `tailscale up`/`login`/`set` keep working for anything not declared here.
+  configFile = settingsFormat.generate "tailscaled.json" (
+    {
+      Version = "alpha0";
+      Locked = false;
+    }
+    // cfg.settings
+  );
 in
 
 {
@@ -117,6 +129,29 @@ in
       '';
     };
 
+    settings = mkOption {
+      type = settingsFormat.type;
+      default = { };
+      example = literalExpression ''
+        {
+          AcceptRoutes = true;
+          Hostname = "workstation";
+          AuthKey = "file:/run/secrets/tailscale-authkey";
+        }
+      '';
+      description = ''
+        Node preferences applied by tailscaled at every start, written as a
+        `--config` file (the `ipn.ConfigVAlpha` format; see `ipn/conf.go` in
+        the Tailscale source for the fields). Values set here are reapplied
+        on each start, so setting a preference back to `false` takes effect.
+
+        `Version` defaults to `"alpha0"` and `Locked` to `false`, which keeps
+        `tailscale up`/`set` usable for undeclared preferences. Note that in
+        this mode `AcceptRoutes` defaults to `true` when unset. When empty,
+        no config file is passed.
+      '';
+    };
+
     trustInterface = mkOption {
       type = types.bool;
       default = true;
@@ -132,6 +167,10 @@ in
         (toString cfg.port)
         "--tun"
         cfg.interfaceName
+      ]
+      ++ optionals (cfg.settings != { }) [
+        "--config"
+        "${configFile}"
       ];
       restartPolicy = "on-failure";
 
