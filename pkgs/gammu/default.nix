@@ -24,13 +24,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gammu";
-  version = "1.45.0";
+  version = "1.45.3";
 
   src = fetchFromGitHub {
     owner = "gammu";
     repo = "gammu";
     tag = finalAttrs.version;
-    sha256 = "sha256-revz4QrdqGhVgshXqywavqzIX5UthxvD50Txem4fYu8=";
+    sha256 = "sha256-HxSuDpafpyYngJ0rvBwFUXzyTeEHpTEsx8BNZ1jhctc=";
   };
 
   patches = [
