@@ -15,10 +15,11 @@ buildGoModule (finalAttrs: {
     hash = "sha256-Yoedg9NfcXh8LBgyH3/StQpRcJ0jyg4K3s6UYUKGrDs=";
   };
 
-  # needs network connection and fails at
-  # https://github.com/0xERR0R/blocky/blob/development/resolver/upstream_resolver_test.go
-
   vendorHash = "sha256-ChGbzXzI8GTOO2/1v/3X63zzENo3aHbNukGv/fRaCQM=";
+
+  # The e2e suite starts blocky and its dependencies in containers
+  # (testcontainers), which needs Docker.
+  excludedPackages = [ "e2e" ];
 
   ldflags = [
     "-s"
