@@ -10,6 +10,7 @@
   libadwaita,
   libepoxy,
   libGL,
+  libxkbcommon,
   copyDesktopItems,
   installShellFiles,
 }:
@@ -44,6 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libepoxy
     libGL
   ];
+
+  # The keybinding tests link libxkbcommon (dev-dependency since 0.23.0).
+  checkInputs = [ libxkbcommon ];
 
   postInstall = ''
     install -Dt $out/share/icons/hicolor/scalable/apps/ assets/satty.svg
