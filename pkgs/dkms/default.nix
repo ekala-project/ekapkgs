@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dkms";
-  version = "3.1.5";
+  version = "3.5.1";
 
   src = fetchFromGitHub {
     owner = "dell";
     repo = "dkms";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WTO8XUgn5MiOeH9GEpNrZMRowVgorJdbRGWcwWoZeZc=";
+    hash = "sha256-QLcNHJwPqMz1egAsgEkzjbx+uaVd+VdRHWO/wc3SjTg=";
   };
 
   makeFlags = [
