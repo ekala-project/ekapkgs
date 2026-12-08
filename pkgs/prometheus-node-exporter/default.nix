@@ -6,18 +6,27 @@
 
 buildGoModule (finalAttrs: {
   pname = "node_exporter";
-  version = "1.13.0";
+  version = "1.13.1";
 
   src = fetchFromGitHub {
     owner = "prometheus";
     repo = "node_exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-x5wuRMHANOR2OvnoTfBOLGHuUAOfsOZH8H8NrABCW54=";
+    hash = "sha256-duuWzokkQ38sPj5I7MTFKaWKP/YZAkyhC0EIn5O41Es=";
   };
 
   vendorHash = "sha256-6NhxA/aQJT8t19+Pb21HL0TOTxU729bqGpmq3IO8IVQ=";
 
-  # FIXME: tests fail due to read-only nix store
+  # The collector tests read fixtures from these archives (upstream's
+  # `make test` unpacks them the same way).
+  preCheck = ''
+    bash ./ttar -C collector/fixtures -x -f collector/fixtures/sys.ttar
+    bash ./ttar -C collector/fixtures -x -f collector/fixtures/udev.ttar
+  '';
+
+  # These tests start the built node_exporter, whose default collectors need
+  # /sys, which the build sandbox does not have.
+  checkFlags = [ "-skip=^(TestFileDescriptorLeak|TestHandlingOfDuplicatedMetrics)$" ];
 
   excludedPackages = [ "docs/node-mixin" ];
 
