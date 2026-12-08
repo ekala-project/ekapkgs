@@ -3,7 +3,7 @@
   fetchFromGitHub,
   buildGoModule,
   coreutils,
-  gnumake,
+  make,
   runtimeShellPackage,
   gitMinimal,
 }:
@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
       --replace-fail 'test_path="$fake_bin:/usr/bin:/bin"' 'test_path="$fake_bin:${
         lib.makeBinPath [
           coreutils
-          gnumake
+          make
           runtimeShellPackage
         ]
       }"'
