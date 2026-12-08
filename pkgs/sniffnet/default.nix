@@ -20,16 +20,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sniffnet";
-  version = "1.5.1";
+  version = "1.6.0";
 
   src = fetchFromGitHub {
     owner = "gyulyvgc";
     repo = "sniffnet";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3XWUT50NCZSzUNldGGVxLA2Tgqc7tyYjtede9yH6ARg=";
+    hash = "sha256-oYrJoMroSy/mWVlHjlsVvggc31Vr1eSEoNwVjkEZYrY=";
   };
 
-  cargoHash = "sha256-VMhlncF3fXWr92OM2Y9EqwMQhJlzzc/5no69+M5hDnU=";
+  cargoHash = "sha256-RB4JRmqhwDkhxHMVCuehMJ3D9/9oIeHtq1RVxbAdvIk=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -48,9 +48,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxrandr
   ];
 
+  # The update check queries the GitHub API; the latency tests send ICMP echo
+  # requests, which the sandbox does not allow.
   checkFlags = [
-    "--skip=secondary_threads::check_updates::tests::fetch_latest_release_from_github"
-    "--skip=utils::check_updates::tests::fetch_latest_release_from_github"
+    "--skip=utils::check_updates::tests::test_fetch_latest_release_from_github"
     "--skip=networking::types::latency::tests::test_measures_ipv4_loopback_latency"
     "--skip=networking::types::latency::tests::test_measures_ipv6_loopback_latency"
   ];
