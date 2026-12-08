@@ -27,7 +27,30 @@ rustPlatform.buildRustPackage (finalAttrs: {
   passthru = {
   };
 
-  # Tests will try to compile with mini-dashboard features which downloads something from the internet.
+  checkFlags = [
+    # These download a model from the Hugging Face hub (no network in the sandbox).
+    "--skip=scheduler::test_embedders::delete_embedder_with_user_provided_vectors"
+    "--skip=scheduler::test_embedders::import_vectors"
+    "--skip=documents::render_documents::fragment_on_document_template_embedder"
+    "--skip=documents::render_documents::retrieve_document_template"
+    "--skip=dumps::generate_and_import_dump_containing_vectors"
+    "--skip=search::hybrid::issue_5976_missing_docs_hf"
+    "--skip=search::hybrid::retrieve_vectors"
+    "--skip=search::hybrid::simple_search_hf"
+    "--skip=vector::huggingface::hf_bge_m3_force_cls_settings"
+    "--skip=vector::settings::composite_checks"
+    # These expect the language-specific tokenizers of the default
+    # `all-tokenizations` feature, which buildNoDefaultFeatures leaves out.
+    "--skip=search::locales::auto_infer_locales_at_search_with_attributes_to_search_on"
+    "--skip=search::locales::facet_search_with_localized_attributes"
+    "--skip=search::locales::force_different_locales_with_pattern"
+    "--skip=search::locales::force_locales_with_pattern_nested"
+    "--skip=search::locales::german_search"
+    "--skip=search::locales::simple_facet_search"
+    "--skip=search::locales::simple_search"
+    "--skip=search::locales::swedish_search"
+    "--skip=search::locales::settings_change"
+  ];
 
   meta = {
     description = "Powerful, fast, and an easy to use search engine";
