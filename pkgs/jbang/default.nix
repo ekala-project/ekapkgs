@@ -10,14 +10,14 @@
 }:
 
 stdenv.mkDerivation rec {
-  version = "0.144.0";
+  version = "0.145.0";
   pname = "jbang";
 
   strictDeps = true;
 
   src = fetchzip {
     url = "https://github.com/jbangdev/jbang/releases/download/v${version}/${pname}-${version}.tar";
-    sha256 = "sha256-Z6dRs4X0APlwvVZ8zqQ5sA9hc3ShX9FQWxvpyMbHrOw=";
+    sha256 = "sha256-5+bft9mgmfUFjmkLq7B4duohTgkuY6XSpFCdOIMSAbE=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
