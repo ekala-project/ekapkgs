@@ -9,6 +9,7 @@
   dbus,
   stdenv,
   testers,
+  git,
   versionCheckHook,
 }:
 
@@ -48,8 +49,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoBuildFlags = [ "--package=but" ];
+  # Test only the CLI: the rest of the workspace (the Tauri app) needs GTK/glib.
+  cargoTestFlags = [ "--package=but" ];
 
   buildFeatures = [ "but/packaged-but-distribution" ];
+
+  # The tests create their fixture repositories with git.
+  nativeCheckInputs = [ git ];
+
+  checkFlags = [
+    # These pick the test-only `echo`/`touch` programs, which exist only with
+    # debug_assertions; the checks run with the release profile.
+    "--skip=command::legacy::status::tui::tests::open_tests"
+    # Expects the unversioned "dev" build; we set VERSION.
+    "--skip=command::skill::serve::skill_check_update_keeps_a_stale_stub_a_stub"
+  ];
 
   doInstallCheck = true;
 
