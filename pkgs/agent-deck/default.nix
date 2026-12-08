@@ -39,7 +39,9 @@ buildGoModule (finalAttrs: {
 
   passthru.tests.version = testers.testVersion {
     package = finalAttrs.finalPackage;
-    version = finalAttrs.version;
+    # `agent-deck --version` prints "Agent Deck v<version>"; testVersion greps
+    # for whole words, so the "v" prefix has to be part of the version string.
+    version = "v${finalAttrs.version}";
   };
 
   meta = {
