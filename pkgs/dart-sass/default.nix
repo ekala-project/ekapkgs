@@ -6,16 +6,16 @@
 }:
 
 let
-  version = "1.105.1";
+  version = "1.109.0";
 
   sources = {
     x86_64-linux = fetchurl {
       url = "https://github.com/sass/dart-sass/releases/download/${version}/dart-sass-${version}-linux-x64.tar.gz";
-      hash = "sha256-kEb91KMaUkoAICmMVdnhVdTCI2PvJo6JkldDNacsam8=";
+      hash = "sha256-DfojftxwH1mqryeZpkmufPjyFrBbFf1S3JgP0qspEOg=";
     };
     aarch64-linux = fetchurl {
       url = "https://github.com/sass/dart-sass/releases/download/${version}/dart-sass-${version}-linux-arm64.tar.gz";
-      hash = "sha256-f1Oip370qvJKny+MgmdZ7ZOziVRDCi4yEwkhouFqShw=";
+      hash = "sha256-voC3DaI3VffNrNW76fMp9D98/6l4MZasU32Q8Zvai6A=";
     };
   };
 in
