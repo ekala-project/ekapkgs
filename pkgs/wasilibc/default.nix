@@ -62,13 +62,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wasilibc";
-  version = "32";
+  version = "34";
 
   src = fetchFromGitHub {
     owner = "WebAssembly";
     repo = "wasi-libc";
     tag = "wasi-sdk-${finalAttrs.version}";
-    hash = "sha256-iP/SFYvO8zQMwwbY4VvIboO+Kx195L9brpMq8cbsA7c=";
+    hash = "sha256-9kn1myNyjZJ/+ZGYUg1rLYKUsEhm1FBEo6ge3KeyOzo=";
     fetchSubmodules = true;
   };
 
@@ -88,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeFeature "CMAKE_C_COMPILER" "${llvmPackages.clang-unwrapped}/bin/clang")
-    (lib.cmakeFeature "CMAKE_C_COMPILER_TARGET" "wasm32-unknown-wasip1")
+    (lib.cmakeFeature "CMAKE_C_COMPILER_TARGET" "wasm32-wasip1")
     (lib.cmakeFeature "CMAKE_AR" "${llvmPackages.llvm}/bin/llvm-ar")
     (lib.cmakeFeature "CMAKE_NM" "${llvmPackages.llvm}/bin/llvm-nm")
     (lib.cmakeFeature "CMAKE_RANLIB" "${llvmPackages.llvm}/bin/llvm-ranlib")
@@ -96,7 +96,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "CMAKE_SYSTEM_PROCESSOR" "wasm32")
     (lib.cmakeBool "CMAKE_CROSSCOMPILING" true)
     (lib.cmakeFeature "CMAKE_TRY_COMPILE_TARGET_TYPE" "STATIC_LIBRARY")
-    (lib.cmakeFeature "TARGET_TRIPLE" "wasm32-unknown-wasip1")
+    # Must match clang's multiarch dir (lib/wasm32-wasip1) so the driver finds
+    # the crt1-*.o startup objects in the sysroot when linking libc.so
+    (lib.cmakeFeature "TARGET_TRIPLE" "wasm32-wasip1")
     (lib.cmakeFeature "BUILTINS_LIB" "${compiler-rt-wasm32}/lib/wasi/libclang_rt.builtins-wasm32.a")
     (lib.cmakeFeature "USE_WASM_COMPONENT_LD" "OFF")
     # Don't try to generate P2/P3 bindings (needs wit-bindgen and wkg)
@@ -105,8 +107,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit compiler-rt-wasm32;
-    incdir = "/include/wasm32-unknown-wasip1";
-    libdir = "/lib/wasm32-unknown-wasip1";
+    incdir = "/include/wasm32-wasip1";
+    libdir = "/lib/wasm32-wasip1";
   };
 
   meta = {
