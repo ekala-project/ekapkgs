@@ -25,7 +25,7 @@
 }:
 
 let
-  version = "3419.22";
+  version = "4289.3";
 
   platformMap = {
     x86_64-linux = "linux-amd64";
@@ -37,9 +37,9 @@ let
   platform = platformMap.${system} or (throw "junie: unsupported system ${system}");
 
   hashes = {
-    x86_64-linux = "sha256-yYt3MDYEbRdubmUPdFqqjq8LHtC99OeumWUR00GhLig=";
-    aarch64-linux = "sha256-IkASLPuEW+g12K6r7euj5BgAHGDwL1xrG/5zfJOr6vA=";
-    aarch64-darwin = "sha256-rkK/o12/wb/pKZs00p0xfLI00XwTanJgZLKPDpZBfWs=";
+    x86_64-linux = "sha256-AYuNQC1/1jhSykIoEzxJKcF19OV3zp9cTVI5msycmms=";
+    aarch64-linux = "sha256-QmJTwdRyEcS6Nexj5FoZ3mIRTAERozqRElD8+CxDhGM=";
+    aarch64-darwin = "sha256-Y9Glco0uEbhadpEfjrdG2sqrvFFsPy9aHU4CrqpDSAY=";
   };
 in
 stdenv.mkDerivation {
