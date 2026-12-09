@@ -13,17 +13,18 @@
   boost,
   fmt,
   pcre2,
+  avahi,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ncmpc";
-  version = "0.54";
+  version = "0.55";
 
   src = fetchFromGitHub {
     owner = "MusicPlayerDaemon";
     repo = "ncmpc";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-POeMWDpN0tXo/8NpDVHv9MGAe5O6fukVph3rfmjACZY=";
+    hash = "sha256-5hMFSFN5A4zbE8Mr9Jae/ore/zd8atPspaiImBtIFfA=";
   };
 
   buildInputs = [
@@ -33,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     boost
     fmt
     pcre2
+    avahi
   ];
 
   nativeBuildInputs = [
