@@ -18,16 +18,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "snort";
-  version = "3.12.2.0";
+  version = "3.13.3.0";
 
   src = fetchFromGitHub {
     owner = "snort3";
     repo = "snort3";
     tag = finalAttrs.version;
-    hash = "sha256-YxWIWR8E1bf8+xRFFasZqe284ecd0R922OXDJ2IclDA=";
+    hash = "sha256-4xaCqvLSMVBBEjdaUwNbXJkfoymRxUO5jb6sZjRsTmg=";
   };
 
   nativeBuildInputs = [
+    flex
     libdaq
     pkg-config
     cmake
