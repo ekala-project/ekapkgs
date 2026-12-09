@@ -18,24 +18,27 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "openresearch";
-  version = "0.2.10";
+  version = "0.2.32";
 
   src = fetchFromGitHub {
     owner = "alphaXiv";
     repo = "OpenResearch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/Okkh+yjeebK2zC5Wa6xaSq2mlLxo473c4fs6ZZk6Eo=";
+    hash = "sha256-p24LNov+dLGScArMGliqNhOkm4s3EtGGhMczJrtnHeE=";
   };
 
-  cargoHash = "sha256-iM4B+opwov1NiXLH5aZt0bbspexUZ+IruFrArS8z5i8=";
+  cargoHash = "sha256-lyQiODbh36hcTp4jeHFX55FVSuCcSjVQwQ1zxQAOVmU=";
 
   nativeBuildInputs = [ makeWrapper ];
 
   postPatch = ''
     substituteInPlace $(grep -rl '#!/bin/sh' src) \
       --replace-fail '#!/bin/sh' '#!${bash}/bin/sh'
+    # The web UI (ui/, pnpm 12) is not built; allow release builds without
+    # ui/dist so `orx up` serves its built-in "not built" page instead
     substituteInPlace src/commands/up.rs \
-      --replace-fail '"sh",' '"${bash}/bin/sh",'
+      --replace-fail '#[cfg_attr(debug_assertions, allow_missing = true)]' '#[allow_missing = true]' \
+      --replace-fail '#[cfg(not(debug_assertions))]' '#[cfg(any())]'
   '';
 
   preCheck = ''
