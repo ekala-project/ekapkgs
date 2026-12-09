@@ -1,7 +1,6 @@
 {
   lib,
   stdenv,
-  fetchpatch,
   fetchFromGitHub,
   cmake,
   pkg-config,
@@ -11,7 +10,7 @@
   libuuid,
   curl,
   gsoap,
-  rapidjson,
+  nlohmann_json,
   zlib,
   enableTools ? true,
   # Use libcurl instead of libneon
@@ -28,7 +27,7 @@ let
   boolToUpper = b: lib.toUpper (lib.boolToString b);
 in
 stdenv.mkDerivation (finalAttrs: {
-  version = "0.8.10";
+  version = "0.9.0";
   pname = "davix" + lib.optionalString enableThirdPartyCopy "-copy";
 
   nativeBuildInputs = [
@@ -41,8 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     curl
     libxml2
+    nlohmann_json
     openssl
-    rapidjson
     zlib
   ]
   ++ lib.optional (!stdenv.hostPlatform.isDarwin) libuuid
@@ -52,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "cern-fts";
     repo = "davix";
     tag = "R_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-    hash = "sha256-n4NeHBgQwGwgHAFQzPc3oEP9k3F/sqrTmkI/zHW+Miw=";
+    hash = "sha256-pqolkzqLeqLFuVVi6+6lA30niEgjbcXnDkm7fFOEzVs=";
   };
 
   preConfigure = ''
@@ -69,14 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
     "-DENABLE_IPV6=${boolToUpper enableIpv6}"
     "-DENABLE_TCP_NODELAY=${boolToUpper enableTcpNodelay}"
     "-DENABLE_THIRD_PARTY_COPY=${boolToUpper enableThirdPartyCopy}"
-  ];
-
-  patches = [
-    # Update CMake minimum requirement and supported versions, backport from unreleased davix 0.8.11
-    (fetchpatch {
-      url = "https://github.com/cern-fts/davix/commit/687d424c9f87888c94d96f3ea010de11ef70cd23.patch";
-      hash = "sha256-FNXOQrY0gsMK+D4jwbJmYyEqD3lFui0giXUd+Rr0jLk=";
-    })
   ];
 
   # Transitive dependency of gsoap (only supports static library builds)
