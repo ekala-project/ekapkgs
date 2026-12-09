@@ -6,16 +6,28 @@
   execName ? "backblaze-b2",
 }:
 
+let
+  # b2 5.x requires b2sdk >= 2.13.2, newer than the shared python set provides
+  b2sdk = python3Packages.b2sdk.overridePythonAttrs (old: {
+    version = "2.13.6";
+    src = old.src.override {
+      tag = "v2.13.6";
+      hash = "sha256-32jIdikavjQQ3jjzOOWSWUyNcZz2LJ02zAZwvhzmQH4=";
+    };
+    dependencies = old.dependencies ++ [ python3Packages.certifi ];
+    pythonRelaxDeps = [ "certifi" ];
+  });
+in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "backblaze-b2";
-  version = "4.7.1";
+  version = "5.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Backblaze";
     repo = "B2_Command_Line_Tool";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vAz+gCNiEyobrjl2tnQRALkw7nTZUDZIx3GG57iSUAs=";
+    hash = "sha256-FRC4qiDLs3eoIu6pAEGJU1AQJ8en0XJghWRKYO1f2VQ=";
   };
 
   nativeBuildInputs = with python3Packages; [
@@ -32,6 +44,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     argcomplete
     arrow
     b2sdk
+    certifi
     docutils
     platformdirs
     rst2ansi
@@ -41,6 +54,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   pythonRelaxDeps = [
+    "certifi"
     "docutils"
     "tabulate"
   ];
