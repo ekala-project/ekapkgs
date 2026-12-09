@@ -6,18 +6,18 @@
   doxygen,
   zlib,
   stb,
-  libmeshb,
+  tbb,
   rply,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "geogram";
-  version = "1.9.9";
+  version = "1.10.2";
 
   src = fetchFromGitHub {
     owner = "BrunoLevy";
     repo = "geogram";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wAq6j/HUOv6In49lJVRZ2iS6ugbtYOxHN3PwTE1HZks=";
+    hash = "sha256-JLTdU4W5w4pW/a6/mo2G+aRdpq0C5iSy4xYgTmsRDYw=";
     fetchSubmodules = true;
   };
 
@@ -53,12 +53,14 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     zlib
     stb
-    libmeshb
+    tbb
     rply
   ];
 
   patches = [
     ./replace-bundled-zlib.patch
+    # Use the bundled libMeshb 7 (libmeshb in this repo is 8.x with a new API)
+    # and only link optional deps when enabled
     ./cmake-fix-link-libraries.patch
   ];
 
