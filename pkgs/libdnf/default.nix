@@ -23,9 +23,13 @@
   sphinx,
 }:
 
+let
+  # libdnf uses libsolv's rpm support (e.g. solv/pool_parserpmrichdep.h)
+  libsolvWithRpm = libsolv.override { withRpm = true; };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "libdnf";
-  version = "0.75.0";
+  version = "0.77.0";
 
   outputs = [
     "out"
@@ -37,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "rpm-software-management";
     repo = "libdnf";
     tag = finalAttrs.version;
-    hash = "sha256-ujkJVeI6wgapTW1DBIhj4F/rXJFBb+KdREpc5jfU124=";
+    hash = "sha256-wZSxABUf/wL8YTt3D2sRI7agVm/BbEEQHSoVC1VyE14=";
   };
 
   nativeBuildInputs = [
@@ -45,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
     cmake.configurePhaseHook
     gettext
     pkg-config
+    python3
+    sphinx
+    swig
   ];
 
   buildInputs = [
@@ -57,21 +64,19 @@ stdenv.mkDerivation (finalAttrs: {
     libmodulemd
     zchunk
     python3
-    swig
-    sphinx
     pcre2.dev
   ];
 
   propagatedBuildInputs = [
     sqlite
-    libsolv
+    libsolvWithRpm
     librepo
     rpm
   ];
 
   # See https://github.com/NixOS/nixpkgs/issues/107430
   prePatch = ''
-    cp ${libsolv}/share/cmake/Modules/FindLibSolv.cmake cmake/modules/
+    cp ${libsolvWithRpm}/share/cmake/Modules/FindLibSolv.cmake cmake/modules/
   '';
 
   patches = [ ./fix-python-install-dir.patch ];
