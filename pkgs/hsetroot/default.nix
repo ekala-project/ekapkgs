@@ -6,17 +6,18 @@
   imlib2,
   libx11,
   libxinerama,
+  libxrandr,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hsetroot";
-  version = "1.0.5";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "himdel";
     repo = "hsetroot";
     tag = finalAttrs.version;
-    sha256 = "1jbk5hlxm48zmjzkaq5946s58rqwg1v1ds2sdyd2ba029hmvr722";
+    hash = "sha256-+afEdhj5bVcDGeqNyOMema0wvpFvp+L5tlGRcZveFgY=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -25,17 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
     imlib2
     libx11
     libxinerama
+    libxrandr
   ];
 
-  postPatch = lib.optionalString (!stdenv.cc.isGNU) ''
-    sed -i -e '/--no-as-needed/d' Makefile
-  '';
-
   makeFlags = [ "PREFIX=$(out)" ];
-
-  preInstall = ''
-    mkdir -p "$out/bin"
-  '';
 
   meta = {
     description = "Allows you to compose wallpapers ('root pixmaps') for X";
