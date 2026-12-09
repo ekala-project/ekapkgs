@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch2,
   pkg-config,
   nss,
   efivar,
@@ -14,23 +13,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pesign";
-  version = "116";
+  version = "117";
 
   src = fetchFromGitHub {
     owner = "rhboot";
     repo = "pesign";
     tag = finalAttrs.version;
-    hash = "sha256-cuOSD/ZHkilgguDFJviIZCG8kceRWw2JgssQuWN02Do=";
+    hash = "sha256-lMaHsf/kIjxPyQ/Yh08yyNSimZZi9tFmBj4vXJ32zHM=";
   };
-
-  patches = [
-    # fix build with gcc14
-    # https://github.com/rhboot/pesign/pull/119
-    (fetchpatch2 {
-      url = "https://github.com/rhboot/pesign/commit/1f9e2fa0b4d872fdd01ca3ba81b04dfb1211a187.patch?full_index=1";
-      hash = "sha256-viVM4Z0jAEAWC3EdJVHcWe21aQskH5XE85lOd6Xd/qU=";
-    })
-  ];
 
   # nss-util is missing because it is already contained in nss
   # Red Hat seems to be shipping a separate nss-util:
@@ -41,13 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     efivar
     util-linux
-    nss
+    # efikeygen needs the ML-DSA PKCS#11 definitions, which are not in the ESR
+    nss.latest
     popt
     nspr
-    mandoc
   ];
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    pkg-config
+    mandoc
+  ];
 
   makeFlags = [ "INSTALLROOT=$(out)" ];
 
