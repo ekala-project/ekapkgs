@@ -2,21 +2,26 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  autoreconfHook,
+  cmake,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "par2cmdline";
-  version = "1.4.0";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "Parchive";
     repo = "par2cmdline";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-hBuen7Gr5UQhAmPKFX1rmt4ZjkT0F3hPC/08qEVlX7E=";
+    hash = "sha256-C5iS/ZscoNHdwIMnoEUPYvRy2M4y21n/2f7KmdrzObc=";
   };
 
-  nativeBuildInputs = [ autoreconfHook ];
+  nativeBuildInputs = [
+    cmake
+    cmake.configurePhaseHook
+  ];
+
+  doCheck = true;
 
   meta = {
     homepage = "https://github.com/Parchive/par2cmdline";
