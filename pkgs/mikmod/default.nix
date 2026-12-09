@@ -20,6 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
   ];
 
+  # The SourceForge project also hosts libmikmod, whose tarballs its file
+  # listing advertises; track the player's tags in the upstream git mirror
+  passthru.ekapkgs-update = {
+    github-repo = "sezero/mikmod";
+    version-regex = "^mikmod-([0-9.]+)$";
+  };
+
   meta = {
     description = "Tracker music player for the terminal";
     homepage = "http://mikmod.shlomifish.org/";
