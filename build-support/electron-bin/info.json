@@ -11,11 +11,11 @@
   },
   "44": {
     "hashes": {
-      "aarch64-darwin": "1d75703019bb16461ae65f3081d7e6f5c0b11e901d0ccb5c343bcf7bcdd6435c",
-      "aarch64-linux": "ee1790d743af1abd6a7e3971589dcd8635b58dab51ca1359123ba5216ce3a453",
-      "headers": "07qjxn071d21rcadjsawdvq3dj8ypsbkkq0nhr8bj0k4vzxigya0",
-      "x86_64-linux": "5bcd217611d6843ececd6c9e9c1fcd1da3ab066c43d8b1a9e4b44689a1fba6f5"
+      "aarch64-darwin": "5a4dc6de954dd767048159b8369aeb564e3fe35ffb688d0320094d791a0d187c",
+      "aarch64-linux": "909eb238381b193c2493f946989d629f9e3496ffbfb28114bbc62b0a2546169d",
+      "headers": "1ic7lh13pf77rwl0gc45hiyv293b4knap2lxqqjyx49yvd9s770x",
+      "x86_64-linux": "4cd0f3ae7a1c95dde0320681628023804f56beed5b7d109c586964e267dc9936"
     },
-    "version": "44.5.1"
+    "version": "44.12.2"
   }
 }
