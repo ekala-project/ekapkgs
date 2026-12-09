@@ -44,6 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-/p5/V2KNRkm1cP9/Ld3crfAxAdHYc2mFyNl1rV6QXr0=";
   };
 
+  depsBuildBuild = [
+    # To find vapigen
+    pkg-config
+  ];
+
   nativeBuildInputs = [
     autoreconfHook
     gettext
