@@ -53,13 +53,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "open-vm-tools";
-  version = "13.1.0";
+  version = "13.1.10";
 
   src = fetchFromGitHub {
     owner = "vmware";
     repo = "open-vm-tools";
     tag = "stable-${finalAttrs.version}";
-    hash = "sha256-XDIgWp6imGVFrodDAncTKh4ohGkTQKulAw5AC4iQ/zc=";
+    hash = "sha256-sc8jZym1kwX4XXcz3LbEeEAEtpC4R8e4Lj80rbIfPPA=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/open-vm-tools";
@@ -130,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace lib/system/systemLinux.c \
       --replace-fail "/sbin/shutdown" "shutdown"
 
-    # Fix paths to fuse (we do not use fuse2 so that is not modified)
+    # Fix paths to fuse3 (we do not use fuse2 so that is not modified)
     substituteInPlace vmhgfs-fuse/config.c \
       --replace-fail "/bin/fusermount3" "${fuse}/bin/fusermount3"
 
@@ -154,7 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--without-kernel-modules"
     "--with-udev-rules-dir=${placeholder "out"}/lib/udev/rules.d"
-    "--with-fuse=fuse"
+    "--with-fuse=fuse3"
   ]
   ++ optional (!withX) "--without-x";
 
