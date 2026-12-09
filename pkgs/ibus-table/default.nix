@@ -12,15 +12,22 @@
   python3,
 }:
 
+let
+  python = python3.withPackages (ps: [
+    ps.dbus-python
+    ps.pygobject3
+    (ps.toPythonModule ibus)
+  ]);
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ibus-table";
-  version = "1.17.19";
+  version = "1.19.1";
 
   src = fetchFromGitHub {
     owner = "kaio";
     repo = "ibus-table";
     tag = finalAttrs.version;
-    hash = "sha256-2Bp6gxty6Bbdq9cr6y8gHiC9FkrDxWpq0Qt/3g/r8/k=";
+    hash = "sha256-erC0NRR7hd8BxRlQx2pafTAxrzsXQMLsKVz1FMsTnks=";
   };
 
   postPatch = ''
@@ -47,19 +54,14 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     gobject-introspection
     gtk3.wrapGAppsHook
+    python
   ];
 
   buildInputs = [
     dconf
     gtk3
     ibus
-    (python3.withPackages (
-      pypkgs: with pypkgs; [
-        dbus-python
-        pygobject3
-        (toPythonModule ibus)
-      ]
-    ))
+    python
   ];
 
   postUnpack = ''
