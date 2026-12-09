@@ -3,17 +3,18 @@
   cmake,
   fetchFromGitHub,
   stdenv,
+  zint,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zxing-cpp";
-  version = "2.3.0";
+  version = "3.2.1";
 
   src = fetchFromGitHub {
     owner = "zxing-cpp";
     repo = "zxing-cpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-e3nSxjg8p+1DEUbZOh4C2zfnA6iGhNJMPiIe2oJEbRo=";
+    hash = "sha256-sgIQyoME5w6l6T7SupGdkqhlrSLuGAzeRHTRbKnafqA=";
   };
 
   nativeBuildInputs = [
@@ -21,10 +22,15 @@ stdenv.mkDerivation (finalAttrs: {
     cmake.configurePhaseHook
   ];
 
+  buildInputs = [ zint ];
+
   cmakeEntries = {
     ZXING_BLACKBOX_TESTS = false;
     ZXING_DEPENDENCIES = "LOCAL";
     ZXING_EXAMPLES = false;
+    ZXING_USE_BUNDLED_ZINT = false;
+    # Keep the old (pre-3.0 default) writer API available alongside the new zint-based one
+    ZXING_WRITERS = "BOTH";
   };
 
   meta = {
