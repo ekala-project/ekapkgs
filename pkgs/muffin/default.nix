@@ -35,14 +35,13 @@
   wayland,
   wayland-protocols,
   wayland-scanner,
-  xorg-server,
   xwayland,
   zenity,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "muffin";
-  version = "6.6.3";
+  version = "6.8.7";
 
   outputs = [
     "out"
@@ -54,10 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "linuxmint";
     repo = "muffin";
     rev = finalAttrs.version;
-    hash = "sha256-PNL6PAZinds+kqCUCesJkTS+93juhm35sPE7RFUdxeU=";
+    hash = "sha256-uiNT5iboptvuoiiDpNiQCFVadeFCqqG3JJqtJm0KBCg=";
   };
 
   patches = [
+    # Upstream calls xenity, a drop-in replacement for zenity 3.44 (GTK3)
     (replaceVars ./fix-paths.patch {
       inherit zenity;
     })
@@ -66,11 +66,12 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     desktop-file-utils
     meson
+    meson.configurePhaseHook
     ninja
     pkg-config
     python3
     gtk3.wrapGAppsHook
-    xorg-server # for cvt command
+    libxcvt # for cvt command
     gobject-introspection
     wayland-scanner
   ];
@@ -108,11 +109,12 @@ stdenv.mkDerivation (finalAttrs: {
     mesa-gl-headers
   ];
 
-  mesonFlags = [
+  mesonEntries = {
     # Based on Mint's debian/rules.
-    "-Dwayland_eglstream=true"
-    "-Dxwayland_path=${lib.getExe xwayland}"
-  ];
+    wayland_eglstream = true;
+    xwayland_path = lib.getExe xwayland;
+    udev_dir = "${placeholder "out"}/lib/udev";
+  };
 
   postPatch = ''
     patchShebangs src/backends/native/gen-default-modes.py
