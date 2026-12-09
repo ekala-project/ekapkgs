@@ -2,38 +2,41 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  meson,
-  ninja,
-  pkg-config,
-  fftw,
+  cmake,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libspecbleach";
-  version = "0.2.0";
+  version = "0.4.1";
 
   src = fetchFromGitHub {
     owner = "lucianodato";
     repo = "libspecbleach";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-s8eHryJfLz63m08O7l3r2iXOAgFqiuVTEcD774C3iXE=";
+    hash = "sha256-rZdlrsTeVNZ6hzUBe57fWx4NqQYL/MdVUiYmQUDeoJQ=";
   };
 
   nativeBuildInputs = [
-    meson
-    meson.configurePhaseHook
-    ninja
-    pkg-config
+    cmake
+    cmake.configurePhaseHook
   ];
 
-  buildInputs = [
-    fftw.float
-  ];
+  cmakeEntries = {
+    ENABLE_EXAMPLES = false;
+    ENABLE_TESTS = false;
+  };
+
+  passthru.tests.pkg-config = testers.pkg-config.hasModules {
+    package = finalAttrs.finalPackage;
+  };
 
   meta = {
     description = "C library for audio noise reduction";
     homepage = "https://github.com/lucianodato/libspecbleach";
+    changelog = "https://github.com/lucianodato/libspecbleach/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.lgpl2;
+    pkgConfigModules = [ "specbleach" ];
     platforms = lib.platforms.unix;
   };
 })
