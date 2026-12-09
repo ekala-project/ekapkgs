@@ -26,6 +26,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeBuildInputs = [
     meson
+    meson.configurePhaseHook
     ninja
   ];
 
