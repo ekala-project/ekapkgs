@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # Check that the udev plugin got built.
-  postInstall = lib.optionalString withUdev "[ -e $(out)/lib/dhcpcd/dev/udev.so ]";
+  postInstall = lib.optionalString withUdev "[ -e ${placeholder "out"}/lib/dhcpcd/dev/udev.so ]";
 
   passthru = {
     # TODO(ekaos): replace with integrationTests
