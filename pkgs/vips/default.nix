@@ -2,11 +2,12 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  docbook-xsl-nons,
-  gtk-doc,
+  gi-docgen,
+  gobject-introspection,
   meson,
   ninja,
   pkg-config,
+  python3,
   expat,
   glib,
   libxml2,
@@ -22,6 +23,7 @@
   libimagequant,
   libjpeg,
   libjxl,
+  libraw,
   librsvg,
   libspng,
   libtiff,
@@ -35,7 +37,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vips";
-  version = "8.16.1";
+  version = "8.19.0";
 
   outputs = [
     "bin"
@@ -49,19 +51,24 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libvips";
     repo = "libvips";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-F2ymfvqwuCtNtFIOLgXvqRWATSMaeV7EQKYyQalCNfc=";
+    hash = "sha256-GyaJIJbl7QZZhrl90hsiBJEjNdJtvHLNJO50mEo+tMo=";
     postFetch = ''
       rm -r $out/test/test-suite/images/
     '';
   };
 
+  postPatch = ''
+    patchShebangs doc
+  '';
+
   nativeBuildInputs = [
-    docbook-xsl-nons
     meson
     meson.configurePhaseHook
     ninja
     pkg-config
-    gtk-doc
+    python3
+    gi-docgen
+    gobject-introspection
   ];
 
   buildInputs = [
@@ -81,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
     libimagequant
     libjpeg
     libjxl
+    libraw
     librsvg
     libspng
     libtiff
@@ -97,16 +105,22 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   mesonEntries = {
-    gtk_doc = true;
+    docs = true;
   };
 
   mesonFeatures = {
     pdfium = false;
     nifti = false;
-    introspection = false;
     cgif = false;
     openslide = false;
+    # libultrahdr is not packaged
+    uhdr = false;
   };
+
+  postFixup = ''
+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+    moveToOutput "share/doc" "$devdoc"
+  '';
 
   meta = {
     homepage = "https://www.libvips.org/";
