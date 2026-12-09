@@ -8,15 +8,15 @@
   perl,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "latex2html";
-  version = "2025";
+  version = "2026";
 
   src = fetchFromGitHub {
     owner = "latex2html";
     repo = "latex2html";
-    tag = "v${version}";
-    sha256 = "sha256-xylIU2GY/1t9mA8zJzEjHwAIlvVxZmUAUdQ/IXEy+Wg=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-qsCmq4ZMnOIiHBIU3LjbWlAI+hDf2CUhMszXkh2+RhY=";
   };
 
   buildInputs = [
@@ -25,13 +25,23 @@ stdenv.mkDerivation rec {
     perl
   ];
 
-  nativeBuildInputs = [ makeWrapper ];
+  # configure looks up perl, gs and the netpbm tools on PATH and embeds their paths
+  nativeBuildInputs = [
+    makeWrapper
+    ghostscript
+    netpbm
+    perl
+  ];
 
   configurePhase = ''
+    runHook preConfigure
+
     ./configure \
       --prefix="$out" \
       --without-mktexlsr \
       --with-texpath=$out/share/texmf/tex/latex/html
+
+    runHook postConfigure
   '';
 
   postInstall = ''
@@ -46,4 +56,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl2Only;
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
-}
+})
