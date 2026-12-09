@@ -12,20 +12,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "restic";
-  version = "0.19.1";
+  version = "0.20.0";
 
   src = fetchFromGitHub {
     owner = "restic";
     repo = "restic";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lj2+SZFvZl/WcC4aV7yZMEYVOyDNMFeHJbUWS53usqg=";
+    hash = "sha256-gw6lxLeuD33KGpUurYERK4AgntBHe38lmG6coQlFIR0=";
   };
 
-  patches = [
-    ./0001-Skip-testing-restore-with-permission-failure.patch
-  ];
-
-  vendorHash = "sha256-6r97M0XHuddbpSZ9yTtfIPUDkHkHP2PIDLWQTf/294E=";
+  vendorHash = "sha256-0X3DE/thqkDe0dKLboz9YrN5xTMwroovEbmjq2PNyek=";
 
   subPackages = [ "cmd/restic" ];
 
@@ -35,6 +31,9 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeCheckInputs = [ python3 ];
+
+  # fails in sandboxed builds
+  checkFlags = [ "-skip=^TestRestoreWithPermissionFailure$" ];
 
   postPatch = ''
     rm cmd/restic/cmd_mount_integration_test.go
