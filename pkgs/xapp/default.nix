@@ -3,6 +3,7 @@
   glib,
   gobject-introspection,
   gtk3,
+  gtk-layer-shell,
   libgnomekbd,
   gdk-pixbuf,
   cairo,
@@ -14,6 +15,8 @@
   lib,
   stdenv,
   vala,
+  wayland,
+  wayland-scanner,
   file,
   inxi,
   mate-panel,
@@ -23,7 +26,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xapp";
-  version = "3.2.3";
+  version = "3.4.4";
 
   outputs = [
     "out"
@@ -34,12 +37,17 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "linuxmint";
     repo = "xapp";
     tag = finalAttrs.version;
-    hash = "sha256-WisSymt3l+bt02aUy+SaqDa5S9V+xxgy8mkFQfB+shM=";
+    hash = "sha256-HEiJB8r8O5O6KsMuN7yqbfjzYVCk39EjjIbbS9nUkRs=";
   };
 
   # Recommended by upstream, which enables the build of xapp-debug.
   # https://github.com/linuxmint/xapp/issues/169#issuecomment-1574962071
   mesonBuildType = "debugoptimized";
+
+  depsBuildBuild = [
+    # To find wayland-scanner
+    pkg-config
+  ];
 
   nativeBuildInputs = [
     meson
@@ -48,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     python3
     vala
+    wayland-scanner
     gtk3.wrapGAppsHook
     gobject-introspection
   ];
@@ -59,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
         setproctitle # mate applet
       ]
     ))
+    gtk-layer-shell
     libgnomekbd
     gdk-pixbuf
     libxkbfile
@@ -66,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
     mate-panel # for gobject-introspection
     dbus
     libdbusmenu-gtk3
+    wayland
   ];
 
   # Requires in xapp.pc
