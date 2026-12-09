@@ -12,15 +12,15 @@
   pstoedit,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "autotrace";
-  version = "0.31.10";
+  version = "0.31.14";
 
   src = fetchFromGitHub {
     owner = "autotrace";
     repo = "autotrace";
-    tag = version;
-    hash = "sha256-PbEK5+7jcYIwYmgxBIOpNyj2KJNPfqKBKb+wYwoLKSo=";
+    tag = finalAttrs.version;
+    hash = "sha256-0+4T/rZ619rkgZszYDTAsqy0GIQJGCNzsYckQ5+VG5w=";
   };
 
   nativeBuildInputs = [
@@ -44,4 +44,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl2;
     mainProgram = "autotrace";
   };
-}
+})
