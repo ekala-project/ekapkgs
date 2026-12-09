@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "landrun";
-  version = "0.1.15";
+  version = "0.2.0";
 
   src = fetchFromGitHub {
     owner = "Zouuup";
     repo = "landrun";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yfK7Q3FKXp5pXVBNV0w/vN0xuoaTxWCq19ziBQnLapg=";
+    hash = "sha256-s7KYLu2VWcIjtuQUQuIyHLaQZIMTDe5xrtz1bXtt1Vo=";
   };
 
   # Test script requires lots of patching for build sandbox.
@@ -30,7 +30,6 @@ buildGoModule (finalAttrs: {
       --replace-fail '--rox /usr' '--rox ${builtins.storeDir}' \
       --replace-fail '--ro /usr/bin' "" \
       --replace-fail '#!/bin/bash' '#!${stdenv.shell}' \
-      --replace-fail '/usr/bin/true' '$(which true)' \
       --replace-fail 'ls /usr | grep bin' '$(which ls) / | $(which grep) build' \
       --replace-fail 'ls /usr' '$(which ls) /build' \
       --replace-fail 'cat ' '$(which cat) ' \
@@ -43,7 +42,7 @@ buildGoModule (finalAttrs: {
       --replace-fail 'run_test "Root path' 'false && run_test "Root path'
   '';
 
-  vendorHash = "sha256-Bs5b5w0mQj1MyT2ctJ7V38Dy60moB36+T8TFH38FA08=";
+  vendorHash = "sha256-uGoRDRkSRLJ3StD0fkiNL/tr/N5j+ubSVMWrCBHRq48=";
 
   doInstallCheck = true;
 
