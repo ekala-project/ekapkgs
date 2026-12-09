@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "plink-ng";
-  version = "1.90b3";
+  version = "1.9.1";
 
   src = fetchFromGitHub {
     owner = "chrchang";
     repo = "plink-ng";
     tag = "v${finalAttrs.version}";
-    sha256 = "1zhffjbwpd50dxywccbnv1rxy9njwz73l4awc5j7i28rgj3davcq";
+    hash = "sha256-noFVk7rjKUS5NHQVmy6NxbSYoCTIiBLcSRMCyT/9s4s=";
   };
 
   buildInputs = [
@@ -26,17 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
     lapack
   ];
 
-  preBuild = ''
-    sed -i 's|zlib-1.2.8/zlib.h|zlib.h|g' *.c *.h
-    ${lib.optionalString stdenv.cc.isClang "sed -i 's|g++|clang++|g' Makefile.std"}
+  # The repo holds PLINK 1.07, 1.9 and 2.0; this package is PLINK 1.9
+  sourceRoot = "${finalAttrs.src.name}/1.9";
 
-    makeFlagsArray+=(
-      ZLIB=-lz
-      BLASFLAGS="-lblas -lcblas -llapack"
-    );
-  '';
-
-  makefile = "Makefile.std";
+  makeFlags = [
+    "ZLIB=-lz"
+    "BLASFLAGS=-lblas -lcblas -llapack"
+  ];
 
   installPhase = ''
     mkdir -p $out/bin
