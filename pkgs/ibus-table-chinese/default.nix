@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ibus-table-chinese";
-  version = "1.8.14";
+  version = "1.8.15";
 
   src = fetchFromGitHub {
     owner = "mike-fabian";
     repo = "ibus-table-chinese";
-    rev = "44301450e681c23d60301747856c74b5b9d1312e";
-    hash = "sha256-CvODJhQTzqR58IlaL8cIP9Z1gcC8PfkfU0HWdq0Jjms=";
+    tag = finalAttrs.version;
+    hash = "sha256-DjAgtCnGxF8fS38xow9GHggUotoO8prpWKBNJo/a4aQ=";
   };
 
   nativeBuildInputs = [
@@ -26,11 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
     cmake.configurePhaseHook
     pkg-config
     writableTmpDirAsHomeHook
+    ibus-table
   ];
 
   buildInputs = [
     ibus
-    ibus-table
     python3
   ];
 
