@@ -204,6 +204,14 @@ final: prev: {
     };
   });
 
+  # The pinned cargo vendor hash does not match cramjam 2.12.0's Cargo.lock
+  cramjam = prev.cramjam.overridePythonAttrs (old: {
+    cargoDeps = final.pkgs.rustPlatform.fetchCargoVendor {
+      inherit (old) pname src version;
+      hash = "sha256-wTheNASf8G4i8cTLPcreBM1+Kl/VvR+jyliiSC+KMpY=";
+    };
+  });
+
   # autobahn's wheel metadata lists serialization deps as required,
   # but upstream nix expression only has them as optional-dependencies.
   autobahn = prev.autobahn.overridePythonAttrs (old: {
