@@ -17,26 +17,26 @@
   glib,
   gobject-introspection,
   json-glib,
-  libpeas,
+  libpeas2,
   gsettings-desktop-schemas,
   gettext,
 }:
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "gnome-pomodoro";
-  version = "0.28.1";
+  version = "0.29.0";
 
   src = fetchFromGitHub {
     owner = "gnome-pomodoro";
     repo = "gnome-pomodoro";
-    rev = version;
-    hash = "sha256-1G0Sv6uR4rE+/TZqEM57mCdBaXoJNpC0cznY4pnPEa4=";
+    tag = finalAttrs.version;
+    hash = "sha256-ddrsyYnCOb54WoFcS/D83uHEB99gbXP1CT2soO0Zdvk=";
   };
 
   patches = [
     # Our glib setup hooks moves GSettings schemas to a subdirectory to prevent conflicts.
     # We need to patch the build script so that the extension can find them.
     (replaceVars ./fix-schema-path.patch {
-      inherit pname version;
+      inherit (finalAttrs) pname version;
     })
   ];
 
@@ -44,12 +44,11 @@ stdenv.mkDerivation rec {
   # gnome.post_install(glib_compile_schemas) used by package tries to compile in
   # the wrong dir.
   preFixup = ''
-    glib-compile-schemas ${glib.makeSchemaPath "$out" "${pname}-${version}"}
+    glib-compile-schemas ${glib.makeSchemaPath "$out" "${finalAttrs.pname}-${finalAttrs.version}"}
   '';
 
   nativeBuildInputs = [
     meson
-
     meson.configurePhaseHook
     ninja
     gettext
@@ -71,7 +70,7 @@ stdenv.mkDerivation rec {
     gtk3
     json-glib
     libcanberra
-    libpeas
+    libpeas2
     sqlite
   ];
 
@@ -86,4 +85,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.linux;
   };
-}
+})
