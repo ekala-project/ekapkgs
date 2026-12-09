@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "snowball";
-  version = "3.1.1";
+  version = "3.2.1";
 
   src = fetchFromGitHub {
     owner = "snowballstem";
     repo = "snowball";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FpvV2brpjl0/l/EmrHN9tWFrXUUz9BDUH548MAjiTa8=";
+    hash = "sha256-duPM6N+wnglL41dp+ZkuAfAjcNPlTWbMZGQm3xHTIL4=";
   };
 
   nativeBuildInputs = [ perl ];
@@ -23,11 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs .
   '';
 
-  makeFlags = [
-    "PREFIX=$(out)"
-  ];
+  # Upstream's GNUmakefile has no install target
+  installPhase = ''
+    runHook preInstall
 
-  installTargets = [ "install" ];
+    install -Dm755 snowball stemwords -t $out/bin
+    install -Dm644 libstemmer.a -t $out/lib
+    install -Dm644 include/libstemmer.h -t $out/include
+
+    runHook postInstall
+  '';
 
   meta = {
     description = "Snowball stemming language and C/Java library";
