@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tgt";
-  version = "1.0.95";
+  version = "1.0.99";
 
   src = fetchFromGitHub {
     owner = "fujita";
     repo = "tgt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-e7rI8/WQl1L78l2Nk9ajomRucPwsSqZ7fLSHSw11jeY=";
+    hash = "sha256-wC3frNrtBv5vXcItIc/x9I88qIHApvUTZeAVhaeIWwI=";
   };
 
   nativeBuildInputs = [
@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   installFlags = [
     "sysconfdir=${placeholder "out"}/etc"
+    "docdatadir=${placeholder "out"}/share/doc"
   ];
 
   preConfigure = ''
