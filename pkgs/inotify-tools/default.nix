@@ -1,26 +1,44 @@
 {
   lib,
   stdenv,
-  autoreconfHook,
   fetchFromGitHub,
+  cargo,
+  rustc,
+  rustPlatform,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "inotify-tools";
-  version = "4.25.9.0";
+  version = "4.26.291";
 
   src = fetchFromGitHub {
     repo = "inotify-tools";
     owner = "inotify-tools";
     tag = finalAttrs.version;
-    hash = "sha256-u7bnFmSEXNGVZTJ71kOTscQLymbjJblJCIY9Uj7/3mM=";
+    hash = "sha256-NOKhLQJiWsV+o7UxNpaDGXH9B1nxei5J/Ho4v1Wfr78=";
   };
 
-  configureFlags = [
-    "--enable-fanotify"
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-KPbnEx2QmHBHMpwrT6MJkjfKldWqEEfiLDiHlbiGMD4=";
+  };
+
+  # packaging/version.sh derives the patch version from the git history,
+  # which isn't available; stamp the full version like `make dist` does.
+  postPatch = ''
+    echo ${finalAttrs.version} > VERSION
+  '';
+
+  nativeBuildInputs = [
+    cargo
+    rustc
+    rustPlatform.cargoSetupHook
   ];
 
-  nativeBuildInputs = [ autoreconfHook ];
+  makeFlags = [
+    "prefix=${placeholder "out"}"
+    "ENABLE_STATIC=0"
+  ];
 
   meta = {
     homepage = "https://github.com/inotify-tools/inotify-tools/wiki";
