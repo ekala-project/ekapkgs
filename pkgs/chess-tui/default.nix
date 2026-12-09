@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "chess-tui";
-  version = "2.7.1";
+  version = "2.8.1";
 
   src = fetchFromGitHub {
     owner = "thomas-mauran";
     repo = "chess-tui";
     tag = finalAttrs.version;
-    hash = "sha256-B6CpUha5e2W82HnWOxV2arHAiqJCyL5bwkhELYQPxMg=";
+    hash = "sha256-J+9/rxPaAZJ1Rl9d+53Ej2l+dbad1O2jv0NWAxciPo8=";
   };
 
-  cargoHash = "sha256-Vik4FceQSYnziDpAqz7r7gpabUp2JL5u40iT0r8fnAw=";
+  cargoHash = "sha256-qZSrse1R5wfZY43P5tp9RWTjH1PtFJE0K6aIsdj+zN4=";
 
   checkFlags = [
     # assertion failed: result.is_ok()
