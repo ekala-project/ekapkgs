@@ -13,7 +13,7 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "ocrmypdf";
-  version = "17.10.0";
+  version = "17.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     postFetch = ''
       rm "$out/.git_archival.txt"
     '';
-    hash = "sha256-eKDJE9QNV2e6mYQ1JkbpGJbSnwLZmBrt74LLLNS0LVw=";
+    hash = "sha256-fG+imcYo9HANEFUgWOyTXT94Sys4FE48KSJTuWa7PhI=";
   };
 
   patches = [
@@ -39,15 +39,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     })
   ];
 
-  # Remove pi-heif from required dependencies since libheif/pillow-heif
-  # fail to build in corepkgs. The pyproject.toml comment says removing
-  # it "will NOT break" ocrmypdf, and the source handles the missing
-  # import gracefully via try/except.
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail '"pi-heif",' ""
-  '';
-
   build-system = with python3Packages; [
     hatch-vcs
     hatchling
@@ -56,7 +47,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   nativeBuildInputs = [ installShellFiles ];
 
   dependencies = with python3Packages; [
-    deprecation
     fpdf2
     img2pdf
     packaging
