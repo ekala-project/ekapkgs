@@ -5,29 +5,32 @@
   cmake,
   pkg-config,
   cairo,
+  dejavu_fonts,
   file,
+  giflib,
   hyprutils,
-  lcms2,
   libGL,
   libdrm,
+  libheif,
   libjpeg,
   libjxl,
   librsvg,
   libspng,
   libwebp,
+  makeFontsConf,
   pango,
   pixman,
 }:
 
 gcc15Stdenv.mkDerivation (finalAttrs: {
   pname = "hyprgraphics";
-  version = "0.5.1";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "hyprgraphics";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-48DubZbx8PDfuJkksNgi5aWFnX/Rq1OUaLsUvsdf2Bo=";
+    hash = "sha256-AbJVB88enocK6i0rtpWI/qodiyurre5bal710sAFj+A=";
   };
 
   nativeBuildInputs = [
@@ -39,10 +42,11 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     cairo
     file
+    giflib
     hyprutils
-    lcms2
     libGL
     libdrm
+    libheif
     libjpeg
     libjxl
     librsvg
@@ -58,6 +62,9 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = true;
+
+  # Text rendering tests need a usable fontconfig setup
+  env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ dejavu_fonts ]; };
 
   meta = {
     homepage = "https://github.com/hyprwm/hyprgraphics";
