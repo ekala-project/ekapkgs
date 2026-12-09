@@ -8,11 +8,11 @@
   xxd,
   gettext,
   intltool,
-  gtk3,
+  gtk4,
   lcms2,
   exiv2,
-  libchamplain_libsoup3 ? null,
-  clutter-gtk ? null,
+  libshumate,
+  ffmpeg,
   ffmpegthumbnailer,
   fbida ? null,
   libarchive,
@@ -23,7 +23,7 @@
   libraw,
   lua ? null,
   poppler,
-  gspell,
+  libspelling,
   libtiff,
   libwebp,
   gphoto2,
@@ -39,13 +39,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "geeqie";
-  version = "2.9";
+  version = "3.5";
 
   src = fetchFromGitHub {
     owner = "BestImageViewer";
     repo = "geeqie";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6g1aBeQUy9+WMlikAqvlb0NcCT7h0qgBRSsCOdRiZ/E=";
+    hash = "sha256-V3IXW+V/YZsswg+VlITMNraKN6MeDFGxyIUFUpP+5xo=";
   };
 
   postPatch = ''
@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     gettext
     intltool
-    gtk3.wrapGAppsHook
+    gtk4.wrapGAppsHook
     doxygen
     meson
     meson.configurePhaseHook
@@ -65,9 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    gtk3
+    gtk4
     lcms2
     exiv2
+    ffmpeg.headless
     ffmpegthumbnailer
     libarchive
     djvulibre
@@ -76,15 +77,19 @@ stdenv.mkDerivation (finalAttrs: {
     libjxl
     libraw
     poppler
-    gspell
+    libspelling
+    libshumate
     libtiff
     libwebp
   ]
-  ++ lib.optional (libchamplain_libsoup3 != null) libchamplain_libsoup3
-  ++ lib.optional (clutter-gtk != null) clutter-gtk
   ++ lib.optional (lua != null) lua.v5_3
   ++ lib.optional (openexr != null) openexr
   ++ lib.optional (cfitsio != null) cfitsio;
+
+  mesonFeatures = {
+    # needs fop, pdfoutline and the DocBook XSL-FO stylesheet
+    help_pdf = false;
+  };
 
   postInstall = ''
     # Install bash completions in correct location
@@ -99,15 +104,6 @@ stdenv.mkDerivation (finalAttrs: {
           lib.makeBinPath [
             imagemagick
             yad
-          ]
-        }:$PATH'
-    sed -i $out/lib/geeqie/geeqie-image-crop \
-        -e '1 a export PATH=${
-          lib.makeBinPath [
-            imagemagick
-            exiv2
-            exiftool
-            zenity
           ]
         }:$PATH'
     sed -i $out/lib/geeqie/geeqie-tethered-photography \
