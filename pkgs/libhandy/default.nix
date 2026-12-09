@@ -5,6 +5,8 @@
   meson,
   ninja,
   pkg-config,
+  gobject-introspection,
+  vala,
   glib,
   gtk3,
   gdk-pixbuf,
@@ -33,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     meson.configurePhaseHook
     ninja
     pkg-config
+    gobject-introspection
+    vala
   ];
 
   buildInputs = [
@@ -49,14 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   mesonEntries = {
     gtk_doc = false;
-    vapi = false;
     tests = false;
     examples = false;
   };
 
   mesonFeatures = {
     glade_catalog = false;
-    introspection = false;
   };
 
   meta = {
