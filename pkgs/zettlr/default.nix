@@ -7,11 +7,11 @@
 
 let
   pname = "zettlr";
-  version = "4.8.0";
+  version = "4.11.0";
 
   src = fetchurl {
     url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
-    hash = "sha256-DICsOp5ojOmcLJoFJU2vMqr5qqxKQPIwfmlevpjQvfs=";
+    hash = "sha256-6bVAbWLiyeX+862wkod2adhJ0Wohc3XE4XNs+ceqm9c=";
   };
   appimageContents = appimageTools.extract {
     inherit pname version src;
