@@ -9,15 +9,19 @@
   e2fsprogs,
   ncurses,
   readline,
+  util-linux,
+  zlib,
+  bzip2,
+  lzo,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dump";
-  version = "0.4b51";
+  version = "0.4b56";
 
   src = fetchurl {
     url = "mirror://sourceforge/dump/dump-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-huaDpzNVNMkVzwpQUlPay/RrYiSnD79or3RgsWPkU+s=";
+    hash = "sha256-BJp6WzZQrGhcdjxSN65K1LZA1OHi3/ldxIenmI6Nlqw=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -26,6 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
     e2fsprogs
     ncurses
     readline
+    util-linux
+    zlib
+    bzip2
+    lzo
   ];
 
   meta = {
