@@ -6,16 +6,19 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "chainsaw";
-  version = "2.16.2";
+  version = "2.18.1";
 
   src = fetchFromGitHub {
     owner = "WithSecureLabs";
     repo = "chainsaw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EKL2MTo5qirpY4TCWwBptpRWJRd6Yp/dLz/5sIsdsbg=";
+    hash = "sha256-1ksDBfSDhq79oTqynMuFlxXrDoy6+yjbGjRfA9evOSc=";
   };
 
-  cargoHash = "sha256-bbgRqp3bNw2U69aVqwvJNWOKgW0YhR8SlqzH9jdrHZU=";
+  cargoHash = "sha256-LPIsC7NhpZbZ1KcYj+4D1tQah+daLah5p0qrAtpECUM=";
+
+  # libesedb/libpff bindings are generated with bindgen
+  nativeBuildInputs = [ rustPlatform.bindgenHook ];
 
   ldflags = [
     "-w"
