@@ -48,6 +48,14 @@ let
     makeWrapper ${dbus}/bin/dbus-launch $out/bin/dbus-launch \
       --add-flags --config-file=${dbus}/share/dbus-1/session.conf
   '';
+  # TODO: drop once corepkgs stops passing --disable-introspection/--disable-vala
+  # for libdbusmenu-gtk3; the appindicator panel needs its GIR and Vala bindings.
+  libdbusmenu-gtk3-gir = libdbusmenu-gtk3.overrideAttrs (old: {
+    configureFlags = lib.subtractLists [
+      "--disable-introspection"
+      "--disable-vala"
+    ] old.configureFlags;
+  });
 in
 
 stdenv.mkDerivation (finalAttrs: {
@@ -158,7 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     gtk4
     gdk-pixbuf
-    libdbusmenu-gtk3
+    libdbusmenu-gtk3-gir
     libnotify
     libxkbcommon
     wayland
