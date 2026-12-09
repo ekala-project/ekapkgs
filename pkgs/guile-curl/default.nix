@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "guile-curl";
-  version = "0.10";
+  version = "1.0.1";
 
   src = fetchFromGitHub {
     owner = "spk121";
     repo = "guile-curl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pCYihn3Z0AeGt/6HueMAz0kPFYLVSB5NDPPGOUaAI2U=";
+    hash = "sha256-sZonIClwyBFyL8XYsUeC6elsh86FAot6CjgE/aQWKxg=";
   };
 
   strictDeps = true;
@@ -35,9 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
     curl
   ];
 
-  # error: possibly undefined macro: AC_LIB_LINKFLAGS_FROM_LIBS
+  # Install into $out rather than the directories reported by guile
+  configureFlags = [ "--with-gnu-filesystem-hierarchy" ];
+
+  # guile.m4 needs AC_LIB_LINKFLAGS_FROM_LIBS from gettext's lib-link.m4
   preAutoreconf = ''
-    cp ${gettext}/share/gettext/m4/lib-{ld,link,prefix}.m4 m4
+    addToSearchPath ACLOCAL_PATH ${gettext}/share/gettext/m4
   '';
 
   meta = {
