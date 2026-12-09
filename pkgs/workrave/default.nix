@@ -3,12 +3,8 @@
   stdenv,
   fetchFromGitHub,
   gtk3,
-  autoconf,
-  autoconf-archive,
-  automake,
+  cmake,
   gettext,
-  intltool,
-  libtool,
   pkg-config,
   libice,
   libsm,
@@ -28,28 +24,30 @@
   gstreamer,
   libsigcxx_2_0,
   boost,
+  fmt,
+  spdlog,
+  wayland,
+  wayland-scanner,
   python3Packages,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "workrave";
-  version = "1.10.54";
+  version = "1.11.6";
 
   src = fetchFromGitHub {
     repo = "workrave";
     owner = "rcaelers";
     rev = "v" + lib.concatStringsSep "_" (lib.splitVersion finalAttrs.version);
-    sha256 = "sha256-pbMkzwxgKc4vjFhBeOf513hFytYiTPST19L8Nq4CVTg=";
+    hash = "sha256-7/snMwRo6Sje/Znl9RB/2gddcoSepU6O3KJAs29Iiy0=";
   };
 
   nativeBuildInputs = [
-    autoconf
-    autoconf-archive
-    automake
+    cmake
+    cmake.configurePhaseHook
     gettext
-    intltool
-    libtool
     pkg-config
+    wayland-scanner
     gtk3.wrapGAppsHook
     python3Packages.jinja2
     gobject-introspection
@@ -75,9 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
     gstreamer.plugins-good
     libsigcxx_2_0
     boost
+    fmt
+    spdlog
+    wayland
   ];
-
-  preConfigure = "./autogen.sh";
 
   meta = {
     description = "Program to help prevent Repetitive Strain Injury";
