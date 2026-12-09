@@ -11,14 +11,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "borgmatic";
-  version = "2.1.7";
+  version = "2.2.2";
   pyproject = true;
 
   strictDeps = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-qsB8564wCWBemsxn7vIBmntdabzK1j7agP8ZK2nzdc8=";
+    hash = "sha256-2t6qn2fmSQy99B7FtMBUOzSQr+3qQX3tgQG9JtN6huU=";
   };
 
   nativeCheckInputs =
@@ -44,9 +44,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   dependencies = with python3Packages; [
     borgbackup
-    colorama
     jsonschema
     packaging
+    psutil
     requests
     ruamel-yaml
   ];
