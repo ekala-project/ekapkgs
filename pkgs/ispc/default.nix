@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   cmake,
   which,
   m4,
@@ -29,6 +30,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-n1zWokIuZEDJZN/KH3jxnIhgUo8iKDfZwiQnXZdxhL8=";
   };
 
+  patches = [
+    # run_tests.py: don't lose (and then hang on) results still being flushed
+    # by the worker processes; included in 1.32.0
+    (fetchpatch {
+      url = "https://github.com/ispc/ispc/commit/fb1fb5eca3254a47e6bac5e1746d5ca2d4bbe784.patch";
+      hash = "sha256-keaWYCR9WKF5fYUqCZw6Tz8vMLAHUFQIgDapDQsY99Q=";
+    })
+  ];
+
   nativeBuildInputs = [
     cmake
     cmake.configurePhaseHook
@@ -38,8 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     flex
     python3
     llvmPackages.libllvm.dev
-  ]
-  ++ lib.optionals (onetbb != null) [ onetbb ];
+  ];
 
   buildInputs =
     with llvmPackages;
@@ -50,9 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optionals (llvmPackages ? openmp) [ llvmPackages.openmp ]
     ++ [
       ncurses
-    ];
+    ]
+    ++ lib.optionals (onetbb != null) [ onetbb ];
 
   inherit testedTargets;
+
+  # fixCmakeFiles would rewrite the src/opt/ source paths to src/var/empty/
+  dontFixCmake = true;
 
   doCheck = true;
 
