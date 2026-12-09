@@ -11,13 +11,13 @@
 }:
 
 let
-  version = "5.0.0-beta.86";
+  version = "5.1.101";
 
   src = fetchFromGitHub {
     owner = "code-yeongyu";
     repo = "oh-my-openagent";
     tag = "v${version}";
-    hash = "sha256-R8MMIfLGTr6eecDV7Ue1GOmIyi9V3ErHhdAaitYpxCQ=";
+    hash = "sha256-AgeJU52M/BS0G0iJzSxzKYkxYwjw265i4ygUxP8jNmo=";
     fetchSubmodules = true;
   };
 
@@ -53,15 +53,14 @@ let
     installPhase = ''
       runHook preInstall
       mkdir -p $out
-      cp -r node_modules $out/node_modules
-      cp package.json $out/package.json
-      [ -f bun.lock ] && cp bun.lock $out/ || true
+      # bun links workspace dependencies into each workspace's own node_modules
+      find . -name node_modules -type d -prune -exec cp -r --parents {} $out \;
       runHook postInstall
     '';
 
     dontFixup = true;
 
-    outputHash = "sha256-swYXZvJRKRyc2YshM2TO3gU7s1foI7eBEl/MOW09+hI=";
+    outputHash = "sha256-PHiDM6G4Y3Z2Rbo8h9fDX3LzsV4E2ggoXPqFBh/29KQ=";
 
     outputHashAlgo = "sha256";
 
@@ -99,8 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildPhase = ''
     runHook preBuild
 
-    cp -r ${node_modules}/node_modules .
-    chmod -R u+w node_modules
+    cp -r ${node_modules}/. .
+    chmod -R u+w .
     patchShebangs . || true
 
     bun build packages/omo-opencode/src/index.ts --outdir dist --target bun --format esm --external zod
