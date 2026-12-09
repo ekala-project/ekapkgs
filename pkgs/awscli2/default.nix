@@ -14,6 +14,15 @@ let
   py = python3 // {
     pkgs = python3.pkgs.overrideScope (
       final: prev: {
+        # awscli2 pins awscrt to an exact, newer release than the shared python set
+        awscrt = prev.awscrt.overridePythonAttrs (prev: {
+          version = "0.38.1";
+          src = prev.src.override {
+            version = "0.38.1";
+            hash = "sha256-Dc6/qnDPB5EzzSNSEZ49Bem4yh0WIXNs+1TAPz1f7w8=";
+          };
+        });
+
         # backends/build_system/utils.py cannot parse PEP 440 version
         # for python-dateutil 2.9.0.post0 (eg. post0)
         python-dateutil = prev.python-dateutil.overridePythonAttrs (prev: rec {
@@ -39,16 +48,16 @@ let
   };
 in
 
-py.pkgs.buildPythonApplication rec {
+py.pkgs.buildPythonApplication (finalAttrs: {
   pname = "awscli2";
-  version = "2.35.11";
+  version = "2.43.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "aws-cli";
-    tag = version;
-    hash = "sha256-sjbuzDRFvqTD087vSwOM2IyG++El3NaDNCqHlyQwsxo=";
+    tag = finalAttrs.version;
+    hash = "sha256-vd949e7rrsJY4OOIDn9eg6S7Qd3hBDhU21TIHhrvjWQ=";
   };
 
   postPatch = ''
@@ -135,8 +144,8 @@ py.pkgs.buildPythonApplication rec {
   meta = {
     description = "Unified tool to manage your AWS services";
     homepage = "https://aws.amazon.com/cli/";
-    changelog = "https://github.com/aws/aws-cli/blob/${version}/CHANGELOG.rst";
+    changelog = "https://github.com/aws/aws-cli/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
     license = lib.licenses.asl20;
     mainProgram = "aws";
   };
-}
+})
