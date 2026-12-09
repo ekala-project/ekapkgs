@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libcue";
-  version = "2.3.0";
+  version = "2.4.4";
 
   src = fetchFromGitHub {
     owner = "lipnitsk";
     repo = "libcue";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZMUUa8CmpFNparPsM/P2yvRto9E85EdTxpID5sKQbNI=";
+    hash = "sha256-0nHuYYuWDJj64AbwcY7MM0sUJbabQI+K/kLd2IEwWj8=";
   };
 
   nativeBuildInputs = [
@@ -24,14 +24,6 @@ stdenv.mkDerivation (finalAttrs: {
     bison
     flex
   ];
-
-  # Fix the build with CMake 4.
-  postPatch = ''
-    substituteInPlace CMakeLists.txt \
-      --replace-fail \
-        'CMAKE_MINIMUM_REQUIRED(VERSION 2.8 FATAL_ERROR)' \
-        'CMAKE_MINIMUM_REQUIRED(VERSION 3.10 FATAL_ERROR)'
-  '';
 
   doCheck = true;
 
