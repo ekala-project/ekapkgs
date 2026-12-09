@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lazarus";
-  version = "3.6";
+  version = "4.8";
 
   src = fetchFromGitHub {
     owner = "fpc";
     repo = "Lazarus";
     tag = "lazarus_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-    hash = "sha256-+ANj6rmK9QzgeEcnKOlejNi9FtCdtrHt24LcgszTNUE=";
+    hash = "sha256-HdwTEf+jGOBbzcZpaXpFW2uv8sZDb5uJFOJUUGGyCCc=";
   };
 
   nativeBuildInputs = [
