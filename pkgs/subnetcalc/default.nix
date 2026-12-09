@@ -5,17 +5,18 @@
   cmake,
   ninja,
   gettext,
+  libmaxminddb,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "subnetcalc";
-  version = "2.6.5";
+  version = "3.0.1";
 
   src = fetchFromGitHub {
     owner = "dreibh";
     repo = "subnetcalc";
     tag = "subnetcalc-${finalAttrs.version}";
-    hash = "sha256-Zv1qrox1Yg6qNg81QVXPZkB5lElaPICue+hc5muzI5Q=";
+    hash = "sha256-2QBGNk+bQd29sKPhn3yPJv3w71+V1bjjRJsqPRf0YwA=";
   };
 
   nativeBuildInputs = [
@@ -23,6 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
     cmake.configurePhaseHook
     ninja
     gettext
+  ];
+
+  buildInputs = [
+    libmaxminddb
   ];
 
   meta = {
