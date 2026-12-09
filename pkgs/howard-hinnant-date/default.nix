@@ -4,29 +4,21 @@
   fetchFromGitHub,
   cmake,
   tzdata,
-  fetchpatch,
   replaceVars,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "howard-hinnant-date";
-  version = "3.0.5";
+  version = "3.0.6";
 
   src = fetchFromGitHub {
     owner = "HowardHinnant";
     repo = "date";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GTWSnBvLM6W7Z2+dvl2aa31fFsrBp5/qlsuKT26IaKo=";
+    hash = "sha256-eQmoY+12f5+GP3dHcpxR4HnAF0/HFJUDEM3vKynmW9I=";
   };
 
   patches = [
-    # Add pkg-config file
-    # https://github.com/HowardHinnant/date/pull/538
-    (fetchpatch {
-      name = "output-date-pc-for-pkg-config.patch";
-      url = "https://git.alpinelinux.org/aports/plain/community/date/538-output-date-pc-for-pkg-config.patch?id=11f6b4d4206b0648182e7b41cd57dcc9ccea0728";
-      sha256 = "1ma0586jsd89jgwbmd2qlvlc8pshs1pc4zk5drgxi3qvp8ai1154";
-    })
     # Without this patch, this library will drop a `tzdata` directory into
     # `~/Downloads` if it cannot find `/usr/share/zoneinfo`. Make the path it
     # searches for `zoneinfo` be the one from the `tzdata` package.
@@ -34,15 +26,6 @@ stdenv.mkDerivation (finalAttrs: {
       inherit tzdata;
     })
   ];
-
-  # Tweaks to fix undefined variable substitutions
-  # https://github.com/HowardHinnant/date/pull/538#pullrequestreview-1373268697
-  postPatch = ''
-    substituteInPlace date.pc.in \
-      --replace '@CMAKE_INSTALL_LIB@' '@CMAKE_INSTALL_FULL_LIBDIR@' \
-      --replace '@CMAKE_INSTALL_INCLUDE@' '@CMAKE_INSTALL_FULL_INCLUDEDIR@' \
-      --replace '@PACKAGE_VERSION@' '${finalAttrs.version}'
-  '';
 
   nativeBuildInputs = [
     cmake
