@@ -20,15 +20,15 @@ let
   );
 in
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ibus-typing-booster";
-  version = "2.30.11";
+  version = "2.31.6";
 
   src = fetchFromGitHub {
     owner = "mike-fabian";
     repo = "ibus-typing-booster";
-    rev = version;
-    hash = "sha256-pI9Ncf7zdfzmIUT3m6sOwFGXGTsxaagaAhejW6qp3Q8=";
+    tag = finalAttrs.version;
+    hash = "sha256-60pxAktMr4xzmIHQWHZAIo+W0VTwh/3vw/X0wds/3F4=";
   };
 
   nativeBuildInputs = [
@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
     pkg-config
     gtk3.wrapGAppsHook
     gobject-introspection
+    python
   ];
 
   buildInputs = [
@@ -56,4 +57,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.linux;
   };
-}
+})
