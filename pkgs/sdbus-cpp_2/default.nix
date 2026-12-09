@@ -2,9 +2,9 @@
   sdbus-cpp,
 }:
 sdbus-cpp.overrideAttrs (prevAttrs: {
-  version = "2.2.1";
+  version = "2.4.0";
   src = prevAttrs.src.override {
-    hash = "sha256-uC31StWk3qATPyshX7MkwrxEcBASeIv4e5/jtgzZzMQ=";
+    hash = "sha256-+0a6t5bk24N9d5ybF+ZjDXzx3pNKnzVVFTHYIOKZVVs=";
   };
 
   # Point meta.position at this file so ekapkgs-update edits the 2.x version here
