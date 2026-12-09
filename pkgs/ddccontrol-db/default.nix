@@ -1,34 +1,19 @@
 {
   lib,
   stdenv,
-  autoconf,
-  automake,
-  libtool,
-  intltool,
-  fetchFromGitHub,
+  fetchurl,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ddccontrol-db";
-  version = "20260729";
+  version = "20261026";
 
-  src = fetchFromGitHub {
-    owner = "ddccontrol";
-    repo = "ddccontrol-db";
-    tag = finalAttrs.version;
-    sha256 = "sha256-iNjeULsC1z+3lIMU80v1Tn2bwl0ejP0uNtEMBcyjaWE=";
+  # Release archives ship the pre-generated CBOR database and compiled
+  # translations, so ddccontrol-dbgen and gettext aren't needed.
+  src = fetchurl {
+    url = "https://github.com/ddccontrol/ddccontrol-db/releases/download/${finalAttrs.version}/ddccontrol-db-${finalAttrs.version}.tar.xz";
+    hash = "sha256-4b609n1tzHSQ0akuPz5feIZlg2+CVzJcd7RLd45wO2k=";
   };
-
-  nativeBuildInputs = [
-    autoconf
-    automake
-    intltool
-    libtool
-  ];
-
-  preConfigure = ''
-    ./autogen.sh
-  '';
 
   meta = {
     description = "Monitor database for DDCcontrol";
