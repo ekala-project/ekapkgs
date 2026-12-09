@@ -4,6 +4,7 @@
   fetchFromGitHub,
   cmake,
   ninja ? null,
+  pkg-config,
 
   libxcrypt ? null,
   zlib,
@@ -11,6 +12,7 @@
   gmp,
   gperftools,
   libedit,
+  utf8proc,
   libarchive ? null,
 
   withDb ? false,
@@ -71,15 +73,15 @@ let
       ++ lib.optionals (fontconfig != null) [ fontconfig ]
     );
 in
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "swi-prolog";
-  version = "10.0.2";
+  version = "11.0.2";
 
   src = fetchFromGitHub {
     owner = "SWI-Prolog";
     repo = "swipl";
-    tag = "V10.0.2";
-    hash = "sha256-w9BzcnXS2sqHsLXYEcfhZ1niKpifffiDtm8EcJ6cG9g=";
+    tag = "V${finalAttrs.version}";
+    hash = "sha256-0ly4HSLk0CPJSmGSVg1jkezNbBPV5F9/2XX4jsQdkeI=";
     fetchSubmodules = true;
   };
 
@@ -90,6 +92,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     cmake
     cmake.configurePhaseHook
+    pkg-config
   ]
   ++ lib.optionals (ninja != null) [ ninja ];
 
@@ -99,12 +102,16 @@ stdenv.mkDerivation {
     gperftools
     gmp
     libedit
+    utf8proc
   ]
   ++ lib.optionals (libarchive != null) [ libarchive ]
   ++ lib.optionals (libxcrypt != null) [ libxcrypt ]
   ++ optionalDependencies;
 
   hardeningDisable = [ "format" ];
+
+  # doc2tex reads UTF-8 manual sources; fails with "Illegal multibyte Sequence" under the C locale
+  env.LANG = "C.UTF-8";
 
   cmakeEntries = {
     SWIPL_INSTALL_IN_LIB = true;
@@ -128,4 +135,4 @@ stdenv.mkDerivation {
     mainProgram = "swipl";
     platforms = lib.platforms.linux;
   };
-}
+})
