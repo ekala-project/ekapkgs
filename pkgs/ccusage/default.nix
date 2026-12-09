@@ -14,26 +14,26 @@ let
   # build.rs embeds a LiteLLM pricing snapshot; the sandbox forbids the
   # download, so pass a pinned copy via CCUSAGE_PRICING_JSON_PATH. The pin must
   # match the tagged tree's flake.lock.
-  litellmRev = "e73abe6c72785ad91d4927da26de3a5d1b54300b";
+  litellmRev = "20d53f2951c79bb9164af9032588c8b0a561727b";
   litellm-pricing = fetchurl {
     url = "https://raw.githubusercontent.com/BerriAI/litellm/${litellmRev}/model_prices_and_context_window.json";
-    hash = "sha256-+7FjGdybHhztlM1TLueoy47b2yLjEbElFIcmMwZ/dTc=";
+    hash = "sha256-dpiVrPsVyEacsLCStpazgGIax+OX6COUjS1GmxYQ1/g=";
   };
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ccusage";
-  version = "20.0.26";
+  version = "20.0.50";
 
   src = fetchFromGitHub {
     owner = "ccusage";
     repo = "ccusage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/vkFQCybsJEHdZCslEgowmOpsVNpO8L9Yk+eutvcLkg=";
+    hash = "sha256-iG8GD+cbW9oJ7LafE71Zl1IraV671y7urmyaE3DOKJ0=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/rust";
 
-  cargoHash = "sha256-sTqd8N04TPhuF6nlyZ3ivetleS5b2rPW5bsf4iCPjZw=";
+  cargoHash = "sha256-Up1GTEB76jb98wqbrwiQ2NJaKjGV2Smdm7QE8JTekVI=";
 
   cargoBuildFlags = [
     "-p"
