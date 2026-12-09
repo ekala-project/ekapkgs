@@ -15,15 +15,20 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "supermariowar";
-  version = "2024-unstable-2025-06-18";
+  version = "2026-05";
 
   src = fetchFromGitHub {
     owner = "mmatyas";
     repo = "supermariowar";
-    rev = "71383b07b99a52b57be79cf371ab718337365019";
-    hash = "sha256-PjweE8cGAp8V4LY0/6QzLekQ80Q1qbwDiiSzDirA29s=";
+    tag = finalAttrs.version;
+    hash = "sha256-iqPKHCwI2ywsKwjWrmPZ2TVitbN6KDmzZ23H81HbsQk=";
     fetchSubmodules = true;
   };
+
+  # Upstream fetches its dependencies with FetchContent; use the system ones instead
+  postPatch = ''
+    cp ${./system-deps.cmake} cmake/BundledDeps.cmake
+  '';
 
   nativeBuildInputs = [
     cmake
@@ -43,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeEntries = {
     BUILD_STATIC_LIBS = false;
+    BUILD_TESTS = false;
   };
 
   postInstall = ''
