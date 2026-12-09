@@ -1,12 +1,12 @@
-From 979a92d10731bae90e611b98d29be8d187f0f1f8 Mon Sep 17 00:00:00 2001
+From 89075e2964ca830f0c49da36fcc72b5fcb603449 Mon Sep 17 00:00:00 2001
 From: Hraban Luyat <hraban@0brg.net>
 Date: Sat, 13 Apr 2024 15:39:58 -0400
 Subject: [PATCH 2/2] test: dynamic space size envvar and precedence
 
 ---
- tests/memory-args.test.sh | 22 ++++++++++++++++++
- tests/save7.test.sh       | 49 ++++++++++++++++++++++++++++++++++-----
- 2 files changed, 65 insertions(+), 6 deletions(-)
+ tests/memory-args.test.sh | 22 +++++++++++++++++
+ tests/save7.test.sh       | 51 +++++++++++++++++++++++++++++++++------
+ 2 files changed, 66 insertions(+), 7 deletions(-)
  create mode 100755 tests/memory-args.test.sh
 
 diff --git a/tests/memory-args.test.sh b/tests/memory-args.test.sh
@@ -38,7 +38,7 @@ index 000000000..72ef0cc79
 +
 +exit $EXIT_TEST_WIN
 diff --git a/tests/save7.test.sh b/tests/save7.test.sh
-index dd112f220..d56bddbc2 100644
+index faa647e1a..1f2821b5d 100644
 --- a/tests/save7.test.sh
 +++ b/tests/save7.test.sh
 @@ -25,6 +25,9 @@ echo "::: Success"
@@ -81,22 +81,24 @@ index dd112f220..d56bddbc2 100644
  echo "::: Running :DYNAMIC-SPACE-SIZE-ARG"
  run_sbcl_with_core "$tmpcore" --noinform --control-stack-size 640KB \
      --tls-limit 5000 \
-@@ -64,10 +90,7 @@ run_sbcl_with_core "$tmpcore" --noinform --control-stack-size 640KB \
+@@ -66,11 +92,8 @@ run_sbcl_with_core "$tmpcore" --noinform --control-stack-size 640KB \
+        sb-vm:n-word-bytes))
    (assert (eql (extern-alien "thread_control_stack_size" unsigned) (* 640 1024)))
    (assert (eql (extern-alien "dynamic_values_bytes" (unsigned 32))
-                (* 5000 sb-vm:n-word-bytes)))
+-               (* 5000 tls-element-size)))
 -  ; allow slight shrinkage if heap relocation has to adjust for alignment
 -  (defun dynamic-space-size-good-p ()
 -    (<= 0 (- (* 260 1048576) (dynamic-space-size)) 65536))
 -  (assert (dynamic-space-size-good-p))
++               (* 5000 tls-element-size)))
 +  (assert (dynamic-space-size-good-p 260))
    (save-lisp-and-die "${tmpcore}2" :executable t :save-runtime-options t)
  EOF
  chmod u+x "${tmpcore}2"
-@@ -76,15 +99,29 @@ echo "::: INFO: prepared test core"
+@@ -82,15 +105,29 @@ echo "::: INFO: prepared test core"
    (when (and (eql (extern-alien "thread_control_stack_size" unsigned) (* 640 1024))
               (eql (extern-alien "dynamic_values_bytes" (unsigned 32))
-                   (* 5000 sb-vm:n-word-bytes))
+                   (* 5000 tls-element-size))
 -             (dynamic-space-size-good-p))
 +             (dynamic-space-size-good-p 260))
      (exit :code 42))
@@ -126,5 +128,5 @@ index dd112f220..d56bddbc2 100644
 +
  exit $EXIT_TEST_WIN
 -- 
-2.48.1
+2.51.2
 
