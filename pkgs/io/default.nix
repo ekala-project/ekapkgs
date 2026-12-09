@@ -2,108 +2,34 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   cmake,
-  zlib,
-  sqlite,
-  gmp,
-  libffi,
-  cairo,
-  ncurses,
-  freetype,
-  libGLU,
-  libGL,
-  libpng,
-  libtiff,
-  libjpeg,
-  readline,
-  libsndfile,
-  libxml2,
-  libglut,
-  libsamplerate,
-  libevent,
-  libedit,
-  yajl,
-  python3,
-  openssl,
-  glfw3,
-  pkg-config,
-  libpthread-stubs,
-  libxdmcp,
-  libmemcached,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "io";
-  version = "2019.05.22-alpha";
+  version = "2026.04.20-native-final";
 
   src = fetchFromGitHub {
     owner = "IoLanguage";
     repo = "io";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-6w0JZE9H30X5j83YgSn7hG2l0LdhdRZfe/kWpx1/aoM=";
+    hash = "sha256-YqIIqshB5yoWSINr+H/BTKF/F3scqxK0NJOvoC9m77A=";
   };
-
-  patches = [
-    (fetchpatch {
-      name = "check-for-sysctl-h.patch";
-      url = "https://github.com/IoLanguage/io/pull/446/commits/9f3e4d87b6d4c1bf583134d55d1cf92d3464c49f.patch";
-      sha256 = "9f06073ac17f26c2ef6298143bdd1babe7783c228f9667622aa6c91bb7ec7fa0";
-    })
-  ];
-
-  postPatch = ''
-    substituteInPlace CMakeLists.txt --replace-fail 'cmake_minimum_required(VERSION 2.8)' 'cmake_minimum_required(VERSION 3.10)'
-  '';
 
   nativeBuildInputs = [
     cmake
     cmake.configurePhaseHook
-    pkg-config
-  ];
-
-  buildInputs = [
-    zlib
-    sqlite
-    gmp
-    libffi
-    cairo
-    ncurses
-    freetype
-    libGLU
-    libGL
-    libpng
-    libtiff
-    libjpeg
-    readline
-    libsndfile
-    libxml2
-    libglut
-    libsamplerate
-    libevent
-    libedit
-    yajl
-    glfw3
-    openssl
-    libpthread-stubs
-    libxdmcp
-    libmemcached
-    python3
   ];
 
   preConfigure = ''
-    # The Addon generation (AsyncRequest and a others checked) seems to have
-    # trouble with building on Virtual machines. Disabling them until it
-    # can be fully investigated.
-    sed -i -e \
-          "s/add_subdirectory(addons)/#add_subdirectory(addons)/g" \
-          CMakeLists.txt
     # Bind Libs STATIC to avoid a segfault when relinking
     sed -i 's/basekit SHARED/basekit STATIC/' libs/basekit/CMakeLists.txt
     sed -i 's/garbagecollector SHARED/garbagecollector STATIC/' libs/garbagecollector/CMakeLists.txt
-    sed -i 's/coroutine SHARED/coroutine STATIC/' libs/coroutine/CMakeLists.txt
   '';
+
+  # Error paths return IONIL from functions returning non-object pointers
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
 
   installCheckPhase = ''
     $out/bin/io
