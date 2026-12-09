@@ -9,6 +9,8 @@
   stdenv,
   libxmlb,
   gtk3,
+  gtk-layer-shell,
+  gstreamer,
   gvfs,
   cinnamon-desktop,
   xapp,
@@ -22,6 +24,7 @@
   cinnamon-translations,
   libgsf,
   python3,
+  wayland,
 }:
 
 let
@@ -35,13 +38,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "nemo";
-  version = "6.6.4";
+  version = "6.8.6";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "nemo";
     rev = finalAttrs.version;
-    hash = "sha256-HYrpq22rWScdweDQQlrQbOShYFH4FjZWQKBnvKIsOAI=";
+    hash = "sha256-WqPr6/LVo9NIGmsjvA6HqUqjX+uyBOh+x6arBEFtcbI=";
   };
 
   patches = [
@@ -57,6 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     glib
     gtk3
+    gtk-layer-shell
+    gstreamer
+    gstreamer.plugins-base
     cinnamon-desktop
     libxmlb
     pythonEnv
@@ -66,10 +72,12 @@ stdenv.mkDerivation (finalAttrs: {
     gvfs
     libgsf
     json-glib
+    wayland
   ];
 
   nativeBuildInputs = [
     meson
+    meson.configurePhaseHook
     pkg-config
     ninja
     gtk3.wrapGAppsHook
@@ -77,6 +85,9 @@ stdenv.mkDerivation (finalAttrs: {
     shared-mime-info
     gobject-introspection
   ];
+
+  # Based on Mint's debian/rules.
+  mesonEntries.gtk_layer_shell = true;
 
   mesonFlags = [
     "--localedir=${cinnamon-translations}/share/locale"
