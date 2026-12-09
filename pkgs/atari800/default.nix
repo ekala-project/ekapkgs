@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "atari800";
-  version = "5.2.0";
+  version = "7.2.1";
 
   src = fetchFromGitHub {
     owner = "atari800";
     repo = "atari800";
     tag = "ATARI800_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-    hash = "sha256-D66YRRTqdoV9TqDFonJ9XNpfP52AicuYgdiW27RCIuQ=";
+    hash = "sha256-cDiEFPE9JPonLdlBcKWZ1FGDMAQwuVihYtshcd8bcyM=";
   };
 
   nativeBuildInputs = [
@@ -45,6 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.withFeatureAs true "sound" "sdl")
     (lib.withFeatureAs true "video" "sdl")
   ];
+
+  # configure adds -Werror; GCC 15 flags format-truncation in ui_basic.c
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=format-truncation";
 
   meta = {
     homepage = "https://atari800.github.io/";
