@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libsvm";
-  version = "333";
+  version = "337";
 
   src = fetchFromGitHub {
     owner = "cjlin1";
     repo = "libsvm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eM7O/skOcxkKV4utlC7G9FvMO+d2yZm5D0BoIUhAPXo=";
+    hash = "sha256-KvYx82r7L0FzMiwXJityyHY26RTIYEOrjlKY/KhapGU=";
   };
 
   patches = [ ./openmp.patch ];
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase =
     let
       libSuff = stdenv.hostPlatform.extensions.sharedLibrary;
-      soVersion = "3";
+      soVersion = "4";
       libName = "libsvm${libSuff}.${soVersion}";
     in
     ''
