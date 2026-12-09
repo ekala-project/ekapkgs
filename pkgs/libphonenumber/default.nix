@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libphonenumber";
-  version = "9.0.5";
+  version = "9.0.45";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "libphonenumber";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CVT0HBT4WnlTrT8mhapJjyIbd+pp7uxrZxa9ZlXVm3c=";
+    hash = "sha256-9jLhLTUMJPVHPh4vM8WmRfq6O7Yi2ENVKW+q4C9/prE=";
   };
 
   patches = [
@@ -29,13 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     cmake.configurePhaseHook
-    gtest
     java
     pkg-config
+    protobuf
   ];
 
   buildInputs = [
     boost
+    gtest
     icu
     protobuf
   ];
