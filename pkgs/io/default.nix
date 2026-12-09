@@ -33,14 +33,14 @@
   libmemcached,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "io";
-  version = "2026.11.17";
+  version = "2019.05.22-alpha";
 
   src = fetchFromGitHub {
     owner = "IoLanguage";
     repo = "io";
-    tag = "2019.05.22-alpha";
+    tag = finalAttrs.version;
     fetchSubmodules = true;
     hash = "sha256-6w0JZE9H30X5j83YgSn7hG2l0LdhdRZfe/kWpx1/aoM=";
   };
@@ -110,10 +110,14 @@ stdenv.mkDerivation {
     $out/bin/io_static
   '';
 
+  # Releases after 2026.04.20-native-final are WebAssembly-only builds (no
+  # CMake/native target); only follow the native line
+  passthru.ekapkgs-update.version-regex = "^([0-9.]+-native[a-z-]*)$";
+
   meta = {
     description = "Io programming language";
     homepage = "https://iolanguage.org/";
     license = lib.licenses.bsd3;
     platforms = [ "x86_64-linux" ];
   };
-}
+})
