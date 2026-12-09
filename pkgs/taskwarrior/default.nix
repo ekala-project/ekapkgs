@@ -6,27 +6,27 @@
   rustPlatform,
   rustc,
   cargo,
-  installShellFiles,
+  corrosion,
   libuuid,
   python3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "taskwarrior";
-  version = "3.4.1";
+  version = "3.6.0";
 
   src = fetchFromGitHub {
     owner = "GothenburgBitFactory";
     repo = "taskwarrior";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-00HiGju4pIswx8Z+M+ATdBSupiMS2xIm2ZnE52k/RwA=";
+    hash = "sha256-X2h87zC0LK+qxqF8jcXix2o5qRTNkL6HnXyc6Gy9JxE=";
     fetchSubmodules = true;
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     name = "${finalAttrs.pname}-${finalAttrs.version}-cargo-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-trc5DIWf68XRBSMjeG/ZchuwFA56wJnLbqm17gE+jYQ=";
+    hash = "sha256-wPiXV0V6Yyoqm9oveDFd9qS3tdtxQiPOjRaC+sCPbeI=";
   };
 
   postUnpack = ''
@@ -53,29 +53,32 @@ stdenv.mkDerivation (finalAttrs: {
     rustPlatform.cargoSetupHook
     rustc
     cargo
-    installShellFiles
   ];
 
   buildInputs = [
+    corrosion
     libuuid
   ];
 
-  doCheck = true;
+  cmakeEntries = {
+    SYSTEM_CORROSION = true;
+  };
 
-  preCheck = ''
+  # The default config includes default.theme, which `task` looks up in its
+  # compiled-in $out/share/doc/task/rc, so the tests must run after install
+  doInstallCheck = true;
+
+  preInstallCheck = ''
     make test_runner
   '';
 
-  nativeCheckInputs = [
+  installCheckTarget = "test";
+
+  nativeInstallCheckInputs = [
     python3
   ];
 
   postInstall = ''
-    installShellCompletion --cmd task \
-      --bash $out/share/doc/task/scripts/bash/task.sh \
-      --fish $out/share/doc/task/scripts/fish/task.fish
-    rm -r $out/share/doc/task/scripts/bash
-    rm -r $out/share/doc/task/scripts/fish
     mkdir -p $out/share/vim-plugins
     mv $out/share/doc/task/scripts/vim $out/share/vim-plugins/task
     mkdir -p $out/share/nvim
