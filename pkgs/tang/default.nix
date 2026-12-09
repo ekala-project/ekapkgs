@@ -15,14 +15,21 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tang";
-  version = "15";
+  version = "16";
 
   src = fetchFromGitHub {
     owner = "latchset";
     repo = "tang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nlC2hdNzQZrfirjS2gX4oFp2OD1OdxmLsN03hfxD3ug=";
+    hash = "sha256-YpRoJ6G7Dj7arHwBrfCkroRd2nz/0ItzFmZPFQKjiYo=";
   };
+
+  # find_library with explicit dirs only searches those plus the compiler's
+  # built-in paths, which misses libraries passed in through the cc-wrapper
+  postPatch = ''
+    substituteInPlace meson.build \
+      --replace-fail "compiler.find_library(http_lib, dirs: [lib_dir])" "compiler.find_library(http_lib)"
+  '';
 
   nativeBuildInputs = [
     asciidoc
