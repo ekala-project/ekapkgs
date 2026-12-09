@@ -4,15 +4,15 @@
   fetchPypi,
 }:
 
-python3Packages.buildPythonPackage {
+python3Packages.buildPythonPackage (finalAttrs: {
   pname = "ansible";
-  version = "15.0.0";
+  version = "15.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "ansible";
-    version = "15.0.0";
-    hash = "sha256-KHGPwICnUOtPq6qH6DfOj79pL4zn6Sn5P40p38hTDEM=";
+    inherit (finalAttrs) version;
+    hash = "sha256-F9YIttTm9kJfDNH1PdBV/STy6lko5AXPMtz0uSKQL78=";
   };
 
   # we make ansible-core depend on ansible, not the other way around,
@@ -48,7 +48,7 @@ python3Packages.buildPythonPackage {
     description = "Radically simple IT automation";
     mainProgram = "ansible-community";
     homepage = "https://www.ansible.com";
-    changelog = "https://github.com/ansible-community/ansible-build-data/blob/14.3.1/14/CHANGELOG-v14.rst";
+    changelog = "https://github.com/ansible-community/ansible-build-data/blob/${finalAttrs.version}/${lib.versions.major finalAttrs.version}/CHANGELOG-v${lib.versions.major finalAttrs.version}.rst";
     license = lib.licenses.gpl3Plus;
   };
-}
+})
