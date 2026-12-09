@@ -3,27 +3,22 @@
   stdenv,
   buildGoModule,
   fetchFromGitHub,
-  gotools ? null,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "mtail";
-  version = "3.4.9";
+  version = "3.5.0";
 
   src = fetchFromGitHub {
     owner = "jaqx0r";
     repo = "mtail";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0bUC79nP2MpjbeDMyBe19Li6BqCFegNNPqtuv1DssII=";
+    hash = "sha256-2GG6brbUXkpKApNhTavJJj/TQ0GNaj8QlyFTeAUtWqs=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-564euO/Ns7Mju3pFv4wtzxJhblPD3/ThSK62JsZH7VA=";
-
-  nativeBuildInputs = [
-    gotools # goyacc
-  ];
+  vendorHash = "sha256-r0R9QfuJZezeMFA+p3jkO+QYNpXwFzzbRLigaPqT1c4=";
 
   ldflags = [
     "-X=main.Branch=main"
@@ -38,10 +33,6 @@ buildGoModule (finalAttrs: {
     # can only be executed under bazel
     "-skip=TestExecMtail"
   ];
-
-  preBuild = ''
-    GOOS= GOARCH= go generate ./...
-  '';
 
   meta = {
     description = "Tool for extracting metrics from application logs";
