@@ -2,29 +2,32 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  asio_1_32_0 ? null,
+  asio,
   boost,
-  check ? null,
+  check,
   openssl,
   cmake,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mariadb-galera";
-  version = "26.4.27";
+  version = "26.4.29";
 
   src = fetchFromGitHub {
     owner = "mariadb-corporation";
     repo = "galera";
     tag = "release_${finalAttrs.version}";
-    hash = "sha256-Z1UtNM7HPcbFMr35JVJZCxPl43ZQxy+eBkiQFoVmFhY=";
+    hash = "sha256-S9aLFGtZ3zKHbxWFK9BtCGjY9pscZqzFHS/tCIStevU=";
     fetchSubmodules = true;
   };
 
-  nativeBuildInputs = [ cmake ];
+  nativeBuildInputs = [
+    cmake
+    cmake.configurePhaseHook
+  ];
 
   buildInputs = [
-    asio_1_32_0
+    asio
     boost.dev
     check
     openssl
