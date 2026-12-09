@@ -6,27 +6,17 @@
   expat,
   pkg-config,
   systemdLibs,
-  version ? "1.5.0",
 }:
-let
-  sources = {
-    "1.5.0" = {
-      hash = "sha256-oO8QNffwNI245AEPdutOGqxj4qyusZYK3bZWLh2Lcag=";
-    };
-    "2.2.1" = {
-      hash = "sha256-uC31StWk3qATPyshX7MkwrxEcBASeIv4e5/jtgzZzMQ=";
-    };
-  };
-in
+
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdbus-cpp";
-  inherit version;
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "kistler-group";
     repo = "sdbus-cpp";
-    tag = "v${version}";
-    inherit (sources.${version}) hash;
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-oO8QNffwNI245AEPdutOGqxj4qyusZYK3bZWLh2Lcag=";
   };
 
   nativeBuildInputs = [
@@ -46,9 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
     ) true)
   ];
 
+  # sdbus-cpp is the 1.x API line; 2.x is packaged separately as sdbus-cpp_2
+  passthru.ekapkgs-update.semver-strategy = "minor";
+
   meta = {
     homepage = "https://github.com/Kistler-Group/sdbus-cpp";
-    changelog = "https://github.com/Kistler-Group/sdbus-cpp/blob/v${version}/ChangeLog";
+    changelog = "https://github.com/Kistler-Group/sdbus-cpp/blob/v${finalAttrs.version}/ChangeLog";
     description = "High-level C++ D-Bus library designed to provide easy-to-use yet powerful API";
     license = lib.licenses.lgpl2Only;
     mainProgram = "sdbus-c++-xml2cpp";

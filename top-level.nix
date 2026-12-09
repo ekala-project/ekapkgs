@@ -180,8 +180,6 @@ final: prev: {
     withGtk3 = false;
     withGtk4 = true;
   };
-  # sdbus-cpp v2 variant
-  sdbus-cpp_2 = final.sdbus-cpp.override { version = "2.2.1"; };
 
   # Fix opencascade-occt: add missing libX11 headers
   # The corepkgs build has Xlib detection (HAVE_XLIB) but cmake doesn't find X11
