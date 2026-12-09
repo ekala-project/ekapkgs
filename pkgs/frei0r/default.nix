@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "frei0r-plugins";
-  version = "2.5.1";
+  version = "3.8.0";
 
   src = fetchFromGitHub {
     owner = "dyne";
     repo = "frei0r";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3gUWvO5izOrJt+XwcNBNiLfu+iMqo4nuPbx++TYzao0=";
+    hash = "sha256-5iB5Y8PA70VcXdabyBXu68AeUaEQ/VKqwCQdsDCLdKI=";
   };
 
   nativeBuildInputs = [
@@ -27,6 +27,16 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     cairo
   ];
+
+  cmakeEntries = {
+    # Defaults to 3.0.0; used for the project and pkg-config version
+    FREI0R_VERSION = finalAttrs.version;
+    # These plugin groups became required-by-default in 3.x; keep the
+    # previous cairo-only plugin set
+    WITHOUT_OPENCV = true;
+    WITHOUT_GAVL = true;
+    WITHOUT_OPENGL = true;
+  };
 
   meta = {
     homepage = "https://frei0r.dyne.org";
