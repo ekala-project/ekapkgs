@@ -36,6 +36,7 @@
   fmt,
   json_c,
   gettext,
+  librsvg,
 }:
 let
   enDictVer = "20121020";
@@ -44,15 +45,15 @@ let
     hash = "sha256-xEpdeEeSXuqeTS0EdI1ELNKN2SmaC1cu99kerE9abOs=";
   };
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "fcitx5";
-  version = "5.1.15";
+  version = "5.1.25";
 
   src = fetchFromGitHub {
     owner = "fcitx";
-    repo = pname;
-    tag = version;
-    hash = "sha256-g9qDdDx+y/Vmky3pjlG77wsVERWB7ZpnDw+edhYw9Ss=";
+    repo = "fcitx5";
+    tag = finalAttrs.version;
+    hash = "sha256-1/sJErKz/fiLDzJcRs6YinVYQZ90M6fsxal/40bdeLQ=";
     fetchSubmodules = true;
   };
 
@@ -98,6 +99,7 @@ stdenv.mkDerivation rec {
     libxkbfile
     fmt
     json_c
+    librsvg
   ];
 
   strictDeps = true;
@@ -109,4 +111,4 @@ stdenv.mkDerivation rec {
     mainProgram = "fcitx5";
     platforms = lib.platforms.linux;
   };
-}
+})
