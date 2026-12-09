@@ -9,7 +9,7 @@
 }:
 
 let
-  version = "0.2.6";
+  version = "0.2.38";
 
   platformMap = {
     x86_64-linux = "linux-x64";
@@ -21,9 +21,9 @@ let
   platform = platformMap.${system} or (throw "freebuff: unsupported system ${system}");
 
   hashes = {
-    x86_64-linux = "sha256-jfzwaw/7k46JkufD7JpSKmhHNK4UUdXckd3kiHRZPBM=";
-    aarch64-linux = "sha256-tQ3dXWHLU8uUOtRE6my0INGR5D0YTdtqanr/4YKbFtU=";
-    aarch64-darwin = "sha256-BUg9HzWkzw55KbDaEwoEPxQytPHhffJ9WyTuGHMrBP0=";
+    x86_64-linux = "sha256-BxKzZToMBrsL0aqbeN7lGYKimy7dXP8vHBAHzno1XhM=";
+    aarch64-linux = "sha256-zWji5BKVV4pUXNAgQ3+5E8+26arCRzGRVnWZhZObJw8=";
+    aarch64-darwin = "sha256-5Ub6sl+EWfLX3T+WYW38teq4qHgxT9R3o/wBosfW0j4=";
   };
 in
 stdenv.mkDerivation {
