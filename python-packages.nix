@@ -194,6 +194,16 @@ final: prev: {
     };
   });
 
+  # backports.zstd refuses to build on Python >= 3.14 (which ships
+  # compression.zstd); aiohttp only requires it for python_version < "3.14".
+  aiohttp = prev.aiohttp.overridePythonAttrs (old: {
+    optional-dependencies = old.optional-dependencies // {
+      speedups = builtins.filter (
+        dep: final.pythonOlder "3.14" || (dep.pname or null) != "backports-zstd"
+      ) old.optional-dependencies.speedups;
+    };
+  });
+
   # autobahn's wheel metadata lists serialization deps as required,
   # but upstream nix expression only has them as optional-dependencies.
   autobahn = prev.autobahn.overridePythonAttrs (old: {
