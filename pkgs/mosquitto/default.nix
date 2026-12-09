@@ -22,6 +22,8 @@ let
     cmakeEntries = {
       LWS_WITH_EXTERNAL_POLL = true;
       LWS_WITH_HTTP2 = false;
+      # HTTP/3 (default since libwebsockets 5.x) forces the GnuTLS backend
+      LWS_WITH_HTTP3 = false;
     };
 
     cmakeFlags = old.cmakeFlags;

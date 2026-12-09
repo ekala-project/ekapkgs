@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libwebsockets";
-  version = "4.4.5";
+  version = "5.1.0";
 
   src = fetchFromGitHub {
     owner = "warmcat";
     repo = "libwebsockets";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VY5caFHEJY06Vb4abDKmfcL12lRkmk0auxb/4ZZwqqc=";
+    hash = "sha256-8UY0UHdzlc4DXB5YNc5dUj2u5BfLXK5JJfCrncP4UzM=";
   };
 
   outputs = [
@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
     LWS_BUILD_HASH = "no_hash";
     LWS_WITHOUT_TESTAPPS = true;
     LWS_WITH_MINIMAL_EXAMPLES = false;
+    # HTTP/3 (new default in 5.x) forces the GnuTLS backend alongside OpenSSL
+    LWS_WITH_HTTP3 = false;
   };
 
   cmakeFlags = (
@@ -56,15 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
         "-DLWS_LINK_TESTAPPS_DYNAMIC=ON"
       ]
   );
-
-  postPatch = ''
-    substituteInPlace lib/CMakeLists.txt \
-      --replace-fail '=\''${exec_prefix}/''${LWS_INSTALL_LIB_DIR}' '=''${CMAKE_INSTALL_FULL_LIBDIR}' \
-      --replace-fail '=\''${prefix}/''${LWS_INSTALL_INCLUDE_DIR}' '=''${CMAKE_INSTALL_FULL_INCLUDEDIR}'
-
-    substituteInPlace cmake/lws_config.h.in \
-      --replace-fail '"''${CMAKE_INSTALL_PREFIX}/''${LWS_INSTALL_LIB_DIR}"' '"''${CMAKE_INSTALL_FULL_LIBDIR}"'
-  '';
 
   meta = {
     description = "Light, portable C library for websockets";
