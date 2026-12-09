@@ -5,24 +5,46 @@
   pkg-config,
   meson,
   ninja,
-  libnvme,
   json_c,
+  keyutils,
+  kmod,
+  libarchive,
+  openssl,
   zlib,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nvme-cli";
-  version = "2.16";
+  version = "3.3";
 
   src = fetchFromGitHub {
     owner = "linux-nvme";
     repo = "nvme-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gW95iJF9RnPC1mcoLjS3r+4tZhX+TP4BSOMU0uB256A=";
+    hash = "sha256-qnDIp3XQ+nDd8G9fbaVAGRcqZPtnrGgjpim++ILBNiY=";
   };
 
+  # libkmod and libarchive are dlopen()ed at runtime by soname
+  postPatch = ''
+    substituteInPlace meson.build \
+      --replace-fail "'libkmod.so.2'" "'${lib.getLib kmod}/lib/libkmod.so.2'" \
+      --replace-fail "'libarchive.so.13'" "'${lib.getLib libarchive}/lib/libarchive.so.13'"
+  '';
+
   mesonEntries = {
-    version-tag = "${finalAttrs.version}";
+    version-tag = finalAttrs.version;
+    tests = false;
+    examples = false;
+  };
+
+  mesonFeatures = {
+    # Python bindings for the bundled libnvme
+    python = false;
+    # Technology preview daemons that require libsystemd
+    nvme-discoverd = false;
+    nvme-keysd = false;
+    mdns = false;
+    kmip = false;
   };
 
   nativeBuildInputs = [
@@ -33,8 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    libnvme
     json_c
+    keyutils
+    kmod
+    libarchive
+    openssl
     zlib
   ];
 
@@ -48,6 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
       tooling for NVM-Express drives. It was made specifically for Linux as it
       relies on the IOCTLs defined by the mainline kernel driver.
     '';
+    homepage = "https://github.com/linux-nvme/nvme-cli";
+    changelog = "https://github.com/linux-nvme/nvme-cli/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
     mainProgram = "nvme";
