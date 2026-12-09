@@ -1,43 +1,40 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   rustPlatform,
-  installShellFiles,
   lld,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bear";
-  version = "4.0.4";
+  version = "4.3.0";
 
   src = fetchFromGitHub {
     owner = "rizsotto";
     repo = "bear";
     tag = finalAttrs.version;
-    hash = "sha256-/sR0kIAqXaQkksoUvgSt2q1ZMQObeiLCr3TGalYiHs0=";
+    hash = "sha256-leXyOLQ67rOSkXAShYQ3kTTkO0KFa56ooYJt5ChgKzo=";
   };
 
-  cargoHash = "sha256-rjtf+8ZnkpTX6by20QN2VydWuuLRMvkDB8OTPlDCagI=";
+  cargoHash = "sha256-mEQpLErh1z7osAmH3WHZYwqSJNcFdNQVRFIMpFInVUw=";
 
-  nativeBuildInputs = [
-    installShellFiles
-    lld
-  ];
+  nativeBuildInputs = [ lld ];
 
-  postPatch = ''
-    substituteInPlace bear/build.rs \
-      --replace-fail 'const DEFAULT_WRAPPER_PATH: &str = "/usr/local/libexec/bear";' \
-        "const DEFAULT_WRAPPER_PATH: &str = \"$out/libexec/bear\";" \
-      --replace-fail 'const DEFAULT_PRELOAD_PATH: &str = "/usr/local/libexec/bear/$LIB";' \
-        "const DEFAULT_PRELOAD_PATH: &str = \"$out/lib\";"
-  '';
+  # Upstream's install script lays out bin/bear, libexec/bear/{bin,lib}, the
+  # man page and (if generated) shell completions.
+  installPhase = ''
+    runHook preInstall
 
-  postInstall = ''
-    # wrapper should not end up on path
-    install -d $out/libexec/bear
-    mv $out/bin/wrapper $out/libexec/bear/wrapper
+    releaseDir=target/${stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    $releaseDir/generate-completions $releaseDir/completions
+  ''
+  + ''
+    SRCDIR=$releaseDir PREFIX=$out sh scripts/install.sh
 
-    installManPage man/bear.1
+    runHook postInstall
   '';
 
   # Functional tests use loopback networking.
