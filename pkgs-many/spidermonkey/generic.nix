@@ -15,7 +15,7 @@
   m4,
   perl,
   pkg-config,
-  python3,
+  python313,
   rust-cbindgen,
   rustPlatform,
   rustc,
@@ -62,7 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
     m4
     perl
     pkg-config
-    python3
+    # mozbuild in 140 ESR still uses ast.Str, which Python 3.14 removed
+    python313
     rustc
     rustc.llvmPackages.llvm
     which
@@ -107,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
   preConfigure = ''
     export MOZBUILD_STATE_PATH=$TMPDIR/mozbuild
     export LIBXUL_DIST=$out
-    export PYTHON="${buildPackages.python3.interpreter}"
+    export PYTHON="${buildPackages.python313.interpreter}"
     export M4=m4
     export AWK=awk
     export AS=$CC
