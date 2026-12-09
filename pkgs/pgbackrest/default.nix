@@ -6,7 +6,6 @@
   libpq,
   libssh2,
   libxml2,
-  libyaml,
   lz4,
   meson,
   ninja,
@@ -20,14 +19,18 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pgbackrest";
-  version = "2.59.3";
+  version = "2.60.1";
 
   src = fetchFromGitHub {
     owner = "pgbackrest";
     repo = "pgbackrest";
     tag = "release/${finalAttrs.version}";
-    hash = "sha256-RIRzSRDMa+qM3IDkV0PHngEls5Li6PeNu3AHJ4oSZzM=";
+    hash = "sha256-F/BAvdmUhXavvj75IY7lN+WhK4o4WwSH5wrDOsYHQcw=";
   };
+
+  postPatch = ''
+    patchShebangs build/build.py
+  '';
 
   strictDeps = true;
 
@@ -36,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson.configurePhaseHook
     ninja
     pkg-config
-    python3
+    (python3.withPackages (ps: [ ps.pyyaml ]))
   ];
 
   buildInputs = [
@@ -45,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
     libpq
     libssh2
     libxml2
-    libyaml
     lz4
     systemd
     zlib
