@@ -43,14 +43,16 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rabbitmq-server";
-  version = "4.3.1";
+  version = "4.4.1";
 
   src = fetchurl {
     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
-    hash = "sha256-LqNnrbMO5dZDnU2e4yMhP/duePh6ETN1AUcqn7+53t4=";
+    hash = "sha256-2+UNbimp44QvQrqngIFOAhil53zyF1/UbKcx8/aKz50=";
   };
 
   nativeBuildInputs = [
+    beamPackages.erlang
+    beamPackages.elixir
     unzip
     xmlto
     docbook-xml-dtd.v4_5
@@ -75,9 +77,16 @@ stdenv.mkDerivation (finalAttrs: {
     # this is not for the Nixpkgs packaging, so patch this
     substituteInPlace erlang.mk \
       --replace-fail \
-      "ELIXIR_LIBS ?= $(abspath $(dir $(ELIXIR_BIN))/../lib)" \
+      'ELIXIR_LIBS ?= $(abspath $(dir $(ELIXIR_BIN))/../lib)' \
       "ELIXIR_LIBS ?= ${beamPackages.elixir}/lib/elixir/lib"
+
+    # build-time escript used to precompile the management UI templates
+    patchShebangs deps/rabbitmq_management/scripts
   '';
+
+  # rabbitmq_cli can be compiled before rabbit_common/ebin exists, failing in
+  # lib/rabbit_common/records.ex (Code.append_path returns false)
+  enableParallelBuilding = false;
 
   outputs = [
     "out"
@@ -121,9 +130,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   installCheckPhase = ''
     runHook preInstallCheck
-    out="$(env - LANG=C.utf8 HOME=$TMPDIR $(out)/bin/rabbitmqctl version)"
-    if [[ "$out" != "$version" ]]; then
-      echo "Rabbitmq should report version $version, but thinks it's version $out" >&2
+    reported="$(env - LANG=C.utf8 HOME=$TMPDIR $out/bin/rabbitmqctl version)"
+    if [[ "$reported" != "$version" ]]; then
+      echo "Rabbitmq should report version $version, but thinks it's version $reported" >&2
       exit 1
     fi
     runHook postInstallCheck
