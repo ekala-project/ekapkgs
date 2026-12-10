@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   cmake,
   pkg-config,
   boost,
@@ -22,7 +21,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mygui";
-  version = "3.4.3";
+  version = "3.4.4";
 
   strictDeps = true;
 
@@ -30,16 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "MyGUI";
     repo = "mygui";
     tag = "MyGUI${finalAttrs.version}";
-    hash = "sha256-qif9trHgtWpYiDVXY3cjRsXypjjjgStX8tSWCnXhXlk=";
+    hash = "sha256-OeRdC5nvTc0euvh0xRN0YZnVftpOgW7S6LSIq3ZEjZ8=";
   };
-
-  patches = [
-    (fetchpatch {
-      name = "darwin-mygui-framework-fix.patch";
-      url = "https://gitlab.com/OpenMW/openmw-dep/-/raw/ade30e6e98c051ac2a505f6984518f5f41fa87a5/macos/mygui.patch";
-      sha256 = "sha256-Tk+O4TFgPZOqWAY4c0Q69bZfvIB34wN9e7h0tXhLULU=";
-    })
-  ];
 
   nativeBuildInputs = [
     cmake
