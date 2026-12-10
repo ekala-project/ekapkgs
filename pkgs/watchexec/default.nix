@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "watchexec";
-  version = "2.7.4";
+  version = "8.5.0";
 
   src = fetchFromGitHub {
     owner = "watchexec";
     repo = "watchexec";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-qHZWucaHWQ1CPf/tEgUxUTO2HrUs5yvFYSFdfTy+SO8=";
+    tag = "watchexec-v${finalAttrs.version}";
+    hash = "sha256-q5Jt5ouSUay3nFJSQd4WwOZa7D6h70NTe/nxD0YCoro=";
   };
 
-  cargoHash = "sha256-dRmqRhKtvvNd/n2NN7L5BJvjw7Qmll5DA4Ivab75Ebs=";
+  cargoHash = "sha256-vRrs/40LsRt3RrQxJkYgzGKGn1Vfnk9RFlyLXrfP0eo=";
 
   nativeBuildInputs = [ installShellFiles ];
 
