@@ -16,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tensaku";
-  version = "0.29.0";
+  version = "0.30.0";
 
   src = fetchFromGitHub {
     owner = "jondkinney";
     repo = "tensaku";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IAjvMaN0R+dPtdOR26uLYRT+yjpIz/ZA3V4pKa6nue4=";
+    hash = "sha256-3RSFQ8cIvc2k6qI2NcMkwf4nHE7/2Mxhm5S86saa9sM=";
   };
 
-  cargoHash = "sha256-q+jS+NX/AKWwaidEQrJMF2hMW+UCb1XJ9zA9Tc5iH5A=";
+  cargoHash = "sha256-t+cm0gnlvwz520DA86kOP6U+M3GQd3nh+fVTVvTI3gQ=";
 
   nativeBuildInputs = [
     pkg-config
