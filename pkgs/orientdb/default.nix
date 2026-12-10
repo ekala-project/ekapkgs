@@ -10,19 +10,19 @@
 
 maven.buildMavenPackage (finalAttrs: {
   pname = "orientdb-community";
-  version = "3.2.57";
+  version = "3.2.58";
 
   src = fetchFromGitHub {
     owner = "orientechnologies";
     repo = "orientdb";
     rev = finalAttrs.version;
-    hash = "sha256-HVUcjsUYZHmA3+2PPm2tY6XoUUecahG9X6TCO7QBt3M=";
+    hash = "sha256-a+3DTmB5ACeGByAsNGBoO9K6U9kt/woJnpr7JgwWp6s=";
   };
 
-  mvnHash = "sha256-nEdY9S1UL0Iwrx5VwNfmMnTa8PUS66FrDbA5aosxYMs=";
+  mvnHash = "sha256-yd+FrpNBNGZF9NnrkR7U3r4rYTPekKaPzfKZ2D5ffLE=";
 
   # Tests require fontconfig/X11 which are unavailable in the sandbox
-  mvnParameters = "-DskipTests -Dmaven.test.skip=true";
+  mvnParameters = "-DskipTests";
 
   nativeBuildInputs = [ makeWrapper ];
 
