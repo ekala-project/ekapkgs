@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "livekit";
-  version = "1.13.7";
+  version = "1.14.0";
 
   src = fetchFromGitHub {
     owner = "livekit";
     repo = "livekit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1nV2xhfG1axCw2kgMUdxeKe4cL0fU3GDwMyaMF8N2QA=";
+    hash = "sha256-D1KKSnkfSazhBE6Ew/1rEDe4jz2ogz+BT7/f16pLyBE=";
   };
 
-  vendorHash = "sha256-mQ8mmZP/2KoA/LDcMeLBhsION+24DYj3ld/+5n+fwCU=";
+  vendorHash = "sha256-8yo4zfZ9RddZEv2MW9wV2OMWQ9n+u1au8lMG97/njOI=";
 
   subPackages = [ "cmd/server" ];
 
