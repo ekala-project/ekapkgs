@@ -16,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "atuin";
-  version = "18.26.0";
+  version = "18.27.0";
 
   src = fetchFromGitHub {
     owner = "atuinsh";
     repo = "atuin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-M7/+0jVkwD/ojZu84YaktMqvutkN3Xc3BAv6bnDjfQY=";
+    hash = "sha256-EtPCr5eTN3iHDosE2iGyjSWT0IaanJk82mneF1Xz5VQ=";
   };
 
-  cargoHash = "sha256-VmfU/3mK9uJNr/Gq16YTcw5RHRfWWDnbQvyfyLPbHA8=";
+  cargoHash = "sha256-+FSbJwlqCg8X6gUO16Qs1/cn1fzx8JD/8LUlJKVqx7c=";
 
   # atuin's default features include 'check-updates', which do not make sense
   # for distribution builds. List all other default features.
