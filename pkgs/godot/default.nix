@@ -51,7 +51,7 @@
   withX11 ? true,
 }:
 let
-  version = "4.7.2-stable";
+  version = "4.8-stable";
 
   mkSconsFlagsFromAttrSet = lib.mapAttrsToList (
     k: v: if builtins.isString v then "${k}=${v}" else "${k}=${builtins.toJSON v}"
@@ -74,7 +74,7 @@ stdenv.mkDerivation {
     owner = "godotengine";
     repo = "godot";
     tag = version;
-    hash = "sha256-RyUaOUkE6rYQcn1KKRY2GQ4vj8Gs7N24EJ+vU13meJE=";
+    hash = "sha256-viywZNaJI+e6zjv4sKsLZXt7EL8oABRjkWLS3yJMt6I=";
     leaveDotGit = true;
     postFetch = ''
       hash=$(git -C "$out" rev-parse HEAD)
