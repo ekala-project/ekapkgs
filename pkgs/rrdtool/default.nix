@@ -27,6 +27,10 @@ perl.pkgs.toPerlModule (
     nativeBuildInputs = [
       pkg-config
       autoreconfHook
+      # nroff, to format the documentation
+      groff
+      # configure.ac computes NUMVERS with perl
+      perl
     ];
 
     buildInputs = [
@@ -35,7 +39,6 @@ perl.pkgs.toPerlModule (
       libxml2
       pango
       cairo
-      groff
     ];
 
     postInstall = ''
