@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "pylint";
-  version = "4.1.5";
+  version = "4.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pylint-dev";
     repo = "pylint";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-GJY907Ox96/58MtcxXMR0JsljSTK70FBX77sbTFMH7M=";
+    hash = "sha256-8qza5MEqbE3+w0dLaDSx43tJ8O6Fb9y5f43+cBTyXQA=";
   };
 
   build-system = with python3Packages; [ setuptools ];
