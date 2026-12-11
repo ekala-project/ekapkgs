@@ -7,18 +7,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "protoc-gen-go-grpc";
-  version = "1.6.2";
+  version = "1.86.0";
 
   modRoot = "cmd/protoc-gen-go-grpc";
 
   src = fetchFromGitHub {
     owner = "grpc";
     repo = "grpc-go";
-    tag = "cmd/protoc-gen-go-grpc/v${finalAttrs.version}";
-    hash = "sha256-I1sPfKhpCb/GNznKgEE2BZ11vAwJIc6HYf78/nIDRy4=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-udcHITQ9vacWpXnjnDMhVXkVs8n+EIzppeyrqsD6cUE=";
   };
 
-  vendorHash = "sha256-lBOgdAE2FT5ZQxfG/ugqxtH5RB3946VJYjm+VUT1AEI=";
+  vendorHash = "sha256-j2ez8e492NqXdgzFXNJwcDZYHXr+kXXME0HuQ97ZZ9Y=";
 
   ldflags = [
     "-s"
