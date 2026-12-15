@@ -64,6 +64,20 @@ let
     check "nix-daemon socket-activated by a client" \
       '${pkgs.nix}/bin/nix --extra-experimental-features nix-command store info --store daemon >/dev/null && systemctl is-active --quiet nix-daemon.service'
 
+    # Upstream systemd units are part of the generation
+    check "upstream unit is managed" \
+      '[ "$(readlink $sys/systemd-journald.service)" = $static/systemd-journald.service ]'
+    check "upstream wants link installed" '[ -L $sys/sysinit.target.wants/systemd-journald.service ]'
+    check "preset-disabled unit not wanted" '[ ! -e $sys/sysinit.target.wants/systemd-firstboot.service ]'
+    check "upstream user units installed" '[ -e /etc/systemd/user/default.target ]'
+    check "upstream alias kept relative" '[ "$(readlink $sys/autovt@.service)" = getty@.service ]'
+    check "upstream alias resolves" \
+      '[ "$(systemctl show -p Id --value autovt@tty9.service)" = getty@tty9.service ]'
+    check "default.target is an alias" \
+      '[ "$(systemctl show -p Id --value default.target)" = multi-user.target ]'
+    check "PID 1 has no SYSTEMD_UNIT_PATH" \
+      '! tr "\0" "\n" </proc/1/environ | grep -q "^SYSTEMD_UNIT_PATH="'
+
     # Administrator state
     printf '[Service]\nType=oneshot\nRemainAfterExit=yes\nExecStart=${pkgs.coreutils}/bin/true\n[Install]\nWantedBy=multi-user.target\n' \
       > $sys/imperative.service
