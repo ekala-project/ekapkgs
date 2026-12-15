@@ -41,20 +41,16 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libextractor";
-  version = "1.13";
+  version = "1.21";
 
   src = fetchurl {
     url = "mirror://gnu/libextractor/libextractor-${finalAttrs.version}.tar.gz";
-    hash = "sha256-u48xLFHSAlciQ/ETxrYtghAwGrMMuu5gT5g32HjN91U=";
+    hash = "sha256-9Am3IcQRbZe8OTT/twQv/T2GwgGXq0JdOg3hkRCTcis=";
   };
 
   patches = [
     # 0008513: test_exiv2 fails with Exiv2 0.28
     # https://bugs.gnunet.org/view.php?id=8513
-    (fetchpatch2 {
-      url = "https://sources.debian.org/data/main/libe/libextractor/1%3A1.13-4/debian/patches/exiv2-0.28.diff";
-      hash = "sha256-Re5iwlSyEpWu3PcHibaRKSfmdyHSZGMOdMZ6svTofvs=";
-    })
   ]
   ++ lib.optionals gstreamerSupport [
 
