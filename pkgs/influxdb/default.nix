@@ -81,6 +81,9 @@ buildGoModule (finalAttrs: {
 
   excludedPackages = "test";
 
+  # 2.x and 3.x are separate product lines (3.x is a Rust rewrite); track 1.x only
+  passthru.ekapkgs-update.version-regex = "^v(1\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Open-source distributed time series database";
     license = lib.licenses.mit;

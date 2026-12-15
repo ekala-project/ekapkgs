@@ -73,6 +73,10 @@ stdenv.mkDerivation {
 
   doCheck = true;
 
+  # Tracks unreleased master: the last release (v0.7.6) is from 2011 and the
+  # updater would pick archive/tags/* CVS tags (e.g. 25.08.2002) or downgrade
+  passthru.ekapkgs-update.skip = true;
+
   meta = {
     description = "Puzzle game with mechanics similar to Lemmings";
     homepage = "https://pingus.seul.org/";

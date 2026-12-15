@@ -128,6 +128,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   postInstall = builtins.concatStringsSep "\n" (map (packInstall "$out") extraPacks);
 
+  # Odd minor versions (e.g. 11.1.x) are the development series; only track even-minor stable releases
+  passthru.ekapkgs-update.version-regex = "^V([0-9]+\\.[0-9]*[02468]\\.[0-9]+)$";
+
   meta = {
     homepage = "https://www.swi-prolog.org";
     description = "Prolog compiler and interpreter";

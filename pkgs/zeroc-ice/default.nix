@@ -104,6 +104,10 @@ stdenv.mkDerivation rec {
     mv $out/share/ice $dev/share
   '';
 
+  # Ice 3.8 is an API redesign that mumble doesn't support yet
+  # (mumble-voip/mumble#7067); stay on the still-maintained 3.7 series.
+  passthru.ekapkgs-update.semver-strategy = "patch";
+
   meta = {
     homepage = "https://www.zeroc.com/ice.html";
     description = "Internet communications engine";

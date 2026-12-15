@@ -47,6 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
+  # Only track rX.Y.Z release tags (not packaging tags like 4.6.2-1)
+  passthru.ekapkgs-update.version-regex = "^r([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Official C++ client library for MongoDB";
     homepage = "http://mongocxx.org";

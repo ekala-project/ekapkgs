@@ -34,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
     ./bootstrap
   '';
 
+  # Upstream also pushes `deb/*`/`debian/*` packaging and `-bN` beta tags; only track release tags
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     homepage = "http://software.internet2.edu/owamp/";
     description = "Tool for performing one-way active measurements";

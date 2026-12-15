@@ -122,6 +122,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rm -rf $out/bin/*.dSYM
   '';
 
+  # Release tags append a build timestamp to the version (v0.1.48.1796459290,
+  # formerly v0.1.44-20260424091429); remote-v* tags are a different product
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)[-.][0-9]+$";
+
   meta = {
     description = "Kanban board to orchestrate AI coding agents like Claude Code, Codex, and Gemini CLI";
     homepage = "https://github.com/BloopAI/vibe-kanban";

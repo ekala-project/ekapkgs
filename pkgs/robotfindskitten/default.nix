@@ -43,6 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm644 nki/vanilla.nki -t $out/share/games/robotfindskitten/
   '';
 
+  # The v1600003.* tags are historical pre-1.0 releases, not newer ones
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Yet another zen simulation; A simple find-the-kitten game";
     homepage = "http://robotfindskitten.org/";

@@ -34,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
     cp -p source/nedit source/nc $out/bin
   '';
 
+  # Tarballs are named nedit-<version>-src; strip the artifact suffix
+  passthru.ekapkgs-update.version-regex = "^([0-9]+(?:\\.[0-9]+)+)-src$";
+
   meta = {
     homepage = "https://sourceforge.net/projects/nedit";
     description = "Fast, compact Motif/X11 plain text editor";

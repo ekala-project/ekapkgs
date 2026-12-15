@@ -37,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
     pstoedit
   ];
 
+  # Upstream also has `travis-YYYYMMDD.N` CI snapshot tags; only track release tags
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)$";
+
   meta = {
     homepage = "https://github.com/autotrace/autotrace";
     description = "Utility for converting bitmap into vector graphics";

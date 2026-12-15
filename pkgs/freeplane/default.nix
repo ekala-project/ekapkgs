@@ -13,20 +13,17 @@
 
 let
   javaRuntime = java.v17;
-
-  src = fetchFromGitHub {
-    owner = "freeplane";
-    repo = "freeplane";
-    tag = "release-1.13.2";
-    hash = "sha256-NDji6psNXESAY5NWI/Ms63MTgbxZHiIxYAgOSkWHuK0=";
-  };
-
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "freeplane";
   version = "1.13.2";
 
-  inherit src;
+  src = fetchFromGitHub {
+    owner = "freeplane";
+    repo = "freeplane";
+    tag = "release-${finalAttrs.version}";
+    hash = "sha256-NDji6psNXESAY5NWI/Ms63MTgbxZHiIxYAgOSkWHuK0=";
+  };
 
   patches = [
     # Gradle 9.5 compatibility. Remove on next version bump.
@@ -121,6 +118,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  # Upstream also tags `-preNN` prereleases and respins like `release-1.13.5-fix-signatures`
+  passthru.ekapkgs-update.version-regex = "^release-([0-9]+\\.[0-9]+\\.[0-9]+)$";
 
   meta = {
     description = "Mind-mapping software";

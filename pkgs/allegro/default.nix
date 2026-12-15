@@ -70,6 +70,9 @@ stdenv.mkDerivation rec {
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
   ];
 
+  # allegro is the 4.x line; 5.x is the incompatible allegro5 library
+  passthru.ekapkgs-update.semver-strategy = "minor";
+
   meta = {
     description = "Game programming library";
     homepage = "https://liballeg.org/";

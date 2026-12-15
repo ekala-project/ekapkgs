@@ -46,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  # R3.3+ tags are Windows-only ports (Visual Studio projects, no Makefile)
+  passthru.ekapkgs-update.version-regex = "^R(3\\.0\\.[0-9]+)$";
+
   meta = {
     description = "Multipole-accelerated inductance analysis program";
     longDescription = ''

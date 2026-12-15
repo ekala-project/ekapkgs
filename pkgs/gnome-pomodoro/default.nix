@@ -74,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
     sqlite
   ];
 
+  # 1.x is the GTK4 rewrite renamed to Focus Timer (focus-timer binary, no bundled shell extension)
+  passthru.ekapkgs-update.version-regex = "^(0\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     homepage = "https://gnomepomodoro.org/";
     description = "Time management utility for GNOME based on the pomodoro technique";

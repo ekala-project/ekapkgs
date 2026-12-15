@@ -100,6 +100,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "cloudinit"
   ];
 
+  # Upstream also pushes ubuntu/X-0ubuntuN packaging tags; only track release tags
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)$";
+
   meta = {
     homepage = "https://github.com/canonical/cloud-init";
     description = "Provides configuration and customization of cloud instance";

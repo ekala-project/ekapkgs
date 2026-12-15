@@ -71,6 +71,9 @@ stdenv.mkDerivation (finalAttrs: {
     ENABLE_SYSTEM_LUA = true;
   };
 
+  # Odd minor versions (e.g. 1.19.x) are the development series; only track even-minor stable releases
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]*[02468]\\.[0-9]+(?:\\.[0-9]+)?)$";
+
   meta = {
     description = "Battle for Wesnoth, a free, turn-based strategy game with a fantasy theme";
     longDescription = ''

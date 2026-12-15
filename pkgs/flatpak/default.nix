@@ -214,6 +214,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   separateDebugInfo = true;
 
+  # Odd minor versions (e.g. 1.19.x) are unstable development releases
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]*[02468]\\.[0-9]+)$";
+
   meta = {
     description = "Linux application sandboxing and distribution framework";
     homepage = "https://flatpak.org/";

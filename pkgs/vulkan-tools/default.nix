@@ -76,6 +76,10 @@ stdenv.mkDerivation rec {
     "-Wno-dev"
   ];
 
+  # Only follow Vulkan SDK release tags (not the per-headers-update vX.Y.Z tags);
+  # versions must stay in lockstep with vulkan-headers/vulkan-loader from corepkgs
+  passthru.ekapkgs-update.version-regex = "^vulkan-sdk-([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Khronos official Vulkan Tools and Utilities";
     longDescription = ''

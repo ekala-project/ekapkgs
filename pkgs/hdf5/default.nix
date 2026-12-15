@@ -82,6 +82,9 @@ stdenv.mkDerivation rec {
   passthru = {
     mpiSupport = false;
     mpi = null;
+    # HDF5 2.x is a new major line with API/ABI changes; moving to it needs a
+    # coordinated migration of the many in-repo dependents, so stay on 1.x
+    ekapkgs-update.semver-strategy = "minor";
   };
 
   meta = {

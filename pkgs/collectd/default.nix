@@ -71,6 +71,9 @@ stdenv.mkDerivation (finalAttrs: {
     fi
   '';
 
+  # collectd 6.x is a new major line with a reworked plugin API; stay on 5.x
+  passthru.ekapkgs-update.semver-strategy = "minor";
+
   meta = {
     description = "Daemon which collects system performance statistics periodically";
     homepage = "https://collectd.org";

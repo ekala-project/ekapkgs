@@ -63,6 +63,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.enableFeature enableSdltest "sdltest")
   ];
 
+  # SDL2_mixer is the SDL2 line; 3.x is SDL3_mixer, a separate library
+  passthru.ekapkgs-update.semver-strategy = "minor";
+
   meta = {
     homepage = "https://github.com/libsdl-org/SDL_mixer";
     description = "SDL multi-channel audio mixer library";

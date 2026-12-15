@@ -64,6 +64,9 @@ stdenv.mkDerivation {
 
   versionCheckProgramArg = "--version";
 
+  # The repo's v* releases are Codebuff; Freebuff releases are tagged freebuff-v*.
+  passthru.ekapkgs-update.version-regex = "^freebuff-v([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Free coding agent from Codebuff";
     homepage = "https://freebuff.com";

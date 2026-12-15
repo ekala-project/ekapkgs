@@ -110,6 +110,9 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper "$out/Applications/nheko.app/Contents/MacOS/nheko" "$out/bin/nheko"
   '';
 
+  # Upstream tagged a packaging respin as `v0.12.1-1`; only track release tags
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Desktop client for the Matrix protocol";
     homepage = "https://github.com/Nheko-Reborn/nheko";

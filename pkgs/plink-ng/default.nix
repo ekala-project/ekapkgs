@@ -39,6 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
     cp plink $out/bin
   '';
 
+  # This is PLINK 1.9; the v2.0.0-* tags are the separate PLINK 2 program
+  passthru.ekapkgs-update.version-regex = "^v(1\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
     description = "Comprehensive update to the PLINK association analysis toolset";

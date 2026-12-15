@@ -53,6 +53,9 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
+  # The repo also tags sub-packages (sass-parser/x.y.z, sass-api-x.y.z); only bare tags are dart-sass releases.
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Reference implementation of Sass, written in Dart";
     homepage = "https://github.com/sass/dart-sass";

@@ -69,6 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
     patchPythonScript $out/lib/liferea/plugins/download-manager.py
   '';
 
+  # 2.x is a GTK4 port needing libadwaita >= 1.9 (gtk4 >= 4.21); upstream
+  # still maintains the GTK3 1.16 series
+  passthru.ekapkgs-update.semver-strategy = "minor";
+
   meta = {
     description = "GTK-based news feed aggregator";
     homepage = "http://lzone.de/liferea/";

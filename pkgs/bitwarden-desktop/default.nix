@@ -90,6 +90,9 @@ buildNpmPackage rec {
 
   cargoRoot = "apps/desktop/desktop_native";
 
+  # the clients monorepo also tags web-v*, cli-v* and browser-v* releases
+  passthru.ekapkgs-update.version-regex = "^desktop-v([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
   nativeBuildInputs = [

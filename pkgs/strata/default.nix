@@ -70,6 +70,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail '"/usr/bin/python3"' '"${python3.interpreter}"'
   '';
 
+  # Upstream also tags -rc.N and -nightly.YYYYMMDD prereleases; only track stable releases
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "A fast, keyboard-first file manager for Linux";
     homepage = "https://github.com/lgse/strata";

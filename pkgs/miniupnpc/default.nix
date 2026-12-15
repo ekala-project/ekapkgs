@@ -42,6 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
+  # The monorepo's tags also cover miniupnpd and minissdpd, and its
+  # underscore-separated tags can't be mapped to dotted versions by a regex.
+  # toString keeps the script in the checkout, executable and unbuilt.
+  passthru.ekapkgs-update.update-script = toString ./list-versions.sh;
+
   meta = {
     homepage = "https://miniupnp.tuxfamily.org/";
     description = "Client that implements the UPnP Internet Gateway Device (IGD) specification";

@@ -14,7 +14,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "SDL_image";
-  version = "3.4.6";
+  version = "1.2.12-unstable-2025-04-27";
 
   src = fetchFromGitHub {
     owner = "libsdl-org";
@@ -58,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+
+  # Snapshot of the SDL-1.2 branch pinned by rev; upstream release tags are SDL3_image
+  passthru.ekapkgs-update.skip = true;
 
   meta = {
     homepage = "http://www.libsdl.org/projects/SDL_image/";

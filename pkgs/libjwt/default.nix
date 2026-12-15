@@ -29,6 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
 
+  # 2.x/3.x rewrote the API; dependents (slurm) use the 1.x API
+  passthru.ekapkgs-update.semver-strategy = "minor";
+
   meta = {
     homepage = "https://github.com/benmcollins/libjwt";
     description = "JWT C Library";

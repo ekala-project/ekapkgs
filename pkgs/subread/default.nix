@@ -34,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r ../bin $out
   '';
 
+  # SourceForge lists the source tarball as <pname>-<version>-source.tar.*.
+  passthru.ekapkgs-update.version-regex = "^([0-9.]+)-source$";
+
   meta = {
     broken = stdenv.hostPlatform.isDarwin;
     description = "High-performance read alignment, quantification and mutation discovery";

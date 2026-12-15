@@ -24,6 +24,9 @@ buildGoModule (finalAttrs: {
     "-w"
   ];
 
+  # cloudflare-go v1+ is a rewritten SDK that no longer ships cmd/flarectl; stay on v0
+  passthru.ekapkgs-update.version-regex = "^v(0\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "CLI application for interacting with a Cloudflare account";
     homepage = "https://github.com/cloudflare/cloudflare-go";

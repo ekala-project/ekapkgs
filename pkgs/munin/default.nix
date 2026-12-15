@@ -153,6 +153,10 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     # TODO(ekaos): replace with integrationTests
     # tests = { inherit (nixosTests) munin; };
+
+    # Track the stable 2.0 series: `2.999.x` are 3.0 development snapshots and
+    # `debian/*`/`upstream/*` tags are Debian packaging
+    ekapkgs-update.version-regex = "^(2\\.0\\.[0-9]+)$";
   };
 
   meta = {

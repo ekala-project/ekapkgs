@@ -73,6 +73,8 @@ let
 
     passthru = {
       python = python3Packages.python; # for aws_shell
+      # awscli is the v1 line; the v2 line (same repo) is packaged as awscli2
+      ekapkgs-update.semver-strategy = "minor";
     };
 
     meta = {

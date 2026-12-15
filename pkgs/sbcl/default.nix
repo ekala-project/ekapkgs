@@ -156,6 +156,9 @@ stdenv.mkDerivation (self: {
     runHook postInstall
   '';
 
+  # SourceForge lists the source tarball as <pname>-<version>-source.tar.*.
+  passthru.ekapkgs-update.version-regex = "^([0-9.]+)-source$";
+
   meta = {
     description = "Common Lisp compiler";
     homepage = "https://sbcl.org";

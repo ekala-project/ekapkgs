@@ -13,17 +13,15 @@
   grep,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "git-remote-gcrypt";
   version = "1.5";
 
-  rev = version;
-
   src = fetchFromGitHub {
-    inherit rev;
     owner = "spwhitton";
     repo = "git-remote-gcrypt";
-    sha256 = "sha256-uy6s3YQwY/aZmQoW/qe1YrSlfNHyDTXBFxB6fPGiPNQ=";
+    tag = finalAttrs.version;
+    hash = "sha256-uy6s3YQwY/aZmQoW/qe1YrSlfNHyDTXBFxB6fPGiPNQ=";
   };
 
   outputs = [
@@ -52,6 +50,9 @@ stdenv.mkDerivation rec {
       }"
   '';
 
+  # Upstream also tags Debian packaging (debian/<ver>-<rev>); track only plain release tags
+  passthru.ekapkgs-update.version-regex = "^([0-9.]+)$";
+
   meta = {
     homepage = "https://spwhitton.name/tech/code/git-remote-gcrypt";
     description = "Git remote helper for GPG-encrypted remotes";
@@ -59,4 +60,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.unix;
     mainProgram = "git-remote-gcrypt";
   };
-}
+})

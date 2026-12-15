@@ -49,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
       "mandir=\${out}/share/man"
     ];
 
+  # Upstream tags are <ver>-altN (ALT Linux release); the fetcher uses <ver>-alt1
+  passthru.ekapkgs-update.version-regex = "^([0-9.]+)-alt1$";
+
   meta = {
     homepage = "https://github.com/altlinux/libutempter";
     description = "Interface for terminal emulators such as screen and xterm to record user sessions to utmp and wtmp files";

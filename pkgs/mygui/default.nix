@@ -63,6 +63,9 @@ stdenv.mkDerivation (finalAttrs: {
     MYGUI_RENDERSYSTEM = renderSystem;
   };
 
+  # MyGUI 3.5 breaks API used by openmw (e.g. 3-arg ILayerNode::addToRenderItem); stay on 3.4.x
+  passthru.ekapkgs-update.version-regex = "^MyGUI(3\\.4\\.[0-9]+)$";
+
   meta = {
     homepage = "http://mygui.info/";
     changelog = "https://github.com/MyGUI/mygui/releases/tag/MyGUI${finalAttrs.version}";

@@ -19,6 +19,9 @@ buildPerlPackage rec {
     popd
   '';
 
+  # version and src are inherited from imagemagick; updating imagemagick updates this
+  passthru.ekapkgs-update.skip = true;
+
   meta = {
     description = "Object-oriented Perl interface to ImageMagick";
     license = lib.licenses.imagemagick;

@@ -49,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = "patchShebangs .";
 
+  # Upstream also tags Ubuntu packaging (X.Y.Zubuntu, X.Y.Z-0ubuntu1) and old rNN tags
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Ubuntu community theme 'yaru' — default Ubuntu theme since 18.10";
     homepage = "https://github.com/ubuntu/yaru";

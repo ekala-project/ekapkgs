@@ -27,6 +27,9 @@ buildGoModule (finalAttrs: {
     "-X=main.version=${finalAttrs.version}"
   ];
 
+  # yaegi v2 is an experimental rewrite with a different module path and CLI; track v0
+  passthru.ekapkgs-update.version-regex = "^v(0\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Go interpreter";
     mainProgram = "yaegi";

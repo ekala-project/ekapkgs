@@ -23,6 +23,9 @@ buildGoModule rec {
 
   buildInputs = [ olm ];
 
+  # The terminal client is discontinued; v0.YYMM.x tags are the unrelated web/desktop rewrite
+  passthru.ekapkgs-update.version-regex = "^v(0\\.[0-3]\\.[0-9]+)$";
+
   meta = {
     homepage = "https://maunium.net/go/gomuks/";
     description = "Terminal based Matrix client written in Go";

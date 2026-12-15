@@ -117,6 +117,11 @@ stdenv.mkDerivation {
     export JAVA_TOOL_OPTIONS="-Duser.home=$(mktemp -d)"
   '';
 
+  # GitHub releases interleave nightly builds (junie-nightly-*.zip) with
+  # releases under the same numeric tag scheme. Nightlies are always tagged
+  # <build>.1 while release builds are respins (<build>.3 and up), so skip .1.
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.(?:[2-9]|[1-9][0-9]+))$";
+
   meta = {
     description = "Junie, JetBrains AI coding agent CLI";
     homepage = "https://github.com/JetBrains/junie";
