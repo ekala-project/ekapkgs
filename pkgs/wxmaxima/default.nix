@@ -36,10 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     cmake.configurePhaseHook
     gettext
+    # wx-config must be on PATH for FindwxWidgets
+    wxwidgets
   ];
 
   cmakeEntries = {
     wxWidgets_LIBRARIES = "${wxwidgets}/lib";
+    # wxwidgets is built with --disable-webview; autodetection misses that
+    WXM_DISABLE_WEBVIEW = true;
   };
 
   preConfigure = ''
