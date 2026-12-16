@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "volk";
-  version = "1.4.350.0";
+  version = "1.4.370.0";
 
   src = fetchFromGitHub {
     owner = "zeux";
     repo = "volk";
     tag = "vulkan-sdk-${finalAttrs.version}";
-    hash = "sha256-7JsOWhMTnxeJfsTVgnnHQt5gYJ8tqELT+s3VDHTPof8=";
+    hash = "sha256-oZob3EsWOBfYx7HpBt4JAqqFRUGrgloCGzPzvtatygE=";
   };
 
   nativeBuildInputs = [
