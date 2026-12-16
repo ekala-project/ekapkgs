@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "grisbi";
-  version = "3.92.1";
+  version = "3.92.2";
 
   src = fetchFromGitHub {
     owner = "grisbi";
     repo = "grisbi";
     tag = "upstream_version_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-    hash = "sha256-hbj9icDH49PQWYHKBT8H6zoOhBdPeR8kb9ybFGa8Vp4=";
+    hash = "sha256-OuJQQCLIkiPb+KtZNHnjGUbpYBv1E78lloavfpuyb2g=";
   };
 
   nativeBuildInputs = [
