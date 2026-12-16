@@ -9,15 +9,15 @@
   openssl,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ssldump";
-  version = "1.9";
+  version = "2.0";
 
   src = fetchFromGitHub {
     owner = "adulau";
     repo = "ssldump";
-    rev = "a7534300bb09184fec991b3b4f19a40538b8adea";
-    hash = "sha256-6jmIPkyT5QCqQw07unc6nKTlxpajiLO05IFshWtCh7w=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-nxWME/kSYSQakgHteTVypmGHYJa5KU70u8yERNwQkOk=";
   };
 
   nativeBuildInputs = [
@@ -42,4 +42,4 @@ stdenv.mkDerivation {
     platforms = lib.platforms.unix;
     mainProgram = "ssldump";
   };
-}
+})
