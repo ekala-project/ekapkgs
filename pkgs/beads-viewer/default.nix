@@ -48,6 +48,12 @@ buildGoModule (finalAttrs: {
   # tests run git
   nativeCheckInputs = [ git ];
 
+  checkFlags = [
+    # Time bomb: its fixture issues were last updated on 2026-11-25, so
+    # `--check-drift` reports them as stale (exit 2) 14 days later
+    "-skip=^TestWave36_GlobalGraphRootAndPagesHistoryTimeout$"
+  ];
+
   preCheck = ''
     # bv takes "now" from SOURCE_DATE_EPOCH (1980 in the sandbox), which breaks
     # the tests comparing against the current time
