@@ -11,9 +11,9 @@
   tde2eOnly ? false,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = if tde2eOnly then "tde2e" else "tdlib";
-  version = "1.8.66";
+  version = "1.8.71";
 
   src = fetchFromGitHub {
     owner = "tdlib";
@@ -22,8 +22,8 @@ stdenv.mkDerivation {
     # The tdlib authors do not set tags for minor versions, but
     # external programs depending on tdlib constrain the minor
     # version, hence we set a specific commit with a known version.
-    rev = "a9966eb3704a3351568c28013fed67d797c17828";
-    hash = "sha256-lCfQIehcH5jNQ7rOR6U4Ht+LCcmQRqkRtl0TFuYVdJg=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-9UoMrFPePFy2SqFn9EKpZc8k91edBztBt2RHGJodOkA=";
   };
 
   buildInputs = [
@@ -71,4 +71,4 @@ stdenv.mkDerivation {
     license = lib.licenses.boost;
     platforms = lib.platforms.unix;
   };
-}
+})
