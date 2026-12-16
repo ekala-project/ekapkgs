@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libmongocrypt";
-  version = "1.20.4";
+  version = "1.21.4";
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "libmongocrypt";
-    tag = finalAttrs.version;
-    hash = "sha256-u8g/ITw1nro4RVi+2aFfXAorUEPasOuptIBUFmw+hDc=";
+    tag = "pymongocrypt-${finalAttrs.version}";
+    hash = "sha256-Qf8X+1hZmxoqvo1bMzaMODqwLJF9QGTu8I5nbnLYa9g=";
   };
 
   patches = [
