@@ -11,10 +11,10 @@
 
 let
   hashes = {
-    version = "0.177.0";
-    x86_64-linux = "sha256-7siGFAgu84nYVxbgvQVrJlhFByHzZdzTGnmSabquNmo=";
-    aarch64-linux = "sha256-jWmbF7k5tYk/Z+NeNi6wB3SuNr2hRy3JaElBbLkHgJ4=";
-    aarch64-darwin = "sha256-Hsr/6ijlR+XwD4Ezi6jEHHz9XKB5G6yoseoZagyeUXk=";
+    version = "0.180.0";
+    x86_64-linux = "sha256-8gsCkeUV0XYZ4z4W8dAfBcHqxPZPeMx8SibiI9krELY=";
+    aarch64-linux = "sha256-1s957lKDcaEMEptjONYIYTSWzkhV6TbmvE70f+DvzW0=";
+    aarch64-darwin = "sha256-OskZZHdzWzH1z115rJyQOLy6j0AItn0ypydQtlr6Dho=";
     jar = "sha256-xclS+1q8xmk+/AzHXi1MIxWqn6pgxN3/cgDZ8thnlvA=";
   };
   inherit (hashes) version;
