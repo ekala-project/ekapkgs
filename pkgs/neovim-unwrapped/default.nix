@@ -132,13 +132,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "neovim-unwrapped";
-  version = "0.12.7";
+  version = "0.13.0";
 
   src = fetchFromGitHub {
     owner = "neovim";
     repo = "neovim";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KdOBWinLiOjmcWnHe6/3/1Uvz6OEX1c6DmoVNJ5NWDg=";
+    hash = "sha256-eV7Ur/mQdD7X5rk3MNDKn+If/b/e72tuX1P+AM25z6I=";
   };
 
   strictDeps = true;
