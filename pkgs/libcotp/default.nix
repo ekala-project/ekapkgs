@@ -8,13 +8,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "libcotp";
-  version = "4.2.2";
+  version = "4.3.0";
 
   src = fetchFromGitHub {
     owner = "paolostivanin";
     repo = "libcotp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qHHrINqH+bq7af/5lUwnj/VYkwunr+4WCBocwq60hPM=";
+    hash = "sha256-wmb50FmX8OVAzjpOl3AiH+9ZMXiITJB3XgZ/g/z2a9Q=";
   };
 
   buildInputs = [ libgcrypt ];
