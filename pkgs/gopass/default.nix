@@ -26,7 +26,7 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "gopass";
-  version = "1.17.6";
+  version = "1.17.8";
 
   nativeBuildInputs = [
     installShellFiles
@@ -37,10 +37,10 @@ buildGoModule (finalAttrs: {
     owner = "gopasspw";
     repo = "gopass";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w49Wb9hs81iY2dK80u3PFB6+Rk8HIRxdeOgSne0bVFA=";
+    hash = "sha256-TLkfk6H+FsSO2bd9VfZmRfs2vgJ4D1f5C78p1rx7+lg=";
   };
 
-  vendorHash = "sha256-LhwB2jLaHUftALOE4tbud4RaF9B5Bvo9HM4cTxeqUe4=";
+  vendorHash = "sha256-nkNICMrvwe01+G/limP4rzn9ic//gy7eHcjtorfT4nk=";
 
   nativeCheckInputs = [ gitMinimal ];
 
