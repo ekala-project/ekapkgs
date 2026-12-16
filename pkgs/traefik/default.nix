@@ -6,15 +6,15 @@
 
 buildGoModule (finalAttrs: {
   pname = "traefik";
-  version = "3.8.0";
+  version = "3.8.2";
 
   src = fetchzip {
     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
-    hash = "sha256-VInvElg1cea9a/3pi0bN7/KfcyYPlFHmWK1EEtxSJm0=";
+    hash = "sha256-umd2qVFo2uai+j1Z2HXDFfDlO5H7HmHM+VIvsz+Vbss=";
     stripRoot = false;
   };
 
-  vendorHash = "sha256-P+qkZYG81wVF09i0h3a2f8Qx90/QUulnkuV9YcQ7JJY=";
+  vendorHash = "sha256-i3NYs6h+8LjBNbBIO/MEeqPcETyC1E5ovoJfNGBSOHs=";
 
   proxyVendor = true;
 
