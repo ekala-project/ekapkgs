@@ -12,16 +12,16 @@ buildGoModule (
   in
   {
     pname = "rqlite";
-    version = "10.8.1";
+    version = "10.10.2";
 
     src = fetchFromGitHub {
       owner = "rqlite";
       repo = "rqlite";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-BID3EOe+dnMIeO+lfwI9a9Mtlv+oJpLxq7TbLguPQt8=";
+      hash = "sha256-WH9c7zMAkmAznvY/B79nNBQ29jZcesyyhbGGO8mWPo8=";
     };
 
-    vendorHash = "sha256-dVwJ3J8oB7P0Eyzos2sP7/qvf1GbNdLWZpqRO4lnPBc=";
+    vendorHash = "sha256-Gczo8uSKiClOwIjg+3rDkqz4Raljy8wyb4bTegKZZ5I=";
 
     subPackages = [
       "cmd/rqlite"
