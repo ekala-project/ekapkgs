@@ -29,7 +29,7 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "llama-cpp";
-  version = "13046";
+  version = "13361";
 
   outputs = [
     "out"
@@ -40,7 +40,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     owner = "ggml-org";
     repo = "llama.cpp";
     tag = "b${finalAttrs.version}";
-    hash = "sha256-KF4libsYCtl0s5wuJ73Gq8F+FwbqTGmbXidqPMh0muY=";
+    hash = "sha256-T/UsjbzS4Tf+dFK4UK3xVFZZey5xK9US3UfT4VevlbM=";
     leaveDotGit = true;
     postFetch = ''
       git -C "$out" rev-parse --short HEAD > $out/COMMIT
