@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libndctl";
-  version = "85";
+  version = "86";
 
   src = fetchFromGitHub {
     owner = "pmem";
     repo = "ndctl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CSTGHhRurJlgDfzv03yp9wbj/P330hVW6vsesSrF1TE=";
+    hash = "sha256-W6cXoYF4fRO9+v31W2HaSJ2i+1wfpFVVZbPeAO5VKn0=";
   };
 
   outputs = [
