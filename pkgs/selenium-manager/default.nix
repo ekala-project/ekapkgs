@@ -7,13 +7,13 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "selenium-manager";
-  version = "4.54.0";
+  version = "4.55.0";
 
   src = fetchFromGitHub {
     owner = "SeleniumHQ";
     repo = "selenium";
     tag = "selenium-${version}";
-    hash = "sha256-uJUDfB68bjEiykKMOGXPil2zE8QTG5XlDUA7rdRD0RE=";
+    hash = "sha256-YMkOLMkX6+1AnNRJx0BNNc6sLd7H1n1OdZZjeWWb2Rs=";
   };
 
   sourceRoot = "${src.name}/rust";
@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
     ./disable-telemetry.patch
   ];
 
-  cargoHash = "sha256-yX3ZQF2AXHs4GgZ5CXwxfAgjleAOXh8s76961+WJZww=";
+  cargoHash = "sha256-VlQ7f8bvcuzVZ61KRN3GXWViGhoKLmKg1KoHUdBg3Ic=";
 
   # Most integration tests (tests/*.rs) download browsers and drivers or need
   # them installed, so only run the unit tests and the offline integration tests
