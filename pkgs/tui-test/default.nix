@@ -8,7 +8,7 @@
 }:
 
 let
-  version = "0.1.0-beta.5";
+  version = "0.1.2";
 
   platformMap = {
     x86_64-linux = "x86_64-unknown-linux-gnu";
@@ -20,9 +20,9 @@ let
       or (throw "Unsupported system for tui-test: ${stdenv.hostPlatform.system}");
 
   hashes = {
-    x86_64-linux = "sha256-R4hTnPMT/m0wsyHeW756yLWDDISyqm9oFTNWhtoZ3IM=";
-    aarch64-linux = "sha256-VXqkHlhSBcCh19++F4aELmM2DZpMyyvXCW99SvJ1cGs=";
-    aarch64-darwin = "sha256-T/mnLokclkPtHBJlEN75qPNIqgwg1TXXKDroMediI1o=";
+    x86_64-linux = "sha256-GP5m8k2KOshsTTWQyrpMYah9rQLp22c64FAU6z8NwSg=";
+    aarch64-linux = "sha256-0hgtmjGIKSMyQZgt55GiDjhXguXQuApWuFbUJ3mWeYc=";
+    aarch64-darwin = "sha256-C3M4OgR9WUf8goC2lrBWH7kGJdZ9ibwriccAB/Wvm1I=";
   };
 in
 stdenv.mkDerivation {
