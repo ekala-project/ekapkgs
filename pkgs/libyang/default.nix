@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libyang";
-  version = "5.8.6";
+  version = "6.5.2";
 
   src = fetchFromGitHub {
     owner = "CESNET";
     repo = "libyang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-t2DYY0xMbGuOKllaJeyT+pJJ5wTVtYXHrDtwMmZxjBw=";
+    hash = "sha256-mqDXfMvP7B3rM1YvxO2zp01j3VX/oeWC1KRa8bCE/xM=";
   };
 
   outputs = [
