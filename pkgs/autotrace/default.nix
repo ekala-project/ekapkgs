@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "autotrace";
-  version = "0.31.14";
+  version = "0.40.1";
 
   src = fetchFromGitHub {
     owner = "autotrace";
     repo = "autotrace";
     tag = finalAttrs.version;
-    hash = "sha256-0+4T/rZ619rkgZszYDTAsqy0GIQJGCNzsYckQ5+VG5w=";
+    hash = "sha256-PVqSacal6CmI4kRND1ij+kWywGivSURO7CoyMQwKjuQ=";
   };
 
   nativeBuildInputs = [
