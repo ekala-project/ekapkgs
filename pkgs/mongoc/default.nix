@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mongoc";
-  version = "2.6.0";
+  version = "2.6.1";
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "mongo-c-driver";
     tag = finalAttrs.version;
-    hash = "sha256-FMDD4G+BJTI8Dt6WW48vMfsqgrlHg6+33HbXZur2Yr0=";
+    hash = "sha256-TGuRtAb9kOlJH3rWuTcF8ZXiSgZoU/4pwJCFjsEitco=";
   };
 
   nativeBuildInputs = [
