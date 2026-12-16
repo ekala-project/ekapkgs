@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mprocs";
-  version = "0.11.0";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "pvolok";
     repo = "dekit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QFC0yarqanw9+8uphxOEDM0+XNtZufUUxQPkWGO3Lyw=";
+    hash = "sha256-YG4mDBXMeOd3m3DiHKSF1nPQBqAnge9YRM1WHwMbIAc=";
   };
 
-  cargoHash = "sha256-DaqS4fdLL4KkbKtVk0WYR8hvaznf4BJp+R43euSqyEk=";
+  cargoHash = "sha256-jR3E0eDC7IgD5yMdN0gpozafTGBqpIGxdkrpMcCTr3s=";
 
   # `dekit update` tests download the install script and release from file:// URLs
   nativeCheckInputs = [ curl ];
