@@ -11,12 +11,12 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "bleachbit";
-  version = "6.0.2";
+  version = "6.0.7";
   pyproject = false;
 
   src = fetchurl {
     url = "mirror://sourceforge/bleachbit/bleachbit-${finalAttrs.version}.tar.bz2";
-    sha256 = "sha256-H7fwg5QdaBduHg5r9z07TIC81Xrf07Uf9gYXbcGQdy4=";
+    sha256 = "sha256-sTejqx3wzxhkOyZTD6HaIOjzy83letJFHbSZpOwKoUA=";
   };
 
   nativeBuildInputs = [
