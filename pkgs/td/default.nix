@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "td";
-  version = "0.66.0";
+  version = "0.71.1";
 
   src = fetchFromGitHub {
     owner = "marcus";
     repo = "td";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-n6Gv7nnepwsqw8XMHAiXnusiOpaSx9d1+nZahlUnCfE=";
+    hash = "sha256-umBlSWA3r87RTkIlmOXXMT88Rb22wtaQTZB8YOMnzwc=";
   };
 
   vendorHash = "sha256-/IWBYL+WfLz7vDdUs//0KY8rb9mOv4S1jBXCZbYxJRo=";
