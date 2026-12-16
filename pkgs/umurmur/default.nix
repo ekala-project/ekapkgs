@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "umurmur";
-  version = "0.5.1";
+  version = "0.5.3";
 
   src = fetchFromGitHub {
     owner = "umurmur";
     repo = "umurmur";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hxsWTqkbb/ZaLdi+z7EGQn3LXmmerHqNoRpn8Jrryjw=";
+    hash = "sha256-xBCwFsYb2Snu1RXt9jRpYpR8IHgZD+QZ1KwhgOjHc9c=";
   };
 
   nativeBuildInputs = [
