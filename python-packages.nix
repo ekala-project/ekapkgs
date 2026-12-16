@@ -158,6 +158,60 @@ final: prev: {
     };
   };
 
+  # Shared helpers for Espressif's Python tools (required by esptool >= 5.4)
+  esp-pylib = final.buildPythonPackage (finalAttrs: {
+    pname = "esp-pylib";
+    version = "1.2.1";
+    pyproject = true;
+
+    src = final.pkgs.fetchFromGitHub {
+      owner = "espressif";
+      repo = "esp-pylib";
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-TsICch+nrWgQdzlNJjPEpvsGn+OuFxhgOAUHdAxNNYw=";
+    };
+
+    build-system = [ final.setuptools ];
+
+    dependencies = [ final.rich ];
+
+    optional-dependencies = {
+      cli = [
+        final.click
+        final.rich-click
+      ];
+      ide = [ final.websockets ];
+      serial = [ final.pyserial ];
+    };
+
+    pythonImportsCheck = [ "esp_pylib" ];
+
+    meta = {
+      description = "Logging, utils and constants for Espressif Systems' Python projects";
+      homepage = "https://github.com/espressif/esp-pylib";
+      changelog = "https://github.com/espressif/esp-pylib/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+      license = final.pkgs.lib.licenses.asl20;
+    };
+  });
+
+  # backports.zstd refuses to build on Python >= 3.14 (which ships
+  # compression.zstd); aiohttp only requires it for python_version < "3.14".
+  aiohttp = prev.aiohttp.overridePythonAttrs (old: {
+    optional-dependencies = old.optional-dependencies // {
+      speedups = builtins.filter (
+        dep: final.pythonOlder "3.14" || (dep.pname or null) != "backports-zstd"
+      ) old.optional-dependencies.speedups;
+    };
+  });
+
+  # The pinned cargo vendor hash does not match cramjam 2.12.0's Cargo.lock
+  cramjam = prev.cramjam.overridePythonAttrs (old: {
+    cargoDeps = final.pkgs.rustPlatform.fetchCargoVendor {
+      inherit (old) pname src version;
+      hash = "sha256-wTheNASf8G4i8cTLPcreBM1+Kl/VvR+jyliiSC+KMpY=";
+    };
+  });
+
   # autobahn's wheel metadata lists serialization deps as required,
   # but upstream nix expression only has them as optional-dependencies.
   autobahn = prev.autobahn.overridePythonAttrs (old: {

@@ -39,6 +39,9 @@ stdenv.mkDerivation {
 
   preBuild = "makeFlagsArray=(dictdir=$out/lib/aspell datadir=$out/lib/aspell)";
 
+  # The updater lists aspell's own releases for mirror://gnu/aspell/dict/*; accept only <ver>-<rev> dictionary versions
+  passthru.ekapkgs-update.version-regex = "^([0-9.]+-[0-9]+)$";
+
   meta = {
     description = "Aspell dictionary for Icelandic";
     homepage = "http://ftp.gnu.org/gnu/aspell/dict/0index.html";

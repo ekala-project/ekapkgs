@@ -4,19 +4,19 @@
   ruby,
   rake,
   fetchFromGitHub,
-  fetchpatch,
   testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mruby";
-  version = "4.0.0";
+  version = "4.1.0";
 
   src = fetchFromGitHub {
     owner = "mruby";
     repo = "mruby";
     tag = finalAttrs.version;
-    sha256 = "sha256-7CDTRQncpjY0HO0S1lM57aUvV6ZseEp+/nxXp4ZuuQs=";
+    hash = "sha256-6mHxulwu+Rh+CkKZ62M4d6+AFlNaprI4XFb7t0S2G+8=";
+    fetchSubmodules = true;
   };
 
   nativeBuildInputs = [ rake ];

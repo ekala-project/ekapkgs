@@ -6,20 +6,22 @@
   installShellFiles,
   getconf,
   dbus,
+  elfutils,
   libseccomp,
   systemd,
   stdenv,
+  zlib,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "youki";
-  version = "0.7.0";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "containers";
     repo = "youki";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EiBQDMiqqDrJ+FpMbdNZW1DtKxTpVMSfibQlHXs+iLM=";
+    hash = "sha256-7ap9C0vngm8wJBo+s41AcypI2JdmHsv82XUhO4xWfSA=";
   };
 
   nativeBuildInputs = [
@@ -30,8 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     dbus
+    elfutils
     libseccomp
     systemd
+    zlib
   ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
@@ -53,7 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "youki"
   ];
 
-  cargoHash = "sha256-v4yyEhJ5Gm0Z9Zs8CQiU+EKgRujeCqKfxt2C4OPdF5M=";
+  cargoHash = "sha256-LmWPZ4j9Yl/C7sN+emR5LPzBLgQ1BS0BeaWKSHuLCNA=";
 
   meta = {
     description = "Container runtime written in Rust";

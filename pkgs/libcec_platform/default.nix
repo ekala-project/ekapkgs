@@ -2,41 +2,23 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   cmake,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "p8-platform";
-  version = "2.1.0.1";
+  version = "2.2.0";
 
   src = fetchFromGitHub {
     owner = "Pulse-Eight";
     repo = "platform";
     tag = "p8-platform-${finalAttrs.version}";
-    hash = "sha256-zAI/AOLJAunv+cCQ6bOXrgkW+wl5frj3ktzx2cDeCCk=";
+    hash = "sha256-wzKEqGgsqaNyRJoL3NxMAUycbIzF915xZQRZcDlnAoQ=";
   };
 
   nativeBuildInputs = [
     cmake
     cmake.configurePhaseHook
-  ];
-
-  patches = [
-    # required for cmake 4 support
-    (fetchpatch {
-      name = "libcec-platform-fix-cmake4-1.patch";
-      url = "https://github.com/Pulse-Eight/platform/commit/7350df98980b4e7036812b15812e3cb3c9353816.patch";
-      includes = [ "CMakeLists.txt" ];
-      hash = "sha256-YbxQxmXF2Iv67SjX/kMD9Df2nggBFX0fBFMyNdXXZtI=";
-    })
-    # required for cmake 4 support
-    (fetchpatch {
-      name = "libcec-platform-fix-cmake4-5.patch";
-      url = "https://github.com/Pulse-Eight/platform/commit/d7faed1c696b1a6a67f114a63a0f4c085f0f9195.patch";
-      includes = [ "CMakeLists.txt" ];
-      hash = "sha256-T+quL5wxc1w+KyNGxW443Ud+r6FVPej6jN6oXQ5pkRs=";
-    })
   ];
 
   cmakeEntries = lib.optionalAttrs stdenv.hostPlatform.isDarwin {

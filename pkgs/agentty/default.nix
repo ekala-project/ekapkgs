@@ -1,6 +1,6 @@
 {
   lib,
-  stdenv,
+  llvm,
   fetchFromGitHub,
   cmake,
   ninja,
@@ -13,15 +13,17 @@
   writableTmpDirAsHomeHook,
 }:
 
-stdenv.mkDerivation {
+# The vendored jaal library needs C++26 structured binding packs (P1061),
+# which require GCC 16+ or clang 22+; upstream builds releases with clang 22
+llvm.v22.pkgs.stdenv.mkDerivation (finalAttrs: {
   pname = "agentty";
-  version = "0.9.11";
+  version = "0.9.73";
 
   src = fetchFromGitHub {
     owner = "1ay1";
     repo = "agentty";
-    tag = "v0.9.11";
-    hash = "sha256-2chfAJPzEKCqnX2YnyXrvhICeEF9+KUKp0jFN0xl8cc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-i3K0inGhga0Rwhda0Ose/ffShhXGb6f3lWkW5RLLK2Y=";
     fetchSubmodules = true;
   };
 
@@ -61,10 +63,10 @@ stdenv.mkDerivation {
   meta = {
     description = "Terminal-native AI coding agent";
     homepage = "https://github.com/1ay1/agentty";
-    changelog = "https://github.com/1ay1/agentty/releases/tag/v0.9.11";
+    changelog = "https://github.com/1ay1/agentty/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     sourceProvenance = [ lib.sourceTypes.fromSource ];
     mainProgram = "agentty";
     platforms = lib.platforms.unix;
   };
-}
+})

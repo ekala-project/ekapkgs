@@ -7,22 +7,17 @@
   installShellFiles,
 }:
 
-python3Packages.buildPythonPackage rec {
+python3Packages.buildPythonPackage (finalAttrs: {
   pname = "commitizen";
-  version = "4.19.1";
+  version = "4.20.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "commitizen-tools";
     repo = "commitizen";
-    tag = "v${version}";
-    hash = "sha256-iRrWyK9mg6kDGCh0w4PXvE2g+M9tFuZT8UiNCdkewv8=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-1TY9XJ8rFucXYcZf5uIgH4hanO3AiaiWG3mZShNyC/c=";
   };
-
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build >= 0.9.17, < 0.13" "uv-build"
-  '';
 
   pythonRelaxDeps = [
     "argcomplete"
@@ -106,8 +101,8 @@ python3Packages.buildPythonPackage rec {
   meta = {
     description = "Tool to create committing rules for projects, auto bump versions, and generate changelogs";
     homepage = "https://github.com/commitizen-tools/commitizen";
-    changelog = "https://github.com/commitizen-tools/commitizen/blob/${src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/commitizen-tools/commitizen/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     mainProgram = "cz";
   };
-}
+})

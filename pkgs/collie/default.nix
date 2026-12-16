@@ -10,13 +10,13 @@
 }:
 
 let
-  version = "1.14.2";
+  version = "1.32.1";
 
   src = fetchFromGitHub {
     owner = "AltanS";
     repo = "collie";
     tag = "v${version}";
-    hash = "sha256-Ee4VEgoPSHtq4KWpL9tTMUik3GoMK50nVHG+VFHVY4U=";
+    hash = "sha256-OZbU+6VOOeEgy5A95VXu6XCYT0+/PgGDTut0Vzl/GhM=";
   };
 
   node_modules = stdenv.mkDerivation {
@@ -54,7 +54,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-ZJpNcIIYWV0lrBtbYwlwFSbuP1T84OtSb2kUukJJdeo=";
+    outputHash = "sha256-Y9dQaProRlyidXj5G1xwjmzUNA6bkczpITtQ+FE6jbk=";
 
     outputHashAlgo = "sha256";
 
@@ -78,10 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
     ${lib.getExe jq} --arg v "$typesBun" '.devDependencies."@types/bun" = $v' \
       package.json > package.json.tmp && mv package.json.tmp package.json
     sed -i 's/"@types\/bun": "latest"/"@types\/bun": "'"$typesBun"'"/' bun.lock
-
-    substituteInPlace web/vite.config.ts \
-      --replace-fail 'const buildTime = new Date().toISOString();' \
-        'const buildTime = new Date(Number(process.env.SOURCE_DATE_EPOCH ?? 0) * 1000).toISOString();'
   '';
 
   buildPhase = ''
@@ -96,6 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
         *bash*) sed -i "1s|.*|#!${lib.getExe bash}|" "$f" ;;
       esac
     done
+
+    # Pin the build stamp for reproducibility
+    export COLLIE_BUILD_TIME=$(date -u -d "@$SOURCE_DATE_EPOCH" +%Y-%m-%dT%H:%M:%SZ)
 
     pushd web
     bun run build

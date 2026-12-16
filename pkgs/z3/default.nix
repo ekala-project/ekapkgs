@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "z3";
-  version = "4.16.0";
+  version = "5.5.0";
 
   src = fetchFromGitHub {
     owner = "Z3Prover";
     repo = "z3";
     tag = "z3-${finalAttrs.version}";
-    hash = "sha256-DnhX3kxggnFmyYwXEPBsBA1rh4oor1oIJR5TMJk/jvc=";
+    hash = "sha256-lsnYwFLk2yDBCRCSi2YcfSO9STM3FKK8QYBbZdHi/sE=";
   };
 
   patches = [

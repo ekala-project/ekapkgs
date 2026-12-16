@@ -61,6 +61,10 @@ buildGoModule {
 
   patches = [ ./fix-go-mod-tidy.diff ];
 
+  # Builds use untagged merge commits on the synthetic go branch; the release-* tags
+  # point at the bazel tree, so the updater cannot follow version bumps.
+  passthru.ekapkgs-update.skip = true;
+
   meta = {
     description = "Application Kernel for Containers";
     homepage = "https://github.com/google/gvisor";

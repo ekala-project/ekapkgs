@@ -10,13 +10,13 @@
 }:
 
 let
-  version = "0.34.4";
+  version = "0.34.98";
 
   src = fetchFromGitHub {
     owner = "letta-ai";
     repo = "letta-code";
     tag = "v${version}";
-    hash = "sha256-K0BkfHNj7z+DFGjLLzJ+3tapVpEmyEkA/2wxEX6GGuY=";
+    hash = "sha256-gO0VQLWt/wOf5M/IrxbcbclWe1yvlnSFHlAtJdBuzUg=";
   };
 
   node_modules = stdenv.mkDerivation {
@@ -44,7 +44,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-GGclxecZR/HEvLxWkZ8e39cKr6SL9iGLiY1ZbsYzYUk=";
+    outputHash = "sha256-SvszTPOi6+11n4EL6ysYf0aRAhbfIAMaG29Zi7/JTBE=";
 
     outputHashAlgo = "sha256";
 
@@ -64,12 +64,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   CI = "true";
 
-  preBuild = ''
-    export HOME="$TMPDIR"
+  postPatch = ''
     # `bunx` is unavailable in the sandbox; use the installed TypeScript.
     substituteInPlace build.js \
       --replace-fail 'bunx tsc -p tsconfig.types.json' \
         'node ./node_modules/typescript/bin/tsc -p tsconfig.types.json'
+  '';
+
+  preBuild = ''
+    export HOME="$TMPDIR"
   '';
 
   buildPhase = ''

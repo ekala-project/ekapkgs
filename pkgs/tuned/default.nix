@@ -23,7 +23,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tuned";
-  version = "2.28.0";
+  version = "2.29.0";
 
   outputs = [
     "out"
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "redhat-performance";
     repo = "tuned";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WBQgtmlCbSUkeEtfYfCgf7kCCA9G+IZiWArOX9i/OH8=";
+    hash = "sha256-KS/nwEMAeoU3a8r5t3puj9ylHchO3yFgdKj26Z1kpDQ=";
   };
 
   patches = [
@@ -107,7 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
   dontWrapGApps = true;
 
   makeWrapperArgs = [
-    "\${gappsWrapperArgs[@]}"
     "--prefix"
     "PATH"
     ":"
@@ -142,6 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postFixup = ''
+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
     wrapPythonPrograms
   '';
 

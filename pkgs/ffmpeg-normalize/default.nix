@@ -5,15 +5,15 @@
   ffmpeg,
 }:
 
-python3Packages.buildPythonApplication rec {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "ffmpeg-normalize";
-  version = "1.36.1";
+  version = "1.46.2";
   pyproject = true;
 
   src = fetchPypi {
-    inherit version;
+    inherit (finalAttrs) version;
     pname = "ffmpeg_normalize";
-    hash = "sha256-HcGdP/XvLHxAQMC9infjVTMXd+/DHNBd5m5XDzBXZKk=";
+    hash = "sha256-XLh8Jnt79yaf7wkuz7XaxoKPcAwRUGDInyO58++WJhw=";
   };
 
   build-system = with python3Packages; [ uv-build ];
@@ -21,21 +21,12 @@ python3Packages.buildPythonApplication rec {
   dependencies =
     with python3Packages;
     [
-      colorlog
       ffmpeg-progress-yield
       mutagen
+      rich
+      rich-argparse
     ]
     ++ [ ffmpeg ];
-
-  postPatch = with python3Packages; ''
-    substituteInPlace pyproject.toml \
-      --replace-fail \
-      'requires = ["uv_build>=0.8.14,<0.9.0"]' \
-      'requires = ["uv_build==${uv-build.version}"]' \
-      --replace-fail \
-      'colorlog==6.7.0' \
-      'colorlog==${colorlog.version}'
-  '';
 
   checkPhase = ''
     runHook preCheck
@@ -51,4 +42,4 @@ python3Packages.buildPythonApplication rec {
     license = lib.licenses.mit;
     mainProgram = "ffmpeg-normalize";
   };
-}
+})

@@ -7,20 +7,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cmark-gfm";
-  version = "0.29.0.gfm.13";
+  version = "0.29.0.gfm.14";
 
   src = fetchFromGitHub {
     owner = "github";
     repo = "cmark-gfm";
     tag = finalAttrs.version;
-    sha256 = "sha256-HiSGtRsSbW03R6aKoMVVFOLrwP5aXtpeXUC/bE5M/qo=";
+    hash = "sha256-Y4BXjrvTDCV/vO6ThyCFAhRwNG6BAzhprNu9x5XVcTs=";
   };
-
-  postPatch = ''
-    substituteInPlace CMakeLists.txt --replace-fail \
-      "cmake_minimum_required(VERSION 3.0)" \
-      "cmake_minimum_required(VERSION 3.13)"
-  '';
 
   nativeBuildInputs = [
     cmake

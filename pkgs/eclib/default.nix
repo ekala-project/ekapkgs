@@ -6,18 +6,12 @@
   pari,
   ntl,
   gmp,
-  # "FLINT is optional and only used for one part of sparse matrix reduction,
-  # which is used in the modular symbol code but not mwrank or other elliptic
-  # curve programs." -- https://github.com/JohnCremona/eclib/blob/master/README
-  withFlint ? false,
-  flint ? null,
+  flint,
 }:
-
-assert withFlint -> flint != null;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "eclib";
-  version = "20250627"; # upgrade might break the sage interface
+  version = "20261021"; # upgrade might break the sage interface
 
   # sage tests to run:
   # src/sage/interfaces/mwrank.py
@@ -32,16 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     #
     # see https://github.com/JohnCremona/eclib/issues/64#issuecomment-789788561
     # for upstream's explanation of the above
-    url = "https://github.com/JohnCremona/eclib/releases/download/${finalAttrs.version}/eclib-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-uI1LUmEuSRxUFZRtnjXyBiyhAV7n+74LYfFY+nTLS8k=";
+    url = "https://github.com/JohnCremona/eclib/releases/download/v${finalAttrs.version}/eclib-${finalAttrs.version}.tar.bz2";
+    hash = "sha256-xdn/y9R69L63Dh+DwiBPXaK7WbIALi3ny12x28ObYLc=";
   };
 
   buildInputs = [
     pari
     ntl
     gmp
-  ]
-  ++ lib.optionals withFlint [
     flint
   ];
 

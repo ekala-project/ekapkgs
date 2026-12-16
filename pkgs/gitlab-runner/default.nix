@@ -10,23 +10,22 @@
 
 buildGoModule (finalAttrs: {
   pname = "gitlab-runner";
-  version = "19.1.1";
+  version = "19.6.2";
 
   src = fetchFromGitLab {
     owner = "gitlab-org";
     repo = "gitlab-runner";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QKiHd4UFTuAZElQ/793Tyid983RnfU9TeNpe1gFwChA=";
+    hash = "sha256-LocwIb9BBiSIxFDFfKaw81ckrJGD3pdUUgr2s4+TThQ=";
   };
 
-  vendorHash = "sha256-Ed2PrEkkqZEWhFLtT1BJavWiacLuv4U7kIAcscMDQgM=";
+  vendorHash = "sha256-tUs0vvUX39pA/meBuhI9GGN000OX6nG0kohh7jtNoTk=";
 
   # For patchShebangs
   buildInputs = [ bash ];
 
   patches = [
     ./fix-shell-path.patch
-    ./remove-bash-test.patch
   ];
 
   prePatch = ''
@@ -36,6 +35,10 @@ buildGoModule (finalAttrs: {
     substituteInPlace commands/helpers/file_archiver_test.go \
       --replace-fail "func TestCacheArchiverAddingUntrackedFiles" "func OFF_TestCacheArchiverAddingUntrackedFiles" \
       --replace-fail "func TestCacheArchiverAddingUntrackedUnicodeFiles" "func OFF_TestCacheArchiverAddingUntrackedUnicodeFiles"
+
+    # Hardcodes /bin/bash and /bin/sh in expected su arguments
+    substituteInPlace shells/bash_test.go \
+      --replace-fail "func TestBash_GetConfiguration" "func OFF_TestBash_GetConfiguration"
 
     # Needs `make development_setup` (git repo at tmp/gitlab-test/)
     rm common/build_settings_test.go

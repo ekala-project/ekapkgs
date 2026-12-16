@@ -5,7 +5,7 @@
   fetchFromGitHub,
   cmake,
   pkg-config,
-  kdePackages,
+  extra-cmake-modules,
   boost,
   python3,
   fcitx5,
@@ -23,21 +23,21 @@ let
     url = "https://download.fcitx-im.org/data/lm_sc.arpa-${arpaVer}.tar.zst";
     hash = "sha256-BoCDM7kXPlN0zyy1r8EtCPViW/mrtTZInKw3b8BfLn8=";
   };
-  dictVer = "20260703";
+  dictVer = "20260907";
   dict = fetchurl {
     url = "https://download.fcitx-im.org/data/dict-${dictVer}.tar.zst";
-    hash = "sha256-xobKtt+JZMSNWW9X0gW6wx/HKHCwaoMBfkRQPfjAlpc=";
+    hash = "sha256-+3WheQZeaQ38RVnOGAfLr0++TwERpQBWFb6fQ15rnXY=";
   };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "libime";
-  version = "1.1.16";
+  version = "1.1.18";
 
   src = fetchFromGitHub {
     owner = "fcitx";
     repo = "libime";
     tag = finalAttrs.version;
-    hash = "sha256-SDp7j37ZtIQ+YqOh+JKGaPgnrz0sVIom3lJx0Jmbk38=";
+    hash = "sha256-hiTeKTWz73xBz4+gIee0nJSzKN/Xxw1gCYzx1IFGaqs=";
     fetchSubmodules = true;
   };
 
@@ -51,11 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     cmake.configurePhaseHook
     pkg-config
-    kdePackages.extra-cmake-modules
     python3
   ];
 
   buildInputs = [
+    extra-cmake-modules
     zstd
     boost
     fcitx5

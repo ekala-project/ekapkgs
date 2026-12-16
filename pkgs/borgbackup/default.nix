@@ -8,6 +8,7 @@
   lz4,
   openssh,
   openssl,
+  pkg-config,
   python3,
   xxhash,
   zstd,
@@ -42,6 +43,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    # setup.py locates libcrypto, libzstd, etc. via pkg-config
+    pkg-config
     # shell completions
     installShellFiles
   ];
@@ -62,8 +65,14 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     packaging
   ];
 
+  # upstream caps msgpack at the newest version it has tested
+  pythonRelaxDeps = [ "msgpack" ];
+
   makeWrapperArgs = [
-    ''--prefix PATH ':' "${openssh}/bin"''
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ openssh ])
   ];
 
   postInstall = ''

@@ -4,19 +4,18 @@
   fetchFromGitHub,
   bun,
   nodejs,
-  python3,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
 let
-  version = "0.27.22";
+  version = "0.29.26";
 
   src = fetchFromGitHub {
     owner = "backnotprop";
     repo = "plannotator";
     tag = "v${version}";
-    hash = "sha256-Y9baSp1Z3n8dVUG/gvj63n6gq/Ufw16v9zXLdWLAX3k=";
+    hash = "sha256-DmimgLTApkNvdA1LcDV0enpkBal5BJmNTf3/yvYgybo=";
   };
 
   platformMap = {
@@ -32,23 +31,9 @@ let
     pname = "plannotator-node_modules";
     inherit version src;
 
-    nativeBuildInputs = [
-      bun
-      python3
-    ];
+    nativeBuildInputs = [ bun ];
 
     dontConfigure = true;
-
-    patches = lib.optional ((builtins.readFile ./fix-stale-bun-lock.patch) != "") [
-      ./fix-stale-bun-lock.patch
-    ];
-
-    postPatch = ''
-      # Bun still tries registry manifest lookups for a few workspace deps even
-      # with a populated cache; rewrite the workspace manifests to the
-      # lockfile's exact versions first.
-      ${lib.getExe python3} ${./fix-bun-offline-install.py}
-    '';
 
     buildPhase = ''
       runHook preBuild
@@ -66,7 +51,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-pjOworJcGdghAknH9F2gjU/7lFuR/OIFrkfnRx7M+WY=";
+    outputHash = "sha256-0XPhyzVQjoOdUiDuajRK6S6Bzfq//2h1PaiFT+BfDCo=";
 
     outputHashAlgo = "sha256";
 
@@ -78,14 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
   inherit version src;
 
   nativeBuildInputs = [ bun ];
-
-  patches = lib.optional ((builtins.readFile ./fix-stale-bun-lock.patch) != "") [
-    ./fix-stale-bun-lock.patch
-  ];
-
-  postPatch = ''
-    ${lib.getExe python3} ${./fix-bun-offline-install.py}
-  '';
 
   dontStrip = true;
 
@@ -106,6 +83,9 @@ stdenv.mkDerivation (finalAttrs: {
     export BUN_TMPDIR=$PWD/.bun-tmp
     export BUN_INSTALL=$PWD/.bun-install
 
+    # Root postinstall steps, skipped by --ignore-scripts
+    bun apps/guides-show/build/sync-manifest.ts --if-missing
+    bun run --cwd packages/diagrams build
     bun run build:review
     bun run build:hook
     bun build apps/hook/server/index.ts \

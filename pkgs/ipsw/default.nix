@@ -6,17 +6,25 @@
 }:
 
 buildGoModule (finalAttrs: {
-  version = "3.1.672";
+  version = "3.1.760";
   pname = "ipsw";
 
   src = fetchFromGitHub {
     owner = "blacktop";
     repo = "ipsw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wzxhTWd3aVB3RQLWajhKXlwgVvn/PgoL1+ovYO/IleA=";
+    hash = "sha256-Ck/YEEKtuFS5HPQ8OckKiiYYNFFC2WBPbLYjxPGJnFk=";
   };
 
-  vendorHash = "sha256-cyHfH/Ljz4wuMdKkSfySSK5kPRwq9M1+C/5CG5VwHoE=";
+  # These files are gated behind the ipsw_ext/sandbox build tags and import private
+  # packages that are not in the source tree; `go mod vendor` considers all tags
+  postPatch = ''
+    rm cmd/ipsw/cmd/download/download_ipa_ext.go \
+      cmd/ipsw/cmd/sb/sb_reach{,_test}.go \
+      internal/diff/sandbox{,_test}.go
+  '';
+
+  vendorHash = "sha256-SWCtBabuU9Sej2yALLJccBIo2RmoNPVZ0StL0Uae7M4=";
 
   ldflags = [
     "-s"

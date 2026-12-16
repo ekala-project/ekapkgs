@@ -25,11 +25,11 @@
 
 let
   pname = "hplip";
-  version = "3.26.4";
+  version = "3.26.10";
 
   src = fetchurl {
     url = "mirror://sourceforge/hplip/hplip-${version}.tar.gz";
-    hash = "sha256-ucYSUnVPNbSiNzlsqJYeez4MVtt21mpnEre/PjDmlGM=";
+    hash = "sha256-Vd3yTiLTBQu7/ZX/15fCD4PW6WK7QBV7PgejXZ5e7EU=";
   };
 in
 
@@ -79,14 +79,10 @@ python3Packages.buildPythonApplication {
   patches = [
     # Add NixOS CUPS PPD search path
     ./hplip-3.20.11-nixos-cups-ppd-search-path.patch
-    # https://bugs.launchpad.net/hplip/+bug/2096650
-    ./gcc-compatability.patch
 
     # Remove all ImageProcessor functionality since that is closed source
-    (fetchurl {
-      url = "https://web.archive.org/web/20230226174550/https://sources.debian.org/data/main/h/hplip/3.22.10+dfsg0-1/debian/patches/0028-Remove-ImageProcessor-binary-installs.patch";
-      hash = "sha256-tNYccuwrcx5WCe7ULk8r8J6MVcUytGspiW64zAvO0qI=";
-    })
+    # (rebased Debian 0028-Remove-ImageProcessor-binary-installs.patch)
+    ./remove-imageprocessor-binary-installs.patch
   ];
 
   postPatch = ''

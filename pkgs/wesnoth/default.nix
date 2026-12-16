@@ -24,7 +24,7 @@
 
 let
   # wesnoth requires lua built with c++, see https://github.com/wesnoth/wesnoth/pull/8234
-  lua' = lua.override {
+  lua' = lua.overrideAttrs {
     postConfigure = ''
       makeFlagsArray+=("CC=$CXX")
     '';
@@ -33,13 +33,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wesnoth";
-  version = "1.18.7";
+  version = "1.18.8";
 
   src = fetchFromGitHub {
     owner = "wesnoth";
     repo = "wesnoth";
     tag = finalAttrs.version;
-    hash = "sha256-fODkyn4tyWL3PUVjXS4d7OW7VnQSL+fPaytvS8iigXg=";
+    hash = "sha256-Tgp3y120j5nqoBrDo7D9C0FcVO3TH5lf+/SoCjR+ikc=";
   };
 
   nativeBuildInputs = [
@@ -70,6 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeEntries = {
     ENABLE_SYSTEM_LUA = true;
   };
+
+  # Odd minor versions (e.g. 1.19.x) are the development series; only track even-minor stable releases
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]*[02468]\\.[0-9]+(?:\\.[0-9]+)?)$";
 
   meta = {
     description = "Battle for Wesnoth, a free, turn-based strategy game with a fantasy theme";

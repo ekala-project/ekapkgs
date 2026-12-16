@@ -9,9 +9,6 @@
   libyaml,
   rpm,
   file,
-  gtk-doc,
-  docbook-xsl-nons,
-  docbook-xml-dtd,
   glib,
 }:
 
@@ -23,7 +20,6 @@ stdenv.mkDerivation (finalAttrs: {
     "bin"
     "out"
     "dev"
-    "devdoc"
     "man"
   ];
 
@@ -39,9 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     meson.configurePhaseHook
     ninja
-    gtk-doc
-    docbook-xsl-nons
-    docbook-xml-dtd.v4_1_2
     gobject-introspection
   ];
 
@@ -54,12 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   mesonEntries = {
     with_py3 = false;
+    # gtk-doc is not found as a host dependency under strictDeps
+    with_docs = false;
   };
-
-  postPatch = ''
-    substituteInPlace meson.build --replace-fail \
-      "glib_docpath = join_paths(glib_prefix," "glib_docpath = join_paths('${lib.getOutput "devdoc" glib}',"
-  '';
 
   meta = {
     description = "C Library for manipulating module metadata files";

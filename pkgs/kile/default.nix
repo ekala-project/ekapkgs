@@ -41,6 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.poppler
   ];
 
+  # SourceForge also carries re-rolled tarballs (`kile-2.9.94-1.tar.bz2`) and
+  # Windows builds; only track plain release versions
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "User-friendly TeX/LaTeX authoring tool for the KDE desktop environment";
     homepage = "https://www.kde.org/applications/office/kile/";

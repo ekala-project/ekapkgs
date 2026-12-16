@@ -49,6 +49,10 @@ stdenv.mkDerivation rec {
     mv usr/share/ppd/FujiXerox/* $out/share/cups/model
   '';
 
+  # The vendor download is gone and src is re-hosted on a nixpkgs issue, whose
+  # tags (e.g. 26.11) are not driver versions; there is no upstream to track
+  passthru.ekapkgs-update.skip = true;
+
   meta = {
     description = "Fuji Xerox Linux Printer Driver";
     longDescription = ''

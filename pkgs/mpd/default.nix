@@ -13,7 +13,6 @@
   curl,
   libcdio,
   libcdio-paranoia,
-  libmms,
   libnfs,
   liburing,
   samba,
@@ -85,7 +84,6 @@ let
     ];
     curl = [ curl ];
     io_uring = [ liburing ];
-    mms = [ libmms ];
     nfs = [ libnfs ];
     smbclient = [ samba ];
     # Archive support
@@ -179,13 +177,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mpd";
-  version = "0.24.20";
+  version = "0.25.1";
 
   src = fetchFromGitHub {
     owner = "MusicPlayerDaemon";
     repo = "MPD";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-+Beui0eOdXrtdK4uCO34Kat/YCZlArgMHB7FxxLNC9g=";
+    hash = "sha256-vS62I6rvuYOq6J0UYZWePk/jpBY+AeZxULyVGNGM+2U=";
   };
 
   buildInputs = [

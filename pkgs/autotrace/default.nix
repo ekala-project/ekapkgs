@@ -12,15 +12,15 @@
   pstoedit,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "autotrace";
-  version = "0.31.10";
+  version = "0.31.14";
 
   src = fetchFromGitHub {
     owner = "autotrace";
     repo = "autotrace";
-    tag = version;
-    hash = "sha256-PbEK5+7jcYIwYmgxBIOpNyj2KJNPfqKBKb+wYwoLKSo=";
+    tag = finalAttrs.version;
+    hash = "sha256-0+4T/rZ619rkgZszYDTAsqy0GIQJGCNzsYckQ5+VG5w=";
   };
 
   nativeBuildInputs = [
@@ -37,6 +37,9 @@ stdenv.mkDerivation rec {
     pstoedit
   ];
 
+  # Upstream also has `travis-YYYYMMDD.N` CI snapshot tags; only track release tags
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)$";
+
   meta = {
     homepage = "https://github.com/autotrace/autotrace";
     description = "Utility for converting bitmap into vector graphics";
@@ -44,4 +47,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl2;
     mainProgram = "autotrace";
   };
-}
+})

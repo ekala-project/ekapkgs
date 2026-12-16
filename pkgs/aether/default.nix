@@ -9,7 +9,7 @@
 }:
 
 let
-  version = "4.31.1";
+  version = "4.33.0";
 
   binary = fetchurl {
     url = "https://github.com/omacom/aether/releases/download/v${version}/aether-linux-${
@@ -17,9 +17,9 @@ let
     }";
     hash =
       if stdenv.hostPlatform.isx86_64 then
-        "sha256-Ksd1oz1j1g5Ghs9KsVFe3TIEHT68zKBh9zYlXkrhOHo="
+        "sha256-dWoaRDoaL5PtiK8qCr8tS8satWAFe2zB6lPQkAmRxkE="
       else
-        "sha256-10MT20umLaUMNyKP8u4tKxOROZ5zrE9LRzpTJu3Yi34=";
+        "sha256-Jb/HFqBf7UH/XgfI3zCDaeVwLHTVLiTrS80Beng6fVQ=";
   };
 in
 stdenv.mkDerivation {
@@ -30,13 +30,13 @@ stdenv.mkDerivation {
     owner = "omacom";
     repo = "aether";
     tag = "v${version}";
-    hash = "sha256-ZOFHeAUJrohcTtqaBNXnuqA19Cx+i6+k6clM+Cpx9X0=";
+    hash = "sha256-L72Zlxjer5b52+QCIoE5GSRadBEeBFFXw4estcHDZaQ=";
   };
 
   nativeBuildInputs = [ autoPatchelfHook ];
 
   buildInputs = [
-    webkitgtk
+    webkitgtk.gtk3
     gtk3
   ];
 

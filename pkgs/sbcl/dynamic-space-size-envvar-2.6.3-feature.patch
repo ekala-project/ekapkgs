@@ -1,4 +1,4 @@
-From 9c899f7b8089eee7ce471f237d2046882298c4fc Mon Sep 17 00:00:00 2001
+From 6bb8cde826589777e50ddb78e8e1fe7652194a4f Mon Sep 17 00:00:00 2001
 From: Hraban Luyat <hraban@0brg.net>
 Date: Sat, 13 Apr 2024 14:04:57 -0400
 Subject: [PATCH 1/2] feat: NIX_SBCL_DYNAMIC_SPACE_SIZE envvar
@@ -8,7 +8,7 @@ Subject: [PATCH 1/2] feat: NIX_SBCL_DYNAMIC_SPACE_SIZE envvar
  1 file changed, 27 insertions(+)
 
 diff --git a/src/runtime/runtime.c b/src/runtime/runtime.c
-index 2b1f8b634..4f3f51139 100644
+index 295ee2b3c..5c4560f50 100644
 --- a/src/runtime/runtime.c
 +++ b/src/runtime/runtime.c
 @@ -416,6 +416,29 @@ static int is_memsize_arg(char *argv[], int argi, int argc, int *merge_core_page
@@ -60,5 +60,5 @@ index 2b1f8b634..4f3f51139 100644
          /* Parse our any of the command-line options that we handle from C,
           * stopping at the first one that we don't, and leave the rest */
 -- 
-2.48.1
+2.51.2
 

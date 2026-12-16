@@ -7,12 +7,12 @@
 }:
 
 let
-  version = "0.104.0";
+  version = "0.108.0";
 
   serverSource_x64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-x64.tar.xz";
-  serverSource_x64.hash = "sha256-lrZL0c9ijvjYUQlN6BN1BhHR2KacFG6h6KzIlkIKLGk=";
+  serverSource_x64.hash = "sha256-5hR1KIMkaRNFKgOqX+glurxur8QZY1K+zE/dNxhffzk=";
   serverSource_arm64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-arm64.tar.xz";
-  serverSource_arm64.hash = "sha256-EgqYA7IBSt9tZ12MgktIKhJ9/ww/prTCE5Z7enMUk7Q=";
+  serverSource_arm64.hash = "sha256-JLwJhVE6Dz8b7KwZtnPyCq/NnpsLEP8WpZO9Zo61ANA=";
 
   serverSource =
     if stdenv.hostPlatform.isx86_64 then
@@ -46,6 +46,8 @@ stdenv.mkDerivation {
     mkdir -p "$out/share/trilium-server"
 
     cp -r ./* "$out/share/trilium-server/"
+    # musl prebuilds can't be patched against glibc
+    rm -r "$out"/share/trilium-server/node_modules/better-sqlite3/prebuilds/linuxmusl-*
 
     makeWrapper "$out/share/trilium-server/node/bin/node" "$out/bin/trilium-server" \
       --chdir "$out/share/trilium-server" \

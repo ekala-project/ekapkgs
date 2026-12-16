@@ -156,6 +156,9 @@ freecad-utils.makeCustomizable (
     # 6.9k object files, cuts down build time from 2-3 hours to 15 minutes
     requiredSystemFeatures = [ "big-parallel" ];
 
+    # Only track stable release tags (e.g. 26.3), not weekly-YYYY.MM.DD dev snapshots or rcs
+    passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)$";
+
     meta = {
       homepage = "https://www.freecad.org";
       description = "General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler";

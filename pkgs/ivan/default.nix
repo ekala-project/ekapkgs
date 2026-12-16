@@ -8,24 +8,20 @@
   SDL2_mixer,
   alsa-lib,
   libpng,
-  pcre,
+  pcre2,
   makeDesktopItem,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ivan";
-  version = "059-unstable-2025-02-20";
+  version = "060";
 
   src = fetchFromGitHub {
     owner = "Attnam";
     repo = "ivan";
-    rev = "0000b8621bb767b594802e663686d3a1da2c5060";
-    hash = "sha256-vqrQozsNrqW4oqoJ4V5E15AsMEuHq+pyZz7EtiA5euE=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-T5TiOrhDThbEvTWDYc552rJTouk/HVsvN+mSKYSi4Nw=";
   };
-
-  patches = [
-    ./cmake.patch
-  ];
 
   nativeBuildInputs = [
     cmake
@@ -39,30 +35,30 @@ stdenv.mkDerivation rec {
     SDL2_mixer
     alsa-lib
     libpng
-    pcre
+    pcre2
   ];
 
   hardeningDisable = [ "all" ];
 
   # Enable wizard mode
-  cmakeFlags = [ "-DCMAKE_CXX_FLAGS=-DWIZARD" ];
+  cmakeEntries.CMAKE_CXX_FLAGS = "-DWIZARD";
 
   # Help CMake find SDL_mixer.h
   env.NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL2_mixer}/include/sdl2-compat";
 
   # Create "ivan.desktop" file
   ivanDesktop = makeDesktopItem {
-    name = pname;
-    exec = pname;
+    name = finalAttrs.pname;
+    exec = finalAttrs.pname;
     icon = "ivan.png";
     desktopName = "IVAN";
-    genericName = pname;
+    genericName = finalAttrs.pname;
     categories = [
       "Game"
       "AdventureGame"
       "RolePlaying"
     ];
-    comment = meta.description;
+    comment = finalAttrs.meta.description;
   };
 
   # Create appropriate directories. Copy icons and desktop item to these directories.
@@ -78,7 +74,7 @@ stdenv.mkDerivation rec {
     cp $src/Graphics/icons/shadowless.iconset/icon_128x128.png $out/share/icons/hicolor/128x128/apps/ivan.png
     cp $src/Graphics/icons/shadowless.iconset/icon_256x256.png $out/share/icons/hicolor/256x256/apps/ivan.png
     cp $src/Graphics/icons/shadowless.iconset/icon_512x512.png $out/share/icons/hicolor/512x512/apps/ivan.png
-    cp ${ivanDesktop}/share/applications/* $out/share/applications
+    cp ${finalAttrs.ivanDesktop}/share/applications/* $out/share/applications
   '';
 
   meta = {
@@ -95,4 +91,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.linux;
     mainProgram = "ivan";
   };
-}
+})

@@ -6,26 +6,28 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mutmut";
-  version = "3.2.0";
+  version = "3.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     repo = "mutmut";
     owner = "boxed";
     tag = finalAttrs.version;
-    hash = "sha256-+e2FmfpGtK401IW8LNqeHk0v8Hh5rF3LbZJkSOJ3yPY=";
+    hash = "sha256-jqJWFEYXVA6WizDO34iiyUmElGUBqsqPPyKS8AUJ7ZY=";
   };
 
   postPatch = ''
-    substituteInPlace requirements.txt --replace-fail 'junit-xml==1.8' 'junit-xml==1.9'
+    substituteInPlace pyproject.toml \
+      --replace-fail '"uv_build>=0.9.5,<0.10.0"' '"uv_build"'
   '';
 
-  build-system = with python3Packages; [ setuptools ];
+  build-system = with python3Packages; [ uv-build ];
 
   dependencies = with python3Packages; [
     click
-    parso
-    junit-xml
+    coverage
+    libcst
+    pytest
     setproctitle
     textual
   ];

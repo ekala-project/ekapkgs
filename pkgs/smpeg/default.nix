@@ -87,6 +87,9 @@ stdenv.mkDerivation (finalAttrs: {
       --prefix PKG_CONFIG_PATH ":" "${lib.getDev sdl12-compat}/lib/pkgconfig"
   '';
 
+  # smpeg is the 0.4 line for SDL 1.2; 2.x is smpeg2 for SDL2
+  passthru.ekapkgs-update.semver-strategy = "minor";
+
   meta = {
     homepage = "https://icculus.org/smpeg/";
     description = "MPEG decoding library";

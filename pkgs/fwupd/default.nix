@@ -64,7 +64,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fwupd";
-  version = "2.1.8";
+  version = "2.1.10";
 
   outputs = [
     "out"
@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "fwupd";
     repo = "fwupd";
     tag = finalAttrs.version;
-    hash = "sha256-96YywlleFv3JRNQ/qy14qJC2ryQZDTHT3kNchtyB0cE=";
+    hash = "sha256-6LIgkvueYPRrqCW83pmUuFvIYuQ+RSEMHAJnaEfCjlI=";
   };
 
   patches = [
@@ -175,8 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
   mesonFlags = [
     "--localstatedir=/var"
     "--sysconfdir=/etc"
-    "--libexecdir=${placeholder "
-      out"}/libexec"
+    "--libexecdir=${placeholder "out"}/libexec"
   ]
   ++ lib.optionals (!enablePassim) [
     (lib.mesonEnable "passim" false)

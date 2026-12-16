@@ -5,15 +5,15 @@
   perlPackages,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "triehash";
   version = "0.3";
 
   src = fetchFromGitHub {
     owner = "julian-klode";
     repo = "triehash";
-    tag = "debian/0.3-3";
-    hash = "sha256-LxVcYj2WKHbhNu5x/DFkxQPOYrVkNvwiE/qcODq52Lc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Ytn4NCwLbA+3CQbIBTT+k0LjR1pWs9rHSiWSb+L6OOI=";
   };
 
   nativeBuildInputs = [
@@ -39,6 +39,9 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
+  # Upstream also tags Debian packaging (debian/<ver>-<rev>); track only vX.Y release tags
+  passthru.ekapkgs-update.version-regex = "^v([0-9.]+)$";
+
   meta = {
     homepage = "https://github.com/julian-klode/triehash";
     description = "Order-preserving minimal perfect hash function generator";
@@ -46,4 +49,4 @@ stdenv.mkDerivation {
     platforms = perlPackages.perl.meta.platforms;
     mainProgram = "triehash";
   };
-}
+})

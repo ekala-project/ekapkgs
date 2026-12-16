@@ -29,7 +29,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "packagekit";
-  version = "1.3.5";
+  version = "1.4.1";
 
   outputs = [
     "out"
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "PackageKit";
     repo = "PackageKit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aKucwqwNyZWyHfNu9ntzSwD+eQy8KjCt6RVMjjjZmZg=";
+    hash = "sha256-nuEp7O/HLvNflnTtrvmrW+evCk5/Zadf8ShbBOR6e5w=";
   };
 
   buildInputs = [
@@ -71,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     docbook-xml-dtd.v4_2
     libxml2
     ninja
+    python3
   ];
 
   strictDeps = true;
@@ -92,7 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postPatch = ''
-    substituteInPlace etc/meson.build \
+    patchShebangs tests/runner
+    substituteInPlace data/config/meson.build \
       --replace-fail "install_dir: join_paths(get_option('sysconfdir'), 'PackageKit')" "install_dir: join_paths('$out', 'etc', 'PackageKit')"
     substituteInPlace data/meson.build \
       --replace-fail "install_dir: join_paths(get_option('localstatedir'), 'lib', 'PackageKit')," "install_dir: join_paths('$out', 'var', 'lib', 'PackageKit'),"

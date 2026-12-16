@@ -4,7 +4,7 @@
   fetchFromGitHub,
   cmake,
   pkg-config,
-  kdePackages,
+  extra-cmake-modules,
   fcitx5,
   gobject-introspection,
   glib,
@@ -26,15 +26,15 @@
   withGTK2 ? false,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "fcitx5-gtk";
-  version = "5.1.7";
+  version = "5.1.8";
 
   src = fetchFromGitHub {
     owner = "fcitx";
-    repo = pname;
-    rev = version;
-    hash = "sha256-ddXMkk1pQhFCOSzDbRWi/VDWtxqqKhMM4AnVFBGCOyA=";
+    repo = "fcitx5-gtk";
+    tag = finalAttrs.version;
+    hash = "sha256-lgTP+Gq1Qkb5ZIFPenn0isAcqOY6pKidC+J5eTd9YkY=";
   };
 
   outputs = [
@@ -42,13 +42,14 @@ stdenv.mkDerivation rec {
     "dev"
   ];
 
-  cmakeFlags = [
-    "-DGOBJECT_INTROSPECTION_GIRDIR=share/gir-1.0"
-    "-DGOBJECT_INTROSPECTION_TYPELIBDIR=lib/girepository-1.0"
-  ]
-  ++ lib.optional (!withGTK2) "-DENABLE_GTK2_IM_MODULE=off";
+  cmakeEntries = {
+    GOBJECT_INTROSPECTION_GIRDIR = "share/gir-1.0";
+    GOBJECT_INTROSPECTION_TYPELIBDIR = "lib/girepository-1.0";
+    ENABLE_GTK2_IM_MODULE = withGTK2;
+  };
 
   buildInputs = [
+    extra-cmake-modules
     glib
     gtk3
     gtk4
@@ -72,7 +73,6 @@ stdenv.mkDerivation rec {
     cmake
     cmake.configurePhaseHook
     pkg-config
-    kdePackages.extra-cmake-modules
     gobject-introspection
   ];
 
@@ -82,4 +82,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.lgpl21Plus;
     platforms = lib.platforms.linux;
   };
-}
+})

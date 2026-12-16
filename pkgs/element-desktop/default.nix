@@ -49,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = lib.fakeHash;
   };
 
+  # the monorepo also carries module tags (e.g. module/banner/v2.2.0) and rc prereleases
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
   nativeBuildInputs = [

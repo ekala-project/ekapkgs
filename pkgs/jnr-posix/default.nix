@@ -5,17 +5,30 @@
   java,
   maven,
   which,
+  writeText,
 }:
 let
   pname = "jnr-posix";
-  version = "3.1.18";
+  version = "3.2.9";
 
   src = fetchFromGitHub {
     owner = "jnr";
     repo = "jnr-posix";
     rev = "jnr-posix-${version}";
-    hash = "sha256-zx8I9rsu9Kjef+LatDA1WIuO7Vgo0/JM5nGi3pSWch4=";
+    hash = "sha256-H4p9V/B/iMN/klgA7V6ALG3vrPtU02shmWve3feG1fw=";
   };
+
+  # SunMiscSignal.java must be compiled with a JDK 8 toolchain (sun.misc isn't
+  # reachable with --release 8 on newer JDKs)
+  toolchains = writeText "toolchains.xml" ''
+    <toolchains>
+      <toolchain>
+        <type>jdk</type>
+        <provides><version>8</version></provides>
+        <configuration><jdkHome>${java.v8}</jdkHome></configuration>
+      </toolchain>
+    </toolchains>
+  '';
 
   deps = stdenv.mkDerivation {
     pname = "deps-${pname}";
@@ -29,7 +42,7 @@ let
     buildPhase = ''
       runHook preBuild
 
-      mvn package -Dmaven.test.skip=true -Dmaven.repo.local=$out/.m2 -Dmaven.wagon.rto=5000
+      mvn package -t ${toolchains} -Dmaven.test.skip=true -Dmaven.javadoc.skip=true -Dmaven.repo.local=$out/.m2 -Dmaven.wagon.rto=5000
 
       runHook postBuild
     '';
@@ -46,7 +59,7 @@ let
 
     outputHashMode = "recursive";
 
-    outputHash = "sha256-gOw0KUFyZEMONwLwlHSiV+ZZ7JQhjZwg708Q1IciUfo=";
+    outputHash = "sha256-Xa+hRgnz53CFxaRwlwBa50pq+NR9bmVOAoekh80jjxc=";
   };
 in
 stdenv.mkDerivation rec {
@@ -64,7 +77,7 @@ stdenv.mkDerivation rec {
   buildPhase = ''
     runHook preBuild
 
-    mvn package --offline -Dmaven.test.skip=true -Dmaven.repo.local=$(cp -dpR ${deps}/.m2 ./ && chmod +w -R .m2 && pwd)/.m2
+    mvn package --offline -t ${toolchains} -Dmaven.test.skip=true -Dmaven.javadoc.skip=true -Dmaven.repo.local=$(cp -dpR ${deps}/.m2 ./ && chmod +w -R .m2 && pwd)/.m2
 
     runHook postBuild
   '';

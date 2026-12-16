@@ -21,13 +21,13 @@
   glib-networking,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "liferea";
-  version = "1.16.14";
+  version = "1.16.16";
 
   src = fetchurl {
-    url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
-    hash = "sha256-/zux42TNR453/XCep9/BJgObEXwT5Lq0dAVbucET1Og=";
+    url = "https://github.com/lwindolf/liferea/releases/download/v${finalAttrs.version}/liferea-${finalAttrs.version}.tar.bz2";
+    hash = "sha256-6NBIvKsWxRZnB1lRzTyvxItOcXfSOltCo1NRz4oCjVk=";
   };
 
   nativeBuildInputs = [
@@ -69,6 +69,10 @@ stdenv.mkDerivation rec {
     patchPythonScript $out/lib/liferea/plugins/download-manager.py
   '';
 
+  # 2.x is a GTK4 port needing libadwaita >= 1.9 (gtk4 >= 4.21); upstream
+  # still maintains the GTK3 1.16 series
+  passthru.ekapkgs-update.semver-strategy = "minor";
+
   meta = {
     description = "GTK-based news feed aggregator";
     homepage = "http://lzone.de/liferea/";
@@ -82,4 +86,4 @@ stdenv.mkDerivation rec {
       browse through their items, and show their contents.
     '';
   };
-}
+})

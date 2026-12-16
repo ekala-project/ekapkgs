@@ -12,21 +12,19 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "onefetch";
-  version = "2.27.1";
+  version = "3.3.0";
 
   src = fetchFromGitHub {
     owner = "o2sh";
     repo = "onefetch";
     tag = finalAttrs.version;
-    hash = "sha256-aeVLlYDrX7FfZmx30k6hCcihdMUyZm7j72l540+PZJo=";
+    hash = "sha256-U4tbRxX4dW9dSqlQrUH3wAYYMqy4apsoGukgeJGmtww=";
   };
 
-  cargoHash = "sha256-WR8T/spHZqvwzQxwkQI81yMLBA6s6ral97rTmIW+vpg=";
+  cargoHash = "sha256-ucPXlCnvD/5vW9DQvSFUG72/3LQu8F+WKPgunbKa0/4=";
 
-  cargoPatches = [
-    # enable pkg-config feature of zstd
-    ./zstd-pkg-config.patch
-  ];
+  # link against system zstd via pkg-config
+  env.ZSTD_SYS_USE_PKG_CONFIG = true;
 
   nativeBuildInputs = [
     cmake

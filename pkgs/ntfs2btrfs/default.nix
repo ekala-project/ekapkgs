@@ -4,9 +4,9 @@
   fetchFromGitHub,
 
   cmake,
+  ninja,
   pkg-config,
 
-  fmt,
   lzo,
   zlib,
   zstd,
@@ -14,23 +14,23 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ntfs2btrfs";
-  version = "20250616";
+  version = "20260810";
 
   src = fetchFromGitHub {
     owner = "maharmstone";
     repo = "ntfs2btrfs";
     tag = finalAttrs.version;
-    hash = "sha256-hRPidvpBVm42Rg+acwHQ6b8WHGMPbE6SHwlrQrB+fD8=";
+    hash = "sha256-A+SEfiUsuaOXciBXpDxla7JRf3SU7ywDrPMHPLZrEC4=";
   };
 
   nativeBuildInputs = [
     cmake
     cmake.configurePhaseHook
+    ninja # C++ modules need the Ninja generator
     pkg-config
   ];
 
   buildInputs = [
-    fmt
     lzo
     zlib
     zstd

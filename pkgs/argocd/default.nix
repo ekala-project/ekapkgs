@@ -4,21 +4,21 @@
   fetchFromGitHub,
   installShellFiles,
   stdenv,
-  fetchYarnDeps,
-  yarnConfigHook,
-  yarnBuildHook,
+  fetchPnpmDeps,
+  pnpmConfigHook,
+  pnpm,
   nodejs,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "argocd";
-  version = "3.4.5";
+  version = "3.6.4";
 
   src = fetchFromGitHub {
     owner = "argoproj";
     repo = "argo-cd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hM7ss948dr7KntUGwiFDhr1OrbI+LAJlDgUMnegm+es=";
+    hash = "sha256-j2eNHQ0QPWudY7yEqFIZltJuGwSA7JQyVVkFosLRyGM=";
   };
 
   ui = stdenv.mkDerivation {
@@ -26,26 +26,42 @@ buildGoModule (finalAttrs: {
     inherit (finalAttrs) version;
     src = finalAttrs.src + "/ui";
 
-    offlineCache = fetchYarnDeps {
-      yarnLock = "${finalAttrs.src}/ui/yarn.lock";
-      hash = "sha256-/B7FviD0a3VDmbbM59Ksmr8apuTRHrRbTtfX4QgO8JM=";
+    pnpmDeps = fetchPnpmDeps {
+      pname = "argocd-ui";
+      inherit (finalAttrs) version;
+      src = finalAttrs.src + "/ui";
+      inherit pnpm;
+      fetcherVersion = 3;
+      hash = "sha256-evcEQGz2tcVmIOYTygqDpWDHwyaIGgJFb/hL/7g9+Lw=";
     };
 
     nativeBuildInputs = [
-      yarnConfigHook
-      yarnBuildHook
+      pnpmConfigHook
+      pnpm
       nodejs
     ];
 
-    postInstall = ''
+    # pnpm 11 defaults to minimumReleaseAge = 1 day, which needs registry
+    # metadata that isn't available offline
+    env.pnpm_config_minimum_release_age = "0";
+
+    buildPhase = ''
+      runHook preBuild
+      pnpm run build
+      runHook postBuild
+    '';
+
+    installPhase = ''
+      runHook preInstall
       mkdir -p $out
       cp -r dist $out/dist
+      runHook postInstall
     '';
   };
 
   proxyVendor = true; # darwin/linux hash mismatch
 
-  vendorHash = "sha256-yzVSMdupFdrYUWMCPFhiYTnjCDGZo4Se0osXbCvB7gM=";
+  vendorHash = "sha256-Iv5p9tijrk7u1AdLMajZG3+z0V9Ops4pdKZnas2xk78=";
 
   # Set target as ./cmd per cli-local
   # https://github.com/argoproj/argo-cd/blob/master/Makefile

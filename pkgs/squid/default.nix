@@ -19,16 +19,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "squid";
-  version = "7.6";
+  version = "7.8";
 
   src = fetchurl {
     url = "https://github.com/squid-cache/squid/releases/download/SQUID_${
       builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
     }/squid-${finalAttrs.version}.tar.xz";
-    hash = "sha256-hSF4/cN8WweGqTT8mQx9L//IKs8ZsihL4gm5ZDHSWZI=";
+    hash = "sha256-Us1xb1aPrMvT4jfXf9NRjL/hVI36Lr2IcbWhEuirAGM=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    perl
+    pkg-config
+  ];
 
   buildInputs = [
     perl

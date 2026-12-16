@@ -20,13 +20,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "SDL2_mixer";
-  version = "2.8.1";
+  version = "2.8.2";
 
   src = fetchFromGitHub {
     owner = "libsdl-org";
     repo = "SDL_mixer";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-6HOTLwGi2oSQChwHE/oNHfZpcMh8xTuwNQSpKS01bwI=";
+    hash = "sha256-ln2RncnKbHIqvFia/ZlnbOGoVDJV8gF3538Wft3/wrw=";
   };
 
   nativeBuildInputs = [
@@ -62,6 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.enableFeature false "music-midi-fluidsynth-shared")
     (lib.enableFeature enableSdltest "sdltest")
   ];
+
+  # SDL2_mixer is the SDL2 line; 3.x is SDL3_mixer, a separate library
+  passthru.ekapkgs-update.semver-strategy = "minor";
 
   meta = {
     homepage = "https://github.com/libsdl-org/SDL_mixer";

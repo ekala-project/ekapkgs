@@ -11,12 +11,13 @@ let
 in
 pypkgs.buildPythonApplication (finalAttrs: {
   pname = "rdiff-backup";
-  version = "2.2.6";
+  version = "2.2.7";
   pyproject = true;
 
   src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-0HeDVyZrxlE7t/daRXCymySydgNIu/YHur/DpvCUWM8";
+    pname = "rdiff_backup";
+    inherit (finalAttrs) version;
+    hash = "sha256-qIoeuJXzxsfcwS2JerU+MB+fScmsYbBQOb4hKJHH1dc=";
   };
 
   build-system = with pypkgs; [

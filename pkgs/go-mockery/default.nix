@@ -9,18 +9,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-mockery";
-  version = "3.5.5";
+  version = "3.9.2";
 
   src = fetchFromGitHub {
     owner = "vektra";
     repo = "mockery";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-paoI7KkpLbpQyEwS/oW8Ck9KiJRTUxzFzihsnFyhrCw=";
+    hash = "sha256-8DZFCcu19KQRUTeq2RWafZjj6ObJd56lmajl+o6jpEo=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-YOhlytIMgMHwj2BM/6vOeheyQd4nUuDWpkwLdCqru8c=";
+  vendorHash = "sha256-OhnCflXLVJM7UkA8jb2zWRUzrk9yLa0EEJfWBYEiDmA=";
 
   ldflags = [
     "-s"
@@ -42,7 +42,8 @@ buildGoModule (finalAttrs: {
     # it tries to use remote golangci-lint
     substituteInPlace Taskfile.yml \
       --replace-fail "deps: [lint]" "" \
-      --replace-fail "go run gotest.tools/gotestsum" "gotestsum"
+      --replace-fail "deps: [tools.gotestsum]" "" \
+      --replace-fail "./tools/gotestsum{{exeExt}}" "gotestsum"
 
     # patch scripts used in e2e testing
     patchShebangs e2e

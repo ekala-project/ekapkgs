@@ -23,6 +23,9 @@ stdenvNoCC.mkDerivation rec {
 
   nativeBuildInputs = [ installFonts ];
 
+  # Upstream tags each release twice ("2.012" and "2.012R"); src uses the R tag.
+  passthru.ekapkgs-update.version-regex = "^([0-9.]+)R$";
+
   meta = {
     homepage = "https://adobe-fonts.github.io/source-sans/";
     description = "Sans serif font family for user interface environments";

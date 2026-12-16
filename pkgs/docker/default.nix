@@ -40,19 +40,19 @@
 }:
 
 let
-  version = "29.7.2";
+  version = "29.10.1";
 
   cliRev = "v${version}";
-  cliHash = "sha256-ZYXRX4IQfUbb21yk/NodO5NH5OeX/KFDL9UdFS1e5ng=";
+  cliHash = "sha256-bTOrXDoN+wGCIsPyglxQby9Ix7E7HW+/tzo1MRLvjxE=";
 
   mobyRev = "docker-v${version}";
-  mobyHash = "sha256-k28c4cwt+ASVj8FTvM8dgIOL3yqR5wbI21r3LtrVamU=";
+  mobyHash = "sha256-Eww36dviOrGxWTY4t66eEvGc4bONzr3Y/o22lKI6yhU=";
 
-  runcRev = "v1.4.3";
-  runcHash = "sha256-I9DruagoSWjrEBB4n+w5rzali5wvD/q3tVQFWPDnLAI=";
+  runcRev = "v1.5.3";
+  runcHash = "sha256-4BbLZtIjX1UXDHTbi5dH9MhtGmGDVTzMztOiIZolrZk=";
 
-  containerdRev = "v2.3.3";
-  containerdHash = "sha256-wa9Pixaq5RRrJucWibbBe4n6s53Pdj+mr5gLoFmDgLU=";
+  containerdRev = "v2.4.2";
+  containerdHash = "sha256-RP1qn/dlfVCAwe3ZxASStzGZmuYwdUVwfPGG8XByNNk=";
 
   tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
   tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
@@ -90,7 +90,12 @@ let
 
     buildInputs = oldAttrs.buildInputs ++ lib.optionals withSeccomp [ libseccomp ];
 
-    installTargets = "install";
+    # Only the binaries are needed; skip containerd's doc and man outputs.
+    installPhase = ''
+      runHook preInstall
+      make $makeFlags install
+      runHook postInstall
+    '';
   });
 
   docker-tini = tini.overrideAttrs {

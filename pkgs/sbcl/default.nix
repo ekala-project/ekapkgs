@@ -15,11 +15,11 @@
 
 stdenv.mkDerivation (self: {
   pname = "sbcl";
-  version = "2.5.4";
+  version = "2.6.11";
 
   src = fetchurl {
     url = "mirror://sourceforge/project/sbcl/sbcl/${self.version}/sbcl-${self.version}-source.tar.bz2";
-    sha256 = "sha256-XxS07ZKUKp44dZT6wAC5bbdGfpzlYTBn/8CSPfPsIHI=";
+    hash = "sha256-GYAJ/VhKpF5KWA0/c5V9UPVJxOnZj1GwhwnUB+u+Y08=";
   };
 
   doCheck = false;
@@ -76,8 +76,8 @@ stdenv.mkDerivation (self: {
   ];
 
   patches = [
-    ./dynamic-space-size-envvar-2.5.3-feature.patch
-    ./dynamic-space-size-envvar-2.5.3-tests.patch
+    ./dynamic-space-size-envvar-2.6.3-feature.patch
+    ./dynamic-space-size-envvar-2.6.3-tests.patch
   ];
 
   sbclPatchPhase =
@@ -118,8 +118,11 @@ stdenv.mkDerivation (self: {
     "--prefix=$out"
     "--xc-host=${lib.escapeShellArg "${lib.getExe ecl} --norc"}"
   ]
-  ++ builtins.map (x: "--with-${x}") self.enableFeatures
-  ++ builtins.map (x: "--without-${x}") self.disableFeatures
+  # Since 2.6.11 make.sh rejects --with-<feature> for features missing from
+  # base-target-features.lisp-expr, which includes sb-linkable-runtime; the
+  # --with%- form skips that check.
+  ++ builtins.map (x: "--with%-${x}") self.enableFeatures
+  ++ builtins.map (x: "--without%-${x}") self.disableFeatures
   ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [
     "--arch=arm64"
   ];
@@ -152,6 +155,9 @@ stdenv.mkDerivation (self: {
 
     runHook postInstall
   '';
+
+  # SourceForge lists the source tarball as <pname>-<version>-source.tar.*.
+  passthru.ekapkgs-update.version-regex = "^([0-9.]+)-source$";
 
   meta = {
     description = "Common Lisp compiler";

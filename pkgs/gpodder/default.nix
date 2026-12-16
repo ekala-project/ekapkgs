@@ -82,6 +82,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   makeWrapperArgs = [ "--suffix PATH : ${lib.makeBinPath [ xdg-utils ]}" ];
 
+  # Upstream also pushes `adaptive/X.Y.Z+N` packaging tags; only track plain release tags
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Podcatcher written in python";
     longDescription = ''

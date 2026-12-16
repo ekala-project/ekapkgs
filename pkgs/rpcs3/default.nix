@@ -161,6 +161,9 @@ stdenv.mkDerivation (finalAttrs: {
     install -D ${./99-dualsense-controllers.rules} $out/etc/udev/rules.d/99-dualsense-controllers.rules
   '';
 
+  # Only track vX.Y.Z release tags, not vcpkg-v1.0 / vcpkg-prebuilt-v1.0 helper tags
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "PS3 emulator/debugger";
     homepage = "https://rpcs3.net/";

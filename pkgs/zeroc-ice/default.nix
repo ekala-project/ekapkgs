@@ -33,13 +33,13 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "zeroc-ice";
-  version = "3.7.11";
+  version = "3.7.12";
 
   src = fetchFromGitHub {
     owner = "zeroc-ice";
     repo = "ice";
     rev = "v${version}";
-    hash = "sha256-mpPmrmzCNHccBcPCZtrYYURTIBLC9ppGp4pMc1RFrWo=";
+    hash = "sha256-aDXq2AWPvu0kGoStD0QHnluYRTNIaVwmxiHrXkCCVqc=";
   };
 
   buildInputs = [
@@ -103,6 +103,10 @@ stdenv.mkDerivation rec {
     mv $out/bin $bin
     mv $out/share/ice $dev/share
   '';
+
+  # Ice 3.8 is an API redesign that mumble doesn't support yet
+  # (mumble-voip/mumble#7067); stay on the still-maintained 3.7 series.
+  passthru.ekapkgs-update.semver-strategy = "patch";
 
   meta = {
     homepage = "https://www.zeroc.com/ice.html";

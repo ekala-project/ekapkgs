@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon-desktop";
-  version = "6.6.2";
+  version = "6.8.2";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "cinnamon-desktop";
     tag = finalAttrs.version;
-    hash = "sha256-AcUJ9anKuvUAJKaQVHbkYShmrlSHG35gV/NIkPgJojk=";
+    hash = "sha256-3GbTn0gOOCi1lfed71GWd6zjXRAirxEdVqAQ2Cx1Bas=";
   };
 
   outputs = [
@@ -54,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     meson
+    meson.configurePhaseHook
     ninja
     python3
     gtk3.wrapGAppsHook
@@ -61,6 +62,12 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     gobject-introspection
   ];
+
+  mesonFeatures = {
+    # The thumbnailer sandbox only binds FHS paths like /usr, so it can't
+    # run anything from /nix/store.
+    bubblewrap = false;
+  };
 
   postPatch = ''
     chmod +x install-scripts/meson_install_schemas.py # patchShebangs requires executable file

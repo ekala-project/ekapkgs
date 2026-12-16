@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
   ];
 
   nativeBuildInputs = [
+    # configure requires `gs` on PATH
+    ghostscript
     makeWrapper
     pkg-config
   ];

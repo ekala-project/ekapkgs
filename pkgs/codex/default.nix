@@ -120,6 +120,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
+  # The repo also tags rusty-v8-vX releases; only track rust-vX.Y.Z CLI releases
+  passthru.ekapkgs-update.version-regex = "^rust-v([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "OpenAI Codex CLI - a coding agent that runs locally on your computer";
     homepage = "https://github.com/openai/codex";

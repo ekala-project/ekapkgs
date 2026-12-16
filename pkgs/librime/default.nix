@@ -4,7 +4,7 @@
   fetchFromGitHub,
   cmake,
   boost,
-  glog,
+  spdlog,
   leveldb,
   marisa,
   opencc,
@@ -30,13 +30,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "librime";
-  version = "1.17.0";
+  version = "1.18.0";
 
   src = fetchFromGitHub {
     owner = "rime";
     repo = "librime";
     tag = finalAttrs.version;
-    sha256 = "sha256-HhmLA5W4+8BVGTozKCWCNhrXOIlRlLN/FiOBHKvUGcM=";
+    hash = "sha256-rM4uwXxJOnanpvbmcF8Gz/QPFbuiYWxvcsJtDw7drok=";
   };
 
   nativeBuildInputs = [
@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     boost
-    glog
+    spdlog
     leveldb
     marisa
     opencc
@@ -56,6 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
     capnproto
   ]
   ++ plugins;
+
+  # Use the system spdlog instead of the bundled submodule
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail "find_package(Threads)" "find_package(Threads)
+    find_package(spdlog REQUIRED)"
+  '';
 
   preConfigure = lib.optionalString (plugins != [ ]) copyPlugins;
 

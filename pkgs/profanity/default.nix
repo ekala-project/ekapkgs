@@ -18,12 +18,7 @@
   readline,
   sqlite,
 
-  autoAwaySupport ? true,
-  libxscrnsaver ? null,
-  libx11,
-
   notifySupport ? true,
-  libnotify,
   gdk-pixbuf,
 
   omemoSupport ? true,
@@ -34,11 +29,10 @@
   pgpSupport ? true,
   gpgme,
 
-  pythonPluginSupport ? true,
-  python3,
+  pluginSupport ? true,
+  lua,
 
   traySupport ? true,
-  gtk3,
   otrSupport ? true,
   libotr ? null,
   avatarScalingSupport ? true,
@@ -48,13 +42,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "profanity";
-  version = "0.18.2";
+  version = "0.20.0";
 
   src = fetchFromGitHub {
     owner = "profanity-im";
     repo = "profanity";
     tag = finalAttrs.version;
-    hash = "sha256-rPiYzG5KvJyKt7b99AImmO6wTYxZPFcf/6Xhz8SrgIo=";
+    hash = "sha256-jULbL2BaqCUizD5muUAwglOn3rryAjnqrBmDIbGBza0=";
   };
 
   nativeBuildInputs = [
@@ -77,22 +71,13 @@ stdenv.mkDerivation (finalAttrs: {
     readline
     sqlite
   ]
-  ++ lib.optionals autoAwaySupport [
-    libxscrnsaver
-    libx11
-  ]
-  ++ lib.optionals notifySupport [
-    libnotify
-    gdk-pixbuf
-  ]
   ++ lib.optionals omemoSupport [
     libsignal-protocol-c
     libgcrypt
     qrencode
   ]
   ++ lib.optionals pgpSupport [ gpgme ]
-  ++ lib.optionals pythonPluginSupport [ python3 ]
-  ++ lib.optionals traySupport [ gtk3 ]
+  ++ lib.optionals pluginSupport [ lua ]
   ++ lib.optionals otrSupport [ libotr ]
   ++ lib.optionals spellcheckSupport [ enchant ]
   ++ lib.optionals avatarScalingSupport [ gdk-pixbuf ];
@@ -103,15 +88,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   mesonFeatures = {
     notifications = notifySupport;
-    python-plugins = pythonPluginSupport;
-    c-plugins = true;
+    plugins = pluginSupport;
     otr = otrSupport;
     pgp = pgpSupport;
     omemo = omemoSupport;
     omemo-qrcode = omemoSupport;
-    icons-and-clipboard = traySupport;
+    tray = traySupport;
     gdk-pixbuf = avatarScalingSupport;
-    xscreensaver = autoAwaySupport;
     spellcheck = spellcheckSupport;
   };
 

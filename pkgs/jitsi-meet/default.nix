@@ -47,6 +47,10 @@ buildNpmPackage {
 
   dontNpmInstall = true;
 
+  # The repo also tags every CI build (jitsi-meet_N, bare N) and the mobile
+  # apps/SDKs (mobile-app-x.y.z, ...); only stable/jitsi-meet_N are releases.
+  passthru.ekapkgs-update.version-regex = "^stable/jitsi-meet_([0-9]+)$";
+
   meta = {
     description = "Secure, Simple and Scalable Video Conferences";
     longDescription = ''

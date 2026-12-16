@@ -21,6 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
   # `faac' expects `mp4.h'.
   postInstall = "ln -s mp4v2/mp4v2.h $out/include/mp4.h";
 
+  # Upstream also tags Camtasia builds (`Cmac2020.0.11.113443`); only track library releases
+  passthru.ekapkgs-update.version-regex = "^Release-ThirdParty-MP4v2-([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Provides functions to read, create, and modify mp4 files";
     longDescription = ''

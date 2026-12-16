@@ -1,65 +1,68 @@
 {
-  autoreconfHook,
+  cmocka,
   fetchFromGitHub,
   lib,
-  libtraceevent ? null,
+  libtraceevent,
+  meson,
+  ninja,
   pciutils,
-  perl,
   pkg-config,
+  python3,
   sqlite,
   stdenv,
   enableDmidecode ? stdenv.hostPlatform.isx86_64,
   dmidecode ? null,
 }:
 
+let
+  pythonEnv = python3.withPackages (ps: [ ps.sqlalchemy ]);
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rasdaemon";
-  version = "0.8.5";
+  version = "1.0.1";
 
   src = fetchFromGitHub {
     owner = "mchehab";
     repo = "rasdaemon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CN9fSo7CQFkbpxPRwFSNJovTJBAjqEhqQzwHfYirGmo=";
+    hash = "sha256-vRzn7PKmXXHKLpwaqlgwzZ+iE6s3+RacUAhzGFJoLaw=";
   };
 
   strictDeps = true;
 
   nativeBuildInputs = [
-    autoreconfHook
+    meson
+    meson.configurePhaseHook
+    ninja
     pkg-config
+    pythonEnv
   ];
 
   buildInputs = [
     libtraceevent
-    (perl.withPackages (
-      ps: with ps; [
-        DBDSQLite
-      ]
-    ))
     pciutils
     sqlite
-  ]
-  ++ lib.optionals enableDmidecode [
-    dmidecode
   ];
 
-  configureFlags = [
-    "--sysconfdir=/etc"
-    "--localstatedir=/var"
-    "--enable-all"
-  ];
+  # ras-mc-ctl and the other helpers are Python scripts
+  propagatedBuildInputs = [ pythonEnv ];
+
+  checkInputs = [ cmocka ];
 
   postPatch = ''
     patchShebangs contrib/
+    substituteInPlace tests/test-db-cli.c \
+      --replace-fail "'%s/util/ras-mc-ctl.py'" "python3 '%s/util/ras-mc-ctl.py'"
+  ''
+  + lib.optionalString (enableDmidecode && dmidecode != null) ''
+    substituteInPlace util/ras_dimm.py \
+      --replace-fail 'which("dmidecode")' '"${lib.getExe dmidecode}"'
   '';
 
-  preConfigure = ''
-    substituteInPlace Makefile.am \
-      --replace-fail '"$(DESTDIR)@sysconfdir@/ras/dimm_labels.d"' '"$(prefix)@sysconfdir@/ras/dimm_labels.d"' \
-      --replace-fail '"$(DESTDIR)@SYSCONFDEFDIR@/rasdaemon"' '"$(prefix)@SYSCONFDEFDIR@/rasdaemon"' \
-      --replace-fail '"$(DESTDIR)@sysconfdir@/ras/triggers' '"$(prefix)@sysconfdir@/ras/triggers'
-  '';
+  mesonFeatures = {
+    mysql = false;
+    postgresql = false;
+  };
 
   outputs = [
     "out"
@@ -68,14 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
     "inject"
   ];
 
-  postInstall = ''
-    install -Dm 0755 contrib/edac-fake-inject $inject/bin/edac-fake-inject
-    install -Dm 0755 contrib/edac-tests $inject/bin/edac-tests
-  '';
+  doCheck = true;
 
-  postFixup = lib.optionalString (enableDmidecode && dmidecode != null) ''
-    substituteInPlace $out/bin/ras-mc-ctl \
-      --replace-fail 'find_prog ("dmidecode")' '"${dmidecode}/bin/dmidecode"'
+  postInstall = ''
+    install -Dm 0755 ../contrib/edac-fake-inject $inject/bin/edac-fake-inject
+    install -Dm 0755 ../contrib/edac-tests $inject/bin/edac-tests
   '';
 
   meta = {

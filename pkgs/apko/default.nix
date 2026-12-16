@@ -10,13 +10,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "apko";
-  version = "1.2.39";
+  version = "1.5.9";
 
   src = fetchFromGitHub {
     owner = "chainguard-dev";
     repo = "apko";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mWTS7dIQ4ZWHhC3qlU8DxoAXDFMzTOTs+LOjitbrglw=";
+    hash = "sha256-W0Ugz2swWEkljp967fqroKAcnT/H5AechcB6m4tl75s=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-HoHL0h5q3fvIWhnJ9m+r+E3gqgMJpWUNgthJ96ZDAoA=";
+  vendorHash = "sha256-FWAD/nvS0+aVwT5oIaYE4CFdZU4vTmmLWimzA6eKQLo=";
 
   excludedPackages = [
     "internal/gen-jsonschema"
@@ -64,11 +64,33 @@ buildGoModule (finalAttrs: {
     unset ldflags
   '';
 
-  checkFlags = [
-    # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
-    # TestSpecialModeBits fails because of sandbox setuid/setgid restrictions
-    "-skip=TestInitDB_ChainguardDiscovery|TestFetchPackage|TestLock/apko-discover|TestSpecialModeBits"
-  ];
+  checkFlags =
+    let
+      # chown to unmapped uids fails with EINVAL in the sandbox's user namespace
+      chownTests = [
+        "TestBuildCPIOCmd"
+        "TestInstallRejectsControlCharactersInEntryName"
+        "TestInstallRejectsControlCharactersByEntryType"
+        "TestInstallAcceptsLegitimateEntryNames"
+        "TestInstallFailureMakesTheInstanceRefuseFurtherInstalls"
+        "TestSuccessfulInstallsDoNotPoisonTheInstance"
+        "TestInstallAPKFilesModesOnDisk"
+        "TestInstallSetuidBinary"
+        "TestInstallPathRejectsUnrepresentableRootPermissions"
+        "TestLchownDoesNotFollowSymlink"
+        "TestLchownTrailingSlash"
+        "TestSeedOverride_SpecialModeBits"
+        "TestMutatePermissionsRecursiveDoesNotFollowSymlinks"
+        "TestMutatePermissionsRecursiveDanglingSymlink"
+        "TestMutatePermissionsNonRecursiveFollowsSymlink"
+        "TestMutatePermissionsRecursiveSymlinkPathIsFollowed"
+      ];
+    in
+    [
+      # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
+      # TestSpecialModeBits fails because of sandbox setuid/setgid restrictions
+      "-skip=TestInitDB_ChainguardDiscovery|TestFetchPackage|TestLock/apko-discover|TestSpecialModeBits|${lib.concatStringsSep "|" chownTests}"
+    ];
 
   postInstall =
     let

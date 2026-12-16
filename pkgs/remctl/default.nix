@@ -55,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   checkTarget = "check-local";
 
+  # Upstream also pushes debian/X-N and upstream/X tags; only track release/X
+  passthru.ekapkgs-update.version-regex = "^release/([0-9.]+)$";
+
   meta = {
     description = "Remote execution tool";
     homepage = "https://www.eyrie.org/~eagle/software/remctl";

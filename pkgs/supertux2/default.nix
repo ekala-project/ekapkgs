@@ -16,17 +16,19 @@
   libvorbis,
   freetype,
   glm,
+  physfs,
+  fmt,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "supertux2";
-  version = "0.6.3";
+  version = "0.7.0.1";
 
   src = fetchFromGitHub {
     owner = "SuperTux";
     repo = "supertux";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jrKIxSfCZyJkEiS9pI61dHcTg2QQKYaLWBb5mFvcqB8=";
+    hash = "sha256-z8FBWMOR64zaItlDxMqdMWrDEH/iKhRf9ZlkMsdvRlc=";
     fetchSubmodules = true;
   };
 
@@ -49,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     libvorbis
     freetype
     glm
+    physfs
+    fmt
   ];
 
   cmakeEntries = {

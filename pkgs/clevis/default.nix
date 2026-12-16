@@ -23,13 +23,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "clevis";
-  version = "22";
+  version = "25";
 
   src = fetchFromGitHub {
     owner = "latchset";
     repo = "clevis";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1glqXKOP0GdzbQLMzUEgacRCafneFH9+MTHRYNgjG3Q=";
+    hash = "sha256-jZIkVmFjQNhG0TYadNUrUcgCNqV8h0OutTEM4aJqWsg=";
   };
 
   patches = [
@@ -57,6 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (tpm2-tools != null) [
     tpm2-tools
   ];
+
+  mesonFeatures = {
+    # TPM 1.2 tools (trousers) and pcscd/pkcs11-tool are not packaged as deps
+    tpm1 = false;
+    pkcs11 = false;
+  };
 
   outputs = [
     "out"

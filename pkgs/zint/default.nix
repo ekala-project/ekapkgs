@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zint";
-  version = "2.15.0";
+  version = "2.16.0";
 
   outputs = [
     "out"
@@ -22,12 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "zint";
     repo = "zint";
     tag = finalAttrs.version;
-    hash = "sha256-+dXIU66HIS2mE0pa99UemMMFBGCYjupUX8P7q3G7Nis=";
+    hash = "sha256-5zVGtnm6QdehDL+R7ZNq7AdgUIOIySPWGlS6GbJK+/4=";
   };
-
-  patches = [
-    ./fix-installation-of-cmake-files.patch
-  ];
 
   nativeBuildInputs = [
     cmake

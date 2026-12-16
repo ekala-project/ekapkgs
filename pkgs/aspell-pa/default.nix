@@ -32,6 +32,9 @@ stdenv.mkDerivation {
     rm -f $out/lib/aspell/u-deva.{cmap,cset}
   '';
 
+  # The updater lists aspell's own releases for mirror://gnu/aspell/dict/*; accept only <ver>-<rev> dictionary versions
+  passthru.ekapkgs-update.version-regex = "^([0-9.]+-[0-9]+)$";
+
   meta = {
     description = "Aspell dictionary for Punjabi";
     homepage = "http://ftp.gnu.org/gnu/aspell/dict/0index.html";

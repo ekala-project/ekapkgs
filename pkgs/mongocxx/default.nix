@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mongocxx";
-  version = "4.6.0";
+  version = "4.6.2";
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "mongo-cxx-driver";
     tag = "r${finalAttrs.version}";
-    hash = "sha256-zdmZQeAaxxAl9TDFOA2x0DJIfs8Xfjugr0EWSa43nrg=";
+    hash = "sha256-5YJdLhgy1TBRW7cNOXgwJeOHQfhTtTCfJXqEQREb6sI=";
   };
 
   postPatch = ''
@@ -46,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  # Only track rX.Y.Z release tags (not packaging tags like 4.6.2-1)
+  passthru.ekapkgs-update.version-regex = "^r([0-9]+\\.[0-9]+\\.[0-9]+)$";
 
   meta = {
     description = "Official C++ client library for MongoDB";

@@ -7,30 +7,36 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "esptool";
-  version = "5.3.1";
+  version = "5.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "espressif";
     repo = "esptool";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oHQ6rkMnzvjtP/dg+tyc7Dw+D/WuWDqRwqePKBBnjCw=";
+    hash = "sha256-SE4BPR2iNk/KwbRcdtdmNZKbmk9RUw5MVvPpRVNSU0A=";
   };
 
   build-system = with python3Packages; [
     setuptools
   ];
 
-  dependencies = with python3Packages; [
-    bitstring
-    click
-    cryptography
-    intelhex
-    pyserial
-    pyyaml
-    reedsolo
-    rich-click
-  ];
+  dependencies =
+    with python3Packages;
+    [
+      bitstring
+      click
+      cryptography
+      esp-pylib
+      intelhex
+      pyserial
+      pyyaml
+      reedsolo
+      rich-click
+    ]
+    ++ esp-pylib.optional-dependencies.cli
+    ++ esp-pylib.optional-dependencies.ide
+    ++ esp-pylib.optional-dependencies.serial;
 
   nativeBuildInputs = [
     installShellFiles

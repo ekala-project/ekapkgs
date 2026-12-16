@@ -1,22 +1,22 @@
 {
   lib,
   stdenv,
+  bmake,
   pkg-config,
   fetchFromGitHub,
   libbsd,
+  zlib,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "kcgi";
-  version = "0.10.8";
-
-  underscoreVersion = lib.replaceStrings [ "." ] [ "_" ] version;
+  version = "1.0.1";
 
   src = fetchFromGitHub {
     owner = "kristapsdz";
     repo = "kcgi";
-    tag = "VERSION_${underscoreVersion}";
-    sha256 = "0ha6r7bcgf6pcn5gbd2sl7835givhda1jql49c232f1iair1yqyp";
+    tag = "VERSION_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+    hash = "sha256-XFcag1oRsw+Qu9tjJvRcg2gAg0E0wh3poI/2mksSok4=";
   };
 
   patchPhase = ''
@@ -24,9 +24,13 @@ stdenv.mkDerivation rec {
       --replace /usr/local /
   '';
 
-  nativeBuildInputs = [ pkg-config ];
+  # Upstream Makefile requires BSD make
+  nativeBuildInputs = [
+    bmake
+    pkg-config
+  ];
 
-  buildInputs = [ ] ++ lib.optionals stdenv.hostPlatform.isLinux [ libbsd ];
+  buildInputs = [ zlib ] ++ lib.optionals stdenv.hostPlatform.isLinux [ libbsd ];
 
   dontAddPrefix = true;
 
@@ -40,4 +44,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.all;
     mainProgram = "kfcgi";
   };
-}
+})

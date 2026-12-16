@@ -4,6 +4,7 @@
   fetchurl,
   fox_1_6,
   fontconfig,
+  glib,
   freetype,
   pkg-config,
   gettext,
@@ -18,11 +19,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfe";
-  version = "2.1.11";
+  version = "2.2.0";
 
   src = fetchurl {
     url = "mirror://sourceforge/xfe/xfe-${finalAttrs.version}.tar.xz";
-    sha256 = "sha256-6ooSp7A7wOCHZZZ/n9jipr0MXrkAkvfwIMf5x2RWqO0=";
+    hash = "sha256-JKyMmnolxe4S8PuctfeCgASbuTJ8HDQVMmPqyloL66Y=";
   };
 
   nativeBuildInputs = [
@@ -34,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     fox_1_6
     gettext
+    glib
     libxcb-util
     gcc
     file

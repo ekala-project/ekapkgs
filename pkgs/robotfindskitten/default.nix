@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "robotfindskitten";
-  version = "2.8284271.702";
+  version = "3.0000000.726";
 
   src = fetchFromGitHub {
     owner = "robotfindskitten";
     repo = "robotfindskitten";
     tag = finalAttrs.version;
-    hash = "sha256-z6//Yfp3BtJAtUdY05m1eKVrTdH19MvK7LZOwX5S1CM=";
+    hash = "sha256-N5mdO9RNVI+d7OCZzzGcPLVpWVqL43R8g82Hu9QnApU=";
   };
 
   outputs = [
@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     install -Dm644 nki/vanilla.nki -t $out/share/games/robotfindskitten/
   '';
+
+  # The v1600003.* tags are historical pre-1.0 releases, not newer ones
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+\\.[0-9]+)$";
 
   meta = {
     description = "Yet another zen simulation; A simple find-the-kitten game";

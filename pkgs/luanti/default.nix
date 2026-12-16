@@ -2,9 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  substitute,
   cmake,
-  coreutils,
   libpng,
   bzip2,
   curl,
@@ -25,6 +23,7 @@
   libx11,
   gmp,
   libspatialindex,
+  libzip,
   leveldb,
   libpq,
   hiredis,
@@ -43,25 +42,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "luanti";
-  version = "5.17.0";
+  version = "5.18.1";
 
   src = fetchFromGitHub {
     owner = "luanti-org";
     repo = "luanti";
     tag = finalAttrs.version;
-    hash = "sha256-PieiiJTpgUK7q0WiUY2EAp72ywHkDR2Mba1DCDkvCaY=";
+    hash = "sha256-ZcgwdzjkpazanUee82edrrs58P9+yquxRaqxfLiSnpY=";
   };
-
-  patches = [
-    (substitute {
-      src = ./0000-mark-rm-for-substitution.patch;
-      substitutions = [
-        "--subst-var-by"
-        "RM_COMMAND"
-        "${coreutils}/bin/rm"
-      ];
-    })
-  ];
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     sed -i '/pagezero_size/d;/fixup_bundle/d' src/CMakeLists.txt
@@ -112,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
     openal
     libogg
     libvorbis
+    libzip
     (if useSdl3 then sdl3 else sdl2-compat)
   ]
   ++ lib.optionals (buildClient && !stdenv.hostPlatform.isDarwin) [

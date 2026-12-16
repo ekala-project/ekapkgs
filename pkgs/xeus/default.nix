@@ -11,22 +11,22 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xeus";
-  version = "6.0.2";
+  version = "6.2.1";
 
   src = fetchFromGitHub {
     owner = "jupyter-xeus";
     repo = "xeus";
     tag = finalAttrs.version;
-    hash = "sha256-m3j9BOoEqcyvmqsc3WEo+I+R5+/TbhsHi7hrqmn9MYY=";
+    hash = "sha256-fggk6FakrUSdPQrkSed8iOb5PLUJleWhqrnzeF0q41s=";
   };
 
   nativeBuildInputs = [
     cmake
     cmake.configurePhaseHook
-    doctest
   ];
 
   buildInputs = [
+    doctest
     nlohmann_json
     libuuid
   ];

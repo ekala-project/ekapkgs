@@ -11,14 +11,21 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "toxcore";
-  version = "0.2.20";
+  version = "0.2.25";
 
   src = fetchFromGitHub {
     owner = "TokTok";
     repo = "c-toxcore";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-t5dUIxYq94tamySm7VIat/SlD1JnjKOdr2x7Wznh/cU=";
+    hash = "sha256-Tqv1m6BUDx2vMEwGL8JES7XwIlu09fBZnbKhXUIwThA=";
+    fetchSubmodules = true;
   };
+
+  postPatch = ''
+    substituteInPlace other/pkgconfig/toxcore.pc.in \
+      --replace-fail '=''${prefix}/@CMAKE_INSTALL_LIBDIR@' '=@CMAKE_INSTALL_FULL_LIBDIR@' \
+      --replace-fail '=''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@' '=@CMAKE_INSTALL_FULL_INCLUDEDIR@'
+  '';
 
   nativeBuildInputs = [
     cmake

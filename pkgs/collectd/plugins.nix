@@ -106,9 +106,14 @@ let
     write_riemann.buildInputs = (opt protobufc) ++ (opt riemann_c_client);
   };
 
-  configureFlags = lib.optionals (enabledPlugins != null) (
-    [ "--disable-all-plugins" ] ++ (map (plugin: "--enable-${plugin}") enabledPlugins)
-  );
+  configureFlags =
+    lib.optionals (enabledPlugins != null) (
+      [ "--disable-all-plugins" ] ++ (map (plugin: "--enable-${plugin}") enabledPlugins)
+    )
+    # libgcrypt-config is not on PATH with strictDeps, which leaves GCRYPT_LIBS empty
+    ++ lib.optional (
+      libgcrypt != null && lib.elem libgcrypt buildInputs
+    ) "--with-libgcrypt=${lib.getDev libgcrypt}/bin/libgcrypt-config";
 
   pluginBuildInputs =
     plugin:

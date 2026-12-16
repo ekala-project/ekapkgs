@@ -5,13 +5,13 @@
 }:
 buildNpmPackage rec {
   pname = "eslint";
-  version = "10.9.0";
+  version = "10.16.0";
 
   src = fetchFromGitHub {
     owner = "eslint";
     repo = "eslint";
     tag = "v${version}";
-    hash = "sha256-KmlBbcA+XyswWdgalBVkcoyPrv8/Qla0JkcT/RqaaR0=";
+    hash = "sha256-sv4IO3Nm2TpBbs7eRhnmdS28BEkcmExH9O8utXqqj30=";
   };
 
   # NOTE: Generating lock-file
@@ -20,7 +20,7 @@ buildNpmPackage rec {
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-1UjRtZm8ykmxL24MVuELInnOwi+ma+MoZt2tQ7kPsY0=";
+  npmDepsHash = "sha256-ZXlKVXaW0OjbM47yCUStWnkI5/KRsX8csy6j0aptYtg=";
 
   npmInstallFlags = [ "--omit=dev" ];
 

@@ -8,17 +8,17 @@
   versionCheckHook,
 }:
 
-buildZigPackage {
+buildZigPackage (finalAttrs: {
   pname = "codex-auth";
-  version = "0.3.0";
+  version = "0.3.1";
 
   zigHash = null;
 
   src = fetchFromGitHub {
     owner = "loongphy";
     repo = "codex-auth";
-    tag = "v0.3.0";
-    hash = "sha256-TrJtVP4gRdupx6StKWc2PIXoVnnlFMUqFw6JtEmWqZ4=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-dPkc7L0Vz0BCUDfSkyWkUlvsFogGdB/ipNt8jgst1fU=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
@@ -40,10 +40,10 @@ buildZigPackage {
   meta = {
     description = "CLI tool for switching Codex accounts";
     homepage = "https://github.com/loongphy/codex-auth";
-    changelog = "https://github.com/loongphy/codex-auth/releases/tag/v0.3.0";
+    changelog = "https://github.com/loongphy/codex-auth/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     sourceProvenance = [ lib.sourceTypes.fromSource ];
     mainProgram = "codex-auth";
     platforms = lib.platforms.unix;
   };
-}
+})

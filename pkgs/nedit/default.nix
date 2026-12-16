@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nedit";
-  version = "5.8";
+  version = "5.8.1";
 
   src = fetchurl {
     url = "mirror://sourceforge/nedit/nedit-source/nedit-${finalAttrs.version}-src.tar.gz";
-    sha256 = "sha256-WFGqclLa2VIIRSkXNkAjJWLexKfEQCCfGW1T1KWoB00=";
+    hash = "sha256-F9TjgzxwZr6mvjrOWxVj15mp60jYYwxG2Lzvuu1J108=";
   };
 
   hardeningDisable = [ "format" ];
@@ -33,6 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/bin
     cp -p source/nedit source/nc $out/bin
   '';
+
+  # Tarballs are named nedit-<version>-src; strip the artifact suffix
+  passthru.ekapkgs-update.version-regex = "^([0-9]+(?:\\.[0-9]+)+)-src$";
 
   meta = {
     homepage = "https://sourceforge.net/projects/nedit";

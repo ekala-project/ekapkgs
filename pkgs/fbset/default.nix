@@ -26,6 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   installFlags = [ "DESTDIR=$(out)" ];
 
+  # This is Debian's packaging repo: `debian/2.1-N` tags are packaging revisions of
+  # fbset 2.1, so only track the `upstream/X.Y` tags
+  passthru.ekapkgs-update.version-regex = "^upstream/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)$";
+
   meta = {
     description = "Framebuffer device maintenance program";
     homepage = "http://users.telenet.be/geertu/Linux/fbdev/";

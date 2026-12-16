@@ -49,7 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     pkg-config
+    gnupg # configure runs gpg/gpgsm to probe GMime crypto support
     doxygen
+    perl # post-processes the doxygen man pages
     python3.pkgs.sphinx
     texinfo
     python3.pkgs.cffi
@@ -87,6 +89,9 @@ stdenv.mkDerivation (finalAttrs: {
     "--without-emacs"
   ]
   ++ lib.optional (!withRuby) "--without-ruby";
+
+  # configure only looks for xapian-config on PATH, which strictDeps hides
+  env.XAPIAN_CONFIG = lib.getExe' xapian "xapian-config";
 
   setOutputFlags = false;
 

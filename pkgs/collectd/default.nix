@@ -22,13 +22,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "collectd";
-  version = "5.12.0";
+  version = "5.12.1";
 
   src = fetchFromGitHub {
     owner = "collectd";
     repo = "collectd";
     tag = "collectd-${finalAttrs.version}";
-    hash = "sha256-UTlCY1GPRpbdQFLFUDjNr1PgEdGv4WNtjr8TYbxHK5A=";
+    hash = "sha256-cqDAXymYmBCSoc5rwBaTqWFdm9IBAb4DufPV+IgFMcQ=";
   };
 
   patches = [
@@ -36,11 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
       name = "fix-broken-dash-t-option.patch";
       url = "https://github.com/collectd/collectd/commit/3f575419e7ccb37a3b10ecc82adb2e83ff2826e1.patch";
       hash = "sha256-XkDxLITmG0FLpgf8Ut1bDqulM4DmPs8Xrec2QB1tkks=";
-    })
-    (fetchpatch {
-      name = "no_include_longintrepr.patch";
-      url = "https://github.com/collectd/collectd/commit/623e95394e0e62e7f9ced2104b786d21e9c0bf53.patch";
-      hash = "sha256-0eD7yNW3TWVyNMpLsADhYFDvy6COoCaI0kS1XJrwDgM=";
     })
   ];
 
@@ -75,6 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
       mv $out/share/collectd/java $out/share/
     fi
   '';
+
+  # collectd 6.x is a new major line with a reworked plugin API; stay on 5.x
+  passthru.ekapkgs-update.semver-strategy = "minor";
 
   meta = {
     description = "Daemon which collects system performance statistics periodically";

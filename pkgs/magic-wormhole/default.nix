@@ -6,16 +6,16 @@
   net-tools,
 }:
 
-python3Packages.buildPythonApplication {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "magic-wormhole";
-  version = "0.24.0";
+  version = "0.25.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "magic-wormhole";
     repo = "magic-wormhole";
-    tag = "0.24.0";
-    hash = "sha256-aY8dI5K2qroY+Nbc00R5XK0AjHpdnXFYWABgPqf8gQ8=";
+    tag = finalAttrs.version;
+    hash = "sha256-KOKxgruxHqIyyvfO3lkVrkBt7wVCTnxO4L/hSYCMuGY=";
   };
 
   postPatch = ''
@@ -70,16 +70,15 @@ python3Packages.buildPythonApplication {
       --bash wormhole_complete.bash \
       --fish wormhole_complete.fish \
       --zsh wormhole_complete.zsh
-    rm $out/wormhole_complete.*
   '';
 
   pythonImportsCheck = [ "wormhole" ];
 
   meta = {
-    changelog = "https://github.com/magic-wormhole/magic-wormhole/blob/0.24.0/NEWS.md";
+    changelog = "https://github.com/magic-wormhole/magic-wormhole/blob/${finalAttrs.version}/NEWS.md";
     description = "Securely transfer data between computers";
     homepage = "https://magic-wormhole.readthedocs.io/";
     license = lib.licenses.mit;
     mainProgram = "wormhole";
   };
-}
+})

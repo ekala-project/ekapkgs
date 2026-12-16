@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rage";
-  version = "0.12.1";
+  version = "0.13.0";
 
   src = fetchFromGitHub {
     owner = "str4d";
     repo = "rage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZOY0cr0uO5ls3tj80PZqzbdjhcw9jKRJvHC60JaBOm0=";
+    hash = "sha256-WoMvIuZpDbkr8UWR09fIz0WPQAZxwHK2JxEd2OCCUqQ=";
   };
 
-  cargoHash = "sha256-0PfePGkMOSbHemc8gWnQR7W4/R5EMuXBKaFntL6dSPI=";
+  cargoHash = "sha256-4jnK6WcnDvIY0E4ttyQlbztR0b1WLqfgnJck7pOMAPc=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -25,6 +25,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # cargo test has an x86-only dependency
   doCheck = stdenv.hostPlatform.isx86;
+
+  # rage-mount requires the "mount" feature, but its CLI tests run unconditionally
+  preCheck = ''
+    rm -r rage/tests/cmd/rage-mount rage/tests/unix_not_apple_android/rage-mount
+  '';
 
   postInstall = ''
     installManPage target/*/release/manpages/man1/*

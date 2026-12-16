@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   autoreconfHook,
   libxcrypt,
   gssapiSupport ? false,
@@ -18,23 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "conserver";
-  version = "8.2.7";
+  version = "8.4.0";
 
   src = fetchFromGitHub {
     owner = "bstansell";
     repo = "conserver";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-LiCknqitBoa8E8rNMVgp1004CwkW8G4O5XGKe4NfZI8=";
+    hash = "sha256-tp9of2ZcG5Q37ll+4P98lYcVauug0G8i08UtPHe9bho=";
   };
-
-  # Remove upon next release since upstream is fixed
-  # https://github.com/bstansell/conserver/pull/82
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/bstansell/conserver/commit/84fc79a459e00dbc87b8cfc943c5045bfcc7aeeb.patch";
-      sha256 = "sha256:1dy8r9z7rv8512fl0rk5gi1vl02hnh7x0i6flvpcc13h6r6fhxyc";
-    })
-  ];
 
   nativeBuildInputs = [ autoreconfHook ];
 

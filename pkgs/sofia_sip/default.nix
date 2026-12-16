@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch2,
   testers,
   autoconf,
   automake,
@@ -17,23 +16,16 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sofia-sip";
-  version = "1.13.17";
+  version = "1.13.20";
 
   src = fetchFromGitHub {
     owner = "freeswitch";
     repo = "sofia-sip";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7QmK2UxEO5lC0KBDWB3bwKTy0Nc7WrdTLjoQYzezoaY=";
+    hash = "sha256-xZAj8TAb/klTSVYlJnqOGzpIgsZa+MBQ/MjkyEUUryk=";
   };
 
   patches = [
-    # Fix build with gcc 14 from https://github.com/freeswitch/sofia-sip/pull/249
-    (fetchpatch2 {
-      name = "sofia-sip-fix-incompatible-pointer-type.patch";
-      url = "https://github.com/freeswitch/sofia-sip/commit/46b02f0655af0a9594e805f09a8ee99278f84777.patch?full_index=1";
-      hash = "sha256-bZzjg7GBxR2wSlPH81krZRCK43OirGLWH/lrLRZ0L0k=";
-    })
-
     # Disable some failing tests
     # https://github.com/freeswitch/sofia-sip/issues/234
     # run_addrinfo: Fails due to limited networking during build
@@ -46,9 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   # This actually breaks these tests, leading to bash trying to execute itself
   # https://github.com/freeswitch/sofia-sip/issues/234
+  # Since 1.13.18 nta.c references nua_client_intercept_query_results, so the
+  # nta test programs must also link the full library; check_nta and test_nta
+  # (disabled above, test_nta links statically) are not built at all
   postPatch = ''
     substituteInPlace libsofia-sip-ua/nta/Makefile.am \
-      --replace-fail 'TESTS_ENVIRONMENT =' '#TESTS_ENVIRONMENT ='
+      --replace-fail 'TESTS_ENVIRONMENT =' '#TESTS_ENVIRONMENT =' \
+      --replace-fail 'check_PROGRAMS = 	check_nta test_nta_api test_nta portbind' 'check_PROGRAMS = 	test_nta_api portbind' \
+      --replace-fail '/s2check/libs2.a -lz' '/s2check/libs2.a ../libsofia-sip-ua.la -lz'
   '';
 
   strictDeps = true;
@@ -81,6 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     (lib.strings.enableFeature true "expensive-checks")
   ];
+
+  # GCC 14+: test_msg.c passes char (*)[8] as char *
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
 
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 

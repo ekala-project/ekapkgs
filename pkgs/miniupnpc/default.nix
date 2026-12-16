@@ -2,32 +2,21 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   cmake,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "miniupnpc";
-  version = "2.3.3";
+  version = "2.3.5";
 
   src = fetchFromGitHub {
     owner = "miniupnp";
     repo = "miniupnp";
     tag = "miniupnpc_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-    hash = "sha256-8EWchUppW4H2kEUCGBXIk1meARJj2usKKO5gFYPoW3s=";
+    hash = "sha256-GbxRlYguf79AE1unfgPLGAXOgRbjL9h9h7rghyoBKc8=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/miniupnpc";
-
-  patches = [
-    # fix missing include
-    # remove on next release
-    (fetchpatch {
-      url = "https://github.com/miniupnp/miniupnp/commit/e263ab6f56c382e10fed31347ec68095d691a0e8.patch";
-      hash = "sha256-PHqjruFOcsGT3rdFS/GD3wEvalCmoRY4BtIKFxCjKDw=";
-      stripLen = 1;
-    })
-  ];
 
   nativeBuildInputs = [
     cmake
@@ -52,6 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   __darwinAllowLocalNetworking = true;
+
+  # The monorepo's tags also cover miniupnpd and minissdpd, and its
+  # underscore-separated tags can't be mapped to dotted versions by a regex.
+  # toString keeps the script in the checkout, executable and unbuilt.
+  passthru.ekapkgs-update.update-script = toString ./list-versions.sh;
 
   meta = {
     homepage = "https://miniupnp.tuxfamily.org/";

@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "yaegi";
-  version = "0.16.1";
+  version = "0.16.3";
 
   src = fetchFromGitHub {
     owner = "traefik";
     repo = "yaegi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jpLx2z65KeCPC4AQgFmUUphmmiT4EeHwrYn3/rD4Rzg=";
+    hash = "sha256-AzWlp2yiDRdChmm72qUqDGzm09xVHcOZYHpS1tY/YR0=";
   };
 
   vendorHash = null;
@@ -26,6 +26,9 @@ buildGoModule (finalAttrs: {
     "-w"
     "-X=main.version=${finalAttrs.version}"
   ];
+
+  # yaegi v2 is an experimental rewrite with a different module path and CLI; track v0
+  passthru.ekapkgs-update.version-regex = "^v(0\\.[0-9]+\\.[0-9]+)$";
 
   meta = {
     description = "Go interpreter";

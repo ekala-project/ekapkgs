@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitea,
+  fetchFromGitHub,
   cmake,
   pkg-config,
   libusb1,
@@ -11,9 +11,10 @@ stdenv.mkDerivation rec {
   pname = "rtl-sdr";
   version = "2.0.1";
 
-  src = fetchFromGitea {
-    domain = "gitea.osmocom.org";
-    owner = "sdr";
+  # gitea.osmocom.org serves an anti-bot challenge page to fetchers; use the
+  # official GitHub mirror instead
+  src = fetchFromGitHub {
+    owner = "osmocom";
     repo = "rtl-sdr";
     tag = "v${version}";
     hash = "sha256-+RYSCn+wAkb9e7NRI5kLY8a6OXtJu7QcSUht1R6wDX0=";

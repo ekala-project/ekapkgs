@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lazarus";
-  version = "3.6";
+  version = "4.8";
 
   src = fetchFromGitHub {
     owner = "fpc";
     repo = "Lazarus";
-    tag = "lazarus_3_6";
-    hash = "sha256-+ANj6rmK9QzgeEcnKOlejNi9FtCdtrHt24LcgszTNUE=";
+    tag = "lazarus_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+    hash = "sha256-HdwTEf+jGOBbzcZpaXpFW2uv8sZDb5uJFOJUUGGyCCc=";
   };
 
   nativeBuildInputs = [
@@ -56,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
   preInstall = ''
     mkdir -p $out/bin $out/share/lazarus
   '';
+
+  # Releases are tagged lazarus_X_Y, but the repo also has main_X_99
+  # (development) tags and version-regex cannot turn X_Y into X.Y. toString:
+  # the updater runs the script in place, without copying it to the store
+  passthru.ekapkgs-update.update-script = toString ./list-versions.sh;
 
   meta = {
     description = "Lazarus IDE for Free Pascal";

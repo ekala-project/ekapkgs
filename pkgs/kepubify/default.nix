@@ -6,24 +6,28 @@
 
 buildGoModule (finalAttrs: {
   pname = "kepubify";
-  version = "4.0.4";
+  version = "5.1.0";
 
   src = fetchFromGitHub {
     owner = "pgaskin";
     repo = "kepubify";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-H6W+C5twXit7Z9hLIJKAftbnvYDA9HAb9tR6yeQGRKI=";
+    hash = "sha256-Xqf774GNMi/WkTLUS8mWUP0yuhcAF31+4bknQBVlPfw=";
   };
 
-  vendorHash = "sha256-QOMLwDDvrDQAaK4M4QhBFTGD1CzblkDoA3ZqtCoRHtQ=";
+  vendorHash = "sha256-M4mZJmh+qVTJyoHSpNgjBJFwQhQf+w3/hZ8N/Ebe8gU=";
 
   ldflags = [
     "-s"
     "-w"
-    "-X main.version=${finalAttrs.version}"
+    "-X github.com/pgaskin/kepubify/v5/internal.Version=v${finalAttrs.version}"
   ];
 
-  excludedPackages = [ "kobotest" ];
+  # js/src is a GOOS=js WebAssembly build and website is a standalone build script
+  excludedPackages = [
+    "js"
+    "website"
+  ];
 
   meta = {
     description = "EPUB to KEPUB converter";

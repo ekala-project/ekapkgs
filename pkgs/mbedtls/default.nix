@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation rec {
   pname = "mbedtls";
-  version = "3.6.6";
+  version = "3.6.8";
 
   src = fetchFromGitHub {
     owner = "Mbed-TLS";
     repo = "mbedtls";
     tag = "${pname}-${version}";
-    hash = "sha256-+PW41/c8M/Yz0EVWM4Gt4HTNBMUTU5MayaKVZ+upLIo=";
+    hash = "sha256-hbwD8EaAwsV8AyhmCKqR5IyPNt9daqAl+f0thD+63nY=";
     fetchSubmodules = true;
   };
 
@@ -47,6 +47,9 @@ stdenv.mkDerivation rec {
     USE_SHARED_MBEDTLS_LIBRARY = true;
     GEN_FILES = false;
   };
+
+  # stay on the 3.6 LTS branch; 4.x drops the legacy crypto API that dependents use
+  passthru.ekapkgs-update.semver-strategy = "patch";
 
   meta = {
     homepage = "https://www.trustedfirmware.org/projects/mbed-tls/";

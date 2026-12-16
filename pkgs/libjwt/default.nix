@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libjwt";
-  version = "1.18.1";
+  version = "1.18.4";
 
   src = fetchFromGitHub {
     owner = "benmcollins";
     repo = "libjwt";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-0gFMeSW4gfbI6MUctcN8UuKhMDswaT8BzHTV2VuwZzc=";
+    hash = "sha256-Oy1mSJOQX4aVPp83ScbvB09N3C1ypzryZlPcn0rn2BU=";
   };
 
   buildInputs = [
@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     pkg-config
   ];
+
+  # 2.x/3.x rewrote the API; dependents (slurm) use the 1.x API
+  passthru.ekapkgs-update.semver-strategy = "minor";
 
   meta = {
     homepage = "https://github.com/benmcollins/libjwt";
