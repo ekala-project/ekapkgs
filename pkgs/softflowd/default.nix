@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "softflowd";
-  version = "1.1.1";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "irino";
     repo = "softflowd";
     tag = "softflowd-v${finalAttrs.version}";
-    hash = "sha256-qWHwkXT1Lw8fe9nELaMB6EzAnNxsDvxiLWH3AacVZeA=";
+    hash = "sha256-ZkLTI82l8E3sNifb7PERyHxgwu3KsStIO6+1DT2pyIA=";
   };
 
   nativeBuildInputs = [
