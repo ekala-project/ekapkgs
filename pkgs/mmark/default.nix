@@ -4,18 +4,18 @@
   fetchFromGitHub,
 }:
 
-buildGoModule {
+buildGoModule (finalAttrs: {
   pname = "mmark";
-  version = "2.2.48";
+  version = "2.2.52";
 
   src = fetchFromGitHub {
     owner = "mmarkdown";
     repo = "mmark";
-    rev = "158e9cca0280c58e205cb69b02bf33d7d826915e";
-    hash = "sha256-OzmqtmAAsG3ncrTl2o9rhK75i1WIpDnph0YrY38SlU0=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-WjsKYL9ipsLp3I3Yd8gxEnF0d7ix9bSZ/6UkUjNnGh0=";
   };
 
-  vendorHash = "sha256-GjR9cOGLB6URHQi+qcyNbP7rm0+y4wypvgUxgJzIgGQ=";
+  vendorHash = "sha256-yDX+y18BhZg3E1SMoHmRJgait3LQg5vdZweeTOh9Pjo=";
 
   ldflags = [
     "-s"
@@ -28,4 +28,4 @@ buildGoModule {
     license = lib.licenses.bsd2;
     mainProgram = "mmark";
   };
-}
+})
