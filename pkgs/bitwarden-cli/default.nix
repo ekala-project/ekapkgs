@@ -17,13 +17,13 @@ let
 in
 buildNpmPackage' {
   pname = "bitwarden-cli";
-  version = "2026.11.1";
+  version = "2026.11.2";
 
   src = fetchFromGitHub {
     owner = "bitwarden";
     repo = "clients";
-    tag = "cli-v2026.11.1";
-    hash = "sha256-i9XycoeIhmko7/gxzMkwkWBBDU1ySHg45wWE+xfz6xo=";
+    tag = "web-v2026.11.2";
+    hash = "sha256-V3CtHi1wBHl8fpe4rgfDRT+6zFBYWn8JdWni981a4oM=";
   };
 
   postPatch = ''
@@ -31,7 +31,7 @@ buildNpmPackage' {
     rm -r bitwarden_license
   '';
 
-  npmDepsHash = "sha256-4+Dmg/tttMHWDUzbKhOeYd8fd3Z4KzX3bAwVKTAnUMQ=";
+  npmDepsHash = "sha256-YuMKt/LxnJb3QfLZjs6c9aiUP3YTB/t0crb0yzNuM1Y=";
 
   nativeBuildInputs = [
     installShellFiles
