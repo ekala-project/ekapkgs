@@ -2,9 +2,11 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  git,
   pkg-config,
   libgit2,
   openssl,
+  rustfmt,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -26,6 +28,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libgit2
     openssl
   ];
+
+  # post_processing::fmt tests format generated files with rustfmt; the
+  # integration tests create template repositories with git
+  nativeCheckInputs = [
+    git
+    rustfmt
+  ];
+
+  # The integration tests need a user name and a git identity
+  preCheck = ''
+    export HOME=$(mktemp -d) USER=nixbld
+    git config --global user.name nixbld
+    git config --global user.email nixbld@localhost
+    git config --global init.defaultBranch main
+  '';
 
   buildNoDefaultFeatures = true;
 
