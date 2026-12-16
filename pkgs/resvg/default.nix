@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "resvg";
-  version = "0.48.1";
+  version = "0.51.0";
 
   src = fetchFromGitHub {
     owner = "RazrFalcon";
     repo = "resvg";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BHT4uzjgU9x2HJbuG6HKciPLnMyUgsjN+jWlEzEeG2E=";
+    hash = "sha256-DrnUc538ZoUIg+Rg3v1+CMFEdW6StjdQfYC0vjNQy3k=";
   };
 
-  cargoHash = "sha256-KTeeuCNT17xyVHzu8n5b8joVvire+Yz5vOUb7QV4h98=";
+  cargoHash = "sha256-GWdP3R36YGZeu///XEHLuRMT6jqgH5ogWk4/tLzDJY4=";
 
   cargoBuildFlags = [
     "--package=resvg"
