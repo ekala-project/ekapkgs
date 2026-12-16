@@ -11,13 +11,13 @@
 
 buildGoModule rec {
   pname = "orbiton";
-  version = "2.74.5";
+  version = "2.75.1";
 
   src = fetchFromGitHub {
     owner = "xyproto";
     repo = "orbiton";
     tag = "v${version}";
-    hash = "sha256-kR73i/0YHn8Kwu/5tkLm9/xBlU3Z1CVNayMiZ+qNp/A=";
+    hash = "sha256-AEV81p0/SADoKcP1xJ0fkU+BC2Rb2BbrOtozPBLZEQA=";
   };
 
   vendorHash = null;
