@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation rec {
   pname = "mod_auth_openidc";
-  version = "2.4.20.5";
+  version = "2.4.20.6";
 
   src = fetchFromGitHub {
     owner = "OpenIDC";
     repo = "mod_auth_openidc";
     tag = "v${version}";
-    hash = "sha256-7OABctSDC3ex7t3m5inMARPZ3TDvYI4Qei3CHQnYez0=";
+    hash = "sha256-q4wbk1KPvUHbtDn3Cj7bfVn9x3AFqb+QUWuFDEt1MtU=";
   };
 
   nativeBuildInputs = [
