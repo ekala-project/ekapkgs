@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "proxify";
-  version = "0.0.17";
+  version = "0.0.18";
 
   src = fetchFromGitHub {
     owner = "projectdiscovery";
     repo = "proxify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2ZPccvNvdbgbUuAnR/sdECvtuU5LV6lBKfXEbfk27EM=";
+    hash = "sha256-F6ZZQ1WUoohY+Ec7ovRzQQSbushjtvJP5CM3KOMtxxE=";
   };
 
   vendorHash = "sha256-Ln73YcRyAqN/aKMGu6VREhZfVeKN0LkFsdK6Bs3FNbU=";
