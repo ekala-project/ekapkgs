@@ -23,13 +23,13 @@
 
 stdenv.mkDerivation rec {
   pname = "strongswan";
-  version = "6.1.0";
+  version = "6.2.0";
 
   src = fetchFromGitHub {
     owner = "strongswan";
     repo = "strongswan";
     tag = version;
-    hash = "sha256-Uqyyju7mi/ERQLo4oAAxX2FzpHzulyrManX8NN4ESAo=";
+    hash = "sha256-kcjUnXKk5xGBbWsRpzM1kzKPeCZqWrppYtzDaDuQG0k=";
   };
 
   dontPatchELF = true;
