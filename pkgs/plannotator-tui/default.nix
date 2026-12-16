@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "plannotator-tui";
-  version = "0.20.0";
+  version = "0.24.0";
 
   src = fetchFromGitHub {
     owner = "plannotator";
     repo = "plannotator-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2ry4HOYGVrV5h1zTvtJOsq20i5ARLIRfyFhJ0I1qV5I=";
+    hash = "sha256-Ys6WJpspPb754aiaafxEHFOrRQ7e1gKcyXhktWwELPU=";
   };
 
-  cargoHash = "sha256-qsOWUc4ozL3B6grPpu/vCCYpJ64/+nxMT9r/n0OM650=";
+  cargoHash = "sha256-W8QDmNy0x18rgHEbfQkTzdURy2DulItaHWJ+vf5Znss=";
 
   # the review tests create and read git repositories, and stopped jobs are
   # found with `ps`
