@@ -7,14 +7,14 @@
 
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "libdispatch";
-  version = "6.4.3";
+  version = "6.4.4";
 
   src = fetchFromGitHub {
     owner = "apple";
     repo = "swift-corelibs-libdispatch";
     tag = "swift-${finalAttrs.version}-RELEASE";
     name = "swift-corelibs-libdispatch-${finalAttrs.version}-src";
-    hash = "sha256-JdzCl3+H1rwRRvEksMS/kAduidWpGYND4iYGdWG96Bo=";
+    hash = "sha256-PMm98aW2yJsUDysZ0CJFRyZ8/UZ5uJ14UytQ9KNBUeE=";
   };
 
   outputs = [
