@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "melange";
-  version = "0.66.2";
+  version = "0.66.4";
 
   src = fetchFromGitHub {
     owner = "chainguard-dev";
     repo = "melange";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-y3g2ufRPIqDzpj65b5Mhr1x09xiE6DxXLQtMMOIWZ4k=";
+    hash = "sha256-5+zllxjBoODcpNaLKYDUzerKwBRA2gsJs8/mfzWvH9g=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-N3kHNk/GodGWZjQYws0E65/EzRu6KB99s27Z0YB/4FQ=";
+  vendorHash = "sha256-xSy2DfI5cQRdFax0/TbMDti6dAaaSxqqTcggpd1/8Ow=";
 
   subPackages = [ "." ];
 
