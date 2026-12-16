@@ -7,7 +7,7 @@
 
 stdenv.mkDerivation rec {
   pname = "libupnp";
-  version = "22.3.0";
+  version = "22.4.1";
 
   outputs = [
     "out"
@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
     owner = "pupnp";
     repo = "pupnp";
     tag = "release-${version}";
-    sha256 = "sha256-cYbZT42CLyCuG5VqU+jy0L2jvN2BrbmtXAwRc0eOOWs=";
+    sha256 = "sha256-+z/EATPZ2w5jTpyA3Vdji0SOqAWs7RmB6xD6oSFYmrU=";
   };
 
   nativeBuildInputs = [
