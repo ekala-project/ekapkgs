@@ -15,7 +15,7 @@
 
 stdenv.mkDerivation rec {
   pname = "intel-media-driver";
-  version = "26.4.3";
+  version = "26.4.4";
 
   outputs = [
     "out"
@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
     owner = "intel";
     repo = "media-driver";
     tag = "intel-media-${version}";
-    hash = "sha256-ukClIvLqR3m9RuvOwFA3AA34XyRzCJFrRdGMgN9VwtI=";
+    hash = "sha256-pT1j8yapnaLrRuFI49/muOrD4tuXB8u2Z8vChr935QU=";
   };
 
   patches = [
