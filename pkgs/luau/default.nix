@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "luau";
-  version = "0.749";
+  version = "0.750";
 
   src = fetchFromGitHub {
     owner = "luau-lang";
     repo = "luau";
     tag = finalAttrs.version;
-    hash = "sha256-NZ2uzlh/cdzPkWA17bAW9NZ2BKEX67paAg+nyLD3/Sk=";
+    hash = "sha256-hs54BKP9SYs/04QJNlaHGBx88kpLeWCY74eZF+phBLA=";
   };
 
   nativeBuildInputs = [
