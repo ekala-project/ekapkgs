@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mpc";
-  version = "0.35";
+  version = "0.36";
 
   src = fetchFromGitHub {
     owner = "MusicPlayerDaemon";
     repo = "mpc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oVdnj3nsYvOHcIOgoamLamriuWu9lucWUQtxVmXZabs=";
+    hash = "sha256-IcbaJJKDjeVwNWtNEtkwdcjj2F1dqQkpMvN+Ecsk+ls=";
   };
 
   nativeBuildInputs = [
