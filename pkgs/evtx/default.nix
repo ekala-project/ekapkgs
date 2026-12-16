@@ -6,7 +6,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "evtx";
-  version = "0.16.1";
+  version = "0.17.0";
 
   src = fetchFromGitHub {
     owner = "omerbenamram";
@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # samples/dlls/*.dll are Git LFS objects that the tests parse
     forceFetchGit = true;
     fetchLFS = true;
-    hash = "sha256-HeKkhSPQhLJV20WZrvhvG4Z1u872bH8r8CKxjg6E3Wk=";
+    hash = "sha256-tutCsf+kl7o//Ffazj1/5rm0OOQIyl+pQxIBFABLWvs=";
   };
 
-  cargoHash = "sha256-v0Areav/CHwmV9FoEzzMT2lnsOUyO/L62OmdoVR+ieQ=";
+  cargoHash = "sha256-TDpQf9LIuvQHm+yPm732PtC3OGPz6DMnSwqQ0BSj/14=";
 
   postPatch = ''
     # CLI tests will fail in the sandbox
