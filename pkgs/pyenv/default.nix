@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pyenv";
-  version = "2.8.8";
+  version = "2.9.0";
 
   src = fetchFromGitHub {
     owner = "pyenv";
     repo = "pyenv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sgsgifSrYIwFgnWwVIuvRCDExnilSLzogyhU4EFFbrs=";
+    hash = "sha256-dkBWD3hMsd24UqpLgvSkoGWxGor8a9vI6jZ3z/+ctZY=";
   };
 
   nativeBuildInputs = [
