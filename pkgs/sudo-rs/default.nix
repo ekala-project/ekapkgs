@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sudo-rs";
-  version = "0.2.15";
+  version = "0.2.16";
 
   src = fetchFromGitHub {
     owner = "trifectatechfoundation";
     repo = "sudo-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3uuBoFfhnwUCpoxkvv4chd4+i7bD81QSbAQE7iqgucE=";
+    hash = "sha256-/21F3iZsnXQUW72ugpguxfq75unQQzgkLlhEmvkrLdI=";
   };
 
-  cargoHash = "sha256-9dnMiCrMkV+5oy6MdLjuR26dp1vPj8aSETWJk9+b5sk=";
+  cargoHash = "sha256-W/NifbnBqArhyNTX79aRPr0xhy1GstU/Y9Ca528cJE4=";
 
   nativeBuildInputs = [ installShellFiles ];
 
