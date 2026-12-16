@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "bazel-buildtools";
-  version = "10.1.0";
+  version = "10.3.0";
 
   src = fetchFromGitHub {
     owner = "bazelbuild";
     repo = "buildtools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6yWPmjKyZsYZZ73a+yryZl1xAREiPFiBANnZZJ4Qv5o=";
+    hash = "sha256-N+iRkuHmH507d1D0/QE1XFQqvL2143puwSmRtuR6pRU=";
   };
 
-  vendorHash = "sha256-bUvWtQ0DCdAQRETyPJ6gp4qlaPowlpO5l3GHFaEcH94=";
+  vendorHash = "sha256-07QMfTOFtvoHojlHg/zDONcjfHefYAzGxklXPxbjwGE=";
 
   preBuild = ''
     rm -r warn/docs
