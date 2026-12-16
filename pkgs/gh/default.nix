@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gh";
-  version = "2.106.1";
+  version = "2.107.0";
 
   src = fetchFromGitHub {
     owner = "cli";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-suLzzy113dLBd5S4V1UDJUnNSVNCmqN4DvxEZSaf40I=";
+    hash = "sha256-YH9UQ+XDLNwYvcLvH+lNRwVBLsyLUFvadzJoTvr135M=";
   };
 
-  vendorHash = "sha256-Be3ziofiKo2ZrsM0bpb310DrbQhELDTY+R4qdpbHBUo=";
+  vendorHash = "sha256-D3ENR85VD6Q+3zBOA1M4TCuierFeXBgLmnuuVhRthH4=";
 
   nativeBuildInputs = [
     installShellFiles
