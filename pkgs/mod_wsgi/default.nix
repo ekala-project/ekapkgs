@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mod_wsgi";
-  version = "5.0.2";
+  version = "6.1.2";
 
   src = fetchFromGitHub {
     owner = "GrahamDumpleton";
     repo = "mod_wsgi";
-    tag = finalAttrs.version;
-    hash = "sha256-FhOSU8/4QoWa73bNi/qkgKm3CeEEdboh2MgxgQxcYzE=";
+    tag = "mod_wsgi-${finalAttrs.version}";
+    hash = "sha256-rWr7wUMO4fMTOE6HrqPvpfBv5wgDA+FZIrLlBgoYVn0=";
   };
 
   nativeBuildInputs = [
