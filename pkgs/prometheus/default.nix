@@ -33,16 +33,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "prometheus";
-  version = "3.15.0";
+  version = "3.17.0";
 
   src = fetchFromGitHub {
     owner = "prometheus";
     repo = "prometheus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H0VkirdEVWoFxg86g8utf6EuCSH3pHD8iuHg6y0xOZE=";
+    hash = "sha256-6KyUny1k7G5vadkgODoaPEQAymTx6L6ajCTNI0rxhDo=";
   };
 
-  vendorHash = "sha256-ax/uL+fR0dGOiEMQfEzYPh+437i6sUGFmBEBfENbEqI=";
+  vendorHash = "sha256-YSsjTr/wTtbACROdhjSXXgXI8Z1KykUfu3A/9Zfeh0c=";
 
   proxyVendor = true;
 
