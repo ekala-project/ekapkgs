@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dprint";
-  version = "0.66.2";
+  version = "0.67.1";
 
   # Prefer repository rather than crate here
   #   - They have Cargo.lock in the repository
@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "dprint";
     repo = "dprint";
     tag = finalAttrs.version;
-    hash = "sha256-O4BkaMdhjHuu8kdWDzToIpTCFUa7Zb0XHJ9sKvC+TaQ=";
+    hash = "sha256-qM4lj+0qh6o80TKNxnPfwf3eFsfPVW0Lz01kza/ThKU=";
   };
 
-  cargoHash = "sha256-vdPeYzXPqs6gTAS22o5z3yGhfiAE7Ha5BerBk1K6Ab8=";
+  cargoHash = "sha256-UJSjER/1ySptDHXtSm8Ycu7z8qqF5wfn3xEKH4Npuxo=";
 
   nativeBuildInputs = [ installShellFiles ];
 
