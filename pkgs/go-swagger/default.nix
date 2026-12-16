@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-swagger";
-  version = "0.36.8";
+  version = "0.37.0";
 
   src = fetchFromGitHub {
     owner = "go-swagger";
     repo = "go-swagger";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7jUfGJAWwhODw3RfKy85VjSd1K2925xtNvUlT2KkL5w=";
+    hash = "sha256-2f4QFMBNm89vTaCS3PdupO7ObJN1PRUEXvR2m9w71Hw=";
   };
 
-  vendorHash = "sha256-DIqJ3+gCxRSvS+HSSG5+dybjtTFeOYAmbAs+oWaOoEg=";
+  vendorHash = "sha256-QY6VV6Yf0RnigTmpdBbXwRCzsdarMwS3493RMfVltjk=";
 
   subPackages = [ "cmd/swagger" ];
 
