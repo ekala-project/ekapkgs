@@ -8,14 +8,14 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "4.12.0";
+  version = "4.14.0";
   pname = "libre";
 
   src = fetchFromGitHub {
     owner = "baresip";
     repo = "re";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-lZ/C2+ymPMYq0K0PiuOr/aEpHAWMOZZFBE6wNO/hGcM=";
+    sha256 = "sha256-OuX3ljB20egd2N0yED2nFTjKXRAsmDeFtlfEtqmlzHw=";
   };
 
   buildInputs = [
