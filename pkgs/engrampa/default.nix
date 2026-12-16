@@ -21,14 +21,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "engrampa";
-  version = "1.28.5";
+  version = "1.29.0";
 
   src = fetchFromGitHub {
     owner = "mate-desktop";
     repo = "engrampa";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-v23uDb9WC7t0fIAGK20z+7I3NzbgWPH+POuE28jBfSk=";
+    hash = "sha256-LkdvH873e5C4n/QRuP1nUp/qX/mSJM0PzynoeJR/TbI=";
   };
 
   nativeBuildInputs = [
