@@ -30,6 +30,17 @@ buildGoModule rec {
     "with_gvisor"
   ];
 
+  checkFlags =
+    let
+      # These build a v2ray binary with `go get`, which needs network access
+      skippedTests = [
+        "TestInboundVMess_Mekya_V2RayInterop"
+        "TestInboundVMess_MKCP_V2RayInterop"
+        "TestInboundVMess_TLSMirror_V2RayInterop"
+      ];
+    in
+    [ "-skip=^(${builtins.concatStringsSep "|" skippedTests})$" ];
+
   # network required
 
   passthru.tests = {
