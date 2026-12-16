@@ -10,13 +10,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "beads-viewer";
-  version = "0.29.1";
+  version = "0.30.0";
 
   src = fetchFromGitHub {
     owner = "Dicklesworthstone";
     repo = "beads_viewer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+SYSbNfppgNwUWNXdU+raHwiNLuf4+N9M8Al62/H3WA=";
+    hash = "sha256-WY3SMAkQv4WafyfGV5f8whMrY5DPSq3eGY6SBulu6c8=";
   };
 
   vendorHash = null;
@@ -47,6 +47,12 @@ buildGoModule (finalAttrs: {
 
   # tests run git
   nativeCheckInputs = [ git ];
+
+  checkFlags = [
+    # Time bomb: its fixture issues were last updated on 2026-11-25, so
+    # `--check-drift` reports them as stale (exit 2) 14 days later
+    "-skip=^TestWave36_GlobalGraphRootAndPagesHistoryTimeout$"
+  ];
 
   preCheck = ''
     # bv takes "now" from SOURCE_DATE_EPOCH (1980 in the sandbox), which breaks
