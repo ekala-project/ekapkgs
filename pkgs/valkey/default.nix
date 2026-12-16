@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "valkey";
-  version = "9.2.1";
+  version = "9.2.2";
 
   src = fetchFromGitHub {
     owner = "valkey-io";
     repo = "valkey";
     tag = finalAttrs.version;
-    hash = "sha256-9PvhzRRl1odrmkBRYGnmgQrQq03N9gnmq0If2TrX990=";
+    hash = "sha256-hGtcm02Ir8xRULg/vBD0p4uqZT3qyOAfSiY8O57uF0I=";
   };
 
   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
