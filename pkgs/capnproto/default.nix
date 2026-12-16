@@ -10,13 +10,13 @@
 
 clangStdenv.mkDerivation rec {
   pname = "capnproto";
-  version = "1.4.0";
+  version = "1.6.1";
 
   src = fetchFromGitHub {
     owner = "capnproto";
     repo = "capnproto";
     tag = "v${version}";
-    hash = "sha256-CuhKOJwU+QG25lRR8F7ina+DV45ZlLzg/UJ2swf2tZ0=";
+    hash = "sha256-Vx/Kbv9koXPucHDmbcio8U67SMh2X6hpB//fx5OPmWY=";
   };
 
   nativeBuildInputs = [
