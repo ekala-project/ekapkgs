@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "proj";
-  version = "9.9.0";
+  version = "9.9.1";
 
   src = fetchFromGitHub {
     owner = "OSGeo";
     repo = "PROJ";
     tag = finalAttrs.version;
-    hash = "sha256-3WJCqH+8MCs/UOmnCqIehLEnkoLCBRCReO05UP2A02A=";
+    hash = "sha256-BQz6oJtmtJ2r2GQCutK/OZgeOqeQHDslmWgnDHHHCaY=";
   };
 
   patches = [
