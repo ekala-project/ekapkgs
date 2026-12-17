@@ -46,13 +46,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cockpit";
-  version = "374";
+  version = "375";
 
   src = fetchFromGitHub {
     owner = "cockpit-project";
     repo = "cockpit";
     tag = finalAttrs.version;
-    hash = "sha256-zXYuFEVoz0WlnMLJqKhX/EvbP9rNSH4TT0x8u5xWRuE=";
+    hash = "sha256-oJP8EkueJeyAsrQj1/iMAcoBNuKcQPueVxHOC1g3hFo=";
     fetchSubmodules = true;
   };
 
