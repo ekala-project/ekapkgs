@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "inotify-tools";
-  version = "4.26.291";
+  version = "4.26.298";
 
   src = fetchFromGitHub {
     repo = "inotify-tools";
     owner = "inotify-tools";
     tag = finalAttrs.version;
-    hash = "sha256-NOKhLQJiWsV+o7UxNpaDGXH9B1nxei5J/Ho4v1Wfr78=";
+    hash = "sha256-NsEVCLXA+KXyU2ivLNv+edE4WbO84q7X6kkTyX6wyec=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
