@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nbfc-linux";
-  version = "1.0.0";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "nbfc-linux";
     repo = "nbfc-linux";
     tag = finalAttrs.version;
-    hash = "sha256-bhNaGCQOWw9UUJFXiZzCI4lUYGrJkAi0CC/+wAqilac=";
+    hash = "sha256-UbMsBF0/Ie+A8mOAlLWpZ4U1+fGYIoT5vPS1akk45n8=";
   };
 
   nativeBuildInputs = [
