@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "moor";
-  version = "2.19.9";
+  version = "2.19.10";
 
   src = fetchFromGitHub {
     owner = "walles";
     repo = "moor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xZ6DcKtA5J+Pckc19aTkb4HFmjw/Lw2c9xADcmHFlJ4=";
+    hash = "sha256-2RWe64tncKZnlJZymfJfi5HCtb1BXAqA+XjPzISBDtg=";
   };
 
-  vendorHash = "sha256-T+tkyhe3H84alPCcbtJ4h3CyyeDCaZCCOvPHkGgV8ds=";
+  vendorHash = "sha256-4FTVhFvzoUGLeyznu9xQW7C+XAs98faWRX+xDcMvWhk=";
 
   nativeBuildInputs = [ installShellFiles ];
 
