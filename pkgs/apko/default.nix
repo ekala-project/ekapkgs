@@ -10,13 +10,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "apko";
-  version = "1.5.9";
+  version = "1.5.21";
 
   src = fetchFromGitHub {
     owner = "chainguard-dev";
     repo = "apko";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-W0Ugz2swWEkljp967fqroKAcnT/H5AechcB6m4tl75s=";
+    hash = "sha256-BaQkV3Y99zh7tlDO5rlN5pPLQ6wnWQ/ufdLyBY79l1M=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-FWAD/nvS0+aVwT5oIaYE4CFdZU4vTmmLWimzA6eKQLo=";
+  vendorHash = "sha256-ejVkN4lcRN8i/WR+XHsN2gMx6RUAG3hHregSJgmMJ4s=";
 
   excludedPackages = [
     "internal/gen-jsonschema"
