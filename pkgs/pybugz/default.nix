@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "pybugz";
-  version = "0.14";
+  version = "0.16";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "williamh";
     repo = "pybugz";
     tag = finalAttrs.version;
-    hash = "sha256-rhiCQPSh987QEM4aMd3R/7e6l+pm2eJDE7f5LckIuho=";
+    hash = "sha256-yumHnf/3AkOuuMfK9R0/eF9DQ2eK4RXdPs63hEatyyM=";
   };
 
   build-system = [ python3Packages.flit-core ];
