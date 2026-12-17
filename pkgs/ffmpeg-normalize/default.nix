@@ -7,13 +7,13 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "ffmpeg-normalize";
-  version = "1.46.2";
+  version = "1.46.6";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version;
     pname = "ffmpeg_normalize";
-    hash = "sha256-XLh8Jnt79yaf7wkuz7XaxoKPcAwRUGDInyO58++WJhw=";
+    hash = "sha256-ZsxVFBj8Iqt/Clx3PTuY2Lx4i5ISFHKLPeN8Z5lSvlk=";
   };
 
   build-system = with python3Packages; [ uv-build ];
