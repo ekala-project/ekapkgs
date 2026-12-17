@@ -20,13 +20,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "indilib";
-  version = "2.2.6";
+  version = "2.2.6.1";
 
   src = fetchFromGitHub {
     owner = "indilib";
     repo = "indi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NGDyQWSbnZYjQLFvoEpyXf4fH+sdvd/u99Rhm08N968=";
+    hash = "sha256-BWD6797ci0HXoNdCFD1IEe+L4cDJt0tA9GBYKdFzNVA=";
   };
 
   nativeBuildInputs = [
