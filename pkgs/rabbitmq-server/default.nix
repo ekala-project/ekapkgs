@@ -43,11 +43,11 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rabbitmq-server";
-  version = "4.4.1";
+  version = "4.4.2";
 
   src = fetchurl {
     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
-    hash = "sha256-2+UNbimp44QvQrqngIFOAhil53zyF1/UbKcx8/aKz50=";
+    hash = "sha256-rqFwEcIsK8sJJmx6ySlawcCjXO67lH2WSfE63cuNXWQ=";
   };
 
   nativeBuildInputs = [
