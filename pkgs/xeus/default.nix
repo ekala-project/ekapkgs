@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xeus";
-  version = "6.2.1";
+  version = "7.0.0";
 
   src = fetchFromGitHub {
     owner = "jupyter-xeus";
     repo = "xeus";
     tag = finalAttrs.version;
-    hash = "sha256-fggk6FakrUSdPQrkSed8iOb5PLUJleWhqrnzeF0q41s=";
+    hash = "sha256-h4+3dHtg0grmls1o/suU9yPX3tFIZLChJLj5JoLbkyw=";
   };
 
   nativeBuildInputs = [
