@@ -9,13 +9,13 @@
 }:
 
 let
-  version = "0.29.26";
+  version = "0.29.44";
 
   src = fetchFromGitHub {
     owner = "backnotprop";
     repo = "plannotator";
     tag = "v${version}";
-    hash = "sha256-DmimgLTApkNvdA1LcDV0enpkBal5BJmNTf3/yvYgybo=";
+    hash = "sha256-6TNXjOTOQoqyY6Ahq8BhmagVOgwySSfDvBJCseGm0u4=";
   };
 
   platformMap = {
@@ -51,7 +51,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-0XPhyzVQjoOdUiDuajRK6S6Bzfq//2h1PaiFT+BfDCo=";
+    outputHash = "sha256-crEdQXQWk5Fw6KDZ8aiSC/8Jt9jbDDkPDqUTWM5PRFs=";
 
     outputHashAlgo = "sha256";
 
