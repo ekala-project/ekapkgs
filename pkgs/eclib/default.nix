@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "eclib";
-  version = "20261021"; # upgrade might break the sage interface
+  version = "20261210"; # upgrade might break the sage interface
 
   # sage tests to run:
   # src/sage/interfaces/mwrank.py
@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     # see https://github.com/JohnCremona/eclib/issues/64#issuecomment-789788561
     # for upstream's explanation of the above
     url = "https://github.com/JohnCremona/eclib/releases/download/v${finalAttrs.version}/eclib-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-xdn/y9R69L63Dh+DwiBPXaK7WbIALi3ny12x28ObYLc=";
+    hash = "sha256-PU+bCyhNGU6U+eQTzJb8z7AMvk5kon4VNVpnYYJuvYQ=";
   };
 
   buildInputs = [
