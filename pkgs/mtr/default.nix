@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mtr";
-  version = "0.96";
+  version = "0.97";
 
   src = fetchFromGitHub {
     owner = "traviscross";
     repo = "mtr";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-Oit0jEm1g+jYCIoTak/mcdlF14GDkDOAWKmX2mYw30M=";
+    sha256 = "sha256-WTrghvHOaysXzJxqllhq/G9+rIsVIXznwtP0UodXQiw=";
   };
 
   # we need this before autoreconfHook does its thing
