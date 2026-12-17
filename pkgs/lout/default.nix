@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lout";
-  version = "3.43.4";
+  version = "3.43.6";
 
   src = fetchFromGitHub {
     owner = "william8000";
     repo = "lout";
     tag = finalAttrs.version;
-    hash = "sha256-tozvedvIW4e/DRXliEdPmHUCPkMKM7tHNInDXSOrRic=";
+    hash = "sha256-f1DvKTWzSee97VG5eOOGAotsJ0It5Yp10qZxmnq6G90=";
   };
 
   buildInputs = [ ghostscript ];
