@@ -62,13 +62,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wasilibc";
-  version = "34";
+  version = "35";
 
   src = fetchFromGitHub {
     owner = "WebAssembly";
     repo = "wasi-libc";
     tag = "wasi-sdk-${finalAttrs.version}";
-    hash = "sha256-9kn1myNyjZJ/+ZGYUg1rLYKUsEhm1FBEo6ge3KeyOzo=";
+    hash = "sha256-5YHyW5WNi9B92BgzZEQQANFZsm4ycDACgd085bVuZ9s=";
     fetchSubmodules = true;
   };
 
