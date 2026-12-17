@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "workmux";
-  version = "0.1.286";
+  version = "0.1.289";
 
   src = fetchFromGitHub {
     owner = "raine";
     repo = "workmux";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1LYXwMDvn0cD60oICJjUYf4uN5AjWPoTML/FDbY9Wvo=";
+    hash = "sha256-CQJBfjm257YZHrYnQ3apR4/pnMqJDW+rNEWtJWsGPb4=";
   };
 
-  cargoHash = "sha256-eG/Em6fpDD25WyeKh5xclUybiOLN95DVAyz9+EakoGo=";
+  cargoHash = "sha256-ICKSurdWf7MwZ07Pv56+5hxH8dXHkUNAXeGUToKPHrQ=";
 
   # TODO(corepkgs): install the bundled agent skills (upstream uses installAgentSkills)
   nativeBuildInputs = [ installShellFiles ];
