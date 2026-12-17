@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libgbinder";
-  version = "1.1.56";
+  version = "1.1.57";
 
   src = fetchFromGitHub {
     owner = "mer-hybris";
     repo = "libgbinder";
     tag = finalAttrs.version;
-    sha256 = "sha256-BvmXKD/XSiFXyMj63Ec8Q3u6hnsMA+3n0PLihbpG30U=";
+    sha256 = "sha256-Oqj0PPbmHvLxxcGy7X+KaXzTesOM4ZmHNDs1qi2RkZA=";
   };
 
   outputs = [
