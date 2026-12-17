@@ -177,13 +177,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mpd";
-  version = "0.25.1";
+  version = "0.25.2";
 
   src = fetchFromGitHub {
     owner = "MusicPlayerDaemon";
     repo = "MPD";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vS62I6rvuYOq6J0UYZWePk/jpBY+AeZxULyVGNGM+2U=";
+    hash = "sha256-Qb9eYuwjPnDqhgDW5oQU7x0q2xBgqZbNzz/0S8QguAU=";
   };
 
   buildInputs = [
