@@ -5,9 +5,9 @@
       "aarch64-linux": "8ca87f5ea898ad2b25e88da21204b14edd1c5202aee5ba09ac308522bd30b9aa",
       "armv7l-linux": "a081a641457675bec6e0d10ccd6ba0d29ac75b4043e8ecf3da42c8b8b2833e0a",
       "headers": "01cadw0jjrwsympn49n757cgshrchabkqddnvm946c9y4clrhqx3",
-      "x86_64-linux": "a5a09c7016fae5f4882d622cabc9360f5aa5198bd49fce820c4a68ddccb7501c"
+      "x86_64-linux": "sha256-0+Puae3iLHoSn45evIwBSOG1+7eoZmN7xBhlpE8Q3Lo="
     },
-    "version": "43.9.2"
+    "version": "43.10.0"
   },
   "44": {
     "hashes": {
