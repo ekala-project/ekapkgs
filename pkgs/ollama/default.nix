@@ -9,13 +9,13 @@
 
 buildGoModule rec {
   pname = "ollama";
-  version = "0.40.21";
+  version = "0.40.23";
 
   src = fetchFromGitHub {
     owner = "ollama";
     repo = "ollama";
     tag = "v${version}";
-    hash = "sha256-Xz5NVnrMuJIWb5iMhsDB/66d2V4rzuiRJUI7nxVaznk=";
+    hash = "sha256-AZfDlLdg0YTyN/U6gIglPtWFl9zbvPtWl36pRzqKqRs=";
     fetchSubmodules = true;
   };
 
