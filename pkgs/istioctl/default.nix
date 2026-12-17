@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "istioctl";
-  version = "1.32.1";
+  version = "1.32.2";
 
   src = fetchFromGitHub {
     owner = "istio";
     repo = "istio";
     tag = finalAttrs.version;
-    hash = "sha256-vpc8fh2OCuahmpxuHDnxoj0WrSkkTXCXsi9cfMaB5Po=";
+    hash = "sha256-o10mZLb89wOcwrL4oQE+uUbIZgaU8uw8JAuOzJeZHAc=";
   };
 
-  vendorHash = "sha256-NADRtLoaPYAJ3GZP4LNdEIqfXJyZn8oYjmoE/twRivw=";
+  vendorHash = "sha256-1LnSNap8oa2QqMWJsyfvR5xn2sruvjzpKKWOeC7cVpw=";
 
   nativeBuildInputs = [ installShellFiles ];
 
