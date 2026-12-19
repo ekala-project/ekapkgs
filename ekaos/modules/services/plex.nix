@@ -108,6 +108,9 @@ in
       restartPolicy = "always";
 
       environment = {
+        # Read by the plex FHS env run script (pkgs/plex), which derives
+        # PLEX_MEDIA_SERVER_APPLICATION_SUPPORT_DIR from it.
+        PLEX_DATADIR = cfg.dataDir;
         PLEX_MEDIA_SERVER_APPLICATION_SUPPORT_DIR = cfg.dataDir;
       };
 
