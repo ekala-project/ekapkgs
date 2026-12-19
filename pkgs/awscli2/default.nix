@@ -147,5 +147,6 @@ py.pkgs.buildPythonApplication (finalAttrs: {
     changelog = "https://github.com/aws/aws-cli/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
     license = lib.licenses.asl20;
     mainProgram = "aws";
+    platforms = lib.platforms.unix;
   };
 })

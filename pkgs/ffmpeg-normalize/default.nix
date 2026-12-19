@@ -41,5 +41,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/slhck/ffmpeg-normalize";
     license = lib.licenses.mit;
     mainProgram = "ffmpeg-normalize";
+    platforms = lib.platforms.unix;
   };
 })

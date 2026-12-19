@@ -50,5 +50,6 @@ python3Packages.buildPythonPackage (finalAttrs: {
     homepage = "https://www.ansible.com";
     changelog = "https://github.com/ansible-community/ansible-build-data/blob/${finalAttrs.version}/${lib.versions.major finalAttrs.version}/CHANGELOG-v${lib.versions.major finalAttrs.version}.rst";
     license = lib.licenses.gpl3Plus;
+    platforms = lib.platforms.unix;
   };
 })

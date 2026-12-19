@@ -104,5 +104,6 @@ python3Packages.buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/commitizen-tools/commitizen/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     mainProgram = "cz";
+    platforms = lib.platforms.unix;
   };
 })
