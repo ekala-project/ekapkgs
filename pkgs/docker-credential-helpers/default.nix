@@ -8,13 +8,13 @@
 
 buildGoModule rec {
   pname = "docker-credential-helpers";
-  version = "0.9.9";
+  version = "0.9.14";
 
   src = fetchFromGitHub {
     owner = "docker";
     repo = "docker-credential-helpers";
     tag = "v${version}";
-    sha256 = "sha256-qrcAMuQxAZE+F5xyTbaUFo4qVDqV/WMS9cO+Vsn7zU8=";
+    sha256 = "sha256-LgITf+DrjD9oMoM58hf2v7Pv0hefRGrwYUINpgXXkvk=";
   };
 
   vendorHash = null;
