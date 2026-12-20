@@ -7,13 +7,13 @@
 }:
 
 let
-  version = "1.57.4";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "MrLesk";
     repo = "Backlog.md";
     tag = "v${version}";
-    hash = "sha256-LLNIKwzdgsnK7SuXyFvTAZvMf8wOxuTBRnf3IdffRac=";
+    hash = "sha256-RKxUBheNPMs2ib4vzjdsOv44Jfl/EXm7STmihPubGkI=";
   };
 
   node_modules = stdenv.mkDerivation {
@@ -56,7 +56,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-6B6HENCu/UgpLCTbCH0jbwRH9kd5SMP+AIEh42eg0hU=";
+    outputHash = "sha256-VD0/QkiMNRYJ0ABQx006I+2IXZz4YRz4kjXcY5mu0DU=";
 
     outputHashAlgo = "sha256";
 
