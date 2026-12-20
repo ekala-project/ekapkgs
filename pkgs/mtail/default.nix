@@ -7,18 +7,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "mtail";
-  version = "3.5.0";
+  version = "3.5.2";
 
   src = fetchFromGitHub {
     owner = "jaqx0r";
     repo = "mtail";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2GG6brbUXkpKApNhTavJJj/TQ0GNaj8QlyFTeAUtWqs=";
+    hash = "sha256-bxTY+j9yHEYUjOxA7DUcWtYSvdOzpNOrvWr4e+KkAgo=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-r0R9QfuJZezeMFA+p3jkO+QYNpXwFzzbRLigaPqT1c4=";
+  vendorHash = "sha256-TsRA4n5cbLfki7MNAdvLFw/voH4YMuAN5Qj8ERYd4oY=";
 
   ldflags = [
     "-X=main.Branch=main"
