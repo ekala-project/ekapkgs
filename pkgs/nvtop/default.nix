@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nvtop";
-  version = "3.3.2";
+  version = "4.0.0";
 
   src = fetchFromGitHub {
     owner = "Syllo";
     repo = "nvtop";
     tag = finalAttrs.version;
-    hash = "sha256-w3g/9VbZz1qrEMaBBHEf9Y93z0vo8LbWnENL2wEEaSw=";
+    hash = "sha256-koqEtzkB5D12q9q856atvtljEvLE47eAT+2Eq+fRdzQ=";
   };
 
   cmakeFlags = [
