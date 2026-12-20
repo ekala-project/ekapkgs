@@ -12,13 +12,13 @@
 # autoreconfHook libtool version mismatch with phpize-generated scripts.
 stdenv.mkDerivation {
   pname = "php-apcu";
-  version = "5.1.28";
+  version = "5.2.0";
 
   src = fetchFromGitHub {
     owner = "krakjoe";
     repo = "apcu";
-    rev = "v5.1.28";
-    sha256 = "sha256-L8bGSPUuBsZXsJdeY6cVA0DvI2+0wEbNHH6IcfT+cFU=";
+    rev = "v5.2.0";
+    sha256 = "sha256-fBf84W4TWS01FCGNyCRffQnwkLotvx57D5iIKbqCUEg=";
   };
 
   nativeBuildInputs = [
