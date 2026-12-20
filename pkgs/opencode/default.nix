@@ -13,7 +13,7 @@
 }:
 
 let
-  version = "2.4.6";
+  version = "2.6.6";
 
   platformMap = {
     x86_64-linux = {
@@ -34,9 +34,9 @@ let
   platformInfo = platformMap.${platform} or (throw "opencode: unsupported system ${platform}");
 
   hashes = {
-    x86_64-linux = "sha256-/qAyNv6CXJ/N6+h53CJ9iAMVgGVnafs4dCzN18zpD6k=";
-    aarch64-linux = "sha256-gMxA1eOL3VW3BYLLZAuUovZtM2ho02g9EmUwQRnfZbE=";
-    aarch64-darwin = "sha256-labImqXmpzupbOdKyZHCqQaeFd7lWwarw+8LjIvMlS4=";
+    x86_64-linux = "sha256-Zsk5UFovAxJK++RyUBvkGasSxBRYVjrgmTLIvGqlBy4=";
+    aarch64-linux = "sha256-UDuWc+8tOP8KySUziLnrUaI519Ea8vyDiNmHLgpnu6I=";
+    aarch64-darwin = "sha256-u3Q5cukKgYNxxDLnB2ZGt/socrlMiz69MXF95MY2JT0=";
   };
 in
 stdenv.mkDerivation {
