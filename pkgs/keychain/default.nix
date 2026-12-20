@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation rec {
   pname = "keychain";
-  version = "3.0.11";
+  version = "3.0.12";
 
   src = fetchFromGitHub {
     owner = "funtoo";
     repo = "keychain";
     tag = version;
-    sha256 = "sha256-rAURZLlYAok899CL/hb6hq1Y43TTMjUXwBfeHzCvoEI=";
+    sha256 = "sha256-q5PkdMS4OX+6CHLIXknMi+CzbviT5nt4GiqcbRVECGE=";
   };
 
   nativeBuildInputs = [
