@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sccache";
-  version = "0.21.0";
+  version = "0.22.0";
 
   src = fetchFromGitHub {
     owner = "mozilla";
     repo = "sccache";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-WkR7oVSVpr2RAiRULr0EEHZwb4zuZEvNVJthgxThmoI=";
+    sha256 = "sha256-GIRNRQiXA/0r+rM5znaScqyWETvxip+5bam7V5Q9wiA=";
   };
 
-  cargoHash = "sha256-sFEYobNmhdfTQt+uXHQQx4RnQmmc0nB2bJToqauV1es=";
+  cargoHash = "sha256-sfsWUWdJ6SSlwwcv1C8UAf3WhSnphme6ixbq1CXnItk=";
 
   nativeBuildInputs = [
     pkg-config
