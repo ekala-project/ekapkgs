@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "sing-box";
-  version = "1.14.9";
+  version = "1.14.10";
 
   src = fetchFromGitHub {
     owner = "SagerNet";
     repo = "sing-box";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iX8r6ofHPCkNovQNQHhKCh2i8DhpLTlUzoH+kY/cWVA=";
+    hash = "sha256-4o0TyKvWvWUemtue4zj5fPYaBIEOINosQoa96U3mREE=";
   };
 
-  vendorHash = "sha256-gC0lI1vjgWuKiDnNxCM2fz19rTRDBTGlgCjKKaDDvjQ=";
+  vendorHash = "sha256-m75QKJWYsIJxxUIShwAnDXHu2NDW2SURQUBQjvR0GJo=";
 
   tags = [
     "with_gvisor"
