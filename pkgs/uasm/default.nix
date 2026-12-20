@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "uasm";
-  version = "2.60";
+  version = "2.63";
 
   src = fetchFromGitHub {
     owner = "Terraspace";
     repo = "UASM";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Jl9PBmS/cuiOQkuOGDlvBmSruIUPH4+Eh7vxeVrL6vA=";
+    hash = "sha256-jNBUSH+OT3sODZO/hRlqrbyx9Gyu2Xlw5+BwoLYeMuw=";
   };
 
   makefile =
