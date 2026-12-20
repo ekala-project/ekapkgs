@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "universal-ctags";
-  version = "6.2.20261213.0";
+  version = "6.2.20261220.0";
 
   src = fetchFromGitHub {
     owner = "universal-ctags";
     repo = "ctags";
     tag = "p${finalAttrs.version}";
-    hash = "sha256-n+KyJ/SJwGyAsqfMI51QLlz3L1jp9PLyXAWuKIjSrF0=";
+    hash = "sha256-FLWkQ+QRQe1QegVrTx7eXxk1bCw3Cjv8YRHE/dCxhHU=";
   };
 
   depsBuildBuild = [
