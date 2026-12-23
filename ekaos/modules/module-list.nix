@@ -423,4 +423,5 @@
   ./services/databases/postgres-websockets.nix
   ./services/databases/postgrest.nix
   ./services/databases/rethinkdb.nix
+  ./services/databases/surrealdb.nix
 ]
