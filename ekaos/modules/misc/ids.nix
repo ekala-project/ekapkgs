@@ -129,6 +129,8 @@
       ftdi = 931;
       jlink = 932;
       msr = 933;
+      sev = 934;
+      sev-guest = 935;
       node-exporter = 9100;
       # Ported NixOS service modules
       tor = 35;

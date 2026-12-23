@@ -47,6 +47,7 @@
   ./hardware/pcmcia.nix
   ./hardware/usb-storage.nix
   ./hardware/cpu/x86-msr.nix
+  ./hardware/cpu/amd-sev.nix
 
   # System modules
   ./system/toplevel.nix
