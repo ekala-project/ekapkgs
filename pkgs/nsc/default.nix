@@ -8,13 +8,13 @@
 
 buildGoModule rec {
   pname = "nsc";
-  version = "2.15.1";
+  version = "2.16.0";
 
   src = fetchFromGitHub {
     owner = "nats-io";
     repo = "nsc";
     tag = "v${version}";
-    hash = "sha256-12tvRLI9Qor5QjkbN4Aad8KMZ4A5GCRbH7NE+Oaf2FQ=";
+    hash = "sha256-Dnrb/VHQj8bNkMVlXM2SSdso1vLcLCdd4Psxf0VYffE=";
   };
 
   ldflags = [
@@ -24,7 +24,7 @@ buildGoModule rec {
     "-X main.builtBy=nixpkgs"
   ];
 
-  vendorHash = "sha256-Bno1BIEPDg272uVWaAKDkbJrt+7o7x7JpPfZPnvPk5o=";
+  vendorHash = "sha256-WsbaxNyWKNhgWN74BjKpjzIyBGclGHbwmPtBKdcUQxA=";
 
   nativeBuildInputs = [ installShellFiles ];
 
