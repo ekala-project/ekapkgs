@@ -36,6 +36,7 @@
   ./hardware/mcelog.nix
   ./hardware/usb-modeswitch.nix
   ./hardware/sata.nix
+  ./hardware/uinput.nix
 
   # System modules
   ./system/toplevel.nix
