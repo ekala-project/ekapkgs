@@ -8,7 +8,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "acpica-tools";
-  version = "20260930";
+  version = "20261217";
 
   strictDeps = true;
 
@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "acpica";
     repo = "acpica";
     tag = finalAttrs.version;
-    hash = "sha256-sUSikZrofGXMjiYG/5/bQCbtT9uSvM/0eeawZrLrm5M=";
+    hash = "sha256-3JTOZwiaFILArdml1d4AT2SLDMcNAxT3yRQtLhV3Ap4=";
   };
 
   nativeBuildInputs = [
