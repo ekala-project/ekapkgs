@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "wappalyzergo";
-  version = "0.3.14";
+  version = "0.3.15";
 
   src = fetchFromGitHub {
     owner = "projectdiscovery";
     repo = "wappalyzergo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zg0Hf2TLK60dr6PKaWQNCyo8/6y5ngmkqy6xaJqzbKo=";
+    hash = "sha256-dE702udAjWI0FEpkWwleafOS7A2WUzqERIe2QKVB770=";
   };
 
-  vendorHash = "sha256-BQbw+mNQAKMsyyzgKTXGRntnxfCyMrUzyc8BIcSisK0=";
+  vendorHash = "sha256-4S6vqrW4b21pGTWcdfhyMZ4+H5oSW+SdRUlvZRBaBrE=";
 
   ldflags = [ "-s" ];
 
