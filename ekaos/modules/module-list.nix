@@ -54,6 +54,7 @@
   ./hardware/gpgsmartcards.nix
   ./hardware/all-hardware.nix
   ./hardware/printers.nix
+  ./hardware/video/switcheroo-control.nix
   ./services/hardware/sane.nix
 
   # System modules

@@ -23,6 +23,7 @@
     ./gaming.nix
     ./gpu.nix
     ./graphics.nix
+    ./hybrid-graphics.nix
     ./keyboard.nix
     ./laptop.nix
     ./networking.nix
