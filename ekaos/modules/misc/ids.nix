@@ -64,6 +64,7 @@
       monetdb = 290; # NixOS's
       restic = 291; # NixOS's
       cassandra = 300; # NixOS's
+      kapacitor = 308; # NixOS's
       cockroachdb = 313; # NixOS's
       etcd = 952;
       pgbouncer = 953;
@@ -114,6 +115,7 @@
       monetdb = 290;
       restic = 291;
       cassandra = 300;
+      kapacitor = 308;
       cockroachdb = 313;
       etcd = 952;
       pgbouncer = 953;
