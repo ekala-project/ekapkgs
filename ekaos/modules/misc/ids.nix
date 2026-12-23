@@ -56,6 +56,7 @@
       node-exporter = 9100; # what services.prometheus-node-exporter uses
       # Ported NixOS service modules
       bacula = 81; # NixOS's
+      restic = 291; # NixOS's
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
@@ -91,6 +92,7 @@
       node-exporter = 9100;
       # Ported NixOS service modules
       bacula = 81;
+      restic = 291;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
