@@ -428,4 +428,5 @@
   ./services/databases/victoriametrics.nix
   # monitoring
   ./services/monitoring/apcupsd.nix
+  ./services/monitoring/arbtt.nix
 ]
