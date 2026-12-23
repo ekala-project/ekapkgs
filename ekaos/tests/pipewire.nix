@@ -40,7 +40,7 @@
         # Create a test user for user services
         users.users.testuser = {
           isNormalUser = true;
-          password = "test";
+          initialPassword = "test";
           uid = 1000;
         };
       };
