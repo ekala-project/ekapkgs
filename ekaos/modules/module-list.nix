@@ -35,6 +35,7 @@
   ./hardware/new-lg4ff.nix
   ./hardware/mcelog.nix
   ./hardware/usb-modeswitch.nix
+  ./hardware/sata.nix
 
   # System modules
   ./system/toplevel.nix
