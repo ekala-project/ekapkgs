@@ -6,7 +6,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "ivpn";
-  version = "3.15.15";
+  version = "3.17.1";
 
   buildInputs = [ wirelesstools ];
 
@@ -14,12 +14,12 @@ buildGoModule (finalAttrs: {
     owner = "ivpn";
     repo = "desktop-app";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CQOmVVTegOZVwWjGzSek6BehdJCQ5ddOR6M9seWqZRw=";
+    hash = "sha256-XwSwh2sKs23PKP4FNkakS4DU5Ik3gp2rBXGgHJhqaRo=";
   };
 
   modRoot = "cli";
 
-  vendorHash = "sha256-Q3CbeKrenZr1kGFhSrXW7dcnn3iGKWhWO2qofqAFwgk=";
+  vendorHash = "sha256-BFjnK+IDB2CR17nB+i1FieE8Klj6J9waWq6LwlyyTbQ=";
 
   proxyVendor = true; # .c file
 
