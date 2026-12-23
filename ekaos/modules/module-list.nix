@@ -34,6 +34,7 @@
   ./hardware/xpad-noone.nix
   ./hardware/new-lg4ff.nix
   ./hardware/mcelog.nix
+  ./hardware/usb-modeswitch.nix
 
   # System modules
   ./system/toplevel.nix
