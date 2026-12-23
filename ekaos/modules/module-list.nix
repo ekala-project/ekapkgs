@@ -417,4 +417,5 @@
   ./services/databases/monetdb.nix
   ./services/databases/mysql.nix
   ./services/databases/neo4j.nix
+  ./services/databases/openldap.nix
 ]

@@ -67,6 +67,7 @@
       etcd = 952;
       memcached = 954;
       neo4j = 955;
+      openldap = 956;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
@@ -113,6 +114,7 @@
       etcd = 952;
       memcached = 954;
       neo4j = 955;
+      openldap = 956;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
