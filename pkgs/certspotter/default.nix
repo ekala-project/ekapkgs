@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "certspotter";
-  version = "0.24.2";
+  version = "0.26.4";
 
   src = fetchFromGitHub {
     owner = "SSLMate";
     repo = "certspotter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0GwESNuwvwC3HgNy+1dXxgGshlj5sFCnPj25TnDXbFw=";
+    hash = "sha256-f/13pjuDGGVY6mCsOXTfEAKptEg6rsxc+KzAv4dfY8c=";
   };
 
-  vendorHash = "sha256-JA/HZrbeauCD0TA2Egy49nYWXHqVRkOs9OmgaAR1z/c=";
+  vendorHash = "sha256-rquHgbihfsILBwA1Q1dnaNJDimig24PSgCzQaDskmqA=";
 
   ldflags = [
     "-s"
