@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "viu";
-  version = "1.6.1";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "atanunq";
     repo = "viu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+6oo6cJ0L3XuMWZL/8DEKMk6PI7D5IcfoemqIQiOJto=";
+    hash = "sha256-PYVOOsoK1SVHK1Ek3FZwmcjvzWTxGijI/SkYd6rC6N4=";
   };
 
-  cargoHash = "sha256-gqMG3ATyGTx54Q43Hquc8A/H8fhdgVP1JLh5FGtWTTU=";
+  cargoHash = "sha256-ATTJxoly4/dbJCexPRa5hfkZ9pqNMRQxa13oKNB0RWQ=";
 
   meta = {
     description = "Command-line application to view images from the terminal written in Rust";
