@@ -18,13 +18,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "byobu";
-  version = "7.24";
+  version = "7.25";
 
   src = fetchFromGitHub {
     owner = "dustinkirkland";
     repo = "byobu";
     tag = finalAttrs.version;
-    hash = "sha256-j/1k0maVBSBEZvpkCOEzv6L7GJ+l4foRuhgmRtVw6aM=";
+    hash = "sha256-Lz54hsimK3qq0XfKRv6bTtR63E/JbVqyxpTY8G5Qyus=";
   };
 
   nativeBuildInputs = [
