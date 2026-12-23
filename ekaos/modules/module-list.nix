@@ -410,4 +410,5 @@
   ./services/databases/dgraph.nix
   ./services/databases/etcd.nix
   ./services/databases/ferretdb.nix
+  ./services/databases/firebird.nix
 ]

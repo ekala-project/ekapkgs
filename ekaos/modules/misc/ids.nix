@@ -56,6 +56,7 @@
       node-exporter = 9100; # what services.prometheus-node-exporter uses
       # Ported NixOS service modules
       bacula = 81; # NixOS's
+      firebird = 95; # NixOS's
       restic = 291; # NixOS's
       cassandra = 300; # NixOS's
       cockroachdb = 313; # NixOS's
@@ -95,6 +96,7 @@
       node-exporter = 9100;
       # Ported NixOS service modules
       bacula = 81;
+      firebird = 95;
       restic = 291;
       cassandra = 300;
       cockroachdb = 313;
