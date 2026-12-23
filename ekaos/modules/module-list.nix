@@ -450,4 +450,5 @@
   ./services/monitoring/smartd.nix
   ./services/monitoring/snmpd.nix
   ./services/monitoring/sysstat.nix
+  ./services/monitoring/telegraf.nix
 ]

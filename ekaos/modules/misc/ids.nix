@@ -63,6 +63,7 @@
       influxdb = 125; # NixOS's
       hbase = 158; # NixOS's
       opentsdb = 159; # NixOS's
+      telegraf = 256; # NixOS's
       monetdb = 290; # NixOS's
       restic = 291; # NixOS's
       cassandra = 300; # NixOS's
@@ -132,6 +133,7 @@
       btrbk = 965;
       pgbackrest = 966;
       nagios = 970; # NixOS has no gid
+      telegraf = 971; # NixOS has no gid
     };
   };
 }
