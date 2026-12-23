@@ -39,6 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Device database and the rules file for 'multi-mode' USB devices";
-    inherit (usb-modeswitch.meta) license maintainers platforms;
+    inherit (usb-modeswitch.meta) license platforms;
   };
 })
