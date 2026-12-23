@@ -60,6 +60,7 @@
       firebird = 95; # NixOS's
       influxdb = 125; # NixOS's
       hbase = 158; # NixOS's
+      opentsdb = 159; # NixOS's
       monetdb = 290; # NixOS's
       restic = 291; # NixOS's
       cassandra = 300; # NixOS's
@@ -107,6 +108,7 @@
       firebird = 95;
       influxdb = 125;
       hbase = 158;
+      opentsdb = 159;
       monetdb = 290;
       restic = 291;
       cassandra = 300;
