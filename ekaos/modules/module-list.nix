@@ -440,4 +440,5 @@
   ./services/monitoring/incron.nix
   ./services/monitoring/kapacitor.nix
   ./services/monitoring/loki.nix
+  ./services/monitoring/mimir.nix
 ]
