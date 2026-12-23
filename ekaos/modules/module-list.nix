@@ -403,4 +403,5 @@
   ./services/backup/rsnapshot.nix
   ./services/backup/tarsnap.nix
   ./services/backup/znapzend.nix
+  ./services/backup/zrepl.nix
 ]
