@@ -45,6 +45,7 @@
   ./hardware/video/intel-gpu-tools.nix
   ./hardware/sensor/hddtemp.nix
   ./hardware/pcmcia.nix
+  ./hardware/usb-storage.nix
 
   # System modules
   ./system/toplevel.nix
