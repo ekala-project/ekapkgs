@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "onefetch";
-  version = "3.3.0";
+  version = "3.5.0";
 
   src = fetchFromGitHub {
     owner = "o2sh";
     repo = "onefetch";
     tag = finalAttrs.version;
-    hash = "sha256-U4tbRxX4dW9dSqlQrUH3wAYYMqy4apsoGukgeJGmtww=";
+    hash = "sha256-zzlW1rHeKdvLOgdmoQMelN+iaqc+GA+gRngmFNyCRqA=";
   };
 
-  cargoHash = "sha256-ucPXlCnvD/5vW9DQvSFUG72/3LQu8F+WKPgunbKa0/4=";
+  cargoHash = "sha256-9Mslt1VebQ2btC/Lfv2Kq+/mPifUI4tgkD8t4ZSUbCE=";
 
   # link against system zstd via pkg-config
   env.ZSTD_SYS_USE_PKG_CONFIG = true;
