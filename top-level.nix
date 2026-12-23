@@ -265,6 +265,9 @@ final: prev: {
   # Deluge variants
   deluged = final.deluge.override { withGUI = false; };
 
+  # Solaar ships the most up-to-date Logitech receiver udev rules
+  logitech-udev-rules = final.solaar.udev;
+
   # Compatibility aliases for ported packages
   audacious-bare = final.audacious;
   iperf = final.iperf3;
