@@ -478,4 +478,6 @@
   ./services/security/usbguard.nix
   ./services/security/vaultwarden/default.nix
   ./services/security/yubikey-agent.nix
+  # web-servers
+  ./services/web-servers/agate.nix
 ]
