@@ -392,4 +392,5 @@
   # backup
   ./services/backup/bacula.nix
   ./services/backup/borgmatic.nix
+  ./services/backup/btrbk.nix
 ]

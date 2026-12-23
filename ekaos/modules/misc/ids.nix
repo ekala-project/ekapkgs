@@ -55,6 +55,7 @@
       node-exporter = 9100; # what services.prometheus-node-exporter uses
       # Ported NixOS service modules
       bacula = 81; # NixOS's
+      btrbk = 965;
     };
 
     # lp, audio and the other base groups are builtins in users-groups.nix
@@ -86,6 +87,7 @@
       node-exporter = 9100;
       # Ported NixOS service modules
       bacula = 81;
+      btrbk = 965;
     };
   };
 }
