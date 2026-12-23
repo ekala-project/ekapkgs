@@ -34,6 +34,7 @@
     ./onlykey.nix
     ./power.nix
     ./printing.nix
+    ./rtl-sdr.nix
     ./scanner.nix
     ./system.nix
     ./thermal.nix
