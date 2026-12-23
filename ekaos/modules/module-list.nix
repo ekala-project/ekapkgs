@@ -408,4 +408,5 @@
   ./services/databases/cassandra.nix
   ./services/databases/cockroachdb.nix
   ./services/databases/dgraph.nix
+  ./services/databases/etcd.nix
 ]

@@ -59,6 +59,7 @@
       restic = 291; # NixOS's
       cassandra = 300; # NixOS's
       cockroachdb = 313; # NixOS's
+      etcd = 952;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
@@ -97,6 +98,7 @@
       restic = 291;
       cassandra = 300;
       cockroachdb = 313;
+      etcd = 952;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
