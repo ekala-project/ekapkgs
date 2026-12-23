@@ -53,6 +53,7 @@
   ./hardware/gpgsmartcards.nix
   ./hardware/all-hardware.nix
   ./hardware/printers.nix
+  ./services/hardware/sane.nix
 
   # System modules
   ./system/toplevel.nix

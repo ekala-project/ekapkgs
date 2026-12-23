@@ -20,7 +20,6 @@ in
   config =
     lib.mkIf (config.hardware.facter.enable && config.hardware.facter.detected.scanner.enable)
       {
-        # TODO(ekaos): Port hardware.sane module (sane-backends), then enable:
-        # hardware.sane.enable = lib.mkDefault true;
+        hardware.sane.enable = lib.mkDefault true;
       };
 }

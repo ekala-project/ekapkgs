@@ -29,6 +29,7 @@
     uids = {
       gpsd = 23; # NixOS's
       bind = 53; # NixOS's, before it went dynamic
+      scanner = 59; # NixOS's
       transmission = 70; # NixOS's
       postgres = 71;
       nix-ssh = 104; # NixOS's, before it went dynamic
@@ -102,6 +103,7 @@
     gids = {
       jackaudio = 17; # NixOS's
       bind = 53;
+      scanner = 59;
       transmission = 70;
       postgres = 71;
       docker = 131;
