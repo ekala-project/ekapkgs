@@ -9,13 +9,13 @@ assert !blas.isILP64;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "plumed";
-  version = "2.10.1";
+  version = "2.10.3";
 
   src = fetchFromGitHub {
     owner = "plumed";
     repo = "plumed2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-K22IE4bMk6b96Ac2yA2+dfGqy4BeoRuymYBk5hwrVok=";
+    hash = "sha256-v8bKkIwOXSezaBlkmNuYXMvAMQRynXWXuyCfFsiEogE=";
   };
 
   postPatch = ''
@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildInputs = [ blas ];
+
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)$";
 
   meta = {
     description = "Molecular metadynamics library";
