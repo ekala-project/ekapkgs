@@ -37,6 +37,7 @@
   ./hardware/usb-modeswitch.nix
   ./hardware/sata.nix
   ./hardware/uinput.nix
+  ./hardware/iosched.nix
 
   # System modules
   ./system/toplevel.nix
