@@ -411,4 +411,5 @@
   ./services/databases/etcd.nix
   ./services/databases/ferretdb.nix
   ./services/databases/firebird.nix
+  ./services/databases/hbase-standalone.nix
 ]
