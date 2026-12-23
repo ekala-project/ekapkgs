@@ -446,4 +446,5 @@
   ./services/monitoring/nagios.nix
   ./services/monitoring/prometheus/alertmanager-irc-relay.nix
   ./services/monitoring/prometheus/pushgateway.nix
+  ./services/monitoring/pyroscope.nix
 ]
