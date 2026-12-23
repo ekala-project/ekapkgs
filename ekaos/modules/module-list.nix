@@ -46,6 +46,7 @@
   ./hardware/sensor/hddtemp.nix
   ./hardware/pcmcia.nix
   ./hardware/usb-storage.nix
+  ./hardware/cpu/x86-msr.nix
 
   # System modules
   ./system/toplevel.nix

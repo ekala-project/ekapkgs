@@ -128,6 +128,7 @@
       uinput = 930;
       ftdi = 931;
       jlink = 932;
+      msr = 933;
       node-exporter = 9100;
       # Ported NixOS service modules
       tor = 35;
