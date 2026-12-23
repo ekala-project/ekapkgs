@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.NIX_CFLAGS_COMPILE = "-fcommon";
 
+  passthru.ekapkgs-update.version-regex = "^([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "TURN server";
     homepage = "https://coturn.net/";
