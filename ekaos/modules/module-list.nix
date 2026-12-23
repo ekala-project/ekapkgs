@@ -409,4 +409,5 @@
   ./services/databases/cockroachdb.nix
   ./services/databases/dgraph.nix
   ./services/databases/etcd.nix
+  ./services/databases/ferretdb.nix
 ]
