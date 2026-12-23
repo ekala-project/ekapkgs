@@ -82,6 +82,7 @@
       vnstatd = 960;
       "zabbix-agent" = 961;
       mysqlbackup = 962;
+      "oauth2-proxy" = 963;
       btrbk = 965;
       pgbackrest = 966;
       crowdsec = 967;
@@ -142,6 +143,7 @@
       vnstatd = 960;
       "zabbix-agent" = 961;
       mysqlbackup = 962;
+      "oauth2-proxy" = 963;
       btrbk = 965;
       pgbackrest = 966;
       crowdsec = 967;
