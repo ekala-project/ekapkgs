@@ -432,4 +432,5 @@
   ./services/monitoring/below.nix
   ./services/monitoring/cadvisor.nix
   ./services/monitoring/certspotter.nix
+  ./services/monitoring/fusion-inventory.nix
 ]
