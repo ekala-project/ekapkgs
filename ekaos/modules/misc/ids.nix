@@ -66,6 +66,7 @@
       cassandra = 300; # NixOS's
       cockroachdb = 313; # NixOS's
       etcd = 952;
+      pgbouncer = 953;
       memcached = 954;
       neo4j = 955;
       openldap = 956;
@@ -114,6 +115,7 @@
       cassandra = 300;
       cockroachdb = 313;
       etcd = 952;
+      pgbouncer = 953;
       memcached = 954;
       neo4j = 955;
       openldap = 956;
