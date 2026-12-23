@@ -55,6 +55,7 @@
       geoclue = 910;
       node-exporter = 9100; # what services.prometheus-node-exporter uses
       # Ported NixOS service modules
+      nagios = 11; # NixOS's
       bacula = 81; # NixOS's
       mysql = 84; # NixOS's
       firebird = 95; # NixOS's
@@ -130,6 +131,7 @@
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
+      nagios = 970; # NixOS has no gid
     };
   };
 }

@@ -443,4 +443,5 @@
   ./services/monitoring/mimir.nix
   ./services/monitoring/monit.nix
   ./services/monitoring/munin.nix
+  ./services/monitoring/nagios.nix
 ]
