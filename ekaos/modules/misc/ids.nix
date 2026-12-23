@@ -131,6 +131,7 @@
       msr = 933;
       sev = 934;
       sev-guest = 935;
+      sgx_prv = 936;
       node-exporter = 9100;
       # Ported NixOS service modules
       tor = 35;
