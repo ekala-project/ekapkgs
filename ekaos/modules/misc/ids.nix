@@ -57,6 +57,7 @@
       # Ported NixOS service modules
       bacula = 81; # NixOS's
       firebird = 95; # NixOS's
+      influxdb = 125; # NixOS's
       hbase = 158; # NixOS's
       restic = 291; # NixOS's
       cassandra = 300; # NixOS's
@@ -98,6 +99,7 @@
       # Ported NixOS service modules
       bacula = 81;
       firebird = 95;
+      influxdb = 125;
       hbase = 158;
       restic = 291;
       cassandra = 300;

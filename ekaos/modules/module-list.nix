@@ -412,4 +412,5 @@
   ./services/databases/ferretdb.nix
   ./services/databases/firebird.nix
   ./services/databases/hbase-standalone.nix
+  ./services/databases/influxdb.nix
 ]
