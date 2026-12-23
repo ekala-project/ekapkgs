@@ -469,4 +469,5 @@
   ./services/security/openbao.nix
   ./services/security/physlock.nix
   ./services/security/reaction.nix
+  ./services/security/sshguard.nix
 ]
