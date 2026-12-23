@@ -50,6 +50,7 @@
   ./hardware/cpu/amd-sev.nix
   ./hardware/cpu/intel-sgx.nix
   ./hardware/cpu/amd-ryzen-smu.nix
+  ./hardware/gpgsmartcards.nix
 
   # System modules
   ./system/toplevel.nix
