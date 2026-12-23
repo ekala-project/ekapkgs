@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
   ];
 
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "ACMEv2 client written in plain C with minimal dependencies";
     homepage = "https://github.com/ndilieto/uacme";
