@@ -481,4 +481,5 @@
   # web-servers
   ./services/web-servers/agate.nix
   ./services/web-servers/apache-httpd/default.nix
+  ./services/web-servers/darkhttpd.nix
 ]
