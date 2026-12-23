@@ -47,15 +47,75 @@ let
     };
 
   # Type for systemd unit configuration (serviceConfig, socketConfig, etc.)
+  # As in NixOS, a list becomes one line per element (so `ExecStartPre` or
+  # `ReadWritePaths` can be given several times, and `[ "" ... ]` resets an
+  # inherited value) and null drops the key.
+  unitConfigAtom = types.oneOf [
+    types.str
+    types.int
+    types.bool
+    types.path
+    types.package
+  ];
   unitConfigType = types.attrsOf (
-    types.oneOf [
-      types.str
-      types.int
-      types.bool
-      types.path
-      types.package
-    ]
+    types.nullOr (types.either unitConfigAtom (types.listOf unitConfigAtom))
   );
+
+  renderUnitValue =
+    v:
+    if v == true then
+      "true"
+    else if v == false then
+      "false"
+    else
+      toString v;
+
+  # Render a unit section attrset as `Key=value` lines
+  renderSection =
+    attrs:
+    concatStringsSep "\n" (
+      concatLists (
+        mapAttrsToList (k: v: map (x: "${k}=${renderUnitValue x}") (toList v)) (
+          filterAttrs (_: v: v != null) attrs
+        )
+      )
+    );
+
+  unitListOption =
+    description:
+    mkOption {
+      type = types.listOf types.str;
+      default = [ ];
+      inherit description;
+    };
+
+  # [Unit] options shared by services, sockets and timers
+  commonUnitOptions = {
+    partOf = unitListOption "Units whose stop or restart also stops or restarts this unit.";
+    requisite = unitListOption "Units that must already be active for this unit to start.";
+    upholds = unitListOption "Units that are kept running while this unit is active.";
+    onFailure = unitListOption "Units activated when this unit enters the failed state.";
+    onSuccess = unitListOption "Units activated when this unit stops successfully.";
+    documentation = unitListOption "Documentation URIs for this unit.";
+
+    unitConfig = mkOption {
+      type = unitConfigType;
+      default = { };
+      description = "Additional systemd [Unit] section options.";
+    };
+  };
+
+  commonUnitLines =
+    u:
+    concatStringsSep "\n" (
+      optional ((u.documentation or [ ]) != [ ]) "Documentation=${concatStringsSep " " u.documentation}"
+      ++ map (d: "PartOf=${d}") (u.partOf or [ ])
+      ++ map (d: "Requisite=${d}") (u.requisite or [ ])
+      ++ map (d: "Upholds=${d}") (u.upholds or [ ])
+      ++ map (d: "OnFailure=${d}") (u.onFailure or [ ])
+      ++ map (d: "OnSuccess=${d}") (u.onSuccess or [ ])
+      ++ optional ((u.unitConfig or { }) != { }) (renderSection u.unitConfig)
+    );
 
   # Type for a systemd service unit
   serviceOptions = {
@@ -165,9 +225,17 @@ let
       onlyManualStart = onlyManualStartOption;
 
       environment = mkOption {
-        type = types.attrsOf types.str;
+        type = types.attrsOf (
+          types.nullOr (
+            types.oneOf [
+              types.str
+              types.path
+              types.package
+            ]
+          )
+        );
         default = { };
-        description = "Environment variables for this service.";
+        description = "Environment variables for this service (null entries are dropped).";
       };
 
       path = mkOption {
@@ -182,12 +250,71 @@ let
         description = "Shell script to run as ExecStart.";
       };
 
+      scriptArgs = mkOption {
+        type = types.str;
+        default = "";
+        description = "Arguments passed to the `script` (systemd specifiers such as `%i` are expanded).";
+      };
+
+      preStart = mkOption {
+        type = types.lines;
+        default = "";
+        description = "Shell commands run before the main process (ExecStartPre).";
+      };
+
+      postStart = mkOption {
+        type = types.lines;
+        default = "";
+        description = "Shell commands run after the main process started (ExecStartPost).";
+      };
+
+      reload = mkOption {
+        type = types.lines;
+        default = "";
+        description = "Shell commands run on reload (ExecReload).";
+      };
+
+      preStop = mkOption {
+        type = types.lines;
+        default = "";
+        description = "Shell commands run to stop the service (ExecStop).";
+      };
+
+      postStop = mkOption {
+        type = types.lines;
+        default = "";
+        description = "Shell commands run after the service stopped (ExecStopPost).";
+      };
+
+      startAt = mkOption {
+        type = types.either types.str (types.listOf types.str);
+        default = [ ];
+        example = "Sun 14:00:00";
+        description = ''
+          When to start the service, in systemd.time(7) calendar syntax. A
+          non-empty value generates a timer of the same name.
+        '';
+      };
+
+      startLimitBurst = mkOption {
+        type = types.nullOr types.int;
+        default = null;
+        description = "StartLimitBurst= of the [Unit] section.";
+      };
+
+      startLimitIntervalSec = mkOption {
+        type = types.nullOr types.int;
+        default = null;
+        description = "StartLimitIntervalSec= of the [Unit] section.";
+      };
+
       serviceConfig = mkOption {
         type = unitConfigType;
         default = { };
         description = "Systemd [Service] section options.";
       };
-    };
+    }
+    // commonUnitOptions;
   };
 
   # Type for a systemd socket unit
@@ -208,10 +335,24 @@ let
       stopOnRemoval = stopOnRemovalOption;
       onlyManualStart = onlyManualStartOption;
 
+      requiredBy = unitListOption "Targets that require this socket.";
+      after = unitListOption "Units that must start before this socket.";
+      before = unitListOption "Units that must start after this socket.";
+      wants = unitListOption "Units wanted by this socket.";
+      requires = unitListOption "Units required by this socket.";
+      bindsTo = unitListOption "Units this socket binds to.";
+      conflicts = unitListOption "Units that conflict with this socket.";
+
       listenStreams = mkOption {
         type = types.listOf types.str;
         default = [ ];
         description = "Stream socket addresses to listen on.";
+      };
+
+      listenDatagrams = mkOption {
+        type = types.listOf types.str;
+        default = [ ];
+        description = "Datagram socket addresses to listen on.";
       };
 
       socketConfig = mkOption {
@@ -219,7 +360,8 @@ let
         default = { };
         description = "Systemd [Socket] section options.";
       };
-    };
+    }
+    // commonUnitOptions;
   };
 
   # Type for a systemd target unit
@@ -278,6 +420,15 @@ let
         default = [ ];
         description = "Documentation URIs for this target.";
       };
+
+      wantedBy = unitListOption "Units that want this target.";
+      requiredBy = unitListOption "Units that require this target.";
+
+      unitConfig = mkOption {
+        type = unitConfigType;
+        default = { };
+        description = "Additional systemd [Unit] section options.";
+      };
     };
   };
 
@@ -299,12 +450,17 @@ let
       stopOnRemoval = stopOnRemovalOption;
       onlyManualStart = onlyManualStartOption;
 
+      requiredBy = unitListOption "Targets that require this timer.";
+      after = unitListOption "Units that must start before this timer.";
+      before = unitListOption "Units that must start after this timer.";
+
       timerConfig = mkOption {
         type = unitConfigType;
         default = { };
         description = "Systemd [Timer] section options.";
       };
-    };
+    }
+    // commonUnitOptions;
   };
 
   # Session variable value type — accepts string or list of strings
@@ -361,17 +517,47 @@ let
   mkServiceUnit =
     name: svc:
     let
+      sc = svc.serviceConfig;
+      mkScript = suffix: text: "${pkgs.writeShellScript "${name}-${suffix}" text}";
       execStart =
         if svc.script != null then
-          "${pkgs.writeShellScript name svc.script}"
+          [
+            "${pkgs.writeShellScript name svc.script}${
+              optionalString (svc.scriptArgs != "") " ${svc.scriptArgs}"
+            }"
+          ]
         else
-          svc.serviceConfig.ExecStart or "";
-      envLines = mapAttrsToList (k: v: "Environment=\"${k}=${v}\"") svc.environment;
+          toList (sc.ExecStart or [ ]);
+      # The lifecycle scripts come first, then any matching serviceConfig
+      # entries, as in NixOS.
+      execLines =
+        key: suffix: text:
+        optional (text != "") (mkScript suffix text) ++ toList (sc.${key} or [ ]);
+      execs = filterAttrs (_: v: v != [ ]) {
+        ExecStart = execStart;
+        ExecStartPre = execLines "ExecStartPre" "pre-start" svc.preStart;
+        ExecStartPost = execLines "ExecStartPost" "post-start" svc.postStart;
+        ExecReload = execLines "ExecReload" "reload" svc.reload;
+        ExecStop = execLines "ExecStop" "pre-stop" svc.preStop;
+        ExecStopPost = execLines "ExecStopPost" "post-stop" svc.postStop;
+      };
+      serviceSection =
+        removeAttrs sc [
+          "ExecStart"
+          "ExecStartPre"
+          "ExecStartPost"
+          "ExecReload"
+          "ExecStop"
+          "ExecStopPost"
+        ]
+        // execs;
+      environment = mapAttrs (_: toString) (filterAttrs (_: v: v != null) svc.environment);
+      envLines = mapAttrsToList (k: v: "Environment=\"${k}=${v}\"") environment;
       # systemd does not expand variables in Environment=, so the PATH is
       # spelled out: the requested packages, then the system profile.
       pathStr = unitPath.environmentLine {
         packages = svc.path;
-        inherit (svc) environment;
+        inherit environment;
       };
     in
     pkgs.writeText "${name}.service" ''
@@ -383,19 +569,16 @@ let
       ${concatMapStringsSep "\n" (d: "Requires=${d}") svc.requires}
       ${concatMapStringsSep "\n" (d: "BindsTo=${d}") svc.bindsTo}
       ${concatMapStringsSep "\n" (d: "Conflicts=${d}") svc.conflicts}
+      ${optionalString (svc.startLimitBurst != null) "StartLimitBurst=${toString svc.startLimitBurst}"}
+      ${optionalString (
+        svc.startLimitIntervalSec != null
+      ) "StartLimitIntervalSec=${toString svc.startLimitIntervalSec}"}
+      ${commonUnitLines svc}
       ${switchKeys.unitLines name svc}
 
       [Service]
       ${switchKeys.serviceLines svc}
-      ${optionalString (svc.script != null) "ExecStart=${execStart}"}
-      ${concatStringsSep "\n" (
-        mapAttrsToList (k: v: "${k}=${toString v}") (
-          removeAttrs svc.serviceConfig [ "ExecStart" ]
-          // optionalAttrs (svc.script == null && svc.serviceConfig ? ExecStart) {
-            ExecStart = svc.serviceConfig.ExecStart;
-          }
-        )
-      )}
+      ${renderSection serviceSection}
       ${concatStringsSep "\n" envLines}
       ${pathStr}
 
@@ -410,14 +593,23 @@ let
     pkgs.writeText "${name}.socket" ''
       [Unit]
       ${optionalString (sock.description != "") "Description=${sock.description}"}
+      ${concatMapStringsSep "\n" (d: "After=${d}") sock.after}
+      ${concatMapStringsSep "\n" (d: "Before=${d}") sock.before}
+      ${concatMapStringsSep "\n" (d: "Wants=${d}") sock.wants}
+      ${concatMapStringsSep "\n" (d: "Requires=${d}") sock.requires}
+      ${concatMapStringsSep "\n" (d: "BindsTo=${d}") sock.bindsTo}
+      ${concatMapStringsSep "\n" (d: "Conflicts=${d}") sock.conflicts}
+      ${commonUnitLines sock}
       ${switchKeys.unitLines name sock}
 
       [Socket]
       ${concatMapStringsSep "\n" (s: "ListenStream=${s}") sock.listenStreams}
-      ${concatStringsSep "\n" (mapAttrsToList (k: v: "${k}=${toString v}") sock.socketConfig)}
+      ${concatMapStringsSep "\n" (s: "ListenDatagram=${s}") sock.listenDatagrams}
+      ${renderSection sock.socketConfig}
 
       [Install]
       ${concatMapStringsSep "\n" (t: "WantedBy=${t}") sock.wantedBy}
+      ${concatMapStringsSep "\n" (t: "RequiredBy=${t}") sock.requiredBy}
     '';
 
   # Generate a systemd target drop-in for wants/requires
@@ -436,6 +628,7 @@ let
       ${concatMapStringsSep "\n" (u: "Conflicts=${u}") tgt.conflicts}
       ${concatMapStringsSep "\n" (u: "After=${u}") tgt.after}
       ${concatMapStringsSep "\n" (u: "Before=${u}") tgt.before}
+      ${renderSection (tgt.unitConfig or { })}
     '';
 
   # Generate a systemd timer unit file
@@ -444,13 +637,17 @@ let
     pkgs.writeText "${name}.timer" ''
       [Unit]
       ${optionalString (tmr.description != "") "Description=${tmr.description}"}
+      ${concatMapStringsSep "\n" (d: "After=${d}") tmr.after}
+      ${concatMapStringsSep "\n" (d: "Before=${d}") tmr.before}
+      ${commonUnitLines tmr}
       ${switchKeys.unitLines name tmr}
 
       [Timer]
-      ${concatStringsSep "\n" (mapAttrsToList (k: v: "${k}=${toString v}") tmr.timerConfig)}
+      ${renderSection tmr.timerConfig}
 
       [Install]
       ${concatMapStringsSep "\n" (t: "WantedBy=${t}") tmr.wantedBy}
+      ${concatMapStringsSep "\n" (t: "RequiredBy=${t}") tmr.requiredBy}
     '';
 
   # Switch-engine settings for units this configuration does not generate
@@ -586,6 +783,22 @@ in
       description = "Systemd timer definitions.";
     };
 
+    systemd.sockets = mkOption {
+      type = types.attrsOf (types.submodule socketOptions);
+      default = { };
+      description = "Systemd system socket definitions.";
+    };
+
+    systemd.targets = mkOption {
+      type = types.attrsOf (types.submodule targetOptions);
+      default = { };
+      description = ''
+        Systemd system target definitions. A target that a package or systemd
+        itself already provides (e.g. multi-user.target) gets these settings
+        as a drop-in; any other name becomes a new target unit.
+      '';
+    };
+
     # Tmpfiles
     systemd.tmpfiles = {
       packages = mkOption {
@@ -691,6 +904,16 @@ in
         ) cfg.timers
       ))
 
+      # Generated system socket units
+      (listToAttrs (
+        mapAttrsToList (
+          name: sock:
+          nameValuePair "systemd/system/${name}.socket" {
+            source = mkSocketUnit name sock;
+          }
+        ) cfg.sockets
+      ))
+
       # Generated user service units
       (listToAttrs (
         mapAttrsToList (
@@ -740,8 +963,22 @@ in
       (mapAttrs' (
         name: svc: nameValuePair "${name}.service" { inherit (svc) wantedBy requiredBy; }
       ) enabledSystemServices)
-      (mapAttrs' (name: tmr: nameValuePair "${name}.timer" { inherit (tmr) wantedBy; }) cfg.timers)
+      (mapAttrs' (
+        name: tmr: nameValuePair "${name}.timer" { inherit (tmr) wantedBy requiredBy; }
+      ) cfg.timers)
+      (mapAttrs' (
+        name: sock: nameValuePair "${name}.socket" { inherit (sock) wantedBy requiredBy; }
+      ) cfg.sockets)
+      (mapAttrs' (
+        name: tgt: nameValuePair "${name}.target" { inherit (tgt) wantedBy requiredBy; }
+      ) cfg.targets)
     ];
+
+    # services.<name>.startAt -> a timer of the same name
+    systemd.timers = mapAttrs (name: svc: {
+      wantedBy = [ "timers.target" ];
+      timerConfig.OnCalendar = svc.startAt;
+    }) (filterAttrs (_: svc: svc.startAt != [ ] && svc.startAt != "") enabledSystemServices);
 
     systemd.install.user = mkMerge [
       (mapAttrs' (
@@ -778,6 +1015,20 @@ in
 
       ${mkUnitTreeCommands "system" cfg.install.system}
       ${mkUnitTreeCommands "user" cfg.install.user}
+
+      # System targets: a drop-in for targets that already exist in the tree
+      # (shipped by systemd or a package), a new unit otherwise.
+      ${concatStrings (
+        mapAttrsToList (name: tgt: ''
+          t="$out/etc/systemd/system/${name}.target"
+          if [ -e "$t" ] || [ -L "$t" ]; then
+            mkdir -p "$t.d"
+            cp ${mkTargetDropIn name tgt} "$t.d/ekaos.conf"
+          else
+            cp ${mkTargetDropIn name tgt} "$t"
+          fi
+        '') cfg.targets
+      )}
     '';
 
     system.activationScripts.systemd-units = stringAfter [ "etc" ] ''
