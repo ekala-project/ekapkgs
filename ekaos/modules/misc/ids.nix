@@ -66,6 +66,7 @@
       cockroachdb = 313; # NixOS's
       etcd = 952;
       memcached = 954;
+      neo4j = 955;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
@@ -111,6 +112,7 @@
       cockroachdb = 313;
       etcd = 952;
       memcached = 954;
+      neo4j = 955;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
