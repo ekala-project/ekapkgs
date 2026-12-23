@@ -489,4 +489,5 @@
   ./services/web-servers/mighttpd2.nix
   ./services/web-servers/phpfpm/default.nix
   ./services/web-servers/static-web-server.nix
+  ./services/web-servers/traefik.nix
 ]
