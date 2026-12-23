@@ -42,6 +42,7 @@
   ./hardware/libjaylink.nix
   ./hardware/acpilight.nix
   ./hardware/brillo.nix
+  ./hardware/video/intel-gpu-tools.nix
 
   # System modules
   ./system/toplevel.nix
