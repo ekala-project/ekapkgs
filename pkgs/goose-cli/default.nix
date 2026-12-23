@@ -29,16 +29,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "goose-cli";
-  version = "1.63.0";
+  version = "1.64.0";
 
   src = fetchFromGitHub {
     owner = "aaif-goose";
     repo = "goose";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MsE9ApV/svvyJSJBzdimLkjt4U7+9q5m9zOklir+gkM=";
+    hash = "sha256-RtiWnPWGbE/TXfwsmwBxwtDZ/yjjxCfcGXimizB14gQ=";
   };
 
-  cargoHash = "sha256-ys0/vgbYbW9gc0SAZySfunDGYLRWZE36ZRGp9fI+MTg=";
+  cargoHash = "sha256-K/YHkectbQyEDfo+GszVf3YvUN+v13nSKTR2PD5aOo8=";
 
   nativeBuildInputs = [
     pkg-config
