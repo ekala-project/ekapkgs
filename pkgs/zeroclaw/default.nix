@@ -12,19 +12,19 @@
 
 let
   pname = "zeroclaw";
-  version = "0.8.5";
+  version = "0.9.1";
 
   src = fetchFromGitHub {
     owner = "zeroclaw-labs";
     repo = "zeroclaw";
     tag = "v${version}";
-    hash = "sha256-X+2hSmbGibS0LJDew+CnXpJFW2k7w3fj/D54XHqLLzI=";
+    hash = "sha256-TlCqEdMa4Kkkha207Lsdi6UhvNXegHKvKmNEy4WnpC0=";
   };
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   inherit pname version src;
 
-  cargoHash = "sha256-a0tr5K6KReLRRN4X8sjJrriHy/n0LC7amlOHtM765eg=";
+  cargoHash = "sha256-jeCzc7uWIaUukUH1NZe8Ha1Kd192Y0xLtQdNcu3iCtM=";
 
   nativeBuildInputs = [
     nodejs
@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     name = "${pname}-npm-deps";
     inherit src;
     sourceRoot = "${src.name}/web";
-    hash = "sha256-vY5eHo9VkW7h1d0zQwS70FAClDjCTO9frJ5GzgI9INM=";
+    hash = "sha256-PimEpVjDsiDpjuBPZOvREp3cp/auCXmge4rJrRPGSuc=";
   };
 
   npmRoot = "web";
