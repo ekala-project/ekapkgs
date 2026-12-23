@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "dgop";
-  version = "1.6.2";
+  version = "2.2.1";
 
   src = fetchFromGitHub {
     owner = "AvengeMedia";
     repo = "dgop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0zWMFcxLZEVPzCRe5yDgPlPHBNgw3MMq78MAUvGNu/4=";
+    hash = "sha256-pwh1Fcah3Gq1psM6cVHwZWsX65VoIcjVRHQc22TchDY=";
   };
 
-  vendorHash = "sha256-agVGh6togqHNCU7/3xDnmfF6bNlm2TAnXw5JhhUivgs=";
+  vendorHash = "sha256-ajtmBCQ4OdIpjOQeiL+hj3e6PL2Np4NLnMAcA1AsW/w=";
 
   ldflags = [
     "-w"
