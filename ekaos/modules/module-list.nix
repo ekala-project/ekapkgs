@@ -52,6 +52,7 @@
   ./hardware/cpu/amd-ryzen-smu.nix
   ./hardware/gpgsmartcards.nix
   ./hardware/all-hardware.nix
+  ./hardware/printers.nix
 
   # System modules
   ./system/toplevel.nix
