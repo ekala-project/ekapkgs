@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cminpack";
-  version = "1.3.16";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "devernay";
     repo = "cminpack";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-wtCV+V5J9dOKHchtQn9KFThT4ULXzpJAEriVyQ+vQao=";
+    hash = "sha256-nBHqGSaWbPKb/jPGxBh9L4/f6LFPK8EllQvl/9cRQbI=";
   };
 
   postPatch = ''
