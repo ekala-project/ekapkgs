@@ -61,6 +61,7 @@
   ./hardware/all-hardware.nix
   ./hardware/printers.nix
   ./hardware/steam-hardware.nix
+  ./hardware/tuxedo-drivers.nix
   ./hardware/video/switcheroo-control.nix
   ./services/hardware/sane.nix
 

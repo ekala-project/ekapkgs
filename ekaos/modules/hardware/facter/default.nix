@@ -42,6 +42,7 @@
     ./thunderbolt.nix
     ./touchscreen.nix
     ./trackpoint.nix
+    ./tuxedo.nix
     ./virtualisation.nix
   ];
 
