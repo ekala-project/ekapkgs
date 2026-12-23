@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "shine";
-  version = "4.0.0";
+  version = "4.0.1";
 
   src = fetchFromGitHub {
     owner = "toots";
     repo = "shine";
-    rev = "${finalAttrs.version}";
-    hash = "sha256-DMj0Kj/qQduC313KPFGCahffTX0U9JZdqFgG628OBx8=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-j3ylAuscgaPYS7I5nLyy8t+HV5s5S4ZxTkqT24OXATY=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
