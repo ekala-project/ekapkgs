@@ -30,6 +30,7 @@
   ./hardware/nvidia.nix
   ./hardware/trackpoint.nix
   ./hardware/sensor/iio.nix
+  ./hardware/xpadneo.nix
 
   # System modules
   ./system/toplevel.nix
