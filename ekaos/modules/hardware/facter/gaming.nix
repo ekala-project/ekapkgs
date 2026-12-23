@@ -41,6 +41,7 @@ in
       "hid-nintendo" # Nintendo controllers
     ];
 
-    # TODO(ekaos): Port steam-hardware udev rules for controller support
+    # uaccess rules for Steam and other supported controllers
+    hardware.steam-hardware.enable = lib.mkDefault true;
   };
 }
