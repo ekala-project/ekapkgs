@@ -448,4 +448,5 @@
   ./services/monitoring/prometheus/pushgateway.nix
   ./services/monitoring/pyroscope.nix
   ./services/monitoring/smartd.nix
+  ./services/monitoring/snmpd.nix
 ]
