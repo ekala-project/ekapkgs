@@ -68,4 +68,19 @@
 
   # JACK Audio Connection Kit test
   jack = pkgs.ekaosTest ./jack.nix;
+
+  # Prometheus, node exporter and Grafana
+  monitoring = pkgs.ekaosTest ./monitoring.nix;
+
+  # Caddy reverse proxy
+  caddy = pkgs.ekaosTest ./caddy.nix;
+
+  # ekapkgs-serve binary cache behind Caddy
+  ekapkgs-serve = pkgs.ekaosTest ./ekapkgs-serve.nix;
+
+  # Hyprland session started from SDDM
+  hyprland-sddm = pkgs.ekaosTest ./hyprland-sddm.nix;
+
+  # Per-user program modules (alacritty, neovim, vscode, waybar, ...)
+  home-programs = (import ./home-programs.nix { inherit pkgs; }).all;
 }

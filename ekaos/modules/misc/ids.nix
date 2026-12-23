@@ -27,6 +27,7 @@
 
   config.ids = {
     uids = {
+      gpsd = 23; # NixOS's
       bind = 53; # NixOS's, before it went dynamic
       transmission = 70; # NixOS's
       postgres = 71;
@@ -36,7 +37,10 @@
       tss = 176; # NixOS's, before it went dynamic
       redis = 181; # NixOS's, before it went dynamic
       plex = 193; # NixOS's
+      grafana = 196; # NixOS's
       syncthing = 237; # NixOS's
+      caddy = 239; # NixOS's
+      prometheus = 255; # NixOS's
       ipfs = 261; # NixOS's
       unbound = 900;
       fwupd-refresh = 901;
@@ -47,6 +51,9 @@
       gnome-remote-desktop = 906;
       bluealsa = 907;
       ollama = 908;
+      ekapkgs = 909;
+      geoclue = 910;
+      node-exporter = 9100; # what services.prometheus-node-exporter uses
     };
 
     # lp, audio and the other base groups are builtins in users-groups.nix
@@ -61,7 +68,10 @@
       tss = 176;
       redis = 181;
       plex = 193;
+      grafana = 196; # NixOS leaves the group dynamic; reuse the uid
       syncthing = 237;
+      caddy = 239;
+      prometheus = 255;
       ipfs = 261;
       unbound = 900;
       fwupd-refresh = 901;
@@ -71,6 +81,9 @@
       colord = 905;
       gnome-remote-desktop = 906;
       ollama = 908;
+      ekapkgs = 909;
+      geoclue = 910;
+      node-exporter = 9100;
     };
   };
 }

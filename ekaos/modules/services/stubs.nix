@@ -59,29 +59,6 @@ with lib;
       };
     };
 
-    # Grafana stub
-    services.grafana = {
-      enable = mkOption {
-        type = types.bool;
-        default = false;
-        description = "Whether to enable Grafana. (Stub — not yet implemented in ekapkgs.)";
-      };
-
-      settings = mkOption {
-        type = types.attrsOf (types.attrsOf types.anything);
-        default = { };
-        example = {
-          server = {
-            http_addr = "127.0.0.1";
-            http_port = 3000;
-          };
-        };
-        description = ''
-          Grafana settings (INI sections as nested attrs).
-        '';
-      };
-    };
-
     # nix-serve stub
     services.nix-serve = {
       enable = mkOption {

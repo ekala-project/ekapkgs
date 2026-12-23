@@ -99,4 +99,13 @@
   ./home/services/udiskie.nix
   ./home/services/cliphist.nix
   ./home/services/mpd.nix
+
+  # ---- Ported from unmerged ekapkgs branches ----
+  ./home/programs/alacritty.nix
+  ./home/programs/neovim.nix
+  ./home/programs/obs-studio.nix
+  ./home/programs/vscode.nix
+  ./home/programs/waybar.nix
+  ./home/programs/xdg.nix
+  ./home/services/postgresql.nix
 ]

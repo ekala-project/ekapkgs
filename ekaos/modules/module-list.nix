@@ -348,4 +348,43 @@
   ./home/services/udiskie.nix
   ./home/services/cliphist.nix
   ./home/services/mpd.nix
+
+  # ---- Ported from unmerged ekapkgs branches ----
+  # Monitoring
+  ./services/monitoring/grafana.nix
+  ./services/monitoring/prometheus/default.nix
+  ./services/monitoring/prometheus/alertmanager.nix
+  ./services/monitoring/prometheus/exporters.nix
+  # Web
+  ./services/caddy.nix
+  ./services/ekapkgs-serve.nix
+  # System and desktop services
+  ./services/blueman.nix
+  ./services/brltty.nix
+  ./services/dsearch.nix
+  ./services/fail2ban.nix
+  ./services/geoclue2.nix
+  ./services/gpsd.nix
+  ./services/input-remapper.nix
+  ./services/iwd.nix
+  ./services/keyd.nix
+  ./services/logiops.nix
+  ./services/packagekit.nix
+  ./services/realmd.nix
+  ./services/snapper.nix
+  ./services/wpa_supplicant.nix
+  ./services/yubikey-touch-detector.nix
+  # Programs
+  ./programs/autorandr.nix
+  ./programs/openfortivpn.nix
+  ./programs/seahorse.nix
+  ./programs/xfconf.nix
+  # Home programs/services
+  ./home/programs/alacritty.nix
+  ./home/programs/neovim.nix
+  ./home/programs/obs-studio.nix
+  ./home/programs/vscode.nix
+  ./home/programs/waybar.nix
+  ./home/programs/xdg.nix
+  ./home/services/postgresql.nix
 ]
