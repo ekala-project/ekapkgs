@@ -437,4 +437,5 @@
   ./services/monitoring/glances.nix
   ./services/monitoring/goss.nix
   ./services/monitoring/hdaps.nix
+  ./services/monitoring/incron.nix
 ]
