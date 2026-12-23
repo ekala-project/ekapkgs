@@ -31,6 +31,7 @@
   ./hardware/trackpoint.nix
   ./hardware/sensor/iio.nix
   ./hardware/xpadneo.nix
+  ./hardware/xpad-noone.nix
 
   # System modules
   ./system/toplevel.nix
