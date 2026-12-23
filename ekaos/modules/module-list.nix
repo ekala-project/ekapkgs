@@ -429,4 +429,5 @@
   # monitoring
   ./services/monitoring/apcupsd.nix
   ./services/monitoring/arbtt.nix
+  ./services/monitoring/below.nix
 ]
