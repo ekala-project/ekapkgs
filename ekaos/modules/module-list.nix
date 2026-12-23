@@ -51,6 +51,7 @@
   ./hardware/cpu/intel-sgx.nix
   ./hardware/cpu/amd-ryzen-smu.nix
   ./hardware/gpgsmartcards.nix
+  ./hardware/all-hardware.nix
 
   # System modules
   ./system/toplevel.nix
