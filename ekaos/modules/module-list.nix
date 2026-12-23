@@ -491,4 +491,5 @@
   ./services/web-servers/static-web-server.nix
   ./services/web-servers/traefik.nix
   ./services/web-servers/ttyd.nix
+  ./services/web-servers/uwsgi.nix
 ]
