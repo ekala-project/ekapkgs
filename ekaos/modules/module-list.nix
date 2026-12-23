@@ -468,4 +468,5 @@
   ./services/security/oauth2-proxy.nix
   ./services/security/openbao.nix
   ./services/security/physlock.nix
+  ./services/security/reaction.nix
 ]

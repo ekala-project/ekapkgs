@@ -87,6 +87,7 @@
       pgbackrest = 966;
       crowdsec = 967;
       munge = 968;
+      reaction = 969;
     };
 
     # lp, audio and the other base groups are builtins in users-groups.nix
@@ -148,6 +149,7 @@
       pgbackrest = 966;
       crowdsec = 967;
       munge = 968;
+      reaction = 969;
       nagios = 970; # NixOS has no gid
       telegraf = 971; # NixOS has no gid
     };
