@@ -426,4 +426,6 @@
   ./services/databases/surrealdb.nix
   ./services/databases/victorialogs.nix
   ./services/databases/victoriametrics.nix
+  # monitoring
+  ./services/monitoring/apcupsd.nix
 ]
