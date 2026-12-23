@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mruby";
-  version = "4.1.0";
+  version = "4.1.1";
 
   src = fetchFromGitHub {
     owner = "mruby";
     repo = "mruby";
     tag = finalAttrs.version;
-    hash = "sha256-6mHxulwu+Rh+CkKZ62M4d6+AFlNaprI4XFb7t0S2G+8=";
+    hash = "sha256-GB0imcxQYbIdB8q2PaS6Bo6NC7eAwdxnZvY446qOOpo=";
     fetchSubmodules = true;
   };
 
