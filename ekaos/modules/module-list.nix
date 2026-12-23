@@ -396,4 +396,5 @@
   ./services/backup/duplicity.nix
   ./services/backup/libvirtd-autosnapshot.nix
   ./services/backup/mysql-backup.nix
+  ./services/backup/pgbackrest.nix
 ]

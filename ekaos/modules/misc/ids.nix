@@ -57,6 +57,7 @@
       bacula = 81; # NixOS's
       mysqlbackup = 962;
       btrbk = 965;
+      pgbackrest = 966;
     };
 
     # lp, audio and the other base groups are builtins in users-groups.nix
@@ -90,6 +91,7 @@
       bacula = 81;
       mysqlbackup = 962;
       btrbk = 965;
+      pgbackrest = 966;
     };
   };
 }
