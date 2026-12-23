@@ -406,4 +406,5 @@
   ./services/backup/zrepl.nix
   # databases
   ./services/databases/cassandra.nix
+  ./services/databases/cockroachdb.nix
 ]
