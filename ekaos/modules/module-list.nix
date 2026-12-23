@@ -27,6 +27,7 @@
   ./hardware/cpu.nix
   ./hardware/ipu6.nix
   ./hardware/ipu7.nix
+  ./hardware/network/intel-2200bg.nix
   ./hardware/nvidia.nix
   ./hardware/trackpoint.nix
   ./hardware/sensor/iio.nix
