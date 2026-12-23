@@ -457,4 +457,5 @@
   ./services/monitoring/zabbix-agent.nix
   # security
   ./services/security/cfssl.nix
+  ./services/security/clamav.nix
 ]

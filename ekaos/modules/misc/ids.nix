@@ -56,6 +56,7 @@
       node-exporter = 9100; # what services.prometheus-node-exporter uses
       # Ported NixOS service modules
       nagios = 11; # NixOS's
+      clamav = 51; # NixOS's
       bacula = 81; # NixOS's
       mysql = 84; # NixOS's
       firebird = 95; # NixOS's
@@ -114,6 +115,7 @@
       geoclue = 910;
       node-exporter = 9100;
       # Ported NixOS service modules
+      clamav = 51;
       bacula = 81;
       mysql = 84;
       firebird = 95;
