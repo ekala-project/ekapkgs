@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libfabric";
-  version = "2.7.0";
+  version = "2.8.0";
 
   src = fetchFromGitHub {
     owner = "ofiwg";
     repo = "libfabric";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-YDqCgRW+ZJSyf6+9aZebVEA5SAQHMwxofwuYkfGhT4M=";
+    sha256 = "sha256-+o0dR3edLv73DZmYeuYdfgmMslhvXw4MQsao4vzEKPE=";
   };
 
   outputs = [
