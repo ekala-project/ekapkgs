@@ -415,4 +415,5 @@
   ./services/databases/influxdb.nix
   ./services/databases/memcached.nix
   ./services/databases/monetdb.nix
+  ./services/databases/mysql.nix
 ]

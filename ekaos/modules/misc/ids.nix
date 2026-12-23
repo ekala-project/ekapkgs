@@ -56,6 +56,7 @@
       node-exporter = 9100; # what services.prometheus-node-exporter uses
       # Ported NixOS service modules
       bacula = 81; # NixOS's
+      mysql = 84; # NixOS's
       firebird = 95; # NixOS's
       influxdb = 125; # NixOS's
       hbase = 158; # NixOS's
@@ -100,6 +101,7 @@
       node-exporter = 9100;
       # Ported NixOS service modules
       bacula = 81;
+      mysql = 84;
       firebird = 95;
       influxdb = 125;
       hbase = 158;
