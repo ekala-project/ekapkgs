@@ -463,4 +463,5 @@
   ./services/security/haveged.nix
   ./services/security/infnoise.nix
   ./services/security/jitterentropy-rngd.nix
+  ./services/security/munge.nix
 ]
