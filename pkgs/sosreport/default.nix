@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonPackage rec {
   pname = "sosreport";
-  version = "4.12.0";
+  version = "4.12.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sosreport";
     repo = "sos";
     tag = version;
-    hash = "sha256-yGP1z4fraMnj6sZqL1hc9P/CiSa9ttt+cJGJdjdUuf8=";
+    hash = "sha256-QQ0r8d3yVGlbZryEOrgpcXd2pRpgCLAk/iwR2Qe8MDc=";
   };
 
   build-system = [ python3Packages.setuptools ];
