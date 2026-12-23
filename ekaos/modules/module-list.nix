@@ -477,4 +477,5 @@
   ./services/security/torsocks.nix
   ./services/security/usbguard.nix
   ./services/security/vaultwarden/default.nix
+  ./services/security/yubikey-agent.nix
 ]
