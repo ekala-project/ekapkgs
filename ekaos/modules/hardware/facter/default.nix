@@ -14,6 +14,7 @@
     ./bluetooth-stack.nix
     ./camera.nix
     ./cpu.nix
+    ./debug.nix
     ./disk.nix
     ./fingerprint
     ./firmware.nix
