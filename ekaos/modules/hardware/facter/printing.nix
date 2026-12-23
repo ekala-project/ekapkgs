@@ -22,7 +22,6 @@ in
   config =
     lib.mkIf (config.hardware.facter.enable && config.hardware.facter.detected.printing.enable)
       {
-        # TODO(ekaos): Port services.printing (CUPS) module, then enable:
-        # services.printing.enable = lib.mkDefault true;
+        services.printing.enable = lib.mkDefault true;
       };
 }
