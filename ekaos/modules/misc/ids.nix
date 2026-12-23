@@ -59,6 +59,7 @@
       tor = 35; # NixOS's
       clamav = 51; # NixOS's
       wwwrun = 54; # NixOS's
+      lighttpd = 77; # NixOS's
       bacula = 81; # NixOS's
       mysql = 84; # NixOS's
       firebird = 95; # NixOS's
@@ -126,6 +127,7 @@
       tor = 35;
       clamav = 51;
       wwwrun = 54;
+      lighttpd = 77;
       bacula = 81;
       mysql = 84;
       firebird = 95;

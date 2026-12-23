@@ -485,4 +485,5 @@
   ./services/web-servers/garage.nix
   ./services/web-servers/hitch/default.nix
   ./services/web-servers/keter/default.nix
+  ./services/web-servers/lighttpd/default.nix
 ]
