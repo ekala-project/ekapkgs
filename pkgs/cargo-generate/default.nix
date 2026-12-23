@@ -2,23 +2,25 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  git,
   pkg-config,
   libgit2,
   openssl,
+  rustfmt,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-generate";
-  version = "0.25.0";
+  version = "0.26.1";
 
   src = fetchFromGitHub {
     owner = "cargo-generate";
     repo = "cargo-generate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-x0UkYgYJ1xe6ensm3yU5SEW+nnxHmnN+CbGCJXth8WQ=";
+    hash = "sha256-Hzt8q0rsqCY0TZPpHnWrISVvH/s7hMp8ul+6xlt6HO8=";
   };
 
-  cargoHash = "sha256-cXPks2uTUVnVyBXP9JT5Xm87pFkCvPHQy86R7vd2/zU=";
+  cargoHash = "sha256-NR9NS7aRbIsIrGW2c4n3ksdJzCQ9yrkT4/4dIQ725aA=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -26,6 +28,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libgit2
     openssl
   ];
+
+  # post_processing::fmt tests format generated files with rustfmt; the
+  # integration tests create template repositories with git
+  nativeCheckInputs = [
+    git
+    rustfmt
+  ];
+
+  # The integration tests need a user name and a git identity
+  preCheck = ''
+    export HOME=$(mktemp -d) USER=nixbld
+    git config --global user.name nixbld
+    git config --global user.email nixbld@localhost
+    git config --global init.defaultBranch main
+  '';
 
   buildNoDefaultFeatures = true;
 
