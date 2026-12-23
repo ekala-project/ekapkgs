@@ -1,31 +1,50 @@
-# Standalone home configuration evaluator for ekapkgs
+# Standalone home configuration evaluator
 #
-# Wraps core-pkgs' eval-home.nix, adding ekapkgs-specific home modules
-# (zsh, fish, tmux, kitty, foot, ghostty, wezterm, emacs, neomutt,
-# mpv, zathura, dunst, mako, gammastep, darkman, udiskie, cliphist, mpd).
+# Evaluates home.users.* without loading any system modules
+# (no boot, kernel, networking, systemd, /etc management, etc.).
 #
 # Usage:
 #   let
-#     pkgs = import ./. { system = "x86_64-linux"; };
-#     evalHome = import ./ekaos/eval-home.nix { inherit (pkgs) lib; inherit pkgs; };
-#     result = evalHome { modules = [ ./home.nix ]; };
+#     eval = import ./eval-home.nix { inherit lib pkgs; };
+#     result = eval {
+#       modules = [
+#         {
+#           home.users.alice = {
+#             packages = [ pkgs.git pkgs.vim ];
+#             sessionVariables.EDITOR = "vim";
+#             file.".bashrc".text = "PS1='$ '";
+#           };
+#         }
+#       ];
+#     };
 #   in result.activationPackage
+#
+# Works on Linux and Darwin (no systemd/kernel dependencies).
 { lib, pkgs }:
-
-let
-  pins = import ../pins.nix;
-  corepkgsEvalHome = import (pins.corepkgs + "/ekaos/eval-home.nix") {
-    inherit lib pkgs;
-  };
-  ekapkgsHomeModules = import ./modules/home-module-list.nix;
-in
 
 {
   modules ? [ ],
+  baseModules ? import ./modules/home-module-list.nix,
   specialArgs ? { },
 }:
 
-corepkgsEvalHome {
-  modules = ekapkgsHomeModules ++ modules;
-  inherit specialArgs;
+let
+  eval = lib.evalModules {
+    modules = baseModules ++ modules;
+    specialArgs = {
+      inherit lib pkgs;
+      modulesPath = ./modules;
+    }
+    // specialArgs;
+  };
+
+in
+{
+  inherit (eval) config options;
+
+  # The combined activation package for all configured users
+  activationPackage = eval.config.home.build.activationPackage;
+
+  # Per-user activation packages
+  activationPackages = eval.config.home.build.activationPackages;
 }

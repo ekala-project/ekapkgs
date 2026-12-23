@@ -35,6 +35,7 @@
 
       lib = {
         mkFlake = import ./lib/mk-flake.nix treefmt-nix;
+        ekaosSystem = import ./ekaos;
       };
 
       formatter = corepkgs.formatter;

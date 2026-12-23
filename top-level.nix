@@ -1,5 +1,21 @@
 # These will be added to the pkgs scope
 final: prev: {
+  # EkaOS: system/test/dev-shell entry points. These live in ekapkgs, which
+  # is the sole home of EkaOS; nothing here may refer to corepkgs' ekaos/.
+
+  # ekaosTest - Testing framework for EkaOS systems
+  ekaosTest = (final.callPackage ./ekaos/lib/testing { }).runTest;
+
+  # ekaosTests - Test suite for EkaOS systems (individual tests can be built)
+  ekaosTests = final.callPackage ./ekaos/tests { };
+
+  # integrationTests - Unified entry point for all integration test frameworks
+  integrationTests = final.callPackage ./integration-tests { };
+
+  # mkDevShell - Development shell with service management
+  # Creates development environments with running services using EkaOS modules
+  mkDevShell = (final.callPackage ./dev-shell { }).mkDevShell;
+
   # Work around corrupted nix store entry for JDK bootstrap tarball:
   # the fixed-output derivation's DB entry exists but the file is missing on disk.
   # Using builtins.fetchurl creates a different store path that bypasses the issue.

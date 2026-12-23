@@ -6,10 +6,6 @@
 
 { pkgs, ... }:
 
-let
-  ekapkgsModules = import ../modules/module-list.nix;
-in
-
 {
   name = "jack";
 
@@ -27,9 +23,7 @@ in
         ...
       }:
       {
-        imports = ekapkgsModules;
-
-        boot.kernelPackages = pkgs.linuxPackages;
+        boot.kernelPackages = pkgs.linux.pkgs;
         boot.loader.systemd-boot.enable = true;
         virtualisation.enable = true;
 
