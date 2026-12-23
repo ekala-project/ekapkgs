@@ -84,6 +84,7 @@
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
+      crowdsec = 967;
     };
 
     # lp, audio and the other base groups are builtins in users-groups.nix
@@ -142,6 +143,7 @@
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
+      crowdsec = 967;
       nagios = 970; # NixOS has no gid
       telegraf = 971; # NixOS has no gid
     };
