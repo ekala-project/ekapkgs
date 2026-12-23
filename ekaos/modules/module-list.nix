@@ -433,4 +433,5 @@
   ./services/monitoring/cadvisor.nix
   ./services/monitoring/certspotter.nix
   ./services/monitoring/fusion-inventory.nix
+  ./services/monitoring/gatus.nix
 ]
