@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "treemd";
-  version = "0.12.0";
+  version = "0.13.0";
 
   src = fetchFromGitHub {
     owner = "Epistates";
     repo = "treemd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hieizkXLw+IiOFDhS6p+NMATWdEH6nVgTaPDqn1pmYA=";
+    hash = "sha256-Bc2iVy961/2J0mQAwAeknDmTsgYR5S96P0a+bESi0OE=";
   };
 
-  cargoHash = "sha256-R62g2wIXjgcaI03V1WELVX6Qx+47dIo/7/d3JnKyn20=";
+  cargoHash = "sha256-39tIVhbQXciZPMpJ9R5HQwAiAU7tjDc7Wrddm+5QlYs=";
 
   doInstallCheck = true;
 
