@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "jql";
-  version = "9.0.5";
+  version = "9.0.6";
 
   src = fetchFromGitHub {
     owner = "yamafaktory";
     repo = "jql";
     tag = "jql-v${finalAttrs.version}";
-    hash = "sha256-ZlLvwasBrmuowqyKDQHT9EtB3w8y9DhCfap2gzLgu6g=";
+    hash = "sha256-XiWhvY6xTxGsM92nL0RfTUJND0dCKIRfHVPMyHfnpss=";
   };
 
-  cargoHash = "sha256-zPiJEcvDxkTcA7H1xwKOxZRowKhOTir/3oBFFuIG4es=";
+  cargoHash = "sha256-98BVDVinXPyAqbucLEnmYICNrdyD2MYesGWiLH/gIKU=";
 
   # The Nix builder's stdout is a terminal, so jql colors its output; the
   # tests in crates/jql/src/main.rs compare against plain JSON
