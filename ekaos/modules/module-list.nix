@@ -41,6 +41,7 @@
   ./hardware/libftdi.nix
   ./hardware/libjaylink.nix
   ./hardware/acpilight.nix
+  ./hardware/brillo.nix
 
   # System modules
   ./system/toplevel.nix
