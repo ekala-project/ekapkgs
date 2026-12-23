@@ -43,6 +43,7 @@
   ./hardware/acpilight.nix
   ./hardware/brillo.nix
   ./hardware/video/intel-gpu-tools.nix
+  ./hardware/sensor/hddtemp.nix
 
   # System modules
   ./system/toplevel.nix
