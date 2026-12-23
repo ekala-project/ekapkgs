@@ -467,4 +467,5 @@
   ./services/security/oauth2-proxy-nginx.nix
   ./services/security/oauth2-proxy.nix
   ./services/security/openbao.nix
+  ./services/security/physlock.nix
 ]
