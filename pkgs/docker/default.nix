@@ -40,13 +40,13 @@
 }:
 
 let
-  version = "29.10.1";
+  version = "29.10.2";
 
   cliRev = "v${version}";
-  cliHash = "sha256-bTOrXDoN+wGCIsPyglxQby9Ix7E7HW+/tzo1MRLvjxE=";
+  cliHash = "sha256-ajyh8IE1KxnjL4xyJMMfYwX/tr6ag8DWTCwvT8LDCHI=";
 
   mobyRev = "docker-v${version}";
-  mobyHash = "sha256-Eww36dviOrGxWTY4t66eEvGc4bONzr3Y/o22lKI6yhU=";
+  mobyHash = "sha256-ysM/5MCuHUp//88FkBl2ce/HthSucrCENTLAmSfbvl0=";
 
   runcRev = "v1.5.3";
   runcHash = "sha256-4BbLZtIjX1UXDHTbi5dH9MhtGmGDVTzMztOiIZolrZk=";
@@ -71,8 +71,6 @@ let
     preBuild = ''
       substituteInPlace Makefile --replace-warn "/bin/bash" "${stdenv.shell}"
     '';
-
-    patches = [ ];
   };
 
   docker-containerd = containerd.overrideAttrs (oldAttrs: {
