@@ -39,6 +39,7 @@
   ./hardware/uinput.nix
   ./hardware/iosched.nix
   ./hardware/libftdi.nix
+  ./hardware/libjaylink.nix
 
   # System modules
   ./system/toplevel.nix

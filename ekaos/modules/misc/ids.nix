@@ -127,6 +127,7 @@
       geoclue = 910;
       uinput = 930;
       ftdi = 931;
+      jlink = 932;
       node-exporter = 9100;
       # Ported NixOS service modules
       tor = 35;
