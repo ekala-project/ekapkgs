@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "schismtracker";
-  version = "20261102";
+  version = "20261217";
 
   src = fetchFromGitHub {
     owner = "schismtracker";
     repo = "schismtracker";
     tag = finalAttrs.version;
-    hash = "sha256-ijNyNGxTFEQQP+EaaGjvuqTfvGZVjVA4103mZMk63u4=";
+    hash = "sha256-ggjrE/QUpHT8H97LrwhH7tyjkWR4aKOxQgaPOX+dtWs=";
   };
 
   # If we let it try to get the version from git, it will fail and fall back
