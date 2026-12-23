@@ -387,4 +387,8 @@
   ./home/programs/waybar.nix
   ./home/programs/xdg.nix
   ./home/services/postgresql.nix
+
+  # ---- Ported from NixOS ----
+  # backup
+  ./services/backup/bacula.nix
 ]

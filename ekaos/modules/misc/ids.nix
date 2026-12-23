@@ -30,7 +30,6 @@
       gpsd = 23; # NixOS's
       bind = 53; # NixOS's, before it went dynamic
       transmission = 70; # NixOS's
-      postgres = 71;
       nix-ssh = 104; # NixOS's, before it went dynamic
       gdm = 132; # NixOS's
       dnsmasq = 141; # NixOS's, before it went dynamic
@@ -54,6 +53,8 @@
       ekapkgs = 909;
       geoclue = 910;
       node-exporter = 9100; # what services.prometheus-node-exporter uses
+      # Ported NixOS service modules
+      bacula = 81; # NixOS's
     };
 
     # lp, audio and the other base groups are builtins in users-groups.nix
@@ -61,7 +62,6 @@
       jackaudio = 17; # NixOS's
       bind = 53;
       transmission = 70;
-      postgres = 71;
       docker = 131;
       gdm = 132;
       dnsmasq = 141;
@@ -84,6 +84,8 @@
       ekapkgs = 909;
       geoclue = 910;
       node-exporter = 9100;
+      # Ported NixOS service modules
+      bacula = 81;
     };
   };
 }
