@@ -44,29 +44,5 @@ with lib;
     };
   };
 
-  config =
-    let
-      # Check assertions at evaluation time
-      # This will throw an error if any assertion fails
-      failedAssertions = filter (x: !x.assertion) config.assertions;
-
-      # Force evaluation of assertions when system.build.toplevel is accessed
-      assertionsCheck =
-        if failedAssertions != [ ] then
-          throw "\nFailed assertions:\n${concatMapStringsSep "\n" (x: "- ${x.message}") failedAssertions}"
-        else
-          null;
-
-      # Display warnings when evaluated
-      warningsCheck =
-        if config.warnings != [ ] then
-          builtins.trace "\nWarnings:\n${concatMapStringsSep "\n" (x: "- ${x}") config.warnings}" null
-        else
-          null;
-    in
-    {
-      # Force assertions and warnings to be checked by adding dummy dependency
-      # This ensures they're evaluated when the system is built
-      system.extraDependencies = mkIf (assertionsCheck == null && warningsCheck == null) [ ];
-    };
+  # Enforced by system.build.toplevel (see system/toplevel.nix).
 }

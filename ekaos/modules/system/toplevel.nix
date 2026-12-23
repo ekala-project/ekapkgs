@@ -227,7 +227,11 @@ let
     preferLocalBuild = true;
     allowSubstitutes = false;
 
-    buildCommand = systemBuilder;
+    buildCommand = systemBuilder + ''
+      ${lib.optionalString (config.system.extraDependencies != [ ]) ''
+        printf '%s\n' ${lib.escapeShellArgs (map toString config.system.extraDependencies)} > $out/extra-dependencies
+      ''}
+    '';
 
     nativeBuildInputs = lib.optionals (builtins.elem "uki" config.boot.loader.efi.type) [
       pkgs.binutils
@@ -451,7 +455,9 @@ in
 
   config = {
     # Default system build (uses systemd by default via misc/defaults.nix)
-    system.build.toplevel = baseSystem;
+    # As in NixOS, failed assertions abort evaluation and warnings are
+    # printed before anything that depends on the toplevel is built.
+    system.build.toplevel = lib.asserts.checkAssertWarn config.assertions config.warnings baseSystem;
 
     # Service manager variants - lazily evaluated via extendModules
     # Users select the service manager by choosing which build attribute to use
