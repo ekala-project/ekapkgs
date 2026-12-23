@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bear";
-  version = "4.3.0";
+  version = "4.3.1";
 
   src = fetchFromGitHub {
     owner = "rizsotto";
     repo = "bear";
     tag = finalAttrs.version;
-    hash = "sha256-leXyOLQ67rOSkXAShYQ3kTTkO0KFa56ooYJt5ChgKzo=";
+    hash = "sha256-UTs8urDKiSSgLji3wTZMIxlBZgbwZp6TPc4hQ3K2jso=";
   };
 
-  cargoHash = "sha256-mEQpLErh1z7osAmH3WHZYwqSJNcFdNQVRFIMpFInVUw=";
+  cargoHash = "sha256-RKfnfzdFazDxmYHoLe0alJJFSaeQacTVRF1ObE66kjQ=";
 
   nativeBuildInputs = [ lld ];
 
