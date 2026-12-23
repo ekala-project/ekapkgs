@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation rec {
   pname = "enchant";
-  version = "2.8.21";
+  version = "2.8.22";
 
   outputs = [
     "out"
@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "https://github.com/rrthomas/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
-    hash = "sha256-3Sp2JpfEYxSKj1mGcIml6/LdFEnYafk3ZLdsErz4rMA=";
+    hash = "sha256-8+eUFfctmhZAk/2ndPOHRFSc586CA+ZE4wNNhYIEsy0=";
   };
 
   strictDeps = true;
