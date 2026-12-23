@@ -6,12 +6,12 @@
 
 python3Packages.buildPythonPackage rec {
   pname = "lesscpy";
-  version = "0.15.2";
+  version = "0.16.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-T2t/NMIsXOE35+4oDcsZhK3g1QC22rWR1KTYQlLRjek=";
+    hash = "sha256-7sZTmAACnKM7oVR0dt7uLqYpJLWZBPM1w+Q/08Bd6BQ=";
   };
 
   build-system = with python3Packages; [ setuptools ];
