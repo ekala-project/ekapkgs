@@ -11,13 +11,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "grype";
-  version = "0.122.1";
+  version = "0.124.0";
 
   src = fetchFromGitHub {
     owner = "anchore";
     repo = "grype";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0okhnDGxU/WyR68qRbldAq0oDGGXGjQQ2WknUpuEHz4=";
+    hash = "sha256-gWLPzVTne1rJXv4I3cniJ70zAh5xk7f4VzCfhkpSBGM=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
 
   proxyVendor = true;
 
-  vendorHash = "sha256-yje88HaqAK2fEzbiEmYDU7yUga48WZgXuWK0j2MQD6A=";
+  vendorHash = "sha256-Ndj7KHOr0DfURknEqr/acUUidgCazHITyDqcs6y9DGo=";
 
   nativeBuildInputs = [ installShellFiles ];
 
