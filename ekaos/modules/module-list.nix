@@ -32,6 +32,7 @@
   ./hardware/sensor/iio.nix
   ./hardware/xpadneo.nix
   ./hardware/xpad-noone.nix
+  ./hardware/new-lg4ff.nix
 
   # System modules
   ./system/toplevel.nix
