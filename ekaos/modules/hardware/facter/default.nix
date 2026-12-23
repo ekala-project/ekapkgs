@@ -29,6 +29,7 @@
     ./ledger.nix
     ./logitech.nix
     ./networking.nix
+    ./nitrokey.nix
     ./nvidia.nix
     ./power.nix
     ./printing.nix
