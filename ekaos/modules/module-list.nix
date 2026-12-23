@@ -464,4 +464,5 @@
   ./services/security/infnoise.nix
   ./services/security/jitterentropy-rngd.nix
   ./services/security/munge.nix
+  ./services/security/oauth2-proxy-nginx.nix
 ]
