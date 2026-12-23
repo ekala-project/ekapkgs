@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "qdrant";
-  version = "1.20.3";
+  version = "1.20.4";
 
   src = fetchFromGitHub {
     owner = "qdrant";
     repo = "qdrant";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DemNcG6HrRC3aLARZXRFcjh3nVSQu67yzsucwN+tLJ8=";
+    hash = "sha256-0ZSStPKnP+dsZCuNY8nRWzxglHuugOHbLwI1CbmG2oA=";
   };
 
-  cargoHash = "sha256-svNYp5fe9GU6V+fAYLoRPzHfdNPP755PoNFPO4TS+qE=";
+  cargoHash = "sha256-6RhZ5butPmNpAWuLAMTLdHQqIYF4Ukj9zUYUtMPXD8g=";
 
   nativeBuildInputs = [
     protobuf
