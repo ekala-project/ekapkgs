@@ -135,27 +135,35 @@ let
       (vendor.value or 0) == vendorId && (device.value or 0) == deviceId
     ) allPci;
 
-  # Query if a facter report contains a USB device with the given vendor ID
-  hasUsbVendor =
-    vendorId:
+  # All USB devices in a facter report. hwinfo files a USB device under
+  # its function (keyboard, mouse, fingerprint, joystick, ...), under
+  # `usb`, or under `unknown`, so every category is searched. An entry
+  # without a bus type is taken to be USB.
+  usbDevices =
     {
       hardware ? { },
       ...
     }:
+    builtins.filter (entry: builtins.isAttrs entry && (entry.bus_type.name or "USB") == "USB") (
+      lib.concatLists (builtins.filter builtins.isList (builtins.attrValues hardware))
+    );
+
+  # "VVVV:PPPP" (upper-case hex) for a facter hardware entry
+  usbId =
+    entry: "${toZeroPaddedHex (entry.vendor.value or 0)}:${toZeroPaddedHex (entry.device.value or 0)}";
+
+  # Query if a facter report contains a USB device with the given vendor ID
+  hasUsbVendor =
+    vendorId: report: builtins.any (entry: (entry.vendor.value or 0) == vendorId) (usbDevices report);
+
+  # Query if a facter report contains a USB device matching any of the given
+  # "vvvv:pppp" ids (hex, case-insensitive)
+  hasUsbDevice =
+    ids: report:
     let
-      allUsb =
-        (hardware.fingerprint_reader or [ ])
-        ++ (hardware.joystick or [ ])
-        ++ (hardware.scanner or [ ])
-        ++ (hardware.printer or [ ]);
+      wanted = lib.genAttrs (map lib.toUpper ids) (_: true);
     in
-    builtins.any (
-      {
-        vendor ? { },
-        ...
-      }:
-      (vendor.value or 0) == vendorId
-    ) allUsb;
+    builtins.any (entry: wanted ? ${usbId entry}) (usbDevices report);
 
   # Check if the facter report indicates a convertible/tablet chassis
   # SMBIOS: 30=Tablet, 31=Convertible, 32=Detachable
@@ -214,7 +222,10 @@ in
     hasProduct
     isDevice
     hasPciDevice
+    usbDevices
+    usbId
     hasUsbVendor
+    hasUsbDevice
     isConvertibleChassis
     hasNetworkVendor
     hasDriver

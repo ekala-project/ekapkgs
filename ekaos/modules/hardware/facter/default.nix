@@ -15,7 +15,7 @@
     ./camera.nix
     ./cpu.nix
     ./disk.nix
-    ./fingerprint.nix
+    ./fingerprint
     ./firmware.nix
     ./firmware-split.nix
     ./fwupd.nix
