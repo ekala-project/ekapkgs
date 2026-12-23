@@ -425,4 +425,5 @@
   ./services/databases/rethinkdb.nix
   ./services/databases/surrealdb.nix
   ./services/databases/victorialogs.nix
+  ./services/databases/victoriametrics.nix
 ]
