@@ -420,4 +420,5 @@
   ./services/databases/openldap.nix
   ./services/databases/opentsdb.nix
   ./services/databases/pgbouncer.nix
+  ./services/databases/postgres-websockets.nix
 ]
