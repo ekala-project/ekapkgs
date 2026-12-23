@@ -476,4 +476,5 @@
   ./services/security/torify.nix
   ./services/security/torsocks.nix
   ./services/security/usbguard.nix
+  ./services/security/vaultwarden/default.nix
 ]
