@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fast-float";
-  version = "9.0.0";
+  version = "9.0.1";
 
   src = fetchFromGitHub {
     owner = "fastfloat";
     repo = "fast_float";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w818sqYvw5Ja9TNaa25gcnD98keeYtrIozrkuSEyMMs=";
+    hash = "sha256-OFG70dU21+3JWLBNoWct70Kmx7KrllAXwzktBgvQsjw=";
   };
 
   nativeBuildInputs = [
