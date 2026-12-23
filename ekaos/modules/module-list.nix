@@ -35,6 +35,7 @@
   ./hardware/nvidia.nix
   ./hardware/onlykey
   ./hardware/rtl-sdr.nix
+  ./hardware/system-76.nix
   ./hardware/trackpoint.nix
   ./hardware/sensor/iio.nix
   ./hardware/xpadneo.nix

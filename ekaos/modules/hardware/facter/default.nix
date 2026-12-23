@@ -38,6 +38,7 @@
     ./rtl-sdr.nix
     ./scanner.nix
     ./system.nix
+    ./system76.nix
     ./thermal.nix
     ./thunderbolt.nix
     ./touchscreen.nix
