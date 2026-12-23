@@ -483,4 +483,5 @@
   ./services/web-servers/apache-httpd/default.nix
   ./services/web-servers/darkhttpd.nix
   ./services/web-servers/garage.nix
+  ./services/web-servers/hitch/default.nix
 ]

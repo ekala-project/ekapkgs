@@ -73,6 +73,7 @@
       cassandra = 300; # NixOS's
       kapacitor = 308; # NixOS's
       cockroachdb = 313; # NixOS's
+      hitch = 950;
       etcd = 952;
       pgbouncer = 953;
       memcached = 954;
@@ -138,6 +139,7 @@
       cassandra = 300;
       kapacitor = 308;
       cockroachdb = 313;
+      hitch = 950;
       etcd = 952;
       pgbouncer = 953;
       memcached = 954;
