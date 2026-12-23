@@ -413,4 +413,5 @@
   ./services/databases/firebird.nix
   ./services/databases/hbase-standalone.nix
   ./services/databases/influxdb.nix
+  ./services/databases/memcached.nix
 ]

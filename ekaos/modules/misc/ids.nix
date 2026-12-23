@@ -63,6 +63,7 @@
       cassandra = 300; # NixOS's
       cockroachdb = 313; # NixOS's
       etcd = 952;
+      memcached = 954;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
@@ -105,6 +106,7 @@
       cassandra = 300;
       cockroachdb = 313;
       etcd = 952;
+      memcached = 954;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
