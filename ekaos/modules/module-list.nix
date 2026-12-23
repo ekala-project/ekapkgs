@@ -393,4 +393,5 @@
   ./services/backup/bacula.nix
   ./services/backup/borgmatic.nix
   ./services/backup/btrbk.nix
+  ./services/backup/duplicity.nix
 ]
