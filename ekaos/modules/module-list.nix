@@ -32,6 +32,7 @@
   ./hardware/network/intel-2200bg.nix
   ./hardware/nitrokey.nix
   ./hardware/nvidia.nix
+  ./hardware/onlykey
   ./hardware/trackpoint.nix
   ./hardware/sensor/iio.nix
   ./hardware/xpadneo.nix

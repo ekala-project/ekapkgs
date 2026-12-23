@@ -31,6 +31,7 @@
     ./networking.nix
     ./nitrokey.nix
     ./nvidia.nix
+    ./onlykey.nix
     ./power.nix
     ./printing.nix
     ./scanner.nix
