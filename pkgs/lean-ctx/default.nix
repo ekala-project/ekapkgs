@@ -13,20 +13,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lean-ctx";
-  version = "3.12.20";
+  version = "3.12.25";
 
   src = fetchFromGitHub {
     owner = "yvgude";
     repo = "lean-ctx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FmPQCZTphslFtLtkjr2ifK2KOR8kYPclTq3p491hYaM=";
+    hash = "sha256-ydZLKuHu8nlyMgRfzDQtYBsCU07PzgRengiQh12HkKQ=";
   };
 
   cargoRoot = "rust";
 
   buildAndTestSubdir = "rust";
 
-  cargoHash = "sha256-UVYWzRaWvbeBMrvUdQx4Uzv0myNgf4AgmIr1P6+p9V8=";
+  cargoHash = "sha256-UkGVDYZnODjiOzoylWCspnV32YF0gBlnp0bYPH7a/Rc=";
 
   nativeBuildInputs = [
     cmake
