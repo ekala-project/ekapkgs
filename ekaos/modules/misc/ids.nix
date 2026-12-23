@@ -58,6 +58,7 @@
       nagios = 11; # NixOS's
       tor = 35; # NixOS's
       clamav = 51; # NixOS's
+      wwwrun = 54; # NixOS's
       bacula = 81; # NixOS's
       mysql = 84; # NixOS's
       firebird = 95; # NixOS's
@@ -123,6 +124,7 @@
       # Ported NixOS service modules
       tor = 35;
       clamav = 51;
+      wwwrun = 54;
       bacula = 81;
       mysql = 84;
       firebird = 95;

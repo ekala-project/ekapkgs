@@ -480,4 +480,5 @@
   ./services/security/yubikey-agent.nix
   # web-servers
   ./services/web-servers/agate.nix
+  ./services/web-servers/apache-httpd/default.nix
 ]
