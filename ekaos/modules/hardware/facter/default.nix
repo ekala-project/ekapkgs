@@ -25,6 +25,7 @@
     ./graphics.nix
     ./hackrf.nix
     ./hybrid-graphics.nix
+    ./infiniband.nix
     ./keyboard.nix
     ./laptop.nix
     ./ledger.nix
