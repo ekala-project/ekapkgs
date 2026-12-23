@@ -439,4 +439,5 @@
   ./services/monitoring/hdaps.nix
   ./services/monitoring/incron.nix
   ./services/monitoring/kapacitor.nix
+  ./services/monitoring/loki.nix
 ]

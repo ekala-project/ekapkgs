@@ -72,6 +72,7 @@
       neo4j = 955;
       openldap = 956;
       rethinkdb = 957;
+      loki = 958;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
@@ -123,6 +124,7 @@
       neo4j = 955;
       openldap = 956;
       rethinkdb = 957;
+      loki = 958;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
