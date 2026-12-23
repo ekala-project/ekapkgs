@@ -451,4 +451,5 @@
   ./services/monitoring/snmpd.nix
   ./services/monitoring/sysstat.nix
   ./services/monitoring/telegraf.nix
+  ./services/monitoring/thanos.nix
 ]
