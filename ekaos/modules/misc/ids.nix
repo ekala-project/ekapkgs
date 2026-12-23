@@ -30,6 +30,7 @@
       gpsd = 23; # NixOS's
       bind = 53; # NixOS's, before it went dynamic
       transmission = 70; # NixOS's
+      postgres = 71;
       nix-ssh = 104; # NixOS's, before it went dynamic
       gdm = 132; # NixOS's
       dnsmasq = 141; # NixOS's, before it went dynamic
@@ -65,6 +66,7 @@
       jackaudio = 17; # NixOS's
       bind = 53;
       transmission = 70;
+      postgres = 71;
       docker = 131;
       gdm = 132;
       dnsmasq = 141;
