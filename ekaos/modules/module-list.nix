@@ -44,6 +44,7 @@
   ./hardware/brillo.nix
   ./hardware/video/intel-gpu-tools.nix
   ./hardware/sensor/hddtemp.nix
+  ./hardware/pcmcia.nix
 
   # System modules
   ./system/toplevel.nix
