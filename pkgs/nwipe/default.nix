@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nwipe";
-  version = "0.43";
+  version = "0.43.2";
 
   src = fetchFromGitHub {
     owner = "martijnvanbrummelen";
     repo = "nwipe";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-Z9Grptk+wlTIh46mXY38JdTK4wr+J3W+CD6ZH0YrZXs=";
+    sha256 = "sha256-m4miq/oSgXY1kVxYOPVDs50SQ3izIDopOQ/XhIWbQu4=";
   };
 
   nativeBuildInputs = [
