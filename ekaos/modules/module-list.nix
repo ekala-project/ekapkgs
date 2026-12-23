@@ -407,4 +407,5 @@
   # databases
   ./services/databases/cassandra.nix
   ./services/databases/cockroachdb.nix
+  ./services/databases/dgraph.nix
 ]
