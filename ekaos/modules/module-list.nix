@@ -460,4 +460,5 @@
   ./services/security/clamav.nix
   ./services/security/crowdsec/default.nix
   ./services/security/endlessh.nix
+  ./services/security/haveged.nix
 ]
