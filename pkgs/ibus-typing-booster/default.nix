@@ -22,13 +22,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ibus-typing-booster";
-  version = "2.31.6";
+  version = "2.31.7";
 
   src = fetchFromGitHub {
     owner = "mike-fabian";
     repo = "ibus-typing-booster";
     tag = finalAttrs.version;
-    hash = "sha256-60pxAktMr4xzmIHQWHZAIo+W0VTwh/3vw/X0wds/3F4=";
+    hash = "sha256-5bN79IViyB2fonYU4G2uOCR8q1/1vD+g93uKnPB8gMQ=";
   };
 
   nativeBuildInputs = [
