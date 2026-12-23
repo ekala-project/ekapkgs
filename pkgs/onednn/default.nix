@@ -11,13 +11,13 @@
 # https://github.com/oneapi-src/oneDNN#oneapi-deep-neural-network-library-onednn
 stdenv.mkDerivation (finalAttrs: {
   pname = "onednn";
-  version = "3.14.2";
+  version = "3.15";
 
   src = fetchFromGitHub {
     owner = "uxlfoundation";
     repo = "oneDNN";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5F68tnluc2wMeyJMW7Js7olD2DzNNFCs6JkY7oWHro0=";
+    hash = "sha256-zn42JR8v0rzmFSKxcVMPkzeUj88GJNMfPRru0XHEL8U=";
   };
 
   outputs = [
@@ -43,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace $out/lib/cmake/dnnl/dnnl-targets.cmake \
       --replace "\''${_IMPORT_PREFIX}/" ""
   '';
+
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+(\\.[0-9]+)?)$";
 
   meta = {
     changelog = "https://github.com/uxlfoundation/oneDNN/releases/tag/v${finalAttrs.version}";
