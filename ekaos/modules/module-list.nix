@@ -474,4 +474,5 @@
   ./services/security/tang.nix
   ./services/security/tor.nix
   ./services/security/torify.nix
+  ./services/security/torsocks.nix
 ]
