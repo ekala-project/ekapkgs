@@ -436,4 +436,5 @@
   ./services/monitoring/gatus.nix
   ./services/monitoring/glances.nix
   ./services/monitoring/goss.nix
+  ./services/monitoring/hdaps.nix
 ]
