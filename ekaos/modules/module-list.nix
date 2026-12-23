@@ -431,4 +431,5 @@
   ./services/monitoring/arbtt.nix
   ./services/monitoring/below.nix
   ./services/monitoring/cadvisor.nix
+  ./services/monitoring/certspotter.nix
 ]
