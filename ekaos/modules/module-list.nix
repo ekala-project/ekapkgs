@@ -434,4 +434,5 @@
   ./services/monitoring/certspotter.nix
   ./services/monitoring/fusion-inventory.nix
   ./services/monitoring/gatus.nix
+  ./services/monitoring/glances.nix
 ]
