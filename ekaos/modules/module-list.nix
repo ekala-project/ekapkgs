@@ -40,6 +40,7 @@
   ./hardware/iosched.nix
   ./hardware/libftdi.nix
   ./hardware/libjaylink.nix
+  ./hardware/acpilight.nix
 
   # System modules
   ./system/toplevel.nix
