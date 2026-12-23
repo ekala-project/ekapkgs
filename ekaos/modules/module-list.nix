@@ -470,4 +470,5 @@
   ./services/security/physlock.nix
   ./services/security/reaction.nix
   ./services/security/sshguard.nix
+  ./services/security/step-ca.nix
 ]
