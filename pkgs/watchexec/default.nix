@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "watchexec";
-  version = "2.7.4";
+  version = "2.9.1";
 
   src = fetchFromGitHub {
     owner = "watchexec";
     repo = "watchexec";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qHZWucaHWQ1CPf/tEgUxUTO2HrUs5yvFYSFdfTy+SO8=";
+    hash = "sha256-Q5KI+3X0DOHM0o2R8ez17SmVf0DdU8AkxMh49PGInzM=";
   };
 
-  cargoHash = "sha256-dRmqRhKtvvNd/n2NN7L5BJvjw7Qmll5DA4Ivab75Ebs=";
+  cargoHash = "sha256-8OZfpaCowIGOhUAarNZRaBCm97HPW/Y57FU/b2lqWhM=";
 
   nativeBuildInputs = [ installShellFiles ];
 
@@ -41,6 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --fish completions/fish \
       --zsh completions/zsh
   '';
+
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)$";
 
   meta = {
     description = "Executes commands in response to file modifications";
