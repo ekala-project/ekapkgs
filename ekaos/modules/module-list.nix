@@ -487,4 +487,5 @@
   ./services/web-servers/keter/default.nix
   ./services/web-servers/lighttpd/default.nix
   ./services/web-servers/mighttpd2.nix
+  ./services/web-servers/phpfpm/default.nix
 ]
