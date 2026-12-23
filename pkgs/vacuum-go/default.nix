@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "vacuum-go";
-  version = "0.43.0";
+  version = "0.43.2";
 
   src = fetchFromGitHub {
     owner = "daveshanley";
     repo = "vacuum";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GA8DrYw1CyKie8M/EGVoYfnwFXhUkhjkq6mW2OK2wG4=";
+    hash = "sha256-7E+VT2Umqx1dFLk/ILYHJYl7qKvVuRDu5Jh2VnIo0xM=";
   };
 
-  vendorHash = "sha256-Vx8PGVQfil8U3wV+XCBmhtpvWWyXomKEibc7PwE0qtc=";
+  vendorHash = "sha256-N6pIZ7y8UxroT9XFXfHpMAmsitk0KV3tisvwOvCLOHI=";
 
   env.CGO_ENABLED = 0;
 
