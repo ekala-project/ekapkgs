@@ -391,4 +391,5 @@
   # ---- Ported from NixOS ----
   # backup
   ./services/backup/bacula.nix
+  ./services/backup/borgmatic.nix
 ]
