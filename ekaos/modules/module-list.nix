@@ -25,6 +25,7 @@
   ./hardware/firmware.nix
   ./hardware/facter
   ./hardware/cpu.nix
+  ./hardware/hackrf.nix
   ./hardware/ipu6.nix
   ./hardware/ipu7.nix
   ./hardware/ledger.nix
