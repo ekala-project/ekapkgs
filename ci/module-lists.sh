@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Fails if an EkaOS module list names a file that does not exist.
 #
-# A dangling entry breaks every system that imports the list, but nothing in
-# ci/eval.sh evaluates an EkaOS system, so it would otherwise go unnoticed.
-# This only needs builtins, so it is cheap: no package set is evaluated.
+# A dangling entry breaks every system that imports the list. ci/ekaos-eval.sh
+# would also fail, but this check only needs builtins, so it is cheap (no
+# package set is evaluated) and names the missing file directly.
 
 set -euo pipefail
 

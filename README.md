@@ -52,6 +52,10 @@ import "${ekapkgs}/ekaos" {
 }
 ```
 
+A minimal installer ISO (core modules only) can be built with
+`nix-build ekaos/configurations/iso-minimal.nix`; CI evaluates it via
+`ci/ekaos-eval.sh` as an end-to-end check of the EkaOS module set.
+
 ## What's included
 
 Ekapkgs merges packages from across the Ekala ecosystem:
