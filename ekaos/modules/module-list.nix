@@ -49,6 +49,7 @@
   ./hardware/cpu/x86-msr.nix
   ./hardware/cpu/amd-sev.nix
   ./hardware/cpu/intel-sgx.nix
+  ./hardware/cpu/amd-ryzen-smu.nix
 
   # System modules
   ./system/toplevel.nix
