@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubelogin";
-  version = "0.2.20";
+  version = "0.2.23";
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "kubelogin";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-cizq2jWhv75fAetk58XaHphAk3nwMkicaX4PFkFdx5s=";
+    sha256 = "sha256-G3GNadOMRVlYjo4OKBuKuEkeqOsRBCyzW5wg0EdBzpg=";
   };
 
-  vendorHash = "sha256-S5seDNIrtjt+MOJ2C8tVCEWy7FpDP8qjb9MTFMrkEJ0=";
+  vendorHash = "sha256-VKbreMONHPFuWsbo7s7nqyY83jh3yOwtCbZGc88UD60=";
 
   subPackages = [ "." ];
 
