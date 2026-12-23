@@ -421,4 +421,5 @@
   ./services/databases/opentsdb.nix
   ./services/databases/pgbouncer.nix
   ./services/databases/postgres-websockets.nix
+  ./services/databases/postgrest.nix
 ]
