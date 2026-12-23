@@ -126,6 +126,7 @@
       ekapkgs = 909;
       geoclue = 910;
       uinput = 930;
+      ftdi = 931;
       node-exporter = 9100;
       # Ported NixOS service modules
       tor = 35;

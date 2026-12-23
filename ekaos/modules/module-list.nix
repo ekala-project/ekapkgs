@@ -38,6 +38,7 @@
   ./hardware/sata.nix
   ./hardware/uinput.nix
   ./hardware/iosched.nix
+  ./hardware/libftdi.nix
 
   # System modules
   ./system/toplevel.nix
