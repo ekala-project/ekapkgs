@@ -459,4 +459,5 @@
   ./services/security/cfssl.nix
   ./services/security/clamav.nix
   ./services/security/crowdsec/default.nix
+  ./services/security/endlessh.nix
 ]
