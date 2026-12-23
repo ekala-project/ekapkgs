@@ -442,4 +442,5 @@
   ./services/monitoring/loki.nix
   ./services/monitoring/mimir.nix
   ./services/monitoring/monit.nix
+  ./services/monitoring/munin.nix
 ]

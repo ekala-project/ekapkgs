@@ -58,6 +58,7 @@
       bacula = 81; # NixOS's
       mysql = 84; # NixOS's
       firebird = 95; # NixOS's
+      munin = 102; # NixOS's
       influxdb = 125; # NixOS's
       hbase = 158; # NixOS's
       opentsdb = 159; # NixOS's
@@ -110,6 +111,7 @@
       bacula = 81;
       mysql = 84;
       firebird = 95;
+      munin = 102;
       influxdb = 125;
       hbase = 158;
       opentsdb = 159;
