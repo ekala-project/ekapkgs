@@ -404,4 +404,6 @@
   ./services/backup/tarsnap.nix
   ./services/backup/znapzend.nix
   ./services/backup/zrepl.nix
+  # databases
+  ./services/databases/cassandra.nix
 ]
