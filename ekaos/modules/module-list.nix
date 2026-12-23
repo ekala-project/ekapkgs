@@ -473,4 +473,5 @@
   ./services/security/step-ca.nix
   ./services/security/tang.nix
   ./services/security/tor.nix
+  ./services/security/torify.nix
 ]
