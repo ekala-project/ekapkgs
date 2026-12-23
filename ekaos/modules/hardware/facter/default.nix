@@ -26,6 +26,7 @@
     ./hybrid-graphics.nix
     ./keyboard.nix
     ./laptop.nix
+    ./logitech.nix
     ./networking.nix
     ./nvidia.nix
     ./power.nix
