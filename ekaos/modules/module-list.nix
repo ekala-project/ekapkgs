@@ -486,4 +486,5 @@
   ./services/web-servers/hitch/default.nix
   ./services/web-servers/keter/default.nix
   ./services/web-servers/lighttpd/default.nix
+  ./services/web-servers/mighttpd2.nix
 ]

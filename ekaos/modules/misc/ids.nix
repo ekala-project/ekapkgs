@@ -68,6 +68,7 @@
       hbase = 158; # NixOS's
       opentsdb = 159; # NixOS's
       telegraf = 256; # NixOS's
+      mighttpd2 = 285; # NixOS's
       monetdb = 290; # NixOS's
       restic = 291; # NixOS's
       cfssl = 299; # NixOS's
@@ -135,6 +136,7 @@
       influxdb = 125;
       hbase = 158;
       opentsdb = 159;
+      mighttpd2 = 285;
       monetdb = 290;
       restic = 291;
       cfssl = 299;
