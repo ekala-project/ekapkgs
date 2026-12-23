@@ -47,6 +47,39 @@ let
     else
       concatStringsSep "\n" (take idx lines ++ extra ++ drop idx lines);
 
+  gnomeKeyringPam = "${pkgs.gnome-keyring}/lib/security/pam_gnome_keyring.so";
+
+  # Unlock the GNOME keyring with the login password, as NixOS does: an
+  # optional pam_unix stores the password as the auth token for
+  # pam_gnome_keyring, and the real pam_unix line then reuses it
+  # (try_first_pass) instead of prompting a second time. The password and
+  # session modules go last, after pam_unix in their stacks.
+  injectGnomeKeyring =
+    service: text:
+    let
+      lines = splitString "\n" text;
+      idx = unixAuthIndex text;
+      unixLine = elemAt lines idx;
+      withAuth = concatStringsSep "\n" (
+        take idx lines
+        ++ [
+          "auth      optional    pam_unix.so likeauth nullok"
+          "auth      optional    ${gnomeKeyringPam}"
+          (if hasInfix "try_first_pass" unixLine then unixLine else "${unixLine} try_first_pass")
+        ]
+        ++ drop (idx + 1) lines
+      );
+    in
+    if !service.enableGnomeKeyring || idx == null then
+      text
+    else
+      withAuth
+      + ''
+
+        password  optional    ${gnomeKeyringPam} use_authtok
+        session   optional    ${gnomeKeyringPam} auto_start
+      '';
+
   # PAM service type definition
   pamServiceOpts =
     {
@@ -87,6 +120,15 @@ let
             Whether to accept a fingerprint (pam_fprintd) before falling back to
             the password. Inserted before the service's first pam_unix auth line;
             services without one (e.g. `other`) are left unchanged.
+          '';
+        };
+
+        enableGnomeKeyring = mkOption {
+          type = types.bool;
+          default = false;
+          description = ''
+            Whether to unlock the GNOME keyring (pam_gnome_keyring) with the
+            login password and start gnome-keyring-daemon for the session.
           '';
         };
 
@@ -142,7 +184,7 @@ let
         service = cfg.services.${serviceName};
       in
       nameValuePair "pam.d/${serviceName}" {
-        text = injectAuthLines service (mkPamService service);
+        text = injectGnomeKeyring service (injectAuthLines service (mkPamService service));
         mode = "0644";
       }
     ) (attrNames cfg.services)
