@@ -78,6 +78,7 @@
       loki = 958;
       "_tuptime" = 959;
       vnstatd = 960;
+      "zabbix-agent" = 961;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;
@@ -133,6 +134,7 @@
       loki = 958;
       "_tuptime" = 959;
       vnstatd = 960;
+      "zabbix-agent" = 961;
       mysqlbackup = 962;
       btrbk = 965;
       pgbackrest = 966;

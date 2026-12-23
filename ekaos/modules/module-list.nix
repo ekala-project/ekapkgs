@@ -454,4 +454,5 @@
   ./services/monitoring/thanos.nix
   ./services/monitoring/tuptime.nix
   ./services/monitoring/vnstat.nix
+  ./services/monitoring/zabbix-agent.nix
 ]
