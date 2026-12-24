@@ -265,7 +265,7 @@ in
 
     # Write xorg.conf via environment.etc
     environment.etc."X11/xorg.conf" = {
-      text = builtins.readFile xorgConf;
+      source = xorgConf;
       mode = "0644";
     };
 
