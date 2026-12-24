@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.12.9";
+  version = "2026.12.15";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uLh6MiC+ebL5haPahey5PmS9x+9aG3n4D/q5UUmgo2s=";
+    hash = "sha256-HQ10Jgg5AkIkG9e+ORWfoQiTTFkywj6LgHnj+v/c/8w=";
   };
 
-  cargoHash = "sha256-hVeYn4K+2Xu+8PV8p48cbZUD0AgkXHzBZPpLJnLJdyQ=";
+  cargoHash = "sha256-88PQqmwSg42ZLpc7qBXp/RGCF5BMSRkycgOYaJFStaE=";
 
   nativeBuildInputs = [
     cmake
@@ -88,6 +88,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     mkdir -p $out/lib/mise
     touch $out/lib/mise/.disable-self-update
   '';
+
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)$";
 
   meta = {
     homepage = "https://mise.jdx.dev";
