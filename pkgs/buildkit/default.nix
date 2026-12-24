@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "buildkit";
-  version = "0.32.0";
+  version = "0.35.2";
 
   src = fetchFromGitHub {
     owner = "moby";
     repo = "buildkit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Kw3tTHpdB6hQmE9pfT3pBxzOxN6Lfv8uM/rLGPJrbI4=";
+    hash = "sha256-6rfD8B7YigySUaxOcePm6lEROHwT0RbfHVmTIRsj55E=";
   };
 
   vendorHash = null;
@@ -26,6 +26,8 @@ buildGoModule (finalAttrs: {
     "-X github.com/moby/buildkit/version.Version=${finalAttrs.version}"
     "-X github.com/moby/buildkit/version.Revision=${finalAttrs.src.rev}"
   ];
+
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+)$";
 
   meta = {
     description = "Concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit";
