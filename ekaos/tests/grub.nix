@@ -46,6 +46,9 @@ in
       };
 
     uefi = {
+      # Install to the removable-media path; the image builder has no EFI
+      # variables to register a boot entry in.
+      boot.loader.efi.canTouchEfiVariables = false;
       boot.loader.grub = {
         enable = true;
         device = "nodev";
