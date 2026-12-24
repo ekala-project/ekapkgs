@@ -91,6 +91,22 @@ let
 
   # [Unit] options shared by services, sockets and timers
   commonUnitOptions = {
+    overrideStrategy = mkOption {
+      type = types.enum [
+        "asDropinIfExists"
+        "asDropin"
+      ];
+      default = "asDropinIfExists";
+      description = ''
+        How the unit is installed. With `asDropinIfExists` it becomes the
+        drop-in `<unit>.d/overrides.conf` when a package (or systemd itself)
+        already ships a unit of that name, and a full unit otherwise.
+        `asDropin` always writes a drop-in. As in NixOS, settings in a
+        drop-in add to the packaged unit; reset list-valued keys such as
+        ExecStart with `[ "" ... ]`.
+      '';
+    };
+
     partOf = unitListOption "Units whose stop or restart also stops or restarts this unit.";
     requisite = unitListOption "Units that must already be active for this unit to start.";
     upholds = unitListOption "Units that are kept running while this unit is active.";
@@ -701,6 +717,15 @@ let
       ''
     );
 
+  placeUnits =
+    scope: suffix: mk: units:
+    concatStrings (
+      mapAttrsToList (
+        name: u:
+        "ekaosPlaceUnit \"$out/etc/systemd/${scope}\" ${escapeShellArg "${name}.${suffix}"} ${mk name u} ${u.overrideStrategy} ${scope}\n"
+      ) units
+    );
+
   # Filter to enabled services
   enabledSystemServices = filterAttrs (_: svc: svc.enable) cfg.services;
   enabledUserServices = filterAttrs (_: svc: svc.enable) cfg.user.services;
@@ -844,19 +869,9 @@ in
     # Sync defaultUnit → defaultTarget
     systemd.defaultTarget = mkDefault cfg.defaultUnit;
 
-    # Units shipped by systemd.packages are linked into the generated unit
-    # trees at build time (see etcBuildCommands below).
+    # Units shipped by systemd.packages, and the units generated here, are
+    # placed into the unit trees at build time (see etcBuildCommands below).
     environment.etc = mkMerge [
-      # Generated system service units
-      (listToAttrs (
-        mapAttrsToList (
-          name: svc:
-          nameValuePair "systemd/system/${name}.service" {
-            source = mkServiceUnit name svc;
-          }
-        ) enabledSystemServices
-      ))
-
       # Switch-engine drop-ins for package units
       (listToAttrs (
         mapAttrsToList (
@@ -865,46 +880,6 @@ in
             source = mkSwitchOverride unit ov;
           }
         ) cfg.switchOverrides
-      ))
-
-      # Generated system timer units
-      (listToAttrs (
-        mapAttrsToList (
-          name: tmr:
-          nameValuePair "systemd/system/${name}.timer" {
-            source = mkTimerUnit name tmr;
-          }
-        ) cfg.timers
-      ))
-
-      # Generated system socket units
-      (listToAttrs (
-        mapAttrsToList (
-          name: sock:
-          nameValuePair "systemd/system/${name}.socket" {
-            source = mkSocketUnit name sock;
-          }
-        ) cfg.sockets
-      ))
-
-      # Generated user service units
-      (listToAttrs (
-        mapAttrsToList (
-          name: svc:
-          nameValuePair "systemd/user/${name}.service" {
-            source = mkServiceUnit name svc;
-          }
-        ) enabledUserServices
-      ))
-
-      # Generated user socket units
-      (listToAttrs (
-        mapAttrsToList (
-          name: sock:
-          nameValuePair "systemd/user/${name}.socket" {
-            source = mkSocketUnit name sock;
-          }
-        ) cfg.user.sockets
       ))
 
       # Generated user target drop-ins
@@ -989,12 +964,34 @@ in
       ${mkUnitTreeCommands "system" cfg.install.system}
       ${mkUnitTreeCommands "user" cfg.install.user}
 
+      # Generated units go in after the packaged ones: a unit whose name
+      # already exists in the tree becomes a drop-in (see overrideStrategy).
+      # systemd's own units are found through its built-in search path, not
+      # the tree, so they count as existing as well.
+      ekaosUnitExists() {
+        [ -e "$1/$2" ] || [ -L "$1/$2" ] || [ -e "${cfg.package}/example/systemd/$3/$2" ]
+      }
+      ekaosPlaceUnit() {
+        local dir=$1 name=$2 src=$3 strategy=$4 scope=$5
+        if [ "$strategy" = asDropin ] || ekaosUnitExists "$dir" "$name" "$scope"; then
+          mkdir -p "$dir/$name.d"
+          ln -sfn "$src" "$dir/$name.d/overrides.conf"
+        else
+          ln -s "$src" "$dir/$name"
+        fi
+      }
+      ${placeUnits "system" "service" mkServiceUnit enabledSystemServices}
+      ${placeUnits "system" "socket" mkSocketUnit cfg.sockets}
+      ${placeUnits "system" "timer" mkTimerUnit cfg.timers}
+      ${placeUnits "user" "service" mkServiceUnit enabledUserServices}
+      ${placeUnits "user" "socket" mkSocketUnit cfg.user.sockets}
+
       # System targets: a drop-in for targets that already exist in the tree
       # (shipped by systemd or a package), a new unit otherwise.
       ${concatStrings (
         mapAttrsToList (name: tgt: ''
           t="$out/etc/systemd/system/${name}.target"
-          if [ -e "$t" ] || [ -L "$t" ]; then
+          if ekaosUnitExists "$out/etc/systemd/system" ${escapeShellArg "${name}.target"} system; then
             mkdir -p "$t.d"
             cp ${mkTargetDropIn name tgt} "$t.d/ekaos.conf"
           else
