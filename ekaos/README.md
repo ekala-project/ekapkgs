@@ -294,17 +294,10 @@ set, and it is socket-activated on `/nix/var/nix/daemon-socket/socket`.
 
 ### Coming from NixOS
 
-| NixOS | ekaOS |
-|---|---|
-| `systemd.services.<name>.<opt>` | `services.<name>.systemd.<opt>` |
-| `systemd.services.nix-daemon.*` | `services.nix-daemon.*` |
-| `systemd.tmpfiles.rules` / `systemd.tmpfiles.settings` | `tmpfiles.rules` (structured: `{ type = "directory"; path = ...; mode = ...; }`) |
-| `systemd.tmpfiles.packages` | `tmpfiles.packages` |
-| `zramSwap.enable` | `swap.zram.enable` |
-| `networking.dhcpcd.enable` | `services.dhcpcd.enable` |
-| `queued-build-hook.*` | `services.queued-build-hook.*` |
-| `services.openssh.settings.PasswordAuthentication` | `services.openssh.settings.passwordAuthentication` |
-| `networking.interfaces.<n>.ipv{4,6}.routes.*.options` (any ip-route attribute) | the same, limited to `metric`, `table`, `src`, `scope`, `protocol`, `mtu`, `advmss`, `initcwnd`, `initrwnd`, `quickack`, `fastopen_no_cookie`, `onlink` |
+Most NixOS options carry over. The differences (renamed options, the
+structured `tmpfiles.rules`, how ported `systemd.*` units behave, static
+ids, facter-driven hardware defaults, ...) are listed in
+[DIFFERENCES.md](DIFFERENCES.md).
 
 ## Installation (Manual)
 
