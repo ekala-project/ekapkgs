@@ -332,6 +332,17 @@ let
         default = { };
         description = "Systemd [Service] section options.";
       };
+
+      enableStrictShellChecks = mkOption {
+        type = types.bool;
+        default = cfg.enableStrictShellChecks;
+        defaultText = literalExpression "config.systemd.enableStrictShellChecks";
+        description = ''
+          Whether to run shellcheck on this service's script, preStart,
+          postStart, reload, preStop and postStop, and run them with
+          errexit, nounset and pipefail (writeShellApplication).
+        '';
+      };
     }
     // commonUnitOptions;
   };
@@ -567,13 +578,27 @@ let
     name: svc:
     let
       sc = svc.serviceConfig;
-      mkScript = suffix: text: "${pkgs.writeShellScript "${name}-${suffix}" text}";
+      # As in NixOS, strict checking writes the script with
+      # writeShellApplication (errexit, nounset, pipefail and shellcheck).
+      writeUnitScript =
+        scriptName: text:
+        let
+          safeName = replaceStrings [ "\\" "@" ] [ "-" "_" ] scriptName;
+        in
+        if svc.enableStrictShellChecks then
+          "${
+            pkgs.writeShellApplication {
+              name = safeName;
+              inherit text;
+            }
+          }/bin/${safeName}"
+        else
+          "${pkgs.writeShellScript safeName text}";
+      mkScript = suffix: writeUnitScript "${name}-${suffix}";
       execStart =
         if svc.script != null then
           [
-            "${pkgs.writeShellScript name svc.script}${
-              optionalString (svc.scriptArgs != "") " ${svc.scriptArgs}"
-            }"
+            "${writeUnitScript name svc.script}${optionalString (svc.scriptArgs != "") " ${svc.scriptArgs}"}"
           ]
         else
           toList (sc.ExecStart or [ ]);
@@ -851,6 +876,16 @@ in
         The units generated from systemd.*, keyed by "<scope>/<unit name>"
         (e.g. "system/foo.service"): { scope, name, file, overrideStrategy }.
         `file` is the rendered unit (a writeText derivation with `.text`).
+      '';
+    };
+
+    systemd.enableStrictShellChecks = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Default for systemd.services.<name>.enableStrictShellChecks (and
+        user services): shellcheck the generated unit scripts and run them
+        with errexit, nounset and pipefail.
       '';
     };
 
