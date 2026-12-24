@@ -466,6 +466,8 @@
   ./services/databases/victoriametrics.nix
   # logging
   ./services/logging/logrotate.nix
+  # mail
+  ./services/mail/mail.nix
   # monitoring
   ./services/monitoring/apcupsd.nix
   ./services/monitoring/arbtt.nix
