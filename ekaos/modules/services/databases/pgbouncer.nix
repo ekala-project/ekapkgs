@@ -3,6 +3,7 @@
   config,
   lib,
   pkgs,
+  utils,
   ...
 }:
 let
@@ -14,10 +15,6 @@ let
   );
   configPath = "pgbouncer/pgbouncer.ini";
 
-  # Inlined from NixOS's utils.escapeSystemdExecArgs (EkaOS has no `utils` module argument)
-  escapeSystemdExecArg =
-    arg: lib.replaceStrings [ "%" "$" ] [ "%%" "$$" ] (builtins.toJSON (toString arg));
-  escapeSystemdExecArgs = lib.concatMapStringsSep " " escapeSystemdExecArg;
 in
 {
   options.services.pgbouncer = {
@@ -282,7 +279,7 @@ in
         Type = "notify-reload";
         User = cfg.user;
         Group = cfg.group;
-        ExecStart = escapeSystemdExecArgs [
+        ExecStart = utils.escapeSystemdExecArgs [
           (lib.getExe cfg.package)
           "/etc/${configPath}"
         ];

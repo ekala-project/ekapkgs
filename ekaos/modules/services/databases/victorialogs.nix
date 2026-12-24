@@ -3,6 +3,7 @@
   config,
   pkgs,
   lib,
+  utils,
   ...
 }:
 let
@@ -21,10 +22,6 @@ let
     ;
   cfg = config.services.victorialogs;
 
-  # Inlined from NixOS's utils.escapeSystemdExecArgs (EkaOS has no `utils` module argument)
-  escapeSystemdExecArg =
-    arg: lib.replaceStrings [ "%" "$" ] [ "%%" "$$" ] (builtins.toJSON (toString arg));
-  escapeSystemdExecArgs = lib.concatMapStringsSep " " escapeSystemdExecArg;
   startCLIList = [
     "${cfg.package}/bin/victoria-logs"
     "-storageDataPath=/var/lib/${cfg.stateDir}"
@@ -105,7 +102,7 @@ in
       serviceConfig = {
         ExecStart = lib.concatStringsSep " " [
           (escapeShellArgs startCLIList)
-          (escapeSystemdExecArgs cfg.extraOptions)
+          (utils.escapeSystemdExecArgs cfg.extraOptions)
         ];
         DynamicUser = true;
         LoadCredential = lib.optional (

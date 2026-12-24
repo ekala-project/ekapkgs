@@ -13,27 +13,11 @@
   config,
   lib,
   pkgs,
+  utils,
   ...
 }:
 let
   cfg = config.services.logrotate;
-
-  # Inlined from NixOS's escapeSystemdExecArgs.
-  escapeSystemdExecArg =
-    arg:
-    let
-      s =
-        if lib.isPath arg then
-          "${arg}"
-        else if lib.isString arg then
-          arg
-        else if lib.isInt arg || lib.isFloat arg || lib.isDerivation arg then
-          toString arg
-        else
-          throw "escapeSystemdExecArg only allows strings, paths, numbers and derivations";
-    in
-    lib.replaceStrings [ "%" "$" ] [ "%%" "$$" ] (builtins.toJSON s);
-  escapeSystemdExecArgs = lib.concatMapStringsSep " " escapeSystemdExecArg;
 
   generateLine =
     n: v:
@@ -150,7 +134,7 @@ let
   mailUsed = lib.foldr (n: a: a || (n.mail or false) != false) false (lib.attrValues cfg.settings);
   mailOption = lib.optionalString (
     mailUsed && cfg.mailCommand != null
-  ) "--mail=${escapeSystemdExecArg cfg.mailCommand}";
+  ) "--mail=${utils.escapeSystemdExecArg cfg.mailCommand}";
 in
 {
   options = {
@@ -337,7 +321,7 @@ in
 
       serviceConfig = {
         Type = "oneshot";
-        ExecStart = "${lib.getExe pkgs.logrotate} ${escapeSystemdExecArgs cfg.extraArgs} ${mailOption} /etc/logrotate.conf";
+        ExecStart = "${lib.getExe pkgs.logrotate} ${utils.escapeSystemdExecArgs cfg.extraArgs} ${mailOption} /etc/logrotate.conf";
 
         # performance
         Nice = 19;
@@ -391,7 +375,7 @@ in
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
-        ExecStart = "${pkgs.logrotate}/sbin/logrotate ${escapeSystemdExecArgs cfg.extraArgs} --debug /etc/logrotate.conf";
+        ExecStart = "${pkgs.logrotate}/sbin/logrotate ${utils.escapeSystemdExecArgs cfg.extraArgs} --debug /etc/logrotate.conf";
       };
     };
   };

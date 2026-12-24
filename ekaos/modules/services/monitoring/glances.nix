@@ -3,6 +3,7 @@
   pkgs,
   config,
   lib,
+  utils,
   ...
 }:
 let
@@ -22,15 +23,6 @@ let
     port
     str
     ;
-
-  # Inlined from NixOS's utils.escapeSystemdExecArgs
-  escapeSystemdExecArg =
-    arg:
-    let
-      s = if builtins.isPath arg then "${arg}" else toString arg;
-    in
-    builtins.replaceStrings [ "%" "$" ] [ "%%" "$$" ] (builtins.toJSON s);
-  escapeSystemdExecArgs = lib.concatMapStringsSep " " escapeSystemdExecArg;
 
 in
 {
@@ -79,7 +71,7 @@ in
       serviceConfig = {
         Type = "simple";
         DynamicUser = true;
-        ExecStart = "${getExe cfg.package} --port ${toString cfg.port} ${escapeSystemdExecArgs cfg.extraArgs}";
+        ExecStart = "${getExe cfg.package} --port ${toString cfg.port} ${utils.escapeSystemdExecArgs cfg.extraArgs}";
         Restart = "on-failure";
 
         NoNewPrivileges = true;

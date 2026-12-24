@@ -3,27 +3,10 @@
   lib,
   options,
   pkgs,
+  utils,
   ...
 }:
 let
-  # Inlined from NixOS's utils.escapeSystemdPath.
-  escapeSystemdPath =
-    s:
-    let
-      replacePrefix =
-        p: r: s:
-        (if (lib.hasPrefix p s) then r + (lib.removePrefix p s) else s);
-      trim = s: lib.removeSuffix "/" (lib.removePrefix "/" s);
-      normalizedPath = lib.strings.normalizePath s;
-    in
-    lib.replaceStrings [ "/" ] [ "-" ] (
-      replacePrefix "." (lib.strings.escapeC [ "." ] ".") (
-        lib.strings.escapeC (lib.stringToCharacters " !\"#$%&'()*+,;<=>?@[\\]^`{|}~-") (
-          if normalizedPath == "/" then normalizedPath else trim normalizedPath
-        )
-      )
-    );
-
   gcfg = config.services.tarsnap;
   opt = options.services.tarsnap;
 
@@ -109,9 +92,9 @@ in
 
                 cachedir = lib.mkOption {
                   type = lib.types.nullOr lib.types.path;
-                  default = "/var/cache/tarsnap/${escapeSystemdPath config.keyfile}";
+                  default = "/var/cache/tarsnap/${utils.escapeSystemdPath config.keyfile}";
                   defaultText = lib.literalExpression ''
-                    "/var/cache/tarsnap/''${escapeSystemdPath config.${options.keyfile}}"
+                    "/var/cache/tarsnap/''${utils.escapeSystemdPath config.${options.keyfile}}"
                   '';
                   description = ''
                     The cache allows tarsnap to identify previously stored data

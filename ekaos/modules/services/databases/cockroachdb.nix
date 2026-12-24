@@ -3,6 +3,7 @@
   config,
   lib,
   pkgs,
+  utils,
   ...
 }:
 
@@ -12,16 +13,7 @@ let
   cfg = config.services.cockroachdb;
   crdb = cfg.package;
 
-  # Inlined from NixOS's utils.escapeSystemdExecArgs
-  escapeSystemdExecArg =
-    arg:
-    let
-      s = if builtins.isPath arg then "${arg}" else toString arg;
-    in
-    builtins.replaceStrings [ "%" "$" ] [ "%%" "$$" ] (builtins.toJSON s);
-  escapeSystemdExecArgs = concatMapStringsSep " " escapeSystemdExecArg;
-
-  startupCommand = escapeSystemdExecArgs (
+  startupCommand = utils.escapeSystemdExecArgs (
     [
       # Basic startup
       "${crdb}/bin/cockroach"
