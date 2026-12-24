@@ -22,6 +22,10 @@
 # Works on Linux and Darwin (no systemd/kernel dependencies).
 { lib, pkgs }:
 
+let
+  # lib with backfills for newer NixOS module code (see lib/lib-compat.nix)
+  moduleLib = import ./lib/lib-compat.nix lib;
+in
 {
   modules ? [ ],
   baseModules ? import ./modules/home-module-list.nix,
@@ -32,7 +36,8 @@ let
   eval = lib.evalModules {
     modules = baseModules ++ modules;
     specialArgs = {
-      inherit lib pkgs;
+      lib = moduleLib;
+      inherit pkgs;
       modulesPath = ./modules;
     }
     // specialArgs;
