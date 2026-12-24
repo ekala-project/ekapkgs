@@ -243,27 +243,20 @@ in
     services = {
       nginx = lib.mkIf cfg.configureNginx {
         enable = true;
-        # EkaOS nginx has no upstreams or proxyWebsockets options; proxy to
-        # the backend directly and add the websocket headers by hand.
+        upstreams.vaultwarden.servers."127.0.0.1:${toString cfg.config.ROCKET_PORT}" = { };
         virtualHosts.${cfg.domain} = {
           forceSSL = true;
-          locations =
-            let
-              backend = "http://127.0.0.1:${toString cfg.config.ROCKET_PORT}";
-              websocket = {
-                proxyPass = backend;
-                extraConfig = ''
-                  proxy_http_version 1.1;
-                  proxy_set_header Upgrade $http_upgrade;
-                  proxy_set_header Connection "upgrade";
-                '';
-              };
-            in
-            {
-              "/".proxyPass = backend;
-              "= /notifications/anonymous-hub" = websocket;
-              "= /notifications/hub" = websocket;
+          locations = {
+            "/".proxyPass = "http://vaultwarden";
+            "= /notifications/anonymous-hub" = {
+              proxyPass = "http://vaultwarden";
+              proxyWebsockets = true;
             };
+            "= /notifications/hub" = {
+              proxyPass = "http://vaultwarden";
+              proxyWebsockets = true;
+            };
+          };
         };
       };
 
