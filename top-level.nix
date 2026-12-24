@@ -16,6 +16,9 @@ final: prev: {
   # Creates development environments with running services using EkaOS modules
   mkDevShell = (final.callPackage ./dev-shell { }).mkDevShell;
 
+  # Used by pkgs.formats.{yaml,toml,...} to render configuration files
+  remarshal = final.python3Packages.toPythonApplication final.python3Packages.remarshal;
+
   # shellcheck without its docs, as nixpkgs defines it. writeShellApplication
   # runs it as its checkPhase when compiler.bootstrapAvailable is true; the
   # binary GHC used here does not carry that attribute, so set it.
