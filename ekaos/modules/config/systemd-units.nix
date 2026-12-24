@@ -799,21 +799,6 @@ in
       '';
     };
 
-    # Tmpfiles
-    systemd.tmpfiles = {
-      packages = mkOption {
-        type = types.listOf types.package;
-        default = [ ];
-        description = "Packages whose tmpfiles.d configuration should be installed.";
-      };
-
-      settings = mkOption {
-        type = types.attrsOf types.anything;
-        default = { };
-        description = "Tmpfiles settings (name -> rule attrsets).";
-      };
-    };
-
     # User services, sockets, and targets
     systemd.user = {
       services = mkOption {
@@ -859,21 +844,6 @@ in
     # Units shipped by systemd.packages are linked into the generated unit
     # trees at build time (see etcBuildCommands below).
     environment.etc = mkMerge [
-      # Tmpfiles from packages
-      (listToAttrs (
-        concatMap (
-          pkg:
-          let
-            tmpfilesDir = "${pkg}/lib/tmpfiles.d";
-          in
-          optional (builtins.pathExists tmpfilesDir) (
-            nameValuePair "tmpfiles.d/${pkg.name}" {
-              source = tmpfilesDir;
-            }
-          )
-        ) cfg.tmpfiles.packages
-      ))
-
       # Generated system service units
       (listToAttrs (
         mapAttrsToList (
@@ -1029,18 +999,6 @@ in
           fi
         '') cfg.targets
       )}
-    '';
-
-    system.activationScripts.systemd-units = stringAfter [ "etc" ] ''
-      # Link tmpfiles.d from packages
-      mkdir -p /etc/tmpfiles.d
-      for pkg_dir in /etc/tmpfiles.d/*/; do
-        [ -d "$pkg_dir" ] || continue
-        for conf in "$pkg_dir"/*; do
-          [ -f "$conf" ] || continue
-          ln -sf "$conf" "/etc/tmpfiles.d/$(basename "$conf")" 2>/dev/null || true
-        done
-      done
     '';
   };
 }

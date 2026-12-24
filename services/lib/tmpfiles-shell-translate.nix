@@ -1,49 +1,121 @@
 # Translate structured tmpfiles rules to shell script
-# Used by runit, launchd, and BSD rc.d platforms
+# Used by runit, launchd, and BSD rc.d platforms (and during activation on
+# systemd, before systemd-tmpfiles runs). Age-based cleanup and exclude
+# rules have no shell equivalent and are ignored.
 { lib, pkgs }:
 
 let
-  inherit (lib) concatMapStringsSep optionalString;
+  inherit (lib) concatMapStringsSep optionalString escapeShellArg;
+
+  owner =
+    rule: defaultUser: defaultGroup:
+    let
+      u = if rule.user == null then defaultUser else rule.user;
+      g = if rule.group == null then defaultGroup else rule.group;
+    in
+    if u == null && g == null then
+      null
+    else
+      "${optionalString (u != null) u}${optionalString (g != null) ":${g}"}";
+
+  # chmod/chown a path; `defaults` are applied when the rule leaves the
+  # field unset (null keeps whatever is there).
+  setAttrs =
+    {
+      rule,
+      path,
+      flags ? "",
+      mode ? null,
+      user ? null,
+      group ? null,
+    }:
+    let
+      m = if rule.mode == null then mode else rule.mode;
+      o = owner rule user group;
+    in
+    optionalString (m != null) "chmod ${flags}${m} ${path}\n"
+    + optionalString (o != null) "chown ${flags}${o} ${path}\n";
 
   # Convert a structured rule to shell commands
   ruleToShellCommands =
     rule:
+    let
+      p = escapeShellArg rule.path;
+      created = {
+        inherit rule;
+        path = p;
+        user = "root";
+        group = "root";
+      };
+    in
     if rule.type == "directory" then
       ''
-        mkdir -p ${rule.path}
-        chmod ${rule.mode} ${rule.path}
-        chown ${rule.user}:${rule.group} ${rule.path}
+        mkdir -p ${p}
       ''
+      + setAttrs (created // { mode = "0755"; })
     else if rule.type == "file" then
+      (
+        if rule.content != null then
+          ''
+            if ${optionalString (!rule.replace) "[ ! -e ${p} ] &&"} true; then
+              printf '%s' ${escapeShellArg rule.content} > ${p}
+            fi
+          ''
+        else if rule.replace then
+          ": > ${p}\n"
+        else
+          "[ -e ${p} ] || touch ${p}\n"
+      )
+      + setAttrs (created // { mode = "0644"; })
+    else if rule.type == "write" then
       ''
-        ${optionalString (rule.content != null) ''
-          if [ ! -f ${rule.path} ]; then
-            echo ${lib.escapeShellArg rule.content} > ${rule.path}
-          fi
-        ''}
-        ${optionalString (rule.content == null) ''
-          touch ${rule.path}
-        ''}
-        chmod ${rule.mode} ${rule.path}
-        chown ${rule.user}:${rule.group} ${rule.path}
+        if [ -f ${p} ]; then
+          printf '%s' ${escapeShellArg (if rule.content == null then "" else rule.content)} > ${p}
+        fi
       ''
     else if rule.type == "symlink" then
+      if rule.replace then
+        ''
+          rm -rf ${p}
+          ln -s ${escapeShellArg rule.target} ${p}
+        ''
+      else
+        ''
+          [ -e ${p} ] || [ -L ${p} ] || ln -s ${escapeShellArg rule.target} ${p}
+        ''
+    else if rule.type == "copy" then
+      optionalString rule.replace "rm -rf ${p}\n"
+      + ''
+        if [ ! -e ${p} ]; then
+          cp -r --no-preserve=ownership ${escapeShellArg rule.source} ${p}
+          chmod -R u+w ${p}
+        fi
       ''
-        ln -sf ${rule.target} ${rule.path}
-      ''
+      + setAttrs (created // { flags = "-R "; })
     else if rule.type == "remove" then
+      if rule.recursive then
+        ''
+          rm -rf ${p}
+        ''
+      else
+        ''
+          rm -f ${p} 2>/dev/null || rmdir ${p} 2>/dev/null || true
+        ''
+    else if rule.type == "permissions" || rule.type == "recursive-permissions" then
       ''
-        rm -rf ${rule.path} 2>/dev/null || true
+        if [ -e ${p} ]; then
       ''
-    else if rule.type == "recursive-permissions" then
-      ''
-        if [ -e ${rule.path} ]; then
-          chmod -R ${rule.mode} ${rule.path}
-          chown -R ${rule.user}:${rule.group} ${rule.path}
+      + setAttrs {
+        inherit rule;
+        path = p;
+        flags = optionalString (rule.type == "recursive-permissions") "-R ";
+      }
+      + ''
         fi
       ''
     else
-      "# Unknown rule type: ${rule.type}";
+      # exclude: only affects age-based cleanup
+      "";
 
 in
 {

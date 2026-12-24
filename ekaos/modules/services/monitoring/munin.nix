@@ -385,11 +385,15 @@ in
       };
 
       # munin_stats plugin breaks as of 2.0.33 when this doesn't exist
-      systemd.tmpfiles.settings."10-munin"."/run/munin".d = {
-        mode = "0755";
-        user = "munin";
-        group = "munin";
-      };
+      tmpfiles.rules = [
+        {
+          type = "directory";
+          path = "/run/munin";
+          mode = "0755";
+          user = "munin";
+          group = "munin";
+        }
+      ];
 
     })
     (lib.mkIf cronCfg.enable {
@@ -415,20 +419,21 @@ in
         };
       };
 
-      systemd.tmpfiles.settings."20-munin" =
-        let
-          defaultConfig = {
+      tmpfiles.rules =
+        map
+          (path: {
+            type = "directory";
+            inherit path;
             mode = "0755";
             user = "munin";
             group = "munin";
-          };
-        in
-        {
-          "/run/munin".d = defaultConfig;
-          "/var/log/munin".d = defaultConfig;
-          "/var/www/munin".d = defaultConfig;
-          "/var/lib/munin".d = defaultConfig;
-        };
+          })
+          [
+            "/run/munin"
+            "/var/log/munin"
+            "/var/www/munin"
+            "/var/lib/munin"
+          ];
     })
   ];
 }

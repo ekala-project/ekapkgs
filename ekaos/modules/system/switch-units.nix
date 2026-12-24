@@ -13,11 +13,6 @@
   ...
 }:
 
-let
-  tmpfilesSystemd = import ../../../services/lib/tmpfiles-systemd-translate.nix {
-    inherit lib pkgs;
-  };
-in
 {
   config = lib.mkIf (config.serviceManager.systemd.enable or false) {
     systemd.switchOverrides = {
@@ -53,11 +48,7 @@ in
         "shutdown.target"
       ];
       conflicts = [ "shutdown.target" ];
-      restartTriggers =
-        config.systemd.tmpfiles.packages
-        ++ lib.optional (config.tmpfiles.rules != [ ]) (
-          tmpfilesSystemd.toTmpfilesConf config.tmpfiles.rules
-        );
+      restartTriggers = [ config.tmpfiles.directory ];
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = "yes";

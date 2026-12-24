@@ -163,9 +163,13 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ pkgs.kapacitor ];
 
-    systemd.tmpfiles.settings."10-kapacitor".${cfg.dataDir}.d = {
-      inherit (cfg) user group;
-    };
+    tmpfiles.rules = [
+      {
+        type = "directory";
+        path = cfg.dataDir;
+        inherit (cfg) user group;
+      }
+    ];
 
     systemd.services.kapacitor = {
       description = "Kapacitor Real-Time Stream Processing Engine";

@@ -1,40 +1,60 @@
-# Translate structured tmpfiles rules to systemd tmpfiles.d format
+# Translate structured tmpfiles rules to systemd tmpfiles.d(5) format
 { lib, pkgs }:
 
 let
-  inherit (lib) concatStringsSep;
+  inherit (lib) concatMapStrings;
+
+  # Fields are whitespace separated and C-unescaped; "%" introduces a
+  # specifier. Rules are literal, so escape all of that.
+  escapeField =
+    s: lib.replaceStrings [ "%" ] [ "%%" ] (lib.strings.escapeC [ "\t" "\n" "\r" " " "\\" ] s);
+
+  orDash = v: if v == null then "-" else v;
 
   # Convert a structured rule to a tmpfiles.d line
   ruleToTmpfilesLine =
     rule:
     let
+      plus = lib.optionalString rule.replace "+";
       typeChar =
         {
           directory = "d";
-          file = "f";
-          symlink = "L";
-          remove = "r";
+          file = "f${plus}";
+          write = "w";
+          symlink = "L${plus}";
+          copy = "C${plus}";
+          remove = if rule.recursive then "R" else "r";
+          permissions = "z";
           recursive-permissions = "Z";
+          exclude = "x";
         }
         .${rule.type};
-      age = if rule.age != null then rule.age else "-";
       argument =
         if rule.type == "symlink" then
-          rule.target or "-"
-        else if rule.type == "file" && rule.content != null then
+          rule.target
+        else if rule.type == "copy" then
+          rule.source
+        else if rule.type == "file" || rule.type == "write" then
           rule.content
         else
-          "-";
+          null;
     in
-    "${typeChar} ${rule.path} ${rule.mode} ${rule.user} ${rule.group} ${age} ${argument}";
+    lib.concatStringsSep " " [
+      typeChar
+      (escapeField rule.path)
+      (orDash rule.mode)
+      (orDash rule.user)
+      (orDash rule.group)
+      (orDash rule.age)
+      (if argument == null then "-" else escapeField argument)
+    ]
+    + "\n";
 
+  toTmpfilesConf = concatMapStrings ruleToTmpfilesLine;
 in
 {
-  # Generate tmpfiles.d config file content
-  toTmpfilesConf = rules: concatStringsSep "\n" (map ruleToTmpfilesLine rules);
+  inherit toTmpfilesConf;
 
   # Generate tmpfiles.d config as a derivation
-  toTmpfilesConfFile =
-    name: rules:
-    pkgs.writeText "${name}-tmpfiles.conf" (concatStringsSep "\n" (map ruleToTmpfilesLine rules));
+  toTmpfilesConfFile = name: rules: pkgs.writeText "${name}-tmpfiles.conf" (toTmpfilesConf rules);
 }

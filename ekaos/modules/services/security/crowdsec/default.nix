@@ -677,25 +677,26 @@ in
       toYaml = lib.generators.toYAML { };
 
       createDirectory = dirPath: {
-        name = dirPath;
-        value.d = {
-          user = cfg.user;
-          group = cfg.group;
-        };
+        type = "directory";
+        path = dirPath;
+        user = cfg.user;
+        group = cfg.group;
       };
 
       createFile = dstPath: content: {
-        name = dstPath;
-        value."f+" = {
-          user = cfg.user;
-          group = cfg.group;
-          argument = lib.replaceStrings [ "%" ] [ "%%" ] content;
-        };
+        type = "file";
+        path = dstPath;
+        replace = true;
+        user = cfg.user;
+        group = cfg.group;
+        inherit content;
       };
 
       createSymlink = src: dst: {
-        name = dst;
-        value."L+".argument = src;
+        type = "symlink";
+        path = dst;
+        replace = true;
+        target = src;
       };
 
       createEnumeratedSymlinks =
@@ -713,8 +714,10 @@ in
                 rest = builtins.tail attrList;
 
                 entry = {
-                  name = dst_path;
-                  value."L+".argument = toString (json.generate "${toString idx}-nixos-generated.yaml" next_attr);
+                  type = "symlink";
+                  path = dst_path;
+                  replace = true;
+                  target = toString (json.generate "${toString idx}-nixos-generated.yaml" next_attr);
                 };
               in
               [ entry ] ++ (converter (idx + 1) rest);
@@ -723,8 +726,10 @@ in
         converter 0 attrList;
 
       linkNotificationPlugin = name: {
-        name = "${config_paths.plugin_dir}/notification-${name}";
-        value."C+".argument = "${cfg.package}/bin/notification-${name}";
+        type = "copy";
+        path = "${config_paths.plugin_dir}/notification-${name}";
+        replace = true;
+        source = "${cfg.package}/bin/notification-${name}";
       };
 
       directories = map createDirectory dirs;
@@ -769,34 +774,6 @@ in
       ];
 
       entries = directories ++ files ++ symlinks ++ enumeratedFiles ++ notificationFiles;
-
-      # Render like NixOS's systemd.tmpfiles.settings: C-escape the
-      # path and argument fields, "-" for unset fields.
-      escapeArgument = lib.strings.escapeC [
-        "\t"
-        "\n"
-        "\r"
-        " "
-        "\\"
-      ];
-      renderEntry =
-        { name, value }:
-        lib.concatStrings (
-          lib.mapAttrsToList (
-            type: rule:
-            lib.concatStringsSep " " [
-              type
-              (escapeArgument name)
-              (rule.mode or "-")
-              (rule.user or "-")
-              (rule.group or "-")
-              (rule.age or "-")
-              (if rule ? argument then escapeArgument rule.argument else "-")
-            ]
-            + "\n"
-          ) value
-        );
-      tmpfilesConf = lib.concatMapStrings renderEntry entries;
 
       # NixOS uses writeShellApplication, which needs shellcheck-minimal
       # (missing from ekapkgs); this reproduces its PATH and shell options.
@@ -1024,15 +1001,9 @@ in
                 };
             };
           };
-
-        # EkaOS has no systemd.tmpfiles.settings, so the same rules are
-        # rendered into a tmpfiles.d snippet shipped through
-        # systemd.tmpfiles.packages (which also re-runs systemd-tmpfiles on
-        # switch when the rules change).
-        tmpfiles.packages = [
-          (pkgs.writeTextDir "lib/tmpfiles.d/10-crowdsec.conf" tmpfilesConf)
-        ];
       };
+
+      tmpfiles.rules = entries;
 
       users = {
         users.${cfg.user} = {

@@ -22,7 +22,7 @@ with lib;
 
     systemd.packages = [ pkgs.colord ];
 
-    systemd.tmpfiles.packages = [ pkgs.colord ];
+    tmpfiles.packages = [ pkgs.colord ];
 
     users.users.colord = {
       isSystemUser = true;

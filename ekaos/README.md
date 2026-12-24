@@ -298,7 +298,8 @@ set, and it is socket-activated on `/nix/var/nix/daemon-socket/socket`.
 |---|---|
 | `systemd.services.<name>.<opt>` | `services.<name>.systemd.<opt>` |
 | `systemd.services.nix-daemon.*` | `services.nix-daemon.*` |
-| `systemd.tmpfiles.rules` (strings) | `tmpfiles.rules` (structured: `{ type = "directory"; path = ...; mode = ...; }`) |
+| `systemd.tmpfiles.rules` / `systemd.tmpfiles.settings` | `tmpfiles.rules` (structured: `{ type = "directory"; path = ...; mode = ...; }`) |
+| `systemd.tmpfiles.packages` | `tmpfiles.packages` |
 | `zramSwap.enable` | `swap.zram.enable` |
 | `networking.dhcpcd.enable` | `services.dhcpcd.enable` |
 | `queued-build-hook.*` | `services.queued-build-hook.*` |

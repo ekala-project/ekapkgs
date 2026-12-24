@@ -305,6 +305,20 @@ in
         name: serviceCfg: nameValuePair "${name}.service" { wantedBy = userWantedBy serviceCfg; }
       ) enabledUserServices;
 
+      # systemd's own tmpfiles.d snippets, which it would otherwise look for
+      # under /usr/lib. The set NixOS installs; var.conf provides the
+      # /var/run -> /run link.
+      tmpfiles.packages = [
+        (pkgs.runCommand "systemd-tmpfiles.d" { preferLocalBuild = true; } ''
+          mkdir -p $out/lib/tmpfiles.d
+          for conf in credstore home journal-nocow portables provision \
+            static-nodes-permissions systemd systemd-nologin systemd-nspawn \
+            systemd-pstore systemd-tmp tmp var x11; do
+            ln -s ${config.systemd.package}/example/tmpfiles.d/$conf.conf $out/lib/tmpfiles.d/
+          done
+        '')
+      ];
+
       # Add systemd units to /etc
       environment.etc = mkMerge [
         # Copy systemd unit files
@@ -340,35 +354,6 @@ in
             DefaultTimeoutStopSec=90s
           '';
         }
-
-        # systemd's own tmpfiles.d snippets, which it would otherwise look
-        # for under /usr/lib. The set NixOS installs; var.conf provides
-        # the /var/run -> /run link.
-        (listToAttrs (
-          map
-            (
-              conf:
-              nameValuePair "tmpfiles.d/${conf}" {
-                source = "${config.systemd.package}/example/tmpfiles.d/${conf}";
-              }
-            )
-            [
-              "credstore.conf"
-              "home.conf"
-              "journal-nocow.conf"
-              "portables.conf"
-              "provision.conf"
-              "static-nodes-permissions.conf"
-              "systemd.conf"
-              "systemd-nologin.conf"
-              "systemd-nspawn.conf"
-              "systemd-pstore.conf"
-              "systemd-tmp.conf"
-              "tmp.conf"
-              "var.conf"
-              "x11.conf"
-            ]
-        ))
 
         # Preset policy for first-boot unit enablement.  The 00- prefix gives
         # this file higher priority than the upstream 90-systemd.preset.
