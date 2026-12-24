@@ -5,7 +5,6 @@
   ...
 }:
 let
-  facterLib = import ./lib.nix lib;
   inherit (config.hardware.facter) report;
   cfg = config.hardware.facter.detected.nvidia;
   isBaremetal = config.hardware.facter.detected.virtualisation.none.enable;
@@ -37,21 +36,10 @@ let
   hasOtherGpu = builtins.length otherGpus > 0;
   isHybrid = hasNvidia && hasOtherGpu;
 
-  # Extract PCI bus ID from slot field in format "PCI:X:Y:Z"
-  slotToBusId =
-    slot:
-    let
-      # slot format is typically "0000:XX:YY.Z"
-      parts = lib.splitString ":" slot;
-      hasDomain = builtins.length parts >= 3;
-      # Drop the domain prefix if present
-      busStr = if hasDomain then builtins.elemAt parts 1 else builtins.elemAt parts 0;
-      rest = if hasDomain then builtins.elemAt parts 2 else builtins.elemAt parts 1;
-      devFn = lib.splitString "." rest;
-      devStr = builtins.elemAt devFn 0;
-      fnStr = if builtins.length devFn > 1 then builtins.elemAt devFn 1 else "0";
-    in
-    "PCI:${builtins.toString (facterLib.hexToInt busStr)}:${builtins.toString (facterLib.hexToInt devStr)}:${fnStr}";
+  # Generation detection: Turing (TU1xx, PCI device ID 0x1e00) and newer are
+  # supported by the open kernel modules; Volta/Pascal and older are not.
+  nvidiaDeviceId = if hasNvidia then (builtins.head nvidiaGpus).device.value or 0 else 0;
+  isTuringOrNewer = nvidiaDeviceId >= 7680; # 0x1e00
 
   # Simple hex string to int for bus IDs (handles 1-2 hex digits)
   hexToInt =
@@ -117,6 +105,16 @@ in
       defaultText = "hardware dependent";
     };
 
+    open = lib.mkOption {
+      type = lib.types.bool;
+      default = isTuringOrNewer;
+      defaultText = "hardware dependent";
+      description = ''
+        Whether the detected NVIDIA GPU is Turing or newer and should use the
+        open kernel modules (sets {option}`hardware.nvidia.open` by default).
+      '';
+    };
+
     busId = lib.mkOption {
       type = lib.types.str;
       default = nvidiaBusId;
@@ -154,6 +152,12 @@ in
       # Enable the NVIDIA hardware module with auto-detected settings
       (lib.mkIf cfg.enable {
         hardware.nvidia.enable = lib.mkDefault true;
+        # Answer the mandatory `hardware.nvidia.open` choice from the detected
+        # GPU generation; fall back to the proprietary modules when the
+        # selected driver branch ships no open variant.
+        hardware.nvidia.open = lib.mkDefault (
+          cfg.open && (config.hardware.nvidia.package.open or null) != null
+        );
         hardware.nvidia.prime.nvidiaBusId = lib.mkDefault cfg.busId;
       })
 
