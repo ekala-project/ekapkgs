@@ -190,6 +190,16 @@ let
     ) (attrNames cfg.services)
   );
 
+  # PAM stack for runuser(1) and runuser -l
+  runuserText = ''
+    auth      sufficient  pam_rootok.so
+    auth      required    pam_deny.so
+
+    account   required    pam_unix.so
+
+    session   required    pam_unix.so
+    session   required    pam_limits.so
+  '';
 in
 
 {
@@ -385,6 +395,14 @@ in
           session   required    pam_limits.so
           session   optional    pam_systemd.so
         '';
+      };
+
+      # runuser(1): root only, no session registration (as in NixOS)
+      runuser = {
+        text = runuserText;
+      };
+      runuser-l = {
+        text = runuserText;
       };
 
       # systemd user sessions
