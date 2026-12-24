@@ -139,9 +139,8 @@ in
 
         mail = {
           enable = lib.mkOption {
-            # TODO(ekaos): default to `config.services.mail.sendmailSetuidWrapper != null`
-            # once EkaOS has a services.mail module.
-            default = false;
+            default = config.services.mail.sendmailSetuidWrapper != null;
+            defaultText = lib.literalExpression "config.services.mail.sendmailSetuidWrapper != null";
             type = lib.types.bool;
             description = "Whenever to send e-mail notifications.";
           };
