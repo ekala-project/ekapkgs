@@ -149,6 +149,43 @@ in
       '';
     };
 
+    connectionTrackingModules = mkOption {
+      type = types.listOf types.str;
+      default = [ ];
+      example = [
+        "ftp"
+        "irc"
+        "sane"
+        "sip"
+        "tftp"
+        "amanda"
+        "h323"
+        "netbios_sn"
+        "pptp"
+        "snmp"
+      ];
+      description = ''
+        List of connection-tracking helpers that are loaded as
+        `nf_conntrack_<name>` kernel modules.
+
+        As helpers can pose a security risk, it is advised to keep this
+        empty and leave {option}`networking.firewall.autoLoadConntrackHelpers`
+        disabled unless you know what you are doing.
+
+        Loading of helpers is recommended to be done through the CT target.
+        More info: <https://home.regit.org/netfilter-en/secure-use-of-helpers/>
+      '';
+    };
+
+    autoLoadConntrackHelpers = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Whether to auto-load connection-tracking helpers
+        (`nf_conntrack_helper=1`). Removed from Linux 6.0 and newer.
+      '';
+    };
+
     identityPolicies = mkOption {
       type = types.listOf (
         types.submodule {
@@ -201,6 +238,21 @@ in
   };
 
   config = mkIf cfg.enable {
+    assertions = [
+      {
+        assertion =
+          cfg.autoLoadConntrackHelpers -> versionOlder config.boot.kernelPackages.kernel.version "6";
+        message = "conntrack helper autoloading has been removed from kernel 6.0 and newer";
+      }
+    ];
+
+    boot.kernelModules =
+      (optional cfg.autoLoadConntrackHelpers "nf_conntrack")
+      ++ map (x: "nf_conntrack_${x}") cfg.connectionTrackingModules;
+    boot.extraModprobeConfig = optionalString cfg.autoLoadConntrackHelpers ''
+      options nf_conntrack nf_conntrack_helper=1
+    '';
+
     # Always trust loopback
     networking.firewall.trustedInterfaces = [ "lo" ];
 
