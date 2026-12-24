@@ -8,7 +8,6 @@
 #   - ACME vhosts (enableACME/useACMEHost) are wired to the EkaOS
 #     security.acme module, which requests certificates during activation;
 #     there are no per-certificate acme-*.service units to order against.
-#   - Log rotation is not configured (EkaOS has no services.logrotate).
 #   - The ekapkgs apacheHttpd has no mod_systemd, mod_http2 or mod_lua, so
 #     the unit is Type=simple and virtualHosts.<name>.http2 defaults to
 #     false.
@@ -750,8 +749,19 @@ in
       pkg
     ];
 
-    # TODO(ekaos): rotate ${cfg.logDir}/*.log daily (28 kept, compressed,
-    # reloading httpd afterwards) once EkaOS has services.logrotate.
+    services.logrotate = optionalAttrs (cfg.logFormat != "none") {
+      enable = mkDefault true;
+      settings.httpd = {
+        files = "${cfg.logDir}/*.log";
+        su = "${cfg.user} ${cfg.group}";
+        frequency = "daily";
+        rotate = 28;
+        sharedscripts = true;
+        compress = true;
+        delaycompress = true;
+        postrotate = "${config.systemd.package}/bin/systemctl reload httpd.service > /dev/null 2>/dev/null || true";
+      };
+    };
 
     services.httpd.extraModules = mkBefore [
       # HTTP authentication mechanisms: basic and digest.
