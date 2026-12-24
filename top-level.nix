@@ -16,6 +16,21 @@ final: prev: {
   # Creates development environments with running services using EkaOS modules
   mkDevShell = (final.callPackage ./dev-shell { }).mkDevShell;
 
+  # shellcheck without its docs, as nixpkgs defines it. writeShellApplication
+  # runs it as its checkPhase when compiler.bootstrapAvailable is true; the
+  # binary GHC used here does not carry that attribute, so set it.
+  shellcheck-minimal =
+    let
+      drv = final.haskell.lib.compose.justStaticExecutables final.haskellPackages.ShellCheck;
+    in
+    drv.overrideAttrs (old: {
+      passthru = (old.passthru or { }) // {
+        compiler = drv.compiler // {
+          bootstrapAvailable = true;
+        };
+      };
+    });
+
   # Work around corrupted nix store entry for JDK bootstrap tarball:
   # the fixed-output derivation's DB entry exists but the file is missing on disk.
   # Using builtins.fetchurl creates a different store path that bypasses the issue.
