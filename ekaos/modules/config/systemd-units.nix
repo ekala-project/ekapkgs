@@ -593,7 +593,12 @@ let
             }
           }/bin/${safeName}"
         else
-          "${pkgs.writeShellScript safeName text}";
+          # As in NixOS, unit scripts stop at the first failing command.
+          "${pkgs.writeShellScript safeName ''
+            set -e
+
+            ${text}
+          ''}";
       mkScript = suffix: writeUnitScript "${name}-${suffix}";
       execStart =
         if svc.script != null then

@@ -93,11 +93,8 @@ tmpfiles.packages = [ pkgs.colord ]; # ships lib/tmpfiles.d/*.conf
 - Unit values render as in NixOS: booleans as `true`/`false`, lists as
   repeated keys, `null` drops the key. `path` accepts packages and plain
   directories.
-- `enableStrictShellChecks` (global and per service) is supported.
-- **Unit scripts do not run with `set -e`** unless strict shell checks are
-  enabled. NixOS prepends `set -e` to `script`, `preStart` and the other
-  lifecycle scripts. Ported scripts that rely on errexit must set it
-  themselves.
+- `enableStrictShellChecks` (global and per service) is supported. As in
+  NixOS, unit scripts (`script`, `preStart`, …) run with `set -e`.
 - Switch-engine settings for units EkaOS does not generate go in
   `systemd.switchOverrides."<unit>"` (NixOS: `X-…` keys on the unit).
   Timers use `onlyManualStart` instead of `X-OnlyManualStart`.
