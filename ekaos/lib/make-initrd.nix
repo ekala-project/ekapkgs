@@ -111,6 +111,8 @@ let
         nativeBuildInputs = [
           pkgs.buildPackages.nukeReferences
           pkgs.buildPackages.patchelf
+          # copy_bin_and_libs resolves shared libraries with ldd
+          pkgs.buildPackages.glibc.bin
         ];
         allowedReferences = [ "out" ];
       }
@@ -221,6 +223,7 @@ let
     mount -t proc proc /proc
     mount -t sysfs sysfs /sys
     mount -t devtmpfs devtmpfs /dev
+    mkdir -p /run
     mount -t tmpfs tmpfs /run
 
     # Redirect output to serial console if available
