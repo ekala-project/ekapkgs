@@ -482,6 +482,36 @@ let
     // commonUnitOptions;
   };
 
+  # Type for a systemd slice unit
+  sliceOptions = {
+    options = {
+      description = mkOption {
+        type = types.str;
+        default = "";
+        description = "Slice description.";
+      };
+
+      stopOnRemoval = stopOnRemovalOption;
+      onlyManualStart = onlyManualStartOption;
+
+      wantedBy = unitListOption "Targets that want this slice.";
+      requiredBy = unitListOption "Targets that require this slice.";
+      after = unitListOption "Units that must start before this slice.";
+      before = unitListOption "Units that must start after this slice.";
+
+      sliceConfig = mkOption {
+        type = unitConfigType;
+        default = { };
+        example = {
+          MemoryMax = "2G";
+          CPUWeight = 50;
+        };
+        description = "Systemd [Slice] section options (resource-control(5)).";
+      };
+    }
+    // commonUnitOptions;
+  };
+
   # Session variable value type — accepts string or list of strings
   sessionVarType = types.either types.str (types.listOf types.str);
 
@@ -669,6 +699,25 @@ let
       ${concatMapStringsSep "\n" (t: "RequiredBy=${t}") tmr.requiredBy}
     '';
 
+  # Generate a systemd slice unit file
+  mkSliceUnit =
+    name: slc:
+    pkgs.writeText "${name}.slice" ''
+      [Unit]
+      ${optionalString (slc.description != "") "Description=${slc.description}"}
+      ${concatMapStringsSep "\n" (d: "After=${d}") slc.after}
+      ${concatMapStringsSep "\n" (d: "Before=${d}") slc.before}
+      ${commonUnitLines slc}
+      ${switchKeys.unitLines name slc}
+
+      [Slice]
+      ${renderSection slc.sliceConfig}
+
+      [Install]
+      ${concatMapStringsSep "\n" (t: "WantedBy=${t}") slc.wantedBy}
+      ${concatMapStringsSep "\n" (t: "RequiredBy=${t}") slc.requiredBy}
+    '';
+
   # Switch-engine settings for units this configuration does not generate
   # (units shipped by packages), written as drop-ins.
   switchOverrideOptions = {
@@ -817,6 +866,17 @@ in
       description = "Systemd system socket definitions.";
     };
 
+    systemd.slices = mkOption {
+      type = types.attrsOf (types.submodule sliceOptions);
+      default = { };
+      example = literalExpression ''{ builds.sliceConfig.MemoryMax = "8G"; }'';
+      description = ''
+        Systemd system slice definitions. Assign services to a slice with
+        `serviceConfig.Slice = "<name>.slice"`. A slice systemd already
+        ships (e.g. system.slice) gets these settings as a drop-in.
+      '';
+    };
+
     systemd.targets = mkOption {
       type = types.attrsOf (types.submodule targetOptions);
       default = { };
@@ -839,6 +899,12 @@ in
         type = types.attrsOf (types.submodule socketOptions);
         default = { };
         description = "Systemd user socket definitions.";
+      };
+
+      slices = mkOption {
+        type = types.attrsOf (types.submodule sliceOptions);
+        default = { };
+        description = "Systemd user slice definitions.";
       };
 
       targets = mkOption {
@@ -920,6 +986,9 @@ in
       (mapAttrs' (
         name: tgt: nameValuePair "${name}.target" { inherit (tgt) wantedBy requiredBy; }
       ) cfg.targets)
+      (mapAttrs' (
+        name: slc: nameValuePair "${name}.slice" { inherit (slc) wantedBy requiredBy; }
+      ) cfg.slices)
     ];
 
     # services.<name>.startAt -> a timer of the same name
@@ -935,6 +1004,9 @@ in
       (mapAttrs' (
         name: sock: nameValuePair "${name}.socket" { inherit (sock) wantedBy; }
       ) cfg.user.sockets)
+      (mapAttrs' (
+        name: slc: nameValuePair "${name}.slice" { inherit (slc) wantedBy requiredBy; }
+      ) cfg.user.slices)
     ];
 
     # Build the system and user unit trees inside the /etc derivation.
@@ -983,8 +1055,10 @@ in
       ${placeUnits "system" "service" mkServiceUnit enabledSystemServices}
       ${placeUnits "system" "socket" mkSocketUnit cfg.sockets}
       ${placeUnits "system" "timer" mkTimerUnit cfg.timers}
+      ${placeUnits "system" "slice" mkSliceUnit cfg.slices}
       ${placeUnits "user" "service" mkServiceUnit enabledUserServices}
       ${placeUnits "user" "socket" mkSocketUnit cfg.user.sockets}
+      ${placeUnits "user" "slice" mkSliceUnit cfg.user.slices}
 
       # System targets: a drop-in for targets that already exist in the tree
       # (shipped by systemd or a package), a new unit otherwise.
