@@ -6,10 +6,6 @@
 
 { pkgs, ... }:
 
-let
-  ekapkgsModules = import ../modules/module-list.nix;
-in
-
 {
   name = "pipewire";
 
@@ -27,9 +23,7 @@ in
         ...
       }:
       {
-        imports = ekapkgsModules;
-
-        boot.kernelPackages = pkgs.linuxPackages;
+        boot.kernelPackages = pkgs.linux.pkgs;
         boot.loader.systemd-boot.enable = true;
         virtualisation.enable = true;
 
@@ -46,7 +40,7 @@ in
         # Create a test user for user services
         users.users.testuser = {
           isNormalUser = true;
-          password = "test";
+          initialPassword = "test";
           uid = 1000;
         };
       };

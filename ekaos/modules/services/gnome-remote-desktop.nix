@@ -29,7 +29,7 @@ in
     environment.systemPackages = [ pkgs.gnome-remote-desktop ];
 
     systemd.packages = [ pkgs.gnome-remote-desktop ];
-    systemd.tmpfiles.packages = [ pkgs.gnome-remote-desktop ];
+    tmpfiles.packages = [ pkgs.gnome-remote-desktop ];
 
     users.users.gnome-remote-desktop = {
       isSystemUser = true;

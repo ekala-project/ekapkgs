@@ -35,8 +35,9 @@ pkgs.hello
 ### EkaOS system configuration
 
 `ekaos/default.nix` evaluates an EkaOS system configuration (analogous to
-NixOS's `nixosSystem`) using corepkgs' EkaOS evaluator plus the ekapkgs
-modules:
+NixOS's `nixosSystem`). Ekapkgs is the sole home of EkaOS: the evaluator,
+boot/system/service modules, test framework (`pkgs.ekaosTest`) and dev
+shells (`pkgs.mkDevShell`) all live here:
 
 ```nix
 let
@@ -51,24 +52,28 @@ import "${ekapkgs}/ekaos" {
 }
 ```
 
+A minimal installer ISO (core modules only) can be built with
+`nix-build ekaos/configurations/iso-minimal.nix`; CI evaluates it via
+`ci/ekaos-eval.sh` as an end-to-end check of the EkaOS module set.
+
 ## What's included
 
 Ekapkgs merges packages from across the Ekala ecosystem:
 
 | Source | Contents |
 |--------|----------|
-| [corepkgs](https://github.com/ekala-project/corepkgs) | Stdenv, compilers, toolchains, core libraries, EkaOS modules |
+| [corepkgs](https://github.com/ekala-project/corepkgs) | Stdenv, compilers, toolchains, core libraries |
 | [haskell-pkgs](https://github.com/ekala-project/haskell-pkgs) | GHC and Haskell package set |
 | [python-packages](https://github.com/ekala-project/python-packages) | Python interpreters and package set |
 | [cuda-pkgs](https://github.com/ekala-project/cuda-pkgs) | CUDA toolkit and GPU libraries |
 | [r-pkgs](https://github.com/ekala-project/r-pkgs) | R interpreter and CRAN packages |
 | [vim-plugins](https://github.com/ekala-project/vim-plugins) | Vim and Neovim plugin set |
-| **ekapkgs** | Over 8,000 user-facing packages (including KDE, Perl and PostgreSQL extensions), EkaOS program and service modules |
+| **ekapkgs** | Over 8,000 user-facing packages (including KDE, Perl and PostgreSQL extensions), EkaOS (evaluator, modules, test framework, dev shells) |
 
 Together with corepkgs and the satellite repositories, the combined set
 provides tens of thousands of packages, along with EkaOS modules for
-system services such as OpenSSH, PostgreSQL and nginx (from corepkgs) and
-Kubo/IPFS, Ollama, Plex and Transmission (from ekapkgs).
+system services such as OpenSSH, PostgreSQL, nginx, Kubo/IPFS, Ollama,
+Plex and Transmission.
 
 ## Structure
 
@@ -80,10 +85,19 @@ perl/pkgs/       # Perl packages (perlPackages)
 python/pkgs/     # Python packages (python3Packages)
 postgresql/pkgs/ # PostgreSQL extensions
 ekaos/
+  eval-config.nix  # EkaOS system evaluator (ekaos/default.nix wraps it)
+  eval-home.nix    # Standalone home configuration evaluator
+  lib/             # Image builders, test driver, ekaosTest framework
   modules/
+    boot/ system/ config/ networking/ security/ ...  # Core OS modules
     programs/    # EkaOS program modules (fish, helix, hyprland, steam, etc.)
-    services/    # EkaOS service modules (kubo, ollama, plex, etc.)
+    services/    # EkaOS service modules (sshd, nginx, kubo, ollama, plex, etc.)
     home/        # Home modules
+  tests/         # VM tests (pkgs.ekaosTests)
+services/        # Cross-service-manager library (systemd/launchd/runit/rc.d)
+dev-shell/       # pkgs.mkDevShell and dev shell modules
+integration-tests/  # pkgs.integrationTests entry point
+examples/docker/ # Runit-supervised Docker image examples
 build-support/   # Desktop file utilities and hooks
 top-level.nix    # Overlay for overrides and aliases at pkgs scope
 pkgs-module.nix  # Aggregates all ecosystem overlays

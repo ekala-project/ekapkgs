@@ -34,6 +34,8 @@ jobs:
           extra-trusted-public-keys = ekala-corepkgs.cachix.org-1:DcZV+vegWoEzacbSdXFXU4S7728C0eS9RfGpKeyHd6w=
     - name: Check EkaOS module lists
       run: ./ci/module-lists.sh
+    - name: Evaluate minimal EkaOS installer ISO
+      run: ./ci/ekaos-eval.sh
     - name: Evaluate all packages
       run: ./ci/eval.sh
 

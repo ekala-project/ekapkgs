@@ -23,7 +23,7 @@
   libsecret,
   libva,
   libxkbcommon,
-  # TODO: nv-codec-headers-11 - not available
+  nv-codec-headers-12,
   pipewire,
   polkit,
   shaderc,
@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
     libsecret
     libva
     libxkbcommon
-    # TODO: nv-codec-headers-11 - not available
+    nv-codec-headers-12
     pipewire
     polkit
     systemd

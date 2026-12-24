@@ -1,0 +1,23 @@
+# Kernel xpad driver with Xbox One controller support removed
+# Ported from nixpkgs/nixos/modules/hardware/xpad-noone.nix
+{
+  config,
+  lib,
+  ...
+}:
+
+let
+  cfg = config.hardware.xpad-noone;
+in
+{
+  options.hardware.xpad-noone = {
+    enable = lib.mkEnableOption "the Xpad driver from the Linux kernel with support for Xbox One controllers removed";
+  };
+
+  config = lib.mkIf cfg.enable {
+    boot = {
+      blacklistedKernelModules = [ "xpad" ];
+      extraModulePackages = with config.boot.kernelPackages; [ xpad-noone ];
+    };
+  };
+}

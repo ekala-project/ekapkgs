@@ -67,8 +67,8 @@ in
         cfg.package
       ];
 
-      # Steam controller udev rules
-      services.udev.packages = [ pkgs.steam-unwrapped ];
+      # Steam controller / Valve Index udev rules and uinput (like NixOS)
+      hardware.steam-hardware.enable = mkDefault true;
 
       # 32-bit driver support for Steam
       hardware.graphics.enable32Bit = mkDefault true;

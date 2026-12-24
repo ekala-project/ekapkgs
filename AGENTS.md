@@ -4,6 +4,7 @@ Ekapkgs is an overlay repository that extends [corepkgs](https://github.com/ekal
 
 ## Commit Conventions
 
+- **EkaOS modules:** `ekaos/<module>: init | <succinct message>`
 - **One logical change per commit** — squash small linting fixes and trivial corrections into the commit they belong to rather than creating separate fixup commits
 - **Prefer `finalAttrs` over `rec`** for package expressions — use the `finalAttrs` pattern (e.g., `stdenv.mkDerivation (finalAttrs: { ... })`) instead of `rec { ... }`
 - **Run `nix fmt .` after every edit** — all `.nix` files must be formatted before committing
@@ -16,9 +17,15 @@ Ekapkgs aggregates corepkgs and satellite repositories (Python, Haskell, CUDA, R
 pkgs/                  # Package expressions (auto-registered in pkgs.* scope)
 top-level.nix          # Explicit overrides, aliases, and variant definitions
 python-packages.nix    # Python package overrides (applied after upstream)
-ekaos/modules/         # EkaOS service and program modules
-  services/            # Service modules (e.g., ollama, plex, lightdm)
-  programs/            # Program modules (auto-generated wrappers)
+ekaos/                 # EkaOS (sole home; nothing here may reference corepkgs' ekaos/)
+  eval-config.nix      # System evaluator; ekaos/default.nix is the public entry
+  eval-home.nix        # Standalone home evaluator
+  lib/                 # Image builders, test driver, ekaosTest framework
+  modules/             # Core OS, service, program, home and language modules
+  tests/               # VM tests (pkgs.ekaosTests)
+services/              # Cross-service-manager library (systemd/launchd/runit/rc.d)
+dev-shell/             # pkgs.mkDevShell
+integration-tests/     # pkgs.integrationTests
 build-support/         # Build helpers (desktop items, hooks)
 pins.nix               # Pinned dependencies from flake.lock
 ci/repos-packages.nix  # Unified derivation list for automated updates
@@ -35,6 +42,7 @@ ci/repos-packages.nix  # Unified derivation list for automated updates
 | Task | Guide |
 |------|-------|
 | Go (buildGoModule, vendorHash, ldflags, CGO_ENABLED, tags, subPackages, version pinning) | [go](.agents/skills/go/SKILL.md) |
+| EkaOS service module (services.*, cross-platform interface, systemd/launchd/runit) | [services](services/AGENTS.md) |
 
 ## Fixing Build Failures
 
@@ -66,4 +74,5 @@ When porting packages from nixpkgs, apply the following substitutions in additio
 - **Python overrides** go in `python-packages.nix`, not in `pkgs/`.
 - **`top-level.nix`** is an overlay (`final: prev:`) for aliases, variant wrappers, and overrides that can't be expressed as a simple `callPackage`.
 - **Validation** uses the same commands (`nix-instantiate -A`, `nix-build -A`, `nix fmt`) but run from this repo's root.
-- **EkaOS modules** live under `ekaos/modules/` — see `services/AGENTS.md` in corepkgs for service module conventions.
+- **EkaOS lives only here** — the evaluator, all modules (`ekaos/modules/`), `ekaosTest`/`ekaosTests`, `mkDevShell`, `integrationTests` and the `services/` library. corepkgs keeps only a minimal boot-test subset for its own CI; never import EkaOS code from `pins.corepkgs`. New modules must be added to `ekaos/modules/module-list.nix` (or `home-module-list.nix`). See [services/AGENTS.md](services/AGENTS.md) for service module conventions. When porting NixOS modules, follow [ekaos/DIFFERENCES.md](ekaos/DIFFERENCES.md) (e.g. `tmpfiles.rules` instead of `systemd.tmpfiles`, `homeDirectory` instead of `home`, static ids in `ekaos/modules/misc/ids.nix`).
+- **Before editing EkaOS modules**, read [ekaos/README.md](ekaos/README.md) (configuration model, `services.<name>` interface instead of a user-facing `systemd.*` namespace, boot process, activation and testing) as well as [ekaos/DIFFERENCES.md](ekaos/DIFFERENCES.md).
