@@ -77,6 +77,9 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
+  passthru.ekapkgs-update.version-regex = "^v([0-9]+\\.[0-9]+\\.[0-9]+(-beta\\.[0-9]+)?)$";
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     homepage = "http://www.povray.org/";
     description = "Persistence of Vision Raytracer";
