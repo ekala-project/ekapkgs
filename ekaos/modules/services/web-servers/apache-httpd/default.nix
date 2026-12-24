@@ -5,9 +5,6 @@
 #     ekapkgs php has no apxs2/zts build. Run PHP through php-fpm and
 #     mod_proxy_fcgi instead.
 #   - mod_auth_mellon (enableMellon) is not packaged in ekapkgs.
-#   - ACME vhosts (enableACME/useACMEHost) are wired to the EkaOS
-#     security.acme module, which requests certificates during activation;
-#     there are no per-certificate acme-*.service units to order against.
 #   - The ekapkgs apacheHttpd has no mod_systemd, mod_http2 or mod_lua, so
 #     the unit is Type=simple and virtualHosts.<name>.http2 defaults to
 #     false.
@@ -25,6 +22,7 @@ let
   cfg = config.services.httpd;
 
   acmeCfg = config.security.acme;
+  mkCertOwnershipAssertion = import ../../../security/acme-cert-ownership-assertion.nix lib;
 
   runtimeDir = "/run/httpd";
 
@@ -696,7 +694,20 @@ in
           `services.httpd.virtualHosts.<name>.useACMEHost` are mutually exclusive.
         '';
       }
-    ];
+    ]
+    ++ map (
+      name:
+      mkCertOwnershipAssertion {
+        cert = acmeCfg.certs.${name};
+        groups = config.users.groups;
+        services = [
+          (config.systemd.services.httpd // { name = "httpd"; })
+        ]
+        ++ lib.optional (vhostCertNames != [ ]) (
+          config.systemd.services.httpd-config-reload // { name = "httpd-config-reload"; }
+        );
+      }
+    ) vhostCertNames;
 
     warnings = mapAttrsToList (name: hostOpts: ''
       Using config.services.httpd.virtualHosts."${name}".servedFiles is deprecated and will become unsupported in a future release. Your configuration will continue to work as is but please migrate your configuration to config.services.httpd.virtualHosts."${name}".locations before the 20.09 release of NixOS.
@@ -715,22 +726,30 @@ in
       wwwrun.gid = mkDefault config.ids.gids.wwwrun;
     };
 
-    # TODO(ekaos): the EkaOS acme module keeps certificates in a root-only
-    # 0750 directory and has no per-certificate group or reload hook, so
-    # httpd (running as cfg.user) may be unable to read them until that
-    # module grows NixOS's per-certificate group and reload support.
-    security.acme.certs = listToAttrs (
-      map (
-        hostOpts:
-        nameValuePair hostOpts.hostName (
-          {
+    security.acme.certs =
+      let
+        acmePairs = map (
+          hostOpts:
+          let
+            hasRoot = hostOpts.acmeRoot != null;
+          in
+          nameValuePair hostOpts.hostName {
+            group = mkDefault cfg.group;
+            # if acmeRoot is null inherit config.security.acme
+            # Since config.security.acme.certs.<cert>.webroot's own default value
+            # should take precedence set priority higher than mkOptionDefault
+            webroot = mkOverride (if hasRoot then 1000 else 2000) hostOpts.acmeRoot;
+            # Also nudge dnsProvider to null in case it is inherited
+            dnsProvider = mkOverride (if hasRoot then 1000 else 2000) null;
             extraDomainNames = hostOpts.serverAliases;
-            reloadServices = [ "httpd" ];
+            # Use the vhost-specific email address if provided, otherwise let
+            # security.acme.email or security.acme.certs.<cert>.email be used.
+            email = mkOverride 2000 (if hostOpts.adminAddr != null then hostOpts.adminAddr else cfg.adminAddr);
+            # Filter for enableACME-only vhosts. Don't want to create dud certs
           }
-          // optionalAttrs (hostOpts.acmeRoot != null) { webroot = hostOpts.acmeRoot; }
-        )
-      ) (filter (hostOpts: hostOpts.useACMEHost == null) acmeEnabledVhosts)
-    );
+        ) (filter (hostOpts: hostOpts.useACMEHost == null) acmeEnabledVhosts);
+      in
+      listToAttrs acmePairs;
 
     # httpd requires a stable path to the configuration file for reloads
     environment.etc."httpd/httpd.conf".source = cfg.configFile;
@@ -819,7 +838,14 @@ in
     systemd.services.httpd = {
       description = "Apache HTTPD";
       wantedBy = [ "multi-user.target" ];
-      after = [ "network.target" ];
+      wants = concatLists (map (certName: [ "acme-${certName}.service" ]) vhostCertNames);
+      after = [
+        "network.target"
+      ]
+      # Ensure httpd runs with baseline certificates in place.
+      ++ map (certName: "acme-${certName}.service") vhostCertNames;
+      # Ensure httpd runs (with current config) before the actual ACME jobs run
+      before = map (certName: "acme-order-renew-${certName}.service") vhostCertNames;
       restartTriggers = [ cfg.configFile ];
 
       path = [
@@ -852,6 +878,35 @@ in
         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
       };
     };
+
+    # postRun hooks on cert renew can't be used to restart Apache since renewal
+    # runs as the unprivileged acme user. sslTargets are added to wantedBy + before
+    # which allows the acme-order-renew-$cert.service to signify the successful updating
+    # of certs end-to-end.
+    systemd.services.httpd-config-reload =
+      let
+        sslServices = map (certName: "acme-order-renew-${certName}.service") vhostCertNames;
+      in
+      mkIf (vhostCertNames != [ ]) {
+        wantedBy = sslServices ++ [ "multi-user.target" ];
+        # Before the finished targets, after the renew services.
+        # This service might be needed for HTTP-01 challenges, but we only want to confirm
+        # certs are updated _after_ config has been reloaded.
+        after = sslServices;
+        restartTriggers = [ cfg.configFile ];
+        # Block reloading if not all certs exist yet.
+        # Happens when config changes add new vhosts/certs.
+        unitConfig.ConditionPathExists = map (
+          certName: acmeCfg.certs.${certName}.directory + "/fullchain.pem"
+        ) vhostCertNames;
+        serviceConfig = {
+          Type = "oneshot";
+          TimeoutSec = 60;
+          ExecCondition = "${config.systemd.package}/bin/systemctl -q is-active httpd.service";
+          ExecStartPre = "${pkg}/bin/httpd -f /etc/httpd/httpd.conf -t";
+          ExecStart = "${config.systemd.package}/bin/systemctl reload httpd.service";
+        };
+      };
 
   };
 }
