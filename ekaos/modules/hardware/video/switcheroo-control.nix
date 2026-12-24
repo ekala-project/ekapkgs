@@ -16,9 +16,8 @@ in
 
   config = lib.mkIf cfg.enable {
     services.dbus.packages = [ cfg.package ];
-    # Tags discrete GPUs so the daemon can tell them apart
-    # TODO(ekaos): install its etc/udev/hwdb.d entries once ekaos has hwdb
-    # support (only needed for some Intel discrete GPUs)
+    # Tags discrete GPUs so the daemon can tell them apart (udev rules plus
+    # etc/udev/hwdb.d entries for some Intel discrete GPUs)
     services.udev.packages = [ cfg.package ];
     environment.systemPackages = [ cfg.package ];
     systemd = {
