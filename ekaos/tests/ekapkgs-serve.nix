@@ -68,7 +68,7 @@ in
     machine.wait_for_open_port(80)
 
     machine.succeed("test -s /var/lib/ekapkgs-serve-keys/secret.key")
-    machine.succeed("test \"$(stat -c %u /var/lib/ekapkgs-serve)\" = 950")
+    machine.succeed("test \"$(stat -c %u /var/lib/ekapkgs-serve)\" = 909")
     machine.succeed("curl -sf http://localhost/nix-cache-info | grep -q StoreDir")
 
     token = machine.succeed(

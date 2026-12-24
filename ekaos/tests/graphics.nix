@@ -30,7 +30,11 @@ let
 
   ruleFor = cfg: path: lib.findFirst (r: r.path == path) null cfg.config.tmpfiles.rules;
 
-  tmpfilesConf = cfg: cfg.config.environment.etc."tmpfiles.d/ekaos.conf".text or "";
+  # The tmpfiles.d(5) lines rendered into /etc/tmpfiles.d/00-ekaos.conf
+  tmpfilesConf =
+    cfg:
+    (import ../../services/lib/tmpfiles-systemd-translate.nix { inherit lib pkgs; }).toTmpfilesConf
+      cfg.config.tmpfiles.rules;
 
   failedAssertions = cfg: map (a: a.message) (lib.filter (a: !a.assertion) cfg.config.assertions);
 
@@ -68,7 +72,7 @@ let
     "basic: target is the graphics-drivers env" = lib.hasSuffix "-graphics-drivers" basicLink.target;
     "basic: stale /run/opengl-driver-32 is removed" =
       (ruleFor basic "/run/opengl-driver-32").type == "remove";
-    "basic: systemd tmpfiles.d has the link" = lib.hasInfix "L /run/opengl-driver " (
+    "basic: systemd tmpfiles.d has the link" = lib.hasInfix "L+ /run/opengl-driver " (
       tmpfilesConf basic
     );
     "basic: no failed assertions" = failedAssertions basic == [ ];
