@@ -40,7 +40,8 @@ let
     smbios = {
       system = {
         manufacturer = "LENOVO";
-        product_name = "ThinkPad X1 Carbon Gen 11";
+        # nixos-facter schema: smbios.system.product (not product_name)
+        product = "ThinkPad X1 Carbon Gen 11";
         version = "ThinkPad X1 Carbon Gen 11";
       };
       chassis = [
@@ -143,7 +144,7 @@ let
     smbios = {
       system = {
         manufacturer = "Micro-Star International Co., Ltd.";
-        product_name = "MS-7D78";
+        product = "MS-7D78";
       };
       chassis = [
         {
@@ -297,6 +298,7 @@ let
     smbios = {
       system = {
         manufacturer = "Dell Inc.";
+        # Legacy `product_name` key is still accepted as a fallback
         product_name = "XPS 15 9520";
       };
       chassis = [
@@ -417,6 +419,7 @@ let
   # ── Helpers ───────────────────────────────────────────────────────
 
   boolToStr = b: if b then "true" else "false";
+  facterLib = import ../modules/hardware/facter/lib.nix lib;
   hasParam = param: params: builtins.elem param params;
 
 in
@@ -442,6 +445,7 @@ pkgs.runCommand "facter-tests"
     intelUefiDetected = boolToStr intelThinkpad.config.hardware.facter.detected.uefi.supported;
     intelBaremetal = boolToStr intelThinkpad.config.hardware.facter.detected.virtualisation.none.enable;
     intelKsmEnabled = boolToStr intelThinkpad.config.hardware.ksm.enable;
+    intelIsThinkPad = boolToStr (facterLib.isThinkPad (builtins.fromJSON intelThinkpadReport));
 
     amdCpuDetected = boolToStr amdDesktop.config.hardware.facter.detected.cpu.amd.enable;
     amdGpuDetected = boolToStr amdDesktop.config.hardware.facter.detected.gpu.amd.enable;
@@ -476,6 +480,7 @@ pkgs.runCommand "facter-tests"
     nvKernelParams = builtins.toJSON nvidiaLaptop.config.boot.kernelParams;
     nvKernelModules = builtins.toJSON nvidiaLaptop.config.boot.initrd.kernelModules;
     nvTrackpointDetected = boolToStr nvidiaLaptop.config.hardware.facter.detected.trackpoint.enable;
+    nvIsDellXps = boolToStr (facterLib.isDellXps (builtins.fromJSON nvidiaLaptopReport));
 
     noFacterEnabled = boolToStr noFacter.config.hardware.facter.enable;
   }
@@ -544,6 +549,7 @@ pkgs.runCommand "facter-tests"
     assert_eq "bare-metal detected" "$intelBaremetal" "true"
     assert_eq "KSM enabled (bare-metal)" "$intelKsmEnabled" "true"
     assert_contains "kvm-intel loaded" "$intelBootKvmModules" "kvm-intel"
+    assert_eq "isThinkPad matches smbios.system.product" "$intelIsThinkPad" "true"
 
     # ── AMD Desktop ────────────────────────────────────────────────
 
@@ -596,6 +602,7 @@ pkgs.runCommand "facter-tests"
     assert_contains "i915 in initrd" "$nvKernelModules" "i915"
     assert_contains "nvidia-drm.modeset=1 param" "$nvKernelParams" "nvidia-drm.modeset=1"
     assert_eq "no TrackPoint (not ThinkPad)" "$nvTrackpointDetected" "false"
+    assert_eq "isDellXps matches legacy smbios.system.product_name" "$nvIsDellXps" "true"
 
     # ── No Facter (baseline) ──────────────────────────────────────
 

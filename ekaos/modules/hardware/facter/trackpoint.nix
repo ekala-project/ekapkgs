@@ -6,13 +6,10 @@
 }:
 let
   inherit (config.hardware.facter) report;
+  facterLib = import ./lib.nix lib;
 
   # Detect ThinkPad by SMBIOS system product name
-  isThinkPad =
-    let
-      sysInfo = report.smbios.system or null;
-    in
-    sysInfo != null && lib.hasInfix "ThinkPad" (sysInfo.product_name or "");
+  isThinkPad = facterLib.isThinkPad report;
 in
 {
   options.hardware.facter.detected.trackpoint.enable =

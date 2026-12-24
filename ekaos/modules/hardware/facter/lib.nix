@@ -97,13 +97,20 @@ let
     }:
     lib.hasInfix name ((smbios.system or { }).manufacturer or "");
 
-  hasProduct =
-    pattern:
+  # nixos-facter reports the SMBIOS system product as `smbios.system.product`
+  # (hwinfo's `SmbiosSystem.Product`). Older hand-written reports used
+  # `product_name`, so accept it as a fallback.
+  smbiosProduct =
     {
       smbios ? { },
       ...
     }:
-    lib.hasInfix pattern ((smbios.system or { }).product_name or "");
+    let
+      system = smbios.system or { };
+    in
+    system.product or system.product_name or "";
+
+  hasProduct = pattern: report: lib.hasInfix pattern (smbiosProduct report);
 
   isDevice =
     {
@@ -219,6 +226,7 @@ in
     stringSet
     toZeroPaddedHex
     hasManufacturer
+    smbiosProduct
     hasProduct
     isDevice
     hasPciDevice
