@@ -208,8 +208,8 @@ in
       # NixOS socket-activates one saned@ instance per connection
       # (Accept=yes); ekaos services have no templated units, so saned runs
       # in its own standalone listening mode on port 6566 instead.
-      # TODO(ekaos): load the nf_conntrack_sane helper once the firewall
-      # supports connectionTrackingModules, for saned's data connections.
+      networking.firewall.connectionTrackingModules = [ "sane" ];
+
       services.saned = {
         command = "${pkg}/bin/saned";
         args = [
