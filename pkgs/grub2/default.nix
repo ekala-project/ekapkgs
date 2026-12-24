@@ -232,7 +232,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     ./bootstrap --no-git --gnulib-srcdir=${gnulib}
 
-    substituteInPlace ./configure --replace-fail '/usr/share/fonts' '${unifont}/share/fonts'
+    substituteInPlace ./configure --replace-fail '/usr/share/fonts/unifont' '${unifont}/share/fonts'
   ''
   + lib.optionalString (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) ''
     configureFlagsArray+=(
