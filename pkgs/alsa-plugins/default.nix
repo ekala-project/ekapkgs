@@ -4,16 +4,17 @@
   lib,
   pkg-config,
   alsa-lib,
+  libjack2,
   libogg,
   speexdsp,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "alsa-plugins";
   version = "1.2.12";
 
   src = fetchurl {
-    url = "mirror://alsa/plugins/alsa-plugins-${version}.tar.bz2";
+    url = "mirror://alsa/plugins/alsa-plugins-${finalAttrs.version}.tar.bz2";
     hash = "sha256-e9ioPTBOji2GoliV2Nyw7wJFqN8y4nGVnNvcavObZvI=";
   };
 
@@ -21,12 +22,12 @@ stdenv.mkDerivation rec {
 
   buildInputs = [
     alsa-lib
+    libjack2
     libogg
     speexdsp
   ];
 
   configureFlags = [
-    "--disable-jack"
     "--disable-pulseaudio"
     "--disable-libav"
   ];
@@ -37,4 +38,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.lgpl21;
     platforms = lib.platforms.linux;
   };
-}
+})
