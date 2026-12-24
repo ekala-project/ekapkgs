@@ -44,6 +44,14 @@ in
       description = "msmtp package to use.";
     };
 
+    setSendmail = mkOption {
+      type = types.bool;
+      default = true;
+      description = ''
+        Whether to set the system sendmail to msmtp's.
+      '';
+    };
+
     defaults = mkOption {
       type = types.attrs;
       default = { };
@@ -84,6 +92,15 @@ in
 
   config = mkIf cfg.enable {
     environment.systemPackages = [ cfg.package ];
+
+    services.mail.sendmailSetuidWrapper = mkIf cfg.setSendmail {
+      program = "sendmail";
+      source = "${cfg.package}/bin/sendmail";
+      setuid = false;
+      setgid = false;
+      owner = "root";
+      group = "root";
+    };
 
     environment.etc."msmtprc".text = ''
       defaults
