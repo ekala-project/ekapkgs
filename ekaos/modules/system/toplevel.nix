@@ -277,6 +277,11 @@ let
     preferLocalBuild = true;
     allowSubstitutes = false;
 
+    # Not used by the builder: listing the checks makes them build
+    # dependencies, so a failing check fails the system build, without
+    # adding them to the closure.
+    passedChecks = lib.concatStringsSep " " config.system.checks;
+
     buildCommand = systemBuilder + ''
       ${lib.optionalString (config.system.extraDependencies != [ ]) ''
         printf '%s\n' ${lib.escapeShellArgs (map toString config.system.extraDependencies)} > $out/extra-dependencies/paths
@@ -452,6 +457,17 @@ in
         Extra build-time dependencies for the system.
         These packages will be referenced by the system derivation to ensure
         they're built and available at build time.
+      '';
+    };
+
+    system.checks = mkOption {
+      type = types.listOf types.package;
+      default = [ ];
+      description = ''
+        Packages that are built as dependencies of the system's build,
+        usually to validate part of the configuration. Unlike
+        system.extraDependencies they do not become part of the system
+        closure.
       '';
     };
 

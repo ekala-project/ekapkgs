@@ -262,10 +262,6 @@ in
         };
       };
 
-      # EkaOS has no system.checks; extraDependencies likewise forces the
-      # validation derivations to build with the system.
-      system.extraDependencies = lib.mkIf cfg.enableConfigCheck (
-        lib.mapAttrsToList borgmaticCheck configFiles
-      );
+      system.checks = lib.mkIf cfg.enableConfigCheck (lib.mapAttrsToList borgmaticCheck configFiles);
     };
 }
