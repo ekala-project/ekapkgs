@@ -239,9 +239,12 @@ let
       };
 
       path = mkOption {
-        type = types.listOf types.package;
+        type = types.listOf (types.either types.package types.str);
         default = [ ];
-        description = "Packages to add to the service PATH.";
+        description = ''
+          Packages (or plain directories) whose `bin` and `sbin`
+          subdirectories are added to the service PATH.
+        '';
       };
 
       script = mkOption {
