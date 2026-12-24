@@ -49,10 +49,22 @@ in
 
     sendmailPath = lib.mkOption {
       type = with lib.types; nullOr path;
-      default = null;
+      default =
+        let
+          inherit (config.services.mail) sendmailSetuidWrapper;
+        in
+        if sendmailSetuidWrapper != null then
+          "${config.security.wrapperDir}/${sendmailSetuidWrapper.program}"
+        else
+          null;
+      defaultText = lib.literalExpression ''
+        if config.services.mail.sendmailSetuidWrapper != null
+        then "''${config.security.wrapperDir}/''${config.services.mail.sendmailSetuidWrapper.program}"
+        else null
+      '';
       description = ''
-        Path to the `sendmail` binary. Required when
-        {option}`emailRecipients` is non-empty.
+        Path to the `sendmail` binary. By default, the local sendmail wrapper is used
+        (see {option}`services.mail.sendmailSetuidWrapper`).
       '';
       example = lib.literalExpression ''"''${pkgs.system-sendmail}/bin/sendmail"'';
     };
@@ -105,13 +117,11 @@ in
       {
         assertion = (cfg.emailRecipients != [ ]) -> (cfg.sendmailPath != null);
         message = ''
-          You must set services.certspotter.sendmailPath to send email
+          You must configure the sendmail setuid wrapper (services.mail.sendmailSetuidWrapper)
+          or services.certspotter.sendmailPath
         '';
       }
     ];
-
-    # TODO(ekaos): NixOS defaults sendmailPath to the services.mail
-    # sendmailSetuidWrapper, which EkaOS does not have yet.
 
     systemd.services.certspotter = {
       description = "Cert Spotter - Certificate Transparency Monitor";
