@@ -131,12 +131,10 @@ in
                 '';
               };
 
-            # EkaOS nginx locations have no `return` option; it is written
-            # into extraConfig instead.
             "@redirectToAuth2ProxyLogin" = {
+              return = "307 https://${cfg.domain}/oauth2/start?rd=$scheme://$host$request_uri";
               extraConfig = ''
                 auth_request off;
-                return 307 https://${cfg.domain}/oauth2/start?rd=$scheme://$host$request_uri;
               '';
             };
           };
