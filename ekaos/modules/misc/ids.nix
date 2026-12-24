@@ -98,6 +98,7 @@
       crowdsec = 967;
       munge = 968;
       reaction = 969;
+      acme = 978; # NixOS has no static uid
     };
 
     # lp, audio and the other base groups are builtins in users-groups.nix
@@ -180,6 +181,7 @@
       reaction = 969;
       nagios = 970; # NixOS has no gid
       telegraf = 971; # NixOS has no gid
+      acme = 978; # NixOS has no static gid
     };
   };
 }

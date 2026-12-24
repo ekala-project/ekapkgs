@@ -182,14 +182,11 @@ let
       listenSSL = filter (listen: listen.ssl) (mkListenInfo hostOpts);
 
       useACME = hostOpts.enableACME || hostOpts.useACMEHost != null;
-      # EkaOS's security.acme runs lego with --path <certDir>/<name>, which
-      # writes certificates/<name>.{crt,key,issuer.crt}.
       certName = if hostOpts.useACMEHost != null then hostOpts.useACMEHost else hostOpts.hostName;
-      sslCertPrefix = "${acmeCfg.certDir}/${certName}/certificates/${certName}";
-
-      sslServerCert = if useACME then "${sslCertPrefix}.crt" else hostOpts.sslServerCert;
-      sslServerKey = if useACME then "${sslCertPrefix}.key" else hostOpts.sslServerKey;
-      sslServerChain = if useACME then "${sslCertPrefix}.issuer.crt" else hostOpts.sslServerChain;
+      sslCertDir = acmeCfg.certs.${certName}.directory;
+      sslServerCert = if useACME then "${sslCertDir}/fullchain.pem" else hostOpts.sslServerCert;
+      sslServerKey = if useACME then "${sslCertDir}/key.pem" else hostOpts.sslServerKey;
+      sslServerChain = if useACME then "${sslCertDir}/chain.pem" else hostOpts.sslServerChain;
 
       acmeChallenge = optionalString (useACME && hostOpts.acmeRoot != null) ''
         Alias /.well-known/acme-challenge/ "${hostOpts.acmeRoot}/.well-known/acme-challenge/"
@@ -697,13 +694,6 @@ in
         message = ''
           Options `services.httpd.virtualHosts.<name>.enableACME` and
           `services.httpd.virtualHosts.<name>.useACMEHost` are mutually exclusive.
-        '';
-      }
-      {
-        assertion = vhostCertNames != [ ] -> acmeCfg.enable;
-        message = ''
-          services.httpd virtual hosts with enableACME or useACMEHost need
-          security.acme.enable = true.
         '';
       }
     ];
