@@ -256,7 +256,7 @@ let
 
     buildCommand = systemBuilder + ''
       ${lib.optionalString (config.system.extraDependencies != [ ]) ''
-        printf '%s\n' ${lib.escapeShellArgs (map toString config.system.extraDependencies)} > $out/extra-dependencies
+        printf '%s\n' ${lib.escapeShellArgs (map toString config.system.extraDependencies)} > $out/extra-dependencies/paths
       ''}
     '';
 
