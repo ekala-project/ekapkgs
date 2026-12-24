@@ -86,4 +86,7 @@
 
   # services.fprintd unit installation and D-Bus activation
   fprintd = import ./fprintd.nix { inherit pkgs; };
+
+  # Rendering of systemd.* unit options (pure eval)
+  systemd-units = import ./systemd-units.nix { inherit pkgs; };
 }
