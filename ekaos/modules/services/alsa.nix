@@ -332,7 +332,9 @@ in
             0
             99
           ];
-          ExecStart = "${alsactl} restore -gU";
+          # There is no saved state on first boot (alsactl exits 2); the
+          # unit must still start so that ExecStop stores the state.
+          ExecStart = "-${alsactl} restore -gU";
           ExecStop = "${alsactl} store -gU";
         };
       };
