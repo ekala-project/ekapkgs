@@ -29,6 +29,8 @@ buildGoModule (finalAttrs: {
     package = finalAttrs.finalPackage;
   };
 
+  passthru.ekapkgs-update.version-regex = "^cmd/protoc-gen-go-grpc/v([0-9]+\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "Go language implementation of gRPC. HTTP/2 based RPC";
     homepage = "https://grpc.io/";
