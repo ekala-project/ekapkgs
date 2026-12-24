@@ -14,6 +14,25 @@ let
 
   useOpenModules = cfg.open == true;
 
+  # corepkgs' nvidia-x11 settings.nix and persistenced.nix call
+  # `fetchFromGitHub { tag = ...; }`, but generic.nix injects its own
+  # `fetchFromGithubOrNvidia` wrapper there which only accepts `rev`, so
+  # evaluating `nvidia_x11.settings` / `.persistenced` throws
+  # "called without required argument 'rev'". Translate `tag` to `rev`
+  # until the wrapper is fixed in corepkgs (harmless afterwards).
+  fixNvidiaFetcher =
+    drv:
+    if drv ? override then
+      drv.override (old: {
+        fetchFromGitHub =
+          args:
+          old.fetchFromGitHub (
+            removeAttrs args [ "tag" ] // lib.optionalAttrs (args ? tag) { rev = args.tag; }
+          );
+      })
+    else
+      drv;
+
   pCfg = cfg.prime;
   primeEnabled = pCfg.offload.enable || pCfg.sync.enable || pCfg.reverseSync.enable;
   busIDType = lib.types.strMatching "([[:print:]]+:[0-9]{1,3}(@[0-9]{1,10})?:[0-9]{1,2}:[0-9])?";
@@ -245,8 +264,8 @@ in
         environment.systemPackages = [
           nvidia_x11.bin
         ]
-        ++ lib.optional cfg.nvidiaSettings nvidia_x11.settings
-        ++ lib.optional cfg.nvidiaPersistenced nvidia_x11.persistenced;
+        ++ lib.optional cfg.nvidiaSettings (fixNvidiaFetcher nvidia_x11.settings)
+        ++ lib.optional cfg.nvidiaPersistenced (fixNvidiaFetcher nvidia_x11.persistenced);
       }
 
       # Power management suspend/resume services

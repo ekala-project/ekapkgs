@@ -480,6 +480,16 @@ pkgs.runCommand "facter-tests"
     nvKernelParams = builtins.toJSON nvidiaLaptop.config.boot.kernelParams;
     nvKernelModules = builtins.toJSON nvidiaLaptop.config.boot.initrd.kernelModules;
     nvTrackpointDetected = boolToStr nvidiaLaptop.config.hardware.facter.detected.trackpoint.enable;
+    nvOpenModules = boolToStr nvidiaLaptop.config.hardware.nvidia.open;
+    # Regression: forcing nvidia-settings' src used to throw
+    # "fetchFromGithubOrNvidia called without required argument 'rev'"
+    nvSettingsSrc =
+      let
+        settings = lib.findFirst (
+          p: lib.hasPrefix "nvidia-settings" (p.name or "")
+        ) null nvidiaLaptop.config.environment.systemPackages;
+      in
+      if settings == null then "missing" else builtins.unsafeDiscardStringContext settings.src.drvPath;
     nvIsDellXps = boolToStr (facterLib.isDellXps (builtins.fromJSON nvidiaLaptopReport));
 
     noFacterEnabled = boolToStr noFacter.config.hardware.facter.enable;
@@ -602,6 +612,8 @@ pkgs.runCommand "facter-tests"
     assert_contains "i915 in initrd" "$nvKernelModules" "i915"
     assert_contains "nvidia-drm.modeset=1 param" "$nvKernelParams" "nvidia-drm.modeset=1"
     assert_eq "no TrackPoint (not ThinkPad)" "$nvTrackpointDetected" "false"
+    assert_eq "open modules chosen (Ampere dGPU)" "$nvOpenModules" "true"
+    assert_contains "nvidia-settings src evaluates" "$nvSettingsSrc" ".drv"
     assert_eq "isDellXps matches legacy smbios.system.product_name" "$nvIsDellXps" "true"
 
     # ── No Facter (baseline) ──────────────────────────────────────
