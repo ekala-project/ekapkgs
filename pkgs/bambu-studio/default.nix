@@ -2,127 +2,234 @@
   lib,
   stdenv,
   stdenvNoCC,
-  fetchurl,
-  appimageTools,
-  autoPatchelfHook,
+  fetchFromGitHub,
+  fetchPnpmDeps,
+  nodejs,
+  pnpm,
+  pnpmConfigHook,
+  cmake,
+  ninja,
+  pkg-config,
+  assimp,
+  boost,
+  c-blosc,
   cacert,
-  cairo,
+  cereal,
+  cgal,
   curl,
   dbus,
+  expat,
+  ffmpeg,
   fontconfig,
-  gdk-pixbuf,
+  freetype,
+  glew,
+  glfw3,
   glib,
   glib-networking,
+  gmp,
   gstreamer,
   gtk3,
-  libdrm,
+  hicolor-icon-theme,
   libGL,
+  libharu,
+  libnoise,
+  libpng,
   libsecret,
+  libsysprof-capture,
   libx11,
+  makeFontsConf,
+  mpfr,
+  nanum,
+  nlopt,
+  opencascade-occt_7_6,
+  opencv,
+  openexr,
   openssl,
+  openvdb,
   pango,
   systemdLibs,
+  tbb,
   wayland,
   webkitgtk_4_1,
+  wxwidgets_3_2,
+  zlib,
   runCommand,
   desktop-file-utils,
 }:
 
 let
   caBundle = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+  fontsConf = makeFontsConf { fontDirectories = [ nanum ]; };
+  wxGTK = wxwidgets_3_2.overrideAttrs (old: {
+    configureFlags = old.configureFlags ++ [
+      "--enable-debug=no"
+      "--enable-privatefonts"
+      "--enable-secretstore"
+    ];
+  });
 in
-stdenvNoCC.mkDerivation (
-  finalAttrs:
-  let
-    release = builtins.head (lib.splitString "-" finalAttrs.version);
-  in
-  {
-    pname = "bambu-studio";
-    version = "02.09.02.65-20261208142859";
+stdenv.mkDerivation (finalAttrs: {
+  pname = "bambu-studio";
+  version = "02.09.02.65";
 
-    src = fetchurl {
-      url = "https://github.com/bambulab/BambuStudio/releases/download/v${release}/BambuStudio_ubuntu24.04-v${finalAttrs.version}.AppImage";
-      hash = "sha256-epT+1ehRFX3W7BiHenZX3W1kByhMWSc20xRFVe1bwEw=";
-    };
+  src = fetchFromGitHub {
+    owner = "bambulab";
+    repo = "BambuStudio";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-6Ai6R9dXF2UdLg8YCUdQumpo9k9Ctya4Uy4D/B5bEbc=";
+  };
 
-    dontUnpack = true;
+  nativeBuildInputs = [
+    cmake
+    cmake.configurePhaseHook
+    ninja
+    pkg-config
+    gtk3.wrapGAppsHook
+  ];
 
-    dontStrip = true;
+  buildInputs = [
+    assimp
+    boost.v1_83
+    c-blosc
+    cereal
+    cgal.v5
+    curl
+    dbus
+    expat
+    ffmpeg
+    fontconfig
+    freetype
+    glew
+    glfw3
+    glib
+    glib-networking
+    gmp
+    gstreamer
+    gstreamer.plugins-base
+    gstreamer.plugins-bad
+    gstreamer.plugins-good
+    gtk3
+    hicolor-icon-theme
+    libGL
+    libharu
+    libnoise
+    libpng
+    libsecret
+    libsysprof-capture
+    libx11
+    mpfr
+    nlopt
+    opencascade-occt_7_6
+    opencv
+    openexr
+    openssl
+    openvdb
+    pango
+    systemdLibs
+    tbb
+    wayland
+    webkitgtk_4_1
+    wxGTK
+    zlib
+  ];
 
-    dontWrapGApps = true;
+  postPatch = ''
+    # Build the device UI separately, retaining the static HTML and C++ targets.
+    web=src/slic3r/GUI/DeviceWeb/CMakeLists.txt
+    grep -q '^# .* DeviceWebHtml:' "$web"
+    sed -i '1,/^# .* DeviceWebHtml:/d' "$web"
+    cp -r ${finalAttrs.passthru.devicePage} resources/web/device_page/dist
 
-    nativeBuildInputs = [
-      autoPatchelfHook
-      gtk3.wrapGAppsHook
-    ];
+    # Link against the CMake targets exported by the system libraries.
+    substituteInPlace cmake/modules/FindNLopt.cmake --replace-fail nlopt_cxx nlopt
+    substituteInPlace src/slic3r/GUI/Overview/AssemblyStepsUtils.cpp \
+      --replace-fail '<hpdf/hpdf.h>' '<hpdf.h>'
+    substituteInPlace src/CMakeLists.txt src/slic3r/CMakeLists.txt src/libslic3r/CMakeLists.txt \
+      --replace-fail ' cereal' ' cereal::cereal'
+    substituteInPlace src/libslic3r/CMakeLists.txt \
+      --replace-fail 'OpenCV REQUIRED core' 'OpenCV REQUIRED core imgproc imgcodecs' \
+      --replace-fail opencv_world 'opencv_core opencv_imgproc opencv_imgcodecs'
+    # The dynamic wxGTK build needs explicit WebKit linkage. GLFW loads OSMesa at runtime.
+    substituteInPlace src/slic3r/CMakeLists.txt --replace-fail ' OSMesa)' ' webkit2gtk-4.1)'
+  '';
 
-    buildInputs = [
-      stdenv.cc.cc.lib
-      cairo
-      dbus
-      fontconfig
-      gdk-pixbuf
-      glib
-      glib-networking
-      gstreamer
-      gstreamer.plugins-base
-      gstreamer.plugins-good
-      gstreamer.plugins-bad
-      gtk3
-      libdrm
-      libGL
-      libx11
-      pango
-      wayland
-      webkitgtk_4_1
-    ];
+  env = {
+    NLOPT = nlopt;
+    NIX_CFLAGS_COMPILE = "-DBOOST_TIMER_ENABLE_DEPRECATED -DBOOST_LOG_DYN_LINK";
+    NIX_LDFLAGS = "-ludev";
+  };
 
-    installPhase =
-      let
-        image = appimageTools.extract {
-          inherit (finalAttrs) pname version src;
-        };
-      in
-      ''
-        runHook preInstall
+  cmakeEntries = {
+    SLIC3R_STATIC = false;
+    SLIC3R_FHS = true;
+    SLIC3R_GTK = "3";
+    wxWidgets_CONFIG_EXECUTABLE = "${wxGTK}/bin/wx-config";
+    # Use the included Eigen 3 headers because FindEigen3 cannot parse Eigen 5.
+    CMAKE_DISABLE_FIND_PACKAGE_Eigen3 = true;
+    # Use system FFmpeg.
+    FLATPAK = true;
+    # These become integer literals in the generated C++ header.
+    BBL_RELEASE_TO_PUBLIC = "1";
+    BBL_INTERNAL_TESTING = "0";
+    # Upstream supports the bundled MCUT backend without experimental OpenMeshCraft.
+    SLIC3R_ENABLE_OPENMESHCRAFT_BOOLEAN = false;
+    SLIC3R_ALLOW_MCUT_BOOLEAN = true;
+    LIBNOISE_INCLUDE_DIR = "${lib.getInclude libnoise}/include/noise";
+    LIBNOISE_LIBRARY = "${lib.getLib libnoise}/lib/libnoise-static.a";
+  };
 
-        # The slicer locates printer profiles, shaders and web views relative to its executable.
-        mkdir -p "$out/lib/bambu-studio" "$out/bin"
-        cp -r ${image}/{bin,resources} "$out/lib/bambu-studio/"
-        addAutoPatchelfSearchPath "$out/lib/bambu-studio/bin"
+  preFixup = ''
+    gappsWrapperArgs+=(
+      --prefix LD_LIBRARY_PATH : "$out/lib"
+      --prefix LD_PRELOAD : "${glew.out}/lib/libGLEW.so"
+      --set-default SSL_CERT_FILE ${caBundle}
+      --set-default CURL_CA_BUNDLE ${caBundle}
+      --set FONTCONFIG_FILE "${fontsConf}"
+      --set-default WEBKIT_DISABLE_COMPOSITING_MODE 1
+      --set-default WEBKIT_DISABLE_DMABUF_RENDERER 1
+    )
+  '';
 
-        desktop="$out/share/applications/BambuStudio.desktop"
-        install -Dm644 ${image}/BambuStudio.desktop "$desktop"
-        substituteInPlace "$desktop" \
-          --replace-fail 'Exec=AppRun' 'Exec=bambu-studio' \
-          --replace-fail 'Name=BambuStudio' 'Name=Bambu Studio'
-        cp -r ${image}/usr/share/icons "$out/share/"
+  passthru = {
+    ekapkgs-update.version-regex = "^v([0-9]+(?:\\.[0-9]+){3})$";
 
-        runHook postInstall
+    devicePage = stdenvNoCC.mkDerivation (web: {
+      pname = "bambu-studio-device-page";
+      inherit (finalAttrs) version src;
+      sourceRoot = "${web.src.name}/src/slic3r/GUI/DeviceWeb/device_page";
+
+      pnpmDeps = fetchPnpmDeps {
+        inherit (web)
+          pname
+          version
+          src
+          sourceRoot
+          ;
+        pnpm = pnpm.v10;
+        fetcherVersion = 3;
+        hash = "sha256-FZEDKgMBXXUkxTa2py7O0cE8GzW8P/D02/FgkTKShp0=";
+      };
+
+      nativeBuildInputs = [
+        nodejs
+        pnpm.v10
+        pnpmConfigHook
+      ];
+
+      buildPhase = ''
+        runHook preBuild
+        pnpm run build
+        runHook postBuild
       '';
 
-    # Keep AppRun's locale workaround and let the optional networking plugin find its libraries.
-    preFixup = ''
-      makeWrapper "$out/lib/bambu-studio/bin/bambu-studio" "$out/bin/bambu-studio" \
-        "''${gappsWrapperArgs[@]}" \
-        --set LC_ALL C \
-        --prefix LD_LIBRARY_PATH : ${
-          lib.makeLibraryPath [
-            curl
-            libsecret
-            openssl
-            systemdLibs
-          ]
-        } \
-        --set-default SSL_CERT_FILE ${caBundle} \
-        --set-default CURL_CA_BUNDLE ${caBundle} \
-        --set-default WEBKIT_DISABLE_COMPOSITING_MODE 1 \
-        --set-default WEBKIT_DISABLE_DMABUF_RENDERER 1
-    '';
+      installPhase = ''
+        runHook preInstall
+        cp -r dist "$out"
+        runHook postInstall
+      '';
+    });
 
-    passthru.ekapkgs-update.update-script = toString ./list-versions.sh;
-
-    passthru.tests.smoke =
+    tests.smoke =
       runCommand "bambu-studio-smoke"
         {
           nativeBuildInputs = [ desktop-file-utils ];
@@ -132,24 +239,25 @@ stdenvNoCC.mkDerivation (
           pkg=${finalAttrs.finalPackage}
           desktop-file-validate "$pkg/share/applications/BambuStudio.desktop"
           test -s "$pkg/share/icons/hicolor/128x128/apps/BambuStudio.png"
-          test -s "$pkg/lib/bambu-studio/resources/profiles/BBL.json"
+          test -s "$pkg/share/BambuStudio/profiles/BBL.json"
+          test -s "$pkg/share/BambuStudio/web/device_page/dist/index.html"
+          test -s "$pkg/share/BambuStudio/web/device_page_html/ams_hotend.html"
           "$pkg/bin/bambu-studio" --help > help
-          grep -Fx "BambuStudio-${release}:" help
+          grep -Fx "BambuStudio-${finalAttrs.version}:" help
           touch "$out"
         '';
+  };
 
-    meta = {
-      description = "3D model slicer for Bambu Lab printers (official binary)";
-      homepage = "https://github.com/bambulab/BambuStudio";
-      changelog = "https://github.com/bambulab/BambuStudio/releases/tag/v${release}";
+  meta = {
+    description = "3D model slicer for Bambu Lab printers";
+    homepage = "https://github.com/bambulab/BambuStudio";
+    changelog = "https://github.com/bambulab/BambuStudio/releases/tag/v${finalAttrs.version}";
+    license = with lib.licenses; [
+      agpl3Plus
       # The application can download and load a proprietary networking plugin.
-      license = with lib.licenses; [
-        agpl3Plus
-        unfree
-      ];
-      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-      platforms = [ "x86_64-linux" ];
-      mainProgram = "bambu-studio";
-    };
-  }
-)
+      unfree
+    ];
+    platforms = lib.platforms.linux;
+    mainProgram = "bambu-studio";
+  };
+})
