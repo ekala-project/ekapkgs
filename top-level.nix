@@ -204,6 +204,24 @@ final: prev: {
   # Qt convenience aliases
   qt6Packages = final.qt6;
 
+  # Poppler built with Qt6 bindings (corepkgs disables Qt6 because qt6 lives here)
+  poppler-qt6 =
+    (prev.poppler.override {
+      suffix = "qt6";
+    }).overrideAttrs
+      (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ final.qt6.qtbase ];
+        cmakeEntries = (old.cmakeEntries or { }) // {
+          ENABLE_QT6 = true;
+        };
+        passthru = (old.passthru or { }) // {
+          ekapkgs-update.skip = true;
+        };
+        meta = (old.meta or { }) // {
+          pkgConfigModules = (old.meta.pkgConfigModules or [ ]) ++ [ "poppler-qt6" ];
+        };
+      });
+
   # libxcrypt-legacy (all hash algorithms enabled)
   libxcrypt-legacy = final.libxcrypt.legacy;
 
