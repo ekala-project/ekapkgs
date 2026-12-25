@@ -1,0 +1,5 @@
+--- a/drivers/usb/misc/onboard_usb_dev.c
++++ b/drivers/usb/misc/onboard_usb_dev.c
+@@ -710 +710 @@ static int __init onboard_dev_init(void)
+-	ret = usb_register_device_driver(&onboard_dev_usbdev_driver, THIS_MODULE);
++	ret = usb_register_device_driver(&onboard_dev_usbdev_driver);
