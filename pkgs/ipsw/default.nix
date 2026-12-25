@@ -37,6 +37,9 @@ buildGoModule (finalAttrs: {
     "cmd/ipsw"
   ];
 
+  # Old date-based tags (`v18.x`, `v19.x`, `v20.08.x`) sort above the current `v3.x` series
+  passthru.ekapkgs-update.version-regex = "^v([0-9]\\.[0-9]+\\.[0-9]+)$";
+
   meta = {
     description = "iOS/macOS Research Swiss Army Knife";
     homepage = "https://blacktop.github.io/ipsw";
