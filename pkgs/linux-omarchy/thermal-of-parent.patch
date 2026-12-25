@@ -1,0 +1,5 @@
+--- a/drivers/thermal/thermal_of.c
++++ b/drivers/thermal/thermal_of.c
+@@ -564 +564 @@ thermal_of_cooling_device_register(struct device_node *np, u32 cdev_id,
+-	ret = thermal_cooling_device_add(cdev, devdata);
++	ret = thermal_cooling_device_add(cdev, NULL, devdata);
