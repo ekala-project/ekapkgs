@@ -384,6 +384,22 @@ final: prev: {
     freon = final.gnome-shell-extension-freon;
   };
 
+  # Nerd Fonts and Maple Mono convenience sets (nixpkgs attr parity)
+  nerd-fonts = {
+    bitstream-vera-sans-mono = final.nerd-fonts-bitstream-vera-sans-mono;
+    caskaydia-mono = final.nerd-fonts-caskaydia-mono;
+    fira-code = final.nerd-fonts-fira-code;
+    iosevka = final.nerd-fonts-iosevka;
+    jetbrains-mono = final.nerd-fonts-jetbrains-mono;
+    meslo-lg = final.nerd-fonts-meslo-lg;
+    symbols-only = final.nerd-fonts-symbols-only;
+    victor-mono = final.nerd-fonts-victor-mono;
+  };
+
+  maple-mono = {
+    NF-CN = final.maple-mono-nf-cn;
+  };
+
   # Override lttng-ust to disable man pages — the asciidoc package provides
   # hasciidoc (Haskell), not the asciidoc binary that lttng-ust expects
   lttng-ust = prev.lttng-ust.override {
