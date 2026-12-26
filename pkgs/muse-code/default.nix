@@ -7,8 +7,6 @@
 }:
 
 let
-  version = "1.4.2-R4684.1";
-
   platformMap = {
     x86_64-linux = "x86-linux";
     aarch64-linux = "aarch64-linux";
@@ -19,17 +17,17 @@ let
   platform = platformMap.${system} or (throw "muse-code: unsupported system ${system}");
 
   hashes = {
-    x86_64-linux = "sha256-37MJbJH0dnxNmABkYIALe6kGoLGkCCgKkmqNwZoa9k8=";
-    aarch64-linux = "sha256-+ml0wjMHoNXbkTZ1SeQVBaXntV3NZsZy6y3YnBoSWtY=";
-    aarch64-darwin = "sha256-6Zh+9CZ6ZI3BkxwoNqI/bxb4tEFzaLEmqBC+ziq9MI0=";
+    x86_64-linux = "sha256-zTQhHKPiKhhHEIwOomMaVPXmgrXEzNojEkQ2hc3kCa8=";
+    aarch64-linux = "sha256-yh9xA0Vj0VQtig06eM8fLswaqTQvopdt5m3j8E4QKhM=";
+    aarch64-darwin = "sha256-WRInfDcPWIIWsYLS35t0fPDP4BnLaNSz6ltKRkK94nI=";
   };
 in
-stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "muse-code";
-  inherit version;
+  version = "1.5.5-R11585.1";
 
   src = fetchurl {
-    url = "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=${version}&file=muse-${platform}";
+    url = "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=${finalAttrs.version}&file=muse-${platform}";
     hash = hashes.${system};
   };
 
@@ -38,23 +36,26 @@ stdenvNoCC.mkDerivation {
   nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [ autoPatchelfHook ];
 
   installPhase = ''
+    runHook preInstall
+
     install -Dm755 $src $out/bin/muse
+
+    runHook postInstall
   '';
 
   doInstallCheck = true;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
+  passthru.ekapkgs-update.update-script = toString ./list-versions.sh;
+
   meta = {
     description = "Meta's terminal coding agent";
     homepage = "https://dev.meta.ai/";
+    changelog = "https://dev.meta.ai/docs/muse-code/changelog";
     license = lib.licenses.unfree;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-      "aarch64-darwin"
-    ];
+    platforms = builtins.attrNames hashes;
     mainProgram = "muse";
   };
-}
+})
