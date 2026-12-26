@@ -3,60 +3,79 @@
   stdenvNoCC,
   fetchurl,
   autoPatchelfHook,
+  makeWrapper,
+  writableTmpDirAsHomeHook,
 }:
+
 let
-  version = "1.1.8";
-  buildId = "6463576488148992";
-  wholeVersion = "${version}-${buildId}";
+  platformMap = {
+    x86_64-linux = "linux_x64";
+    aarch64-linux = "linux_arm64";
+    aarch64-darwin = "mac_arm64";
+  };
 
-  throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
+  system = stdenvNoCC.hostPlatform.system;
+  platform = platformMap.${system} or (throw "antigravity-cli: unsupported system ${system}");
 
-  sourceData = {
-    x86_64-linux = fetchurl {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-x64/cli_linux_x64.tar.gz";
-      hash = "sha256-ph4b0Hgm9hsnsy71jzwgCgik3BSkgPoqhcVSNKZwrCk=";
-    };
-    aarch64-linux = fetchurl {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-arm/cli_linux_arm64.tar.gz";
-      hash = "sha256-GI7LZIx9sL3vqMSLcJ8/ZZjVrm3JGOx7AIlWD0PQIjI=";
-    };
-    aarch64-darwin = fetchurl {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/darwin-arm/cli_mac_arm64.tar.gz";
-      hash = "sha256-LQ1gOZUpPpannVhjrSpNNy6CO2v6Ym22WkXnDAWOxok=";
-    };
+  hashes = {
+    x86_64-linux = "sha256-ZwNMkPvYmlC/R0oQMcKu+KSvkjPum6sIWhA2Ns1Bf/A=";
+    aarch64-linux = "sha256-7q3hsrTxO7lQwezuogK6PtNHbdwJo1buRCxxEpM2FWQ=";
+    aarch64-darwin = "sha256-PvsteL2PDSL6gRSwTJFbJCUR/nyFfruharcKcSb6Wtg=";
   };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "antigravity-cli";
-  inherit version;
+  version = "1.6.4";
+
+  src = fetchurl {
+    url = "https://github.com/google-antigravity/antigravity-cli/releases/download/${finalAttrs.version}/agy_cli_${platform}.tar.gz";
+    hash = hashes.${system};
+  };
 
   strictDeps = true;
 
-  src = sourceData.${stdenvNoCC.hostPlatform.system} or throwSystem;
-
   sourceRoot = ".";
 
-  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isElf [ autoPatchelfHook ];
+  nativeBuildInputs = [
+    makeWrapper
+  ]
+  ++ lib.optionals stdenvNoCC.hostPlatform.isElf [ autoPatchelfHook ];
 
   dontConfigure = true;
 
   dontBuild = true;
 
+  dontStrip = true;
+
   installPhase = ''
     runHook preInstall
 
     install -Dm755 antigravity $out/bin/agy
+    wrapProgram $out/bin/agy \
+      --set AGY_CLI_DISABLE_AUTO_UPDATE true
 
     runHook postInstall
+  '';
+
+  doInstallCheck = true;
+
+  nativeInstallCheckInputs = [ writableTmpDirAsHomeHook ];
+
+  installCheckPhase = ''
+    runHook preInstallCheck
+
+    $out/bin/agy --help >/dev/null
+
+    runHook postInstallCheck
   '';
 
   meta = {
     description = "Google's Go-based terminal user interface (TUI) agent client";
     homepage = "https://antigravity.google";
-    changelog = "https://antigravity.google/changelog";
+    changelog = "https://github.com/google-antigravity/antigravity-cli/releases/tag/${finalAttrs.version}";
     license = lib.licenses.unfree;
-    platforms = lib.attrNames sourceData;
+    platforms = builtins.attrNames hashes;
     mainProgram = "agy";
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 })
