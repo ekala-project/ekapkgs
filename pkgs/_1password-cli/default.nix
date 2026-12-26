@@ -2,62 +2,82 @@
   lib,
   stdenv,
   fetchurl,
-  fetchzip,
   autoPatchelfHook,
   installShellFiles,
+  unzip,
   cpio,
   xar,
 }:
 
 let
   inherit (stdenv.hostPlatform) system;
-  fetch =
-    srcPlatform: hash: extension:
-    let
-      args = {
-        url = "https://cache.agilebits.com/dist/1P/op2/pkg/v${version}/op_${srcPlatform}_v${version}.${extension}";
-        inherit hash;
-      }
-      // lib.optionalAttrs (extension == "zip") { stripRoot = false; };
-    in
-    if extension == "zip" then fetchzip args else fetchurl args;
 
-  pname = "1password-cli";
-  version = "2.34.1";
-  sources = {
-    aarch64-linux = fetch "linux_arm64" "sha256-uEukRq71eeayvNguD9XepvP1Br5AkE2Ag/Chv2idf4A=" "zip";
-    i686-linux = fetch "linux_386" "sha256-p/F3YZLJnlimrVE2qxTHvIB4m47kuwhoCWTC40VIvMs=" "zip";
-    x86_64-linux = fetch "linux_amd64" "sha256-oAABMlwwv5X91TT6FK2aPpg+e2CvmHT1rqIVRTjQNCQ=" "zip";
-    aarch64-darwin =
-      fetch "apple_universal" "sha256-vp1Y1M6DUanx1CAVhLrqgBovwws6Y/5jOgnwTZE8Hhc="
-        "pkg";
+  platformMap = {
+    x86_64-linux = {
+      name = "linux_amd64";
+      ext = "zip";
+    };
+    aarch64-linux = {
+      name = "linux_arm64";
+      ext = "zip";
+    };
+    i686-linux = {
+      name = "linux_386";
+      ext = "zip";
+    };
+    aarch64-darwin = {
+      name = "apple_universal";
+      ext = "pkg";
+    };
   };
-  platforms = builtins.attrNames sources;
-  mainProgram = "op";
+
+  platform =
+    platformMap.${system} or (throw "Source for 1password-cli is not available for ${system}");
+
+  hashes = {
+    x86_64-linux = "sha256-Gk7hJPF9MGuygJFr58tRsP+JeUT3dvIRDS0ZsFtUgkw=";
+    aarch64-linux = "sha256-jxYIDiqUe9xBtQwRaesCwbiiqs2loyb/vGfMODMYLEo=";
+    i686-linux = "sha256-rOstGEwQP8+fUS6qOXyiZZUT5UEkWBZGgfiCoXnEbF0=";
+    aarch64-darwin = "sha256-O+0PmcDcK6fZlc8JfdiImz9WCe/vsbERMAvouDYBp1w=";
+  };
 in
+stdenv.mkDerivation (finalAttrs: {
+  pname = "1password-cli";
+  version = "2.44.0";
 
-stdenv.mkDerivation {
-  inherit pname version;
+  src = fetchurl {
+    url = "https://cache.agilebits.com/dist/1P/op2/pkg/v${finalAttrs.version}/op_${platform.name}_v${finalAttrs.version}.${platform.ext}";
+    hash = hashes.${system};
+  };
 
-  src =
-    if (builtins.elem system platforms) then
-      sources.${system}
-    else
-      throw "Source for 1password-cli is not available for ${system}";
+  sourceRoot = ".";
 
   nativeBuildInputs = [
     installShellFiles
   ]
-  ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    autoPatchelfHook
+    unzip
+  ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     xar
     cpio
   ];
 
-  unpackPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    xar -xf $src
-    zcat op.pkg/Payload | cpio -i
-  '';
+  unpackPhase =
+    if stdenv.hostPlatform.isDarwin then
+      ''
+        runHook preUnpack
+        xar -xf "$src"
+        zcat op.pkg/Payload | cpio -i
+        runHook postUnpack
+      ''
+    else
+      ''
+        runHook preUnpack
+        unzip "$src"
+        runHook postUnpack
+      '';
 
   installPhase = ''
     runHook preInstall
@@ -75,12 +95,15 @@ stdenv.mkDerivation {
 
   dontStrip = stdenv.hostPlatform.isDarwin;
 
+  passthru.ekapkgs-update.update-script = toString ./list-versions.sh;
+
   meta = {
     description = "1Password command-line tool";
     homepage = "https://developer.1password.com/docs/cli/";
     downloadPage = "https://app-updates.agilebits.com/product_history/CLI2";
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = lib.licenses.unfree;
-    inherit mainProgram platforms;
+    mainProgram = "op";
+    platforms = builtins.attrNames hashes;
   };
-}
+})
