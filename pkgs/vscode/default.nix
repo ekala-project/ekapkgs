@@ -78,6 +78,9 @@ buildVscode {
 
   hasVsceSign = true;
 
+  # Expose the builder so that other VS Code forks can reuse it
+  passthru = { inherit buildVscode; };
+
   meta = {
     description = "Code editor developed by Microsoft";
     mainProgram = "code";
