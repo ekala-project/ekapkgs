@@ -6,27 +6,21 @@
   writableTmpDirAsHomeHook,
 }:
 
+let
+  version = "0.26.0";
+in
 bun.buildPackage {
   pname = "hunk";
-  version = "0.23.0";
+  inherit version;
 
   src = fetchFromGitHub {
     owner = "modem-dev";
     repo = "hunk";
-    tag = "v0.23.0";
-    hash = "sha256-JQRNs0JG3v7lN1rFNikMyevAQjV0vfCCXjfPxmcKmqQ=";
+    tag = "v${version}";
+    hash = "sha256-z0M+va2IluJVYh1qYGPmx77cKgJmp66gG45Bc0zdQvo=";
   };
 
-  node_modulesHash = "sha256-Eu71EvMbRac5fraJELQMnD8y++m4wKIzbG9LsSuRsAg=";
-
-  node_modulesAttrs.postPatch = ''
-    for f in package.json packages/*/package.json; do
-      if [ -f "$f" ]; then
-        sed -i 's/: "\^/: "/g; s/: "~/: "/g' "$f"
-      fi
-    done
-    sed -i 's/: "\^/: "/g; s/: "~/: "/g' bun.lock
-  '';
+  node_modulesHash = "sha256-oin+UxEPg78cR64yGVwp3vEeU4yEl83V/xZb0txtHAo=";
 
   bunBuildCommand = ''
     bun build --compile --no-compile-autoload-bunfig \
@@ -55,7 +49,7 @@ bun.buildPackage {
   meta = {
     description = "Terminal diff viewer for agentic changesets";
     homepage = "https://github.com/modem-dev/hunk";
-    changelog = "https://github.com/modem-dev/hunk/releases/tag/v0.23.0";
+    changelog = "https://github.com/modem-dev/hunk/releases/tag/v${version}";
     license = lib.licenses.mit;
     mainProgram = "hunk";
     platforms = [
