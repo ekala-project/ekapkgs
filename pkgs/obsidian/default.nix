@@ -65,11 +65,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "obsidian";
-  version = "1.13.4";
+  version = "1.16.2";
 
   src = fetchurl {
     url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${finalAttrs.version}/obsidian-${finalAttrs.version}.tar.gz";
-    hash = "sha256-66wkn5SbaJSBn7tLxWV+yIkvAGzv7ZVdNKbB/+Ji8Ws=";
+    hash = "sha256-Isn7J0fOfJYOAwCHzD1vwqHkQCoJ/bguwTFIWjSFJ70=";
   };
 
   nativeBuildInputs = [
