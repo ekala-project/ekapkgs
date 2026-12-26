@@ -9,11 +9,13 @@
   gitMinimal,
   makeWrapper,
   alsa-lib,
+  oniguruma,
   openssl,
+  sqlite,
   testers,
-  versionCheckHook,
   wtype,
   dotool,
+  wl-clipboard,
   ydotool,
   xdotool,
   xclip,
@@ -23,16 +25,26 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "voxtype";
-  version = "1.0.1";
+  version = "1.4.1";
 
   src = fetchFromGitHub {
     owner = "peteonrails";
     repo = "voxtype";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OT0tVSi9x3U7NwgZU00mojXk3RRWxuFoezpdSknLmmU=";
+    hash = "sha256-kT6LTZc/UFYao1e7JVt/nrA9DA3RxBj+qm+WSIW/jEg=";
   };
 
-  cargoHash = "sha256-kJFI9sSMzaaYHuc7ze5Lkwt3ZVskM9rB9bvTon0XguU=";
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    # The (optional, unused here) openvino-sys git dependency drags in the
+    # OpenVINO submodules. ittapi has a `c-library -> ../../` symlink in there
+    # that sends the vendoring copy into an endless recursion. The crate only
+    # packages the C headers, so thirdparty is safe to drop.
+    postBuild = ''
+      rm -r $out/git/*/crates/openvino-sys/upstream/thirdparty
+    '';
+    hash = "sha256-sJTnDpBkjRR3HUwVr3nOMM1dBEyTu2u48J/SidszXIs=";
+  };
 
   nativeBuildInputs = [
     cmake
@@ -44,11 +56,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     alsa-lib
+    oniguruma
     openssl
+    sqlite
   ];
 
-  # whisper-rs runs bindgen against whisper.cpp headers.
-  env.LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+  env = {
+    # whisper-rs runs bindgen against whisper.cpp headers.
+    LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+    LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
+    RUSTONIG_SYSTEM_LIBONIG = "1";
+  };
 
   preBuild = ''
     export CMAKE_BUILD_PARALLEL_LEVEL=$NIX_BUILD_CORES
@@ -72,7 +90,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         lib.makeBinPath [
           wtype
           dotool
-          # TODO(corepkgs): add wl-clipboard
+          wl-clipboard
           ydotool
           xdotool
           xclip
