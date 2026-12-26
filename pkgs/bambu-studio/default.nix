@@ -38,6 +38,7 @@
   libsysprof-capture,
   libx11,
   makeFontsConf,
+  mesa,
   mpfr,
   nanum,
   nlopt,
@@ -47,6 +48,7 @@
   openssl,
   openvdb,
   pango,
+  shared-mime-info,
   systemdLibs,
   tbb,
   wayland,
@@ -60,6 +62,28 @@
 let
   caBundle = "${cacert}/etc/ssl/certs/ca-bundle.crt";
   fontsConf = makeFontsConf { fontDirectories = [ nanum ]; };
+  # Use Mesa built against the same glibc as the slicer, even on newer hosts.
+  mesaForBambu = mesa.override { withValgrind = false; };
+  eglVendorDirs = lib.concatStringsSep ":" [
+    "${mesaForBambu}/share/glvnd/egl_vendor.d"
+    "${mesaForBambu.driverLink}/share/glvnd/egl_vendor.d"
+    "/etc/glvnd/egl_vendor.d"
+    "/usr/share/glvnd/egl_vendor.d"
+  ];
+  # Only build the OpenCV modules linked by the slicer. With LTO the
+  # archiver fails to index libittnotify.a, leaving unresolved ITT symbols.
+  opencvForBambu =
+    (opencv.override {
+      enableContrib = false;
+      enableFfmpeg = false;
+      enableGStreamer = false;
+      enableLto = false;
+    }).overrideAttrs
+      (old: {
+        cmakeEntries = (old.cmakeEntries or { }) // {
+          BUILD_LIST = "core,imgproc,imgcodecs";
+        };
+      });
   wxGTK = wxwidgets_3_2.overrideAttrs (old: {
     configureFlags = old.configureFlags ++ [
       "--enable-debug=no"
@@ -103,7 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
     glfw3
     glib
     glib-networking
-    gmp
+    gmp.withCxx
     gstreamer
     gstreamer.plugins-base
     gstreamer.plugins-bad
@@ -120,7 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
     mpfr
     nlopt
     opencascade-occt_7_6
-    opencv
+    opencvForBambu
     openexr
     openssl
     openvdb
@@ -149,8 +173,14 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace src/libslic3r/CMakeLists.txt \
       --replace-fail 'OpenCV REQUIRED core' 'OpenCV REQUIRED core imgproc imgcodecs' \
       --replace-fail opencv_world 'opencv_core opencv_imgproc opencv_imgcodecs'
-    # The dynamic wxGTK build needs explicit WebKit linkage. GLFW loads OSMesa at runtime.
+    # The dynamic wxGTK build needs explicit WebKit linkage.
     substituteInPlace src/slic3r/CMakeLists.txt --replace-fail ' OSMesa)' ' webkit2gtk-4.1)'
+    # Use EGL for CLI thumbnails to match GLEW and wxGTK. GLFW's version
+    # (3.4) is not a valid OpenGL version.
+    substituteInPlace src/BambuStudio.cpp \
+      --replace-fail 'GLFW_CONTEXT_VERSION_MAJOR, gl_major' 'GLFW_CONTEXT_VERSION_MAJOR, 3' \
+      --replace-fail 'GLFW_CONTEXT_VERSION_MINOR, gl_minor' 'GLFW_CONTEXT_VERSION_MINOR, 3' \
+      --replace-fail GLFW_OSMESA_CONTEXT_API GLFW_EGL_CONTEXT_API
   '';
 
   env = {
@@ -182,6 +212,8 @@ stdenv.mkDerivation (finalAttrs: {
     gappsWrapperArgs+=(
       --prefix LD_LIBRARY_PATH : "$out/lib"
       --prefix LD_PRELOAD : "${glew.out}/lib/libGLEW.so"
+      --set-default __EGL_VENDOR_LIBRARY_DIRS "${eglVendorDirs}"
+      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
       --set-default SSL_CERT_FILE ${caBundle}
       --set-default CURL_CA_BUNDLE ${caBundle}
       --set FONTCONFIG_FILE "${fontsConf}"
@@ -244,6 +276,8 @@ stdenv.mkDerivation (finalAttrs: {
           test -s "$pkg/share/BambuStudio/web/device_page_html/ams_hotend.html"
           "$pkg/bin/bambu-studio" --help > help
           grep -Fx "BambuStudio-${finalAttrs.version}:" help
+          "$pkg/bin/bambu-studio" --info "$pkg/share/BambuStudio/model/Bambu_Cube.stl" > info
+          grep -Fx 'manifold = yes' info
           touch "$out"
         '';
   };
