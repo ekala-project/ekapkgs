@@ -67,6 +67,7 @@
   vscodeServer ? null,
   sourceExecutableName ? executableName,
   useVSCodeRipgrep ? false,
+  ripgrepPath ? null,
   hasVsceSign ? false,
   patchVSCodePath ? true,
 
@@ -410,13 +411,15 @@ stdenv.mkDerivation (
             .${stdenv.hostPlatform.system}
               or (throw "Unknown system for ripgrep-universal: ${stdenv.hostPlatform.system}");
 
-          ripgrepPath =
-            if lib.versionAtLeast vscodeVersion "1.122.0" then
+          resolvedRipgrepPath =
+            if ripgrepPath != null then
+              ripgrepPath
+            else if lib.versionAtLeast vscodeVersion "1.122.0" then
               "@vscode/ripgrep-universal/bin/${ripgrepSystem}/rg"
             else
               "@vscode/ripgrep/bin/rg";
 
-          vscodeRipgrep = "${nodeModulesPath}/${ripgrepPath}";
+          vscodeRipgrep = "${nodeModulesPath}/${resolvedRipgrepPath}";
         in
         if !useVSCodeRipgrep then
           ''
