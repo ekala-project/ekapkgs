@@ -4,13 +4,12 @@
   fetchurl,
   autoPatchelfHook,
   makeWrapper,
+  ripgrep,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
 let
-  version = "0.2.38";
-
   platformMap = {
     x86_64-linux = "linux-x64";
     aarch64-linux = "linux-arm64";
@@ -21,17 +20,17 @@ let
   platform = platformMap.${system} or (throw "freebuff: unsupported system ${system}");
 
   hashes = {
-    x86_64-linux = "sha256-BxKzZToMBrsL0aqbeN7lGYKimy7dXP8vHBAHzno1XhM=";
-    aarch64-linux = "sha256-zWji5BKVV4pUXNAgQ3+5E8+26arCRzGRVnWZhZObJw8=";
-    aarch64-darwin = "sha256-5Ub6sl+EWfLX3T+WYW38teq4qHgxT9R3o/wBosfW0j4=";
+    x86_64-linux = "sha256-g4SIA1/Jrw/D8DIIjbQzS1oUk+NHYznmwKRF1IgPoW0=";
+    aarch64-linux = "sha256-gS3Yv3113t6ltmPmCt3IqBYyC+naCF4QbgonIoqL9hw=";
+    aarch64-darwin = "sha256-7L/lpskmNRScS4ahXvihuHKYr0u5+aOvJ1Hc+SjyQvM=";
   };
 in
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "freebuff";
-  inherit version;
+  version = "0.2.39";
 
   src = fetchurl {
-    url = "https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-v${version}/freebuff-${platform}.tar.gz";
+    url = "https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-v${finalAttrs.version}/freebuff-${platform}.tar.gz";
     hash = hashes.${system};
   };
 
@@ -46,13 +45,17 @@ stdenv.mkDerivation {
   dontStrip = true;
 
   installPhase = ''
+    runHook preInstall
+
     mkdir -p $out/bin
     install -m755 freebuff $out/bin/freebuff
     install -m644 tree-sitter.wasm $out/bin/tree-sitter.wasm
 
-    # TODO(corepkgs): add ripgrep to the runtime PATH
-    wrapProgram $out/bin/freebuff --argv0 freebuff
+    wrapProgram $out/bin/freebuff \
+      --argv0 freebuff \
+      --prefix PATH : ${lib.makeBinPath [ ripgrep ]}
 
+    runHook postInstall
   '';
 
   doInstallCheck = true;
@@ -70,14 +73,10 @@ stdenv.mkDerivation {
   meta = {
     description = "Free coding agent from Codebuff";
     homepage = "https://freebuff.com";
-    changelog = "https://github.com/CodebuffAI/codebuff-community/releases";
+    changelog = "https://github.com/CodebuffAI/codebuff-community/releases/tag/freebuff-v${finalAttrs.version}";
     license = lib.licenses.asl20;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-      "aarch64-darwin"
-    ];
+    platforms = builtins.attrNames hashes;
     mainProgram = "freebuff";
   };
-}
+})
