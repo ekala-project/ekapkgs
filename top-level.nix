@@ -340,6 +340,8 @@ final: prev: {
   radeontool = final.radeontools;
   zd1211-firmware = final.zd1211fw;
   youtube-dl = final.yt-dlp; # youtube-dl is deprecated
+  retroarch = final.retroarch-bare;
+  retroarch-full = final.retroarch-bare;
 
   # LibreOffice wrapped (libreoffice-unwrapped is auto-called from pkgs/)
   libreoffice = final.callPackage ./pkgs/libreoffice-unwrapped/wrapper.nix {
