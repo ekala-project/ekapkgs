@@ -2,6 +2,7 @@
   lib,
   stdenv,
   callPackage,
+  cups,
   fetchurl,
   srcOnly,
   stdenvNoCC,
@@ -24,25 +25,25 @@ let
 
   archive_fmt = "tar.gz";
 
-  hash =
-    {
-      x86_64-linux = "sha256-0yAx6eIT1ZUyrzzzL8uLNXoc3RBBeWe09bW6MENtwNw=";
-      aarch64-linux = "sha256-lgmnZVxLwqEBs0P/IqqR9meLRtlWW5FMBgi9fy5Xf6Y=";
-    }
-    .${system} or throwSystem;
+  hashes = {
+    x86_64-linux = "sha256-wd64d5SO0vxiRe0CKHHpZcdRETh8p6N5AGAI1ThuglU=";
+    aarch64-linux = "sha256-KbOhP7HnMGAjMMlkBql6OvtX+VyexdIOn7WazUtjlAQ=";
+  };
+
+  hash = hashes.${system} or throwSystem;
 
   # Please backport all compatible updates to the stable release.
   # This is important for the extension ecosystem.
-  version = "1.140.0";
+  version = "1.151.1";
 
   # The update server (update.code.visualstudio.com) expects the version path
   # segment in X.Y.Z form, so we normalize X.Y to X.Y.0 (e.g. "1.110" -> "1.110.0").
   downloadVersion = lib.versions.pad 3 version;
 
   # This is used for VS Code - Remote SSH test
-  rev = "07f806f999227108933c2e30515b26eecc1fda74";
+  rev = "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d";
 in
-buildVscode {
+(buildVscode {
   pname = "vscode";
   inherit
     version
@@ -71,7 +72,7 @@ buildVscode {
     src = fetchurl {
       name = "vscode-server-${rev}.tar.gz";
       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
-      hash = "sha256-H2XuevLt4hUrTxvt94HqKCM0OBc+uYMaDz9yHF191qw=";
+      hash = "sha256-YxGDVNuM7xRUlSNitfaN+q6xLInWZ4sNU9cDiEx1Wpg=";
     };
     stdenv = stdenvNoCC;
   };
@@ -93,9 +94,12 @@ buildVscode {
       lib.replaceString "." "_" (lib.versions.majorMinor version)
     }";
     license = lib.licenses.unfree;
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-    ];
+    platforms = builtins.attrNames hashes;
   };
-}
+}).overrideAttrs
+  (old: {
+    buildInputs = (old.buildInputs or [ ]) ++ [ cups ];
+    passthru = (old.passthru or { }) // {
+      ekapkgs-update.update-script = toString ./list-versions.sh;
+    };
+  })
