@@ -44,6 +44,20 @@ final: prev: {
     };
   });
 
+  # Follow the current PostgreSQL 18 maintenance release while python-pkgs
+  # still pins the client library to 18.4.
+  libpq = prev.libpq.overrideAttrs (
+    finalAttrs: _: {
+      version = "18.7";
+      src = final.fetchFromGitHub {
+        owner = "postgres";
+        repo = "postgres";
+        tag = "REL_${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+        hash = "sha256-w4i0GEdrJBn56ZSgn/BsCe3QPAj0wZjl8odggO2cTXI=";
+      };
+    }
+  );
+
   # Update gpgme to 2.2.0 (corepkgs has 2.0.1, gpgmepp/kde needs >= 2.2.0)
   gpgme = prev.gpgme.overrideAttrs (old: rec {
     version = "2.2.0";
