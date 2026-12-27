@@ -6,6 +6,7 @@
   bison,
   cairo,
   dbus,
+  dav1d,
   faad2,
   fetchFromGitLab,
   fetchpatch,
@@ -73,7 +74,8 @@
   srt,
   stdenv,
   systemdLibs,
-  taglib,
+  taglib_1,
+  qt5,
   unzip,
   wayland,
   wayland-protocols,
@@ -93,14 +95,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "${optionalString onlyLibVLC "lib"}vlc";
-  version = "3.0.23-2";
+  version = "3.0.24";
 
   src = fetchFromGitLab {
     domain = "code.videolan.org";
     owner = "videolan";
     repo = "vlc";
     tag = finalAttrs.version;
-    hash = "sha256-vg/kKNrIpGF7Olz8EiA1ZsW5SB4iHlvFbREDp4JokB0=";
+    hash = "sha256-WzgWspA1Jpc6FZ3kaEsxNEOI3Xj37Zp43NNbn6LamXg=";
   };
 
   depsBuildBuild = optionals waylandSupport [ pkg-config ];
@@ -109,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     bison
     flex
-    lua
+    lua.v5_2_compat
     perl
     pkg-config
     removeReferencesTo
@@ -117,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3.wrapGAppsHook
   ]
   ++ optionals chromecastSupport [ protobuf ]
+  ++ optionals (!onlyLibVLC) [ qt5.wrapQtAppsHook ]
   ++ optionals waylandSupport [
     wayland-scanner
   ];
@@ -128,9 +131,10 @@ stdenv.mkDerivation (finalAttrs: {
     alsa-lib
     avahi
     cairo
+    dav1d
     dbus
     faad2
-    ffmpeg
+    ffmpeg.v8
     flac
     fluidsynth
     fontconfig
@@ -173,18 +177,24 @@ stdenv.mkDerivation (finalAttrs: {
     libva
     libvorbis
     libxml2
-    lua
+    lua.v5_2_compat
     ncurses
     samba
     schroedinger
     speex
     srt
     systemdLibs
-    taglib
+    taglib_1
     libxcb-keysyms
     zlib
   ]
-  ++ optionals (!onlyLibVLC) [ live555 ]
+  ++ optionals (!onlyLibVLC) [
+    live555
+    qt5.qtbase
+    qt5.qtsvg
+    qt5.qtx11extras
+  ]
+  ++ optionals (waylandSupport && !onlyLibVLC) [ qt5.qtwayland ]
   ++ optionals jackSupport [ libjack2 ]
   ++ optionals chromecastSupport [
     libmicrodns
@@ -238,9 +248,11 @@ stdenv.mkDerivation (finalAttrs: {
   # "--enable-foo" flags here
   configureFlags = [
     "--with-kde-solid=$out/share/apps/solid/actions"
-    "--disable-qt" # Build without Qt5 since libsForQt5 subpackages are unavailable
   ]
-  ++ optionals onlyLibVLC [ "--disable-vlc" ]
+  ++ optionals onlyLibVLC [
+    "--disable-vlc"
+    "--disable-qt"
+  ]
   ++ optionals skins2Support [ "--enable-skins2" ]
   ++ optionals waylandSupport [ "--enable-wayland" ]
   ++ optionals chromecastSupport [
@@ -260,6 +272,11 @@ stdenv.mkDerivation (finalAttrs: {
     cp -R share/hrtfs $out/share/vlc
   '';
 
+  dontWrapGApps = !onlyLibVLC;
+  preFixup = optionalString (!onlyLibVLC) ''
+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+  '';
+
   # - Touch plugins (plugins cache keyed off mtime and file size)
   # - Remove references to the Qt development headers (used in error messages)
   postFixup = ''
@@ -268,7 +285,10 @@ stdenv.mkDerivation (finalAttrs: {
     find $out/lib/vlc/plugins -exec touch -d @1 '{}' ';'
     ${
       if stdenv.buildPlatform.canExecute stdenv.hostPlatform then "$out" else pkgsBuildBuild.libvlc
-    }/lib/vlc/vlc-cache-gen $out/vlc/plugins
+    }/lib/vlc/vlc-cache-gen $out/lib/vlc/plugins
+  ''
+  + optionalString (!onlyLibVLC) ''
+    remove-references-to -t "${qt5.qtbase.dev}" "$out/lib/vlc/plugins/gui/libqt_plugin.so"
   '';
 
   meta = {
