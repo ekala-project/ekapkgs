@@ -14,18 +14,19 @@
   xdg-utils,
 }:
 let
-  # Match the submodule revisions in fcitx/mozc-cmake.
+  # Use the Fcitx fork with matching server and input method sources.
   mozcSrc = fetchFromGitHub {
     owner = "fcitx";
     repo = "mozc";
-    rev = "3f8dea4bdf72c6af200ecdbe3d456871fb1d5e03";
-    hash = "sha256-xiEhdCnXY4NLiQKffTbbArvhUcfpm0tZ9u+A1Bk1t0w=";
+    rev = "a74b67127d710da4dc6fdbbd17320d04741174de";
+    hash = "sha256-ITFhc3IetbFWThMoidIDvMWl2gCxiWVyVwxbLCQBSDI=";
   };
+  # Use the postal data revisions in src/MODULE.bazel.
   zipcode = fetchFromGitHub {
     owner = "hiroyuki-komatsu";
     repo = "japanpost_zipcode";
-    rev = "ba167e0bd99ee9705e40a747c7358f425511f78a";
-    hash = "sha256-uM7V9uRYPHftEmcamrp+h78bNtsRB57HJeyQhN45F4g=";
+    rev = "621d059fbcbfae17bfca15b439692bae934268c3";
+    hash = "sha256-8MTeeceGLKtBTcxCOaBku7BCQuOlSMsSZeGdkezGStw=";
   };
   # Mozc's src/MODULE.bazel pins this separately. Its absence only
   # triggers a warning and silently removes usage examples.
@@ -38,7 +39,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "mozc-server";
-  version = "3.34.6239";
+  version = "3.35.6354";
 
   src = fetchFromGitHub {
     owner = "fcitx";
@@ -61,7 +62,7 @@ stdenv.mkDerivation {
     ninja.setupHook
     gettext
     pkg-config
-    python3
+    (python3.withPackages (ps: [ ps.absl-py ]))
     protobuf
     qt6.wrapQtAppsHook
   ];
@@ -81,7 +82,13 @@ stdenv.mkDerivation {
     ln -s ${usageDict} "$sourceRoot/mozc/src/third_party/japanese_usage_dictionary"
   '';
 
+  patchFlags = [
+    "-p1"
+    "-l"
+  ];
+
   patches = [
+    ./source-layout.patch
     # abseil-cpp 202508 lacks StringResizeAndOverwrite.
     ./abseil-202508.patch
     # List the usage dictionary as input to avoid regenerating it at install.
@@ -102,6 +109,7 @@ stdenv.mkDerivation {
 
   postBuild = ''
     test -s data_manager/oss/usage_item_array.data
+    test -s data_manager/oss/pos_id_map.data
   '';
 
   postInstall = ''
@@ -122,7 +130,7 @@ stdenv.mkDerivation {
     wrapQtApp "$out/lib/mozc/mozc_tool"
   '';
 
-  # The CMake project pins a specific Mozc commit and has no release tags.
+  # Update the untagged CMake adapter, Fcitx sources and dictionaries together.
   passthru.ekapkgs-update.skip = true;
 
   meta = {
