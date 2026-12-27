@@ -53,6 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
       in other projects under a more permissive license.
     '';
     license = lib.licenses.mit;
-    inherit (netsurf-buildsystem.meta) maintainers platforms;
+    inherit (netsurf-buildsystem.meta) platforms;
   };
 })

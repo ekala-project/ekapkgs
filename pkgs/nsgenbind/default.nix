@@ -33,6 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Generator for JavaScript bindings for netsurf browser";
     mainProgram = "nsgenbind";
     license = lib.licenses.mit;
-    inherit (netsurf-buildsystem.meta) maintainers platforms;
+    inherit (netsurf-buildsystem.meta) platforms;
   };
 })
