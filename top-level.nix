@@ -82,6 +82,10 @@ final: prev: {
   # dnsutils is just the utils output of bind
   dnsutils = final.bind.utils;
 
+  icamerasrc-ipu75xa = final.icamerasrc-ipu7x.override {
+    cameraHal = final.ipu75xa-camera-hal;
+  };
+
   # vte-gtk4 is the GTK4 variant of vte
   vte-gtk4 = final.vte.override {
     gtkVersion = "4";
