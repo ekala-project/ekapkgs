@@ -395,11 +395,19 @@ final: prev: {
   nerd-fonts = {
     bitstream-vera-sans-mono = final.nerd-fonts-bitstream-vera-sans-mono;
     caskaydia-mono = final.nerd-fonts-caskaydia-mono;
+    dejavu-sans-mono = final.nerd-fonts-dejavu-sans-mono;
     fira-code = final.nerd-fonts-fira-code;
+    hack = final.nerd-fonts-hack;
+    inconsolata = final.nerd-fonts-inconsolata;
     iosevka = final.nerd-fonts-iosevka;
     jetbrains-mono = final.nerd-fonts-jetbrains-mono;
+    liberation = final.nerd-fonts-liberation;
     meslo-lg = final.nerd-fonts-meslo-lg;
+    mononoki = final.nerd-fonts-mononoki;
+    roboto-mono = final.nerd-fonts-roboto-mono;
+    sauce-code-pro = final.nerd-fonts-sauce-code-pro;
     symbols-only = final.nerd-fonts-symbols-only;
+    ubuntu-mono = final.nerd-fonts-ubuntu-mono;
     victor-mono = final.nerd-fonts-victor-mono;
   };
 
