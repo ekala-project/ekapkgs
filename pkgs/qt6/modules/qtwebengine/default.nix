@@ -7,7 +7,7 @@
   buildPackages,
   bison,
   coreutils,
-  fetchpatch2,
+  fetchzip,
   flex,
   gperf,
   ninja,
@@ -53,7 +53,6 @@
   pulseaudio,
   libcap,
   pciutils,
-  systemd,
   pipewire,
   gn,
   ffmpeg,
@@ -71,6 +70,12 @@
 
 qtModule {
   pname = "qtwebengine";
+  version = "6.140.0";
+  src = fetchzip {
+    url = "mirror://qt/official_releases/qtwebengine/6.140/6.140.0/src/qtwebengine-everywhere-src-6.140.0.tar.xz";
+    hash = "sha256-t8n34Ica4VIfe026Ubk4hvdJvIPMWrm6eKMITd6evJs=";
+  };
+
   nativeBuildInputs = [
     bison
     coreutils
@@ -105,46 +110,14 @@ qtModule {
 
     # Override locales install path so they go to QtWebEngine's $out
     ./locales-path.patch
+    ./split-prefix.patch
 
     # Reproducibility QTBUG-136068
     ./gn-object-sorted.patch
   ];
 
   postPatch = ''
-    # Patch Chromium build tools
-    (
-      cd src/3rdparty/chromium;
-
-      # Manually fix unsupported shebangs
-      substituteInPlace third_party/harfbuzz-ng/src/src/update-unicode-tables.make \
-        --replace "/usr/bin/env -S make -f" "/usr/bin/make -f" || true
-      substituteInPlace third_party/webgpu-cts/src/tools/run_deno \
-        --replace "/usr/bin/env -S deno" "/usr/bin/deno" || true
-      patchShebangs .
-    )
-
-    substituteInPlace cmake/Functions.cmake \
-      --replace "/bin/bash" "${buildPackages.bash}/bin/bash"
-
-    # Patch library paths in sources
-    substituteInPlace src/core/web_engine_library_info.cpp \
-      --replace "QLibraryInfo::path(QLibraryInfo::DataPath)" "\"$out\"" \
-      --replace "QLibraryInfo::path(QLibraryInfo::TranslationsPath)" "\"$out/translations\"" \
-      --replace "QLibraryInfo::path(QLibraryInfo::LibraryExecutablesPath)" "\"$out/libexec\""
-
-    substituteInPlace configure.cmake src/gn/CMakeLists.txt \
-      --replace "AppleClang" "Clang"
-
-    # Disable metal shader compilation, Xcode only
-    substituteInPlace src/3rdparty/chromium/third_party/angle/src/libANGLE/renderer/metal/metal_backend.gni \
-      --replace-fail 'angle_has_build && !is_ios && target_os == host_os' "false"
-
-
-    sed -i -e '/lib_loader.*Load/s!"\(libudev\.so\)!"${lib.getLib systemd}/lib/\1!' \
-      src/3rdparty/chromium/device/udev_linux/udev?_loader.cc
-
-    sed -i -e '/libpci_loader.*Load/s!"\(libpci\.so\)!"${pciutils}/lib/\1!' \
-      src/3rdparty/chromium/gpu/config/gpu_info_collector_linux.cc
+    (cd src/3rdparty/chromium; patchShebangs .)
   '';
 
   cmakeEntries = {
@@ -159,7 +132,6 @@ qtModule {
     QT_FEATURE_pdf_xfa_tiff = true;
     QT_FEATURE_webengine_system_libevent = true;
     QT_FEATURE_webengine_system_ffmpeg = true;
-    QT_FEATURE_webengine_sanitizer = true;
     QT_FEATURE_webengine_kerberos = true;
     QT_FEATURE_webengine_system_libxml = true;
     QT_FEATURE_webengine_webrtc_pipewire = true;
@@ -256,6 +228,16 @@ qtModule {
 
   # Debug info is too big to link with LTO.
   separateDebugInfo = false;
+
+  # Add dlopen-only dependencies after shrink-rpath, which would remove them.
+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    patchelf --add-rpath "${
+      lib.makeLibraryPath [
+        pipewire
+        pciutils
+      ]
+    }" "$out/lib/libQt6WebEngineCore.so"
+  '';
 
   meta = {
     description = "Web engine based on the Chromium web browser";
