@@ -3,6 +3,8 @@
   rustPlatform,
   fetchFromGitHub,
   cmake,
+  callPackage,
+  gettext,
   pkg-config,
   protobuf,
   fontconfig,
@@ -21,31 +23,35 @@
   cargo-about,
   makeBinaryWrapper,
   nodejs,
+  bubblewrap,
+  versionCheckHook,
   libGL,
   libx11,
   libxext,
   writableTmpDirAsHomeHook,
-  # TODO: livekit-libwebrtc - not yet packaged
-  # TODO: envsubst - not yet available (part of gettext in nixpkgs, standalone in zed)
-  # TODO: cargo-bundle - not yet packaged (only needed for darwin)
-  # TODO: lld - not yet packaged (only needed for darwin)
-  # TODO: buildFHSEnv - not yet available (FHS wrapper omitted)
 }:
-
+let
+  livekit-libwebrtc = callPackage ./livekit {
+    gclient2nix = callPackage ../../build-support/gclient { };
+  };
+in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zed-editor";
-  version = "1.16.1";
+  version = "1.30.2";
 
   src = fetchFromGitHub {
     owner = "zed-industries";
     repo = "zed";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZUb6DhjlaOQbwsx7Tf7WEtflzZhGUXxFxvMrRwxatj0=";
+    hash = "sha256-exlXazwzBTm367MS1qMWCKazE6yZKGdt2LWhDvWeVaU=";
   };
 
   postPatch = ''
     # Disable upstream's rustflags overrides to avoid linker issues
     rm .cargo/config.toml
+
+    substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
+      --replace-fail "cargo:rustc-link-lib=static=webrtc" "cargo:rustc-link-lib=dylib=webrtc"
 
     # The generate-licenses script wants a specific version of cargo-about eventhough
     # newer versions work just as well.
@@ -59,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
   '';
 
-  cargoHash = "sha256-prcAPH9jA8/drWBPblXHbBYCB0OryZ4JhgPPArPKxoE=";
+  cargoHash = "sha256-ndc/gFMFHYHqZ2N+L/thrhnFRBb+o1Ik322oXAGehPg=";
 
   nativeBuildInputs = [
     cmake
@@ -104,6 +110,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   env = {
+    CARGO_PROFILE_RELEASE_DEBUG = "false";
     ALLOW_MISSING_LICENSES = true;
     OPENSSL_NO_VENDOR = true;
     LIBGIT2_NO_VENDOR = true;
@@ -113,7 +120,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ZED_UPDATE_EXPLANATION = "Zed has been installed using Nix. Auto-updates have thus been disabled.";
     # Used by `zed --version`
     RELEASE_VERSION = finalAttrs.version;
-    # TODO: LK_CUSTOM_WEBRTC = livekit-libwebrtc;
+    LK_CUSTOM_WEBRTC = livekit-libwebrtc;
   };
 
   preBuild = ''
@@ -128,7 +135,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
         wayland
       ]
     }
-    wrapProgram $out/libexec/zed-editor --suffix PATH : ${lib.makeBinPath [ nodejs ]}
+    wrapProgram $out/libexec/zed-editor --suffix PATH : ${
+      lib.makeBinPath [
+        nodejs
+        bubblewrap
+      ]
+    }
   '';
 
   nativeCheckInputs = [
@@ -136,6 +148,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   useNextest = true;
+
+  # The release profile turns off the debug selectors needed by this UI test.
+  # https://github.com/zed-industries/zed/issues/65611
+  checkFlags = [
+    "--skip"
+    "watcher_debug::tests::tabs_separate_rows_and_keep_footer_visible"
+  ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgram = "${placeholder "out"}/bin/zeditor";
+  doInstallCheck = true;
 
   installPhase = ''
     runHook preInstall
@@ -149,16 +172,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     install -Dm644 $src/crates/zed/resources/app-icon@2x.png $out/share/icons/hicolor/512x512@2/apps/zed.png
     install -Dm644 $src/crates/zed/resources/app-icon.png $out/share/icons/hicolor/512x512/apps/zed.png
 
-    # TODO: desktop file generation requires envsubst
-    # (
-    #   export DO_STARTUP_NOTIFY="true"
-    #   export APP_CLI="zeditor"
-    #   export APP_ICON="zed"
-    #   export APP_NAME="Zed"
-    #   export APP_ARGS="%U"
-    #   mkdir -p "$out/share/applications"
-    #   envsubst < "crates/zed/resources/zed.desktop.in" > "$out/share/applications/dev.zed.Zed.desktop"
-    # )
+    (
+      export DO_STARTUP_NOTIFY="true"
+      export APP_CLI="zeditor"
+      export APP_ICON="zed"
+      export APP_NAME="Zed"
+      export APP_ARGS="%U"
+      mkdir -p "$out/share/applications"
+      ${lib.getExe' gettext "envsubst"} < crates/zed/resources/zed.desktop.in > "$out/share/applications/dev.zed.Zed.desktop"
+    )
   ''
   + ''
     runHook postInstall
