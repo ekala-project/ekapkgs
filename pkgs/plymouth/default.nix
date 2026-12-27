@@ -17,13 +17,14 @@
   libxkbcommon,
   pango,
   systemd,
-  xorg,
+  xkeyboard-config,
+  bashNonInteractive,
   fontconfig,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "plymouth";
-  version = "24.004.60";
+  version = "26.134.222";
 
   outputs = [
     "out"
@@ -35,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "plymouth";
     repo = "plymouth";
     tag = finalAttrs.version;
-    hash = "sha256-9JmZCm8bjteJTQrMSJeL4x2CAI6RpKowFUDSCcMS4MM=";
+    hash = "sha256-TarN9NLWzYmE9GS/rtaa0w8SVOES86sUMZWbnsgRDHY=";
   };
 
   patches = [
@@ -66,8 +67,22 @@ stdenv.mkDerivation (finalAttrs: {
     libxkbcommon
     pango
     systemd
-    xorg.xkeyboardconfig
+    xkeyboard-config
+    bashNonInteractive
   ];
+
+  mesonEntries = {
+    logo = "/etc/plymouth/logo.png";
+    background-color = "0x000000";
+    background-start-color-stop = "0x000000";
+    background-end-color-stop = "0x000000";
+    release-file = "/etc/os-release";
+    runstatedir = "/run";
+    runtime-plugins = true;
+    systemd-integration = true;
+  };
+
+  mesonFeatures.udev = true;
 
   mesonFlags =
     let
@@ -79,20 +94,12 @@ stdenv.mkDerivation (finalAttrs: {
     [
       "--sysconfdir=/etc"
       "--localstatedir=/var"
-      "-Dlogo=/etc/plymouth/logo.png"
-      "-Dbackground-color=0x000000"
-      "-Dbackground-start-color-stop=0x000000"
-      "-Dbackground-end-color-stop=0x000000"
-      "-Drelease-file=/etc/os-release"
-      "-Dudev=enabled"
-      "-Drunstatedir=/run"
-      "-Druntime-plugins=true"
       "--cross-file=${crossFile}"
     ];
 
   postPatch = ''
     substituteInPlace meson.build \
-      --replace "run_command(['scripts/generate-version.sh'], check: true).stdout().strip()" "'${finalAttrs.version}'"
+      --replace-fail "run_command(['scripts/generate-version.sh'], check: true).stdout().strip()" "'${finalAttrs.version}'"
 
     # prevent installing unused non-$out dirs to DESTDIR
     sed -i '/^install_emptydir/d' src/meson.build
