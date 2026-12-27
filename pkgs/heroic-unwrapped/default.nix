@@ -2,11 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  callPackage,
   nodejs,
-  python3,
   makeWrapper,
   electron_43,
   vulkan-helper,
@@ -18,18 +15,19 @@
 }:
 
 let
-  pnpm = pnpm_10;
+  inherit (callPackage ../../build-support/pnpm { }) pnpm_12 fetchPnpmDeps pnpmConfigHook;
+  pnpm = pnpm_12;
   electron = electron_43;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "heroic-unwrapped";
-  version = "2.22.3";
+  version = "2.22.4";
 
   src = fetchFromGitHub {
     owner = "Heroic-Games-Launcher";
     repo = "HeroicGamesLauncher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gXG0ojLIT28aAYXhpMmR9Oksmdfidr4m6M7PDJWwa1c=";
+    hash = "sha256-3P2u2Pzle3KpYPehfJXGrqg3OAxUrTIlUH3yiWBDPpg=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -39,20 +37,20 @@ stdenv.mkDerivation (finalAttrs: {
       src
       ;
     inherit pnpm;
-    fetcherVersion = 3;
-    hash = lib.fakeHash;
+    fetcherVersion = 4;
+    hash = "sha256-ffvwX+R4b8VezeJiKR9k3kRhf2tVXTUGUFw606lKL9A=";
   };
 
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
     pnpm
-    python3
     makeWrapper
   ];
 
   patches = [
     ./fix-non-steam-shortcuts.patch
+    ./fix-notification-name.patch
   ];
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
@@ -62,11 +60,13 @@ stdenv.mkDerivation (finalAttrs: {
 
     export npm_config_nodedir=${electron.headers}
 
-    pnpm --offline electron-vite build
+    pnpm --offline build
     pnpm --offline electron-builder \
       --dir \
       -c.electronDist=${electron.dist} \
-      -c.electronVersion=${electron.version}
+      -c.electronVersion=${electron.version} \
+      -c.extraMetadata.desktopName=com.heroicgameslauncher.hgl.desktop \
+      -c.npmRebuild=false
 
     runHook postBuild
   '';
@@ -80,7 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
     bin_dir="$out/share/heroic/resources/app.asar.unpacked/build/bin"
 
     rm -r "$bin_dir"
-    mkdir -p "$bin_dir/x64/linux/"
+    helper_dir="$bin_dir/${stdenv.hostPlatform.node.arch}/linux"
+    mkdir -p "$helper_dir"
 
     ln -s \
       "${lib.getExe gogdl}" \
@@ -88,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
       "${lib.getExe nile}" \
       "${lib.getExe comet-gog_heroic}" \
       "${lib.getExe vulkan-helper}" \
-      "$bin_dir/x64/linux/"
+      "$helper_dir"
 
     makeWrapper "${lib.getExe electron}" "$out/bin/heroic" \
       --inherit-argv0 \
