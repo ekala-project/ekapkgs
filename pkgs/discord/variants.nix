@@ -1,6 +1,6 @@
 {
   stable = {
-    version = "1.0.154";
+    version = "1.0.171";
     branch = "stable";
     binaryName = "Discord";
     desktopName = "Discord";
