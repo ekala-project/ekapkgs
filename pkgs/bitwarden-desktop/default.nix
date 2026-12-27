@@ -1,6 +1,7 @@
 {
   lib,
-  buildNpmPackage,
+  npmHooks,
+  fetchNpmDeps,
   cargo,
   copyDesktopItems,
   dart-sass,
@@ -16,22 +17,24 @@
   rustc,
   rustPlatform,
   stdenv,
+  sqlite,
   xcbuild,
 }:
 
 let
+  nodejs_24 = nodejs.v24;
   icon = "bitwarden";
   electron = electron_43;
 in
-buildNpmPackage rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "bitwarden-desktop";
-  version = "2026.9.1";
+  version = "2026.11.0";
 
   src = fetchFromGitHub {
     owner = "bitwarden";
     repo = "clients";
-    tag = "desktop-v${version}";
-    hash = "sha256-Ag3hTOvIRf9CwfzTvhICKV9ols+yd16rvSqC66QRbOs=";
+    tag = "desktop-v${finalAttrs.version}";
+    hash = "sha256-l/YdVJveeQC0dNCCzeM5ns19QKyOcSohUgA2RNP/VMU=";
   };
 
   patches = [
@@ -62,8 +65,6 @@ buildNpmPackage rec {
     rm -r apps/cli
   '';
 
-  inherit nodejs;
-
   makeCacheWritable = true;
 
   npmFlags = [
@@ -72,20 +73,23 @@ buildNpmPackage rec {
   ];
 
   npmWorkspace = "apps/desktop";
+  npmBuildScript = "build";
 
-  npmDepsFetcherVersion = 2;
-
-  npmDepsHash = "sha256-JI5U4Q7zrF7UZXxVtsaJRJK6QAuLQuievd0z1/3GJfE=";
+  npmDeps = fetchNpmDeps {
+    inherit (finalAttrs) src patches postPatch;
+    env.NPM_FETCHER_VERSION = "2";
+    hash = "sha256-I+8QA5r2cDhmGg8YxNmVurhyVU8vCwU4qXTDg4VelRQ=";
+  };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
-    inherit
+    inherit (finalAttrs)
       pname
       version
       src
       cargoRoot
       patches
       ;
-    hash = "sha256-m0b8HxCAh/Xk0rsQXtmJRX0Lq6tiu2SZTxHDTXgy/uA=";
+    hash = "sha256-fUMCzkAUCiCdH0FdiyEQZIvcHJUGPv1YASwLOHEwN4E=";
   };
 
   cargoRoot = "apps/desktop/desktop_native";
@@ -96,6 +100,9 @@ buildNpmPackage rec {
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
   nativeBuildInputs = [
+    nodejs_24
+    (npmHooks.override { nodejs = nodejs_24; }).npmConfigHook
+    npmHooks.npmBuildHook
     cargo
     dart-sass
     jq
@@ -112,6 +119,8 @@ buildNpmPackage rec {
     xcbuild
     darwin.autoSignDarwinBinariesHook
   ];
+
+  buildInputs = [ sqlite ];
 
   preBuild = ''
     if [[ $(jq --raw-output '.devDependencies.electron' < package.json | grep -E --only-matching '^[0-9]+') != ${lib.escapeShellArg (lib.versions.major electron.version)} ]]; then
@@ -159,7 +168,7 @@ buildNpmPackage rec {
 
   checkFlags = [
     # fails in zbus
-    "--skip=password::password::tests::test"
+    "--skip=password::os::tests::test"
     # requires some debug feature to be enabled
     "--skip=storage::serialization::tests::test_keydata_from_corrupted_bytes"
     "--skip=storage::serialization::tests::test_keydata_from_empty_bytes"
@@ -169,7 +178,7 @@ buildNpmPackage rec {
   ];
 
   preCheck = ''
-    pushd ${cargoRoot}
+    pushd ${finalAttrs.cargoRoot}
     cargoCheckType=release
     HOME=$(mktemp -d)
   '';
@@ -223,7 +232,7 @@ buildNpmPackage rec {
       name = "bitwarden";
       exec = "bitwarden %U";
       inherit icon;
-      comment = meta.description;
+      comment = finalAttrs.meta.description;
       desktopName = "Bitwarden";
       categories = [ "Utility" ];
       mimeTypes = [ "x-scheme-handler/bitwarden" ];
@@ -231,7 +240,7 @@ buildNpmPackage rec {
   ];
 
   meta = {
-    changelog = "https://github.com/bitwarden/clients/releases/tag/${src.tag}";
+    changelog = "https://github.com/bitwarden/clients/releases/tag/${finalAttrs.src.tag}";
     description = "Secure and free password manager for all of your devices";
     homepage = "https://bitwarden.com";
     license = lib.licenses.gpl3;
@@ -242,4 +251,4 @@ buildNpmPackage rec {
     ];
     mainProgram = "bitwarden";
   };
-}
+})
