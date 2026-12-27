@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "winetricks";
-  version = "20250530";
+  version = "20260125";
 
   src = fetchFromGitHub {
     owner = "Winetricks";
     repo = "winetricks";
     tag = finalAttrs.version;
-    hash = "sha256-Lbz+OFBfF8fCVf7RRxn6+aMVr4q0DFWOfNDzpXeKlbk=";
+    hash = "sha256-uIBVESebsH7rXnxWd/qlrZxcG7Y486PctHzcLz29HDk=";
   };
 
   buildInputs = [
@@ -78,6 +78,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl21;
     homepage = "https://github.com/Winetricks/winetricks";
     platforms = lib.platforms.linux;
-    broken = true; # source download returns 404
   };
 })
