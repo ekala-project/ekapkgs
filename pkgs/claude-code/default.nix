@@ -15,8 +15,6 @@
 }:
 
 let
-  manifest = lib.importJSON ./manifest.json;
-
   platformKey =
     {
       x86_64-linux = "linux-x64";
@@ -26,15 +24,19 @@ let
     .${stdenvNoCC.hostPlatform.system}
       or (throw "claude-code: unsupported system ${stdenvNoCC.hostPlatform.system}");
 
-  platformManifestEntry = manifest.platforms.${platformKey};
+  hashes = {
+    x86_64-linux = "sha256-tIZ0Brv0BT5ifUZqRt3gi1CZYuTwzSQN7vwI7UQGF9U=";
+    aarch64-linux = "sha256-jigpjmifhLj75m8J7PmsreYBpQODor9GMbsz3RwhxAE=";
+    aarch64-darwin = "sha256-gsCUfiWPKMyFMdbTf7Nn8G8nMcm8BjaKVAOCUMNLjYk=";
+  };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "claude-code";
-  inherit (manifest) version;
+  version = "2.1.358";
 
   src = fetchurl {
     url = "https://downloads.claude.ai/claude-code-releases/${finalAttrs.version}/${platformKey}/claude";
-    sha256 = platformManifestEntry.checksum;
+    hash = hashes.${stdenvNoCC.hostPlatform.system};
   };
 
   dontUnpack = true;
@@ -91,17 +93,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   versionCheckProgramArg = "--version";
 
+  passthru.ekapkgs-update.update-script = toString ./list-versions.sh;
+
   meta = {
     description = "Agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster";
     homepage = "https://github.com/anthropics/claude-code";
     changelog = "https://github.com/anthropics/claude-code/blob/v${finalAttrs.version}/CHANGELOG.md";
     license = lib.licenses.unfree;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    platforms = [
-      "aarch64-darwin"
-      "aarch64-linux"
-      "x86_64-linux"
-    ];
+    platforms = builtins.attrNames hashes;
     mainProgram = "claude";
   };
 })

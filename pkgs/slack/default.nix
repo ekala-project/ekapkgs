@@ -50,11 +50,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "slack";
-  version = "4.51.180";
+  version = "4.53.304";
 
   src = fetchurl {
     url = "https://downloads.slack-edge.com/desktop-releases/linux/x64/${finalAttrs.version}/slack-desktop-${finalAttrs.version}-amd64.deb";
-    hash = "sha256-qkXhUXlHAzdwEqmtePCyFSw2iFLghSZ65ona+1wwjqE=";
+    hash = "sha256-WkVKmaSPBivFSSah4DFrWYSEbbQ6C7PEGNRCfFv20wk=";
   };
 
   rpath =
@@ -141,7 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Make xdg-open overrideable at runtime.
     rm $out/bin/slack
     makeWrapper $out/lib/slack/slack $out/bin/slack \
-      --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH \
+      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
       --add-flags "''${NIXOS_OZONE_WL:+''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true}}"
 
@@ -161,6 +161,8 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  passthru.ekapkgs-update.update-script = toString ./list-versions.sh;
 
   meta = {
     description = "Desktop client for Slack";

@@ -10,30 +10,28 @@
 }:
 
 let
-  version = "1.0.46";
-
   platformMap = {
     x86_64-linux = "linux-x86_64";
     aarch64-linux = "linux-aarch64";
     aarch64-darwin = "macos-aarch64";
   };
-  platform =
-    platformMap.${stdenv.hostPlatform.system}
-      or (throw "Unsupported system for grok: ${stdenv.hostPlatform.system}");
+
+  system = stdenv.hostPlatform.system;
+  platform = platformMap.${system} or (throw "grok: unsupported system ${system}");
 
   hashes = {
-    x86_64-linux = "sha256-QWJqUykjJBQLklVrnUL/VULj3NBK/4Xq+4aJ3UrbRPw=";
-    aarch64-linux = "sha256-RbCUPnNvAKJJuc8Cryvp4HSdl8Cab1XPzzApoag28j4=";
-    aarch64-darwin = "sha256-6NqjAjZMnDtqVUbVEc+9GrXl1AepsEKC9mBmXqQF+fM=";
+    x86_64-linux = "sha256-vqtVh02ADQwSlG80nyUI6Dxkz0dzwD83dhHa/PMOb28=";
+    aarch64-linux = "sha256-xECD5TAruerparbSqLZQnSbocd7DVoMt0+YMTL9/Tw4=";
+    aarch64-darwin = "sha256-VqYdHSoGNu9YH6GH+eHq8T1wdXYDXIv7BkU8ZzdCitY=";
   };
 in
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "grok";
-  inherit version;
+  version = "2.0.25";
 
   src = fetchurl {
-    url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-${version}-${platform}";
-    hash = hashes.${stdenv.hostPlatform.system};
+    url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/unified/agent-host-${finalAttrs.version}-${platform}";
+    hash = hashes.${system};
   };
 
   dontUnpack = true;
@@ -48,6 +46,8 @@ stdenv.mkDerivation {
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ lttng-ust ];
 
   installPhase = ''
+    runHook preInstall
+
     install -Dm755 $src $out/libexec/grok/grok
 
     makeWrapper $out/libexec/grok/grok $out/libexec/grok/grok-launcher \
@@ -62,26 +62,27 @@ stdenv.mkDerivation {
     ln -s $out/libexec/grok/grok-launcher $out/bin/grok
     ln -s $out/libexec/grok/agent-launcher $out/bin/agent
 
+    runHook postInstall
   '';
 
   doInstallCheck = true;
+
+  versionCheckProgram = "${placeholder "out"}/libexec/grok/grok-launcher";
 
   nativeInstallCheckInputs = [
     versionCheckHook
     writableTmpDirAsHomeHook
   ];
 
+  passthru.ekapkgs-update.update-script = toString ./list-versions.sh;
+
   meta = {
-    description = "Grok CLI - xAI's coding agent for the terminal";
-    homepage = "https://github.com/xai-org/grok-cli";
-    changelog = "https://github.com/xai-org/grok-cli/releases/tag/v${version}";
+    description = "xAI's coding agent for the terminal";
+    homepage = "https://grok.com/product/build";
+    changelog = "https://grok.com/product/build/changelog";
     license = lib.licenses.unfree;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     mainProgram = "grok";
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-      "aarch64-darwin"
-    ];
+    platforms = builtins.attrNames hashes;
   };
-}
+})

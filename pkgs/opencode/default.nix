@@ -13,8 +13,6 @@
 }:
 
 let
-  version = "2.6.6";
-
   platformMap = {
     x86_64-linux = {
       asset = "opencode-linux-x64.tar.gz";
@@ -34,17 +32,17 @@ let
   platformInfo = platformMap.${platform} or (throw "opencode: unsupported system ${platform}");
 
   hashes = {
-    x86_64-linux = "sha256-Zsk5UFovAxJK++RyUBvkGasSxBRYVjrgmTLIvGqlBy4=";
-    aarch64-linux = "sha256-UDuWc+8tOP8KySUziLnrUaI519Ea8vyDiNmHLgpnu6I=";
-    aarch64-darwin = "sha256-u3Q5cukKgYNxxDLnB2ZGt/socrlMiz69MXF95MY2JT0=";
+    x86_64-linux = "sha256-Uoyo8x4SYKwS46GJgidjf+xSVP0ChvC1bb50C4uochc=";
+    aarch64-linux = "sha256-DfqQ2cgLIy0Be20UQyMG5H7Ukeueme/fKowrTiYe4YQ=";
+    aarch64-darwin = "sha256-2eM9yGEXhPmL/fKQpD+jzQjGw9qB4kG+pYP+CccozlE=";
   };
 in
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "opencode";
-  inherit version;
+  version = "2.6.7";
 
   src = fetchurl {
-    url = "https://github.com/anomalyco/opencode/releases/download/v${version}/${platformInfo.asset}";
+    url = "https://github.com/anomalyco/opencode/releases/download/v${finalAttrs.version}/${platformInfo.asset}";
     hash = hashes.${platform};
   };
 
@@ -74,6 +72,8 @@ stdenv.mkDerivation {
     + "";
 
   installPhase = ''
+    runHook preInstall
+
     mkdir -p $out/bin
     install -m755 opencode $out/bin/opencode
     wrapProgram $out/bin/opencode \
@@ -83,6 +83,8 @@ stdenv.mkDerivation {
           ripgrep
         ]
       }
+
+    runHook postInstall
   '';
 
   doInstallCheck = true;
@@ -100,14 +102,10 @@ stdenv.mkDerivation {
   meta = {
     description = "AI coding agent built for the terminal";
     homepage = "https://github.com/anomalyco/opencode";
-    changelog = "https://github.com/anomalyco/opencode/releases/tag/v${version}";
+    changelog = "https://github.com/anomalyco/opencode/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-      "aarch64-darwin"
-    ];
+    platforms = builtins.attrNames hashes;
     mainProgram = "opencode";
   };
-}
+})
