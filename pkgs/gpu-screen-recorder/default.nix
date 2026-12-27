@@ -8,6 +8,8 @@
   ninja,
   addDriverRunpath,
   pkg-config,
+  libcap,
+  libx11,
   libxcomposite,
   libpulseaudio,
   dbus,
@@ -29,12 +31,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpu-screen-recorder";
-  version = "6.0.1";
+  version = "6.1.7";
 
   src = fetchgit {
     url = "https://repo.dec05eba.com/gpu-screen-recorder";
     tag = finalAttrs.version;
-    hash = "sha256-mq+I90JaVsYZgPFLHRO/Qebv5p3XQZ6VaNbvHJBfXbQ=";
+    hash = "sha256-mSOMCzEiD0Ha18gxEZHdQgBb63ptT1pdflSXroGOdhM=";
   };
 
   postPatch = ''
@@ -42,22 +44,27 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "libturbojpeg.so.0" "${lib.getLib libjpeg_turbo}/lib/libturbojpeg${stdenv.hostPlatform.extensions.sharedLibrary}"
   '';
 
+  strictDeps = true;
+  depsBuildBuild = [ pkg-config ];
+
   nativeBuildInputs = [
     pkg-config
     makeWrapper
     meson
     meson.configurePhaseHook
     ninja
+    wayland-scanner
   ];
 
   buildInputs = [
+    libcap
+    libx11
     libxcomposite
     libpulseaudio
     dbus
     ffmpeg
     pipewire
     wayland
-    wayland-scanner
     vulkan-headers
     libdrm
     libva
@@ -67,9 +74,12 @@ stdenv.mkDerivation (finalAttrs: {
     libxfixes
   ];
 
+  mesonBuildType = "release";
+
   mesonEntries = {
     systemd = true;
     portal = true;
+    app_audio = true;
     capabilities = false;
     nvidia_suspend_fix = false;
     ffmpeg_static = false;
