@@ -1,20 +1,21 @@
 {
-  "version": "0.159.2",
-  "hash": "sha256-fYzQEit5MxsEZw/UaISMbEIsy5iaAcqb7ElEOq9eVgs=",
-  "cargoHash": "sha256-U20V8MkGJZd+qTOQETzqB25QJPYxJGV89LiR1kToW7A=",
+  "version": "0.172.0",
+  "buildCommit": "3d86e43b075adeba2193ec5c22ac92f55afd82e6",
+  "hash": "sha256-MDLBCNRb/1DNPZWegnF2yFDQU4IdSsgQcYOh0JV3EN8=",
+  "cargoHash": "sha256-baArx7G/DmmT+1k4ykHoBnVU73ta0F+Hai4hWBkHV/Q=",
   "librusty_v8": {
-    "version": "150.4.0",
-    "profile": "ptrcomp_sandbox_release",
-    "baseUrl": "https://github.com/openai/codex/releases/download/rusty-v8-v150.4.0",
+    "version": "152.2.0",
     "hashes": {
-      "x86_64-linux": "sha256-o1x10fJuapg4haRbM0kKTr5U8FBQVosyuJz7QhswtYM=",
-      "aarch64-linux": "sha256-0VF+7UBUaFNwKbAF1f6ZfsdNXI01H5FrOm3yC30oEbo=",
-      "aarch64-darwin": "sha256-AK27SHmISMd1UEQcaGc6XoUpuOG3PqvN7iMss5tA9KE="
+      "x86_64-linux": "sha256-tmg+mvy3f72MssOs9F001SApqyFrMyUiyVF5wS8P7Tw=",
+      "aarch64-linux": "sha256-xAGWu/GCUy5YP2W32vAZb9uzNU5vrFmzHQU5wg+THz0=",
+      "riscv64-linux": "sha256-h/uc4gRjDgiLpaQFlyIoggrFOoz0VfqUYnQM4GMPtxk=",
+      "aarch64-darwin": "sha256-pKVIREStS18Q3HvtFBI23Z2+q/IAbRRSDxm5NdTbQic="
     },
     "srcBindingHashes": {
-      "x86_64-linux": "sha256-dyeCauR5vbZF6Acjn7EtH44uI956bPFvXuWSaQ0dhQY=",
-      "aarch64-linux": "sha256-dyeCauR5vbZF6Acjn7EtH44uI956bPFvXuWSaQ0dhQY=",
-      "aarch64-darwin": "sha256-ylrfDPicmnCtRgrnNkiy/om3SqETs8t/dXtqArdYOU8="
+      "x86_64-linux": "sha256-Pk1f7Nvg+YpgF+adfKglGad/sDLF615M2+zdPi7FGdU=",
+      "aarch64-linux": "sha256-Pk1f7Nvg+YpgF+adfKglGad/sDLF615M2+zdPi7FGdU=",
+      "riscv64-linux": "sha256-Pk1f7Nvg+YpgF+adfKglGad/sDLF615M2+zdPi7FGdU=",
+      "aarch64-darwin": "sha256-udVlLrylFesr9MLuSmVRslZxF7Wqcg9DDSAyYW3X47U="
     }
   }
 }
