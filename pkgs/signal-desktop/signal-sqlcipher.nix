@@ -5,7 +5,6 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpmBuildHook,
   nodejs,
   rustPlatform,
   cargo,
@@ -18,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "node-sqlcipher";
   version = "4.1.0";
 
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "signalapp";
     repo = "node-sqlcipher";
@@ -27,27 +28,21 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    # TODO: nixpkgs uses fetcherVersion 4; corepkgs only supports up to 3.
-    # Hash must be recomputed with: nix-build -A signal-desktop.passthru.signal-sqlcipher.pnpmDeps
-    fetcherVersion = 3;
-    hash = lib.fakeHash;
+    inherit pnpm; # may be different than top-level pnpm
+    fetcherVersion = 5;
+    hash = "sha256-xXI+QAbQlkVqSChRvfuc6a3wbwzbqEKrmYSjKh844cI=";
   };
 
   cargoRoot = "deps/extension";
-
   cargoDeps = rustPlatform.fetchCargoVendor {
     name = "sqlcipher-signal-exentsion";
     inherit (finalAttrs) src cargoRoot;
     hash = "sha256-81IYGJ85pNcWDzbTUlq6rQPrOtetXo2Na4rMOPxoECY=";
   };
 
-  strictDeps = true;
-
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
-    pnpmBuildHook
     pnpm
     rustPlatform.cargoSetupHook
     cargo
@@ -65,7 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
     pnpm run prebuildify --strip false --arch "${stdenv.hostPlatform.node.arch}" --platform "${stdenv.hostPlatform.node.platform}"
   '';
 
-  pnpmBuildScript = "build";
+  buildPhase = ''
+    runHook preBuild
+    pnpm run build
+    runHook postBuild
+  '';
 
   installPhase = ''
     runHook preInstall

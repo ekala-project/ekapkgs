@@ -19,16 +19,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ringrtc";
-  version = "2.72.0";
+  version = "2.74.0";
 
   src = fetchFromGitHub {
     owner = "signalapp";
     repo = "ringrtc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OXLC+5DH9WGsT0Ow6AWpJ56szqjVGHKg1e3/yfGWqh8=";
+    hash = "sha256-47LN/FRUL9mque3JtAzht2W7cm6ZTyNausFHOSQycrk=";
   };
 
-  cargoHash = "sha256-JRCU8cEVzkmLMjqBnKFmfrpkLcDuleZk9J8CRh8rVi4=";
+  cargoHash = "sha256-KfmDFgdmLlKh5awSrlJwwtlolMHed0WX70Q6aScJ6U8=";
 
   preConfigure = ''
     # Check for matching webrtc version
@@ -42,8 +42,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "electron"
   ];
 
-  doCheck = false;
-
   env = {
     LIBCUBEB_SYS_USE_PKG_CONFIG = 1;
     LIBCUBEB_STATIC = 1;
@@ -54,7 +52,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cmake
     pkg-config
   ];
-
   buildInputs = [
     webrtc
     cubeb'

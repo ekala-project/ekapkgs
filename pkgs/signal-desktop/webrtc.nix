@@ -1,7 +1,6 @@
 {
   stdenv,
   lib,
-  fetchpatch,
   buildPackages,
   ninja,
   gn,
@@ -17,6 +16,7 @@
   apple-sdk,
   xcbuild,
   llvmPackages,
+  ringrtcSrc,
 }:
 
 let
@@ -50,7 +50,6 @@ stdenv.mkDerivation (finalAttrs: {
   version = finalAttrs.gclientDeps."src".path.tag;
 
   gclientDeps = gclient2nix.importGclientDeps ./webrtc-sources.json;
-
   sourceRoot = "src";
 
   # Chromium's Darwin toolchain defines _LIBCPP_HARDENING_MODE itself; keep
@@ -96,19 +95,25 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [
+    # --warning-suppression-mappings is a Clang-only option.
+    # https://github.com/signalapp/webrtc/pull/180
     ./guard-clang-only-warning-flags.patch
-    ./chromium-147-llvm-22.patch
-    ./chromium-149-llvm-22.patch
 
-    (fetchpatch {
-      name = "chromium-150-backport-build--Omit-ar-from-inputs-when-resolved-via--PATH.patch";
-      url = "https://chromium.googlesource.com/chromium/src/+/60f987d8d5f7272793a40290d060b8f50933f825^!?format=TEXT";
-      decode = "base64 -d";
-      hash = "sha256-MryWxSwBxSIONhl3X1cDxTWwNWy8a4yt/sqkrueSUNs=";
-    })
+    # clang++: error: unknown argument: '-fno-lifetime-dse'
+    ./chromium-147-llvm-22.patch
+
+    # Keep in sync with Chromium's LLVM 22 compatibility patches.
+    # clang++: error: unknown argument: '-fdiagnostics-show-inlining-chain'
+    # clang++: error: unknown argument: '-fsanitize-ignore-for-ubsan-feature=array-bounds'
+    # clang++: error: unknown argument: '-fsanitize-ignore-for-ubsan-feature=return'
+    ./chromium-153-llvm-22.patch
   ];
 
   postPatch = ''
+    # The RingRTC FFI headers live in the ringrtc repo; upstream symlinks them
+    # into the webrtc checkout from ringrtc's bin/env.sh.
+    cp -r ${ringrtcSrc}/src/rust/src/webrtc_include ringrtc/rffi/api
+
     substituteInPlace build/toolchain/linux/BUILD.gn \
       --replace-fail 'toolprefix = "aarch64-linux-gnu-"' 'toolprefix = ""'
 
@@ -116,12 +121,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "libpulse.so.0" "${pulseaudio}/lib/libpulse.so.0"
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # Fix Darwin Python script shebangs for sandbox builds
     patchShebangs build/mac/should_use_hermetic_xcode.py build/toolchain/apple/linker_driver.py
 
     substituteInPlace build/config/clang/BUILD.gn \
       --replace-fail '_clang_lib_dir = "$clang_base_path/lib/clang/$clang_version/lib"' \
                      '_clang_lib_dir = "${llvmPackages.compiler-rt}/lib"'
 
+    # Keep target triple aligned with nix cc-wrapper expectations to avoid
+    # arm64-apple-macos vs arm64-apple-darwin warning spam.
     substituteInPlace build/config/mac/BUILD.gn \
       --replace-fail "apple-macos" "apple-darwin"
   ''
@@ -137,10 +145,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   gnFlags =
     lib.optionals stdenv.hostPlatform.isLinux [
+      # webrtc uses chromium's `src/build/BUILDCONFIG.gn`. many of these flags
+      # are copied from pkgs/applications/networking/browsers/chromium/common.nix.
       ''target_os="linux"''
       ''pkg_config="${stdenv.cc.targetPrefix}pkg-config"''
       "use_sysroot=false"
       "is_clang=false"
+
+      # Build using the system toolchain (for Linux distributions):
+      #
+      # What you would expect to be called "target_toolchain" is
+      # actually called either "default_toolchain" or "custom_toolchain",
+      # depending on which part of the codebase you are in; see:
+      # https://chromium.googlesource.com/chromium/src/build/+/3c4595444cc6d514600414e468db432e0f05b40f/config/BUILDCONFIG.gn#17
       ''custom_toolchain="//build/toolchain/linux/unbundle:default"''
       ''host_toolchain="//build/toolchain/linux/unbundle:default"''
     ]
@@ -158,6 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
     ]
     ++ [
       ''target_cpu="${chromiumRosettaStone.cpu stdenv.hostPlatform}"''
+      # https://github.com/signalapp/ringrtc/blob/main/bin/build-desktop
       "rtc_build_examples=false"
       "rtc_build_tools=false"
       "rtc_use_x11=false"
@@ -178,7 +196,6 @@ stdenv.mkDerivation (finalAttrs: {
       ''host_toolchain="//build/toolchain/linux/unbundle:host"''
       ''v8_snapshot_toolchain="//build/toolchain/linux/unbundle:host"''
     ];
-
   ninjaFlags = [ "webrtc" ];
 
   installPhase = ''
