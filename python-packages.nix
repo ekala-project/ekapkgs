@@ -19,9 +19,13 @@ final: prev: {
     nativeBuildInputs = old.nativeBuildInputs ++ [ final.pkgs.meson.configurePhaseHook ];
   });
 
+  # The Python collection still selects 2.4.1. Use the matching corepkgs
+  # backend while that override lags the bootstrap package.
+  poetry-core = final.callPackage ((import ./pins.nix).corepkgs + "/python/pkgs/poetry-core") { };
+
   pygobject3 = final.buildPythonPackage rec {
     pname = "pygobject";
-    version = "3.56.3";
+    version = "3.58.1";
     pyproject = false;
 
     outputs = [
@@ -31,7 +35,7 @@ final: prev: {
 
     src = final.pkgs.fetchurl {
       url = "mirror://gnome/sources/pygobject/${final.pkgs.lib.versions.majorMinor version}/pygobject-${version}.tar.gz";
-      hash = "sha256-EnYOSg49BLbrleBveifjYsgm1WfqYTNzqSwAO2xw0tY=";
+      hash = "sha256-TIBZit4X+6p3mOAaJdC/Kc4Ql0B4YCagdMXGK7PnnSM=";
     };
 
     depsBuildBuild = [ final.pkgs.pkg-config ];
