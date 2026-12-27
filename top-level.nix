@@ -340,8 +340,17 @@ final: prev: {
   radeontool = final.radeontools;
   zd1211-firmware = final.zd1211fw;
   youtube-dl = final.yt-dlp; # youtube-dl is deprecated
-  retroarch = final.retroarch-bare;
-  retroarch-full = final.retroarch-bare;
+  wrapRetroArch = final.callPackage ./pkgs/retroarch-bare/wrapper.nix { };
+  retroarch = final.wrapRetroArch { };
+  retroarch-full = final.retroarch.withCores (
+    cores:
+    builtins.filter (
+      core:
+      final.lib.isDerivation core
+      && core ? libretroCore
+      && final.lib.meta.availableOn final.stdenv.hostPlatform core
+    ) (builtins.attrValues cores)
+  );
   openai-codex-desktop = final.chatgpt;
 
   # LibreOffice wrapped (libreoffice-unwrapped is auto-called from pkgs/)
