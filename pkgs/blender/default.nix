@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchzip,
+  fetchFromGitea,
   boost,
   ceres-solver,
   cmake,
@@ -49,8 +49,7 @@
   pkg-config,
   potrace,
   pugixml,
-  python3,
-  python3Packages,
+  python313Packages,
   rubberband,
   shaderc,
   vulkan-headers,
@@ -66,6 +65,10 @@
 }:
 
 let
+  # Blender 5.2 checks the interpreter ABI at configure time.
+  python3Packages = python313Packages;
+  python3 = python3Packages.python;
+
   # embree's ispc dep can't find TBB; disable until fixed upstream
   embreeSupport = false;
   vulkanSupport = !stdenv.hostPlatform.isDarwin;
@@ -74,20 +77,21 @@ let
     # Blender uses private APIs, need to patch to expose them
     patches = (old.patches or [ ]) ++ [ ./libdecor.patch ];
   });
-
-  # openvdb depends on tbb 2021.11.0 which fails to build with GCC 14,
-  # and onetbb 2023 is API-incompatible with openvdb 13; disable for now
-  openvdbSupport = false;
 in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "blender";
-  version = "5.2.0";
+  version = "5.2.3";
 
-  src = fetchzip {
+  src = fetchFromGitea {
     name = "source";
-    url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
-    hash = "sha256-V2+Oc7GT31JvWccffzUaingEs8CtSFaazgQ+YdZUB7M=";
+    domain = "projects.blender.org";
+    owner = "blender";
+    repo = "blender";
+    tag = "v${finalAttrs.version}";
+    forceFetchGit = true;
+    fetchLFS = true;
+    hash = "sha256-auBd3YaQ3NvzsMoI7rDcaI1m6XVT6o9p6heKtAzZnI4=";
   };
 
   patches = [
@@ -95,6 +99,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postPatch = ''
+    # The CMake hook passes cmakeEntries before -C. Use Blender's release
+    # settings as defaults so they cannot re-enable unavailable features.
+    substituteInPlace build_files/cmake/config/blender_release.cmake \
+      --replace-fail 'CACHE BOOL "" FORCE)' 'CACHE BOOL "")'
+
     substituteInPlace intern/ghost/intern/GHOST_SystemPathsUnix.cc \
       --replace-fail \
         'static const char *static_libs_path = PREFIX "/" BLENDER_INSTALL_LIBDIR;' \
@@ -115,11 +124,15 @@ stdenv.mkDerivation (finalAttrs: {
     WITH_CYCLES_CUDA_BINARIES = false;
     WITH_CYCLES_DEVICE_CUDA = false;
     WITH_CYCLES_DEVICE_HIP = false;
+    WITH_CYCLES_DEVICE_HIPRT = false;
+    WITH_CYCLES_HIP_BINARIES = false;
+    WITH_CYCLES_ONEAPI_BINARIES = false;
     WITH_CYCLES_DEVICE_ONEAPI = false;
     WITH_CYCLES_DEVICE_OPTIX = false;
     WITH_CYCLES_EMBREE = embreeSupport;
     WITH_CYCLES_OSL = false;
     WITH_CYCLES_PARALLEL_DEVICE_KERNEL_BUILD = true;
+    WITH_DOC_MANPAGE = false;
     WITH_HYDRA = false;
     WITH_INSTALL_PORTABLE = false;
     WITH_JACK = jackaudioSupport;
@@ -137,6 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
     WITH_ALEMBIC = false;
     WITH_MANIFOLD = false;
     WITH_OPENVDB = false;
+    WITH_OPENVDB_BLOSC = false;
     WITH_NANOVDB = false;
   };
 
@@ -162,6 +176,12 @@ stdenv.mkDerivation (finalAttrs: {
     )
   '';
 
+  postConfigure = ''
+    # OpenShadingLanguage is optional and is not packaged here. Catch a
+    # future release preset that starts forcing it on again.
+    grep -Fxq 'WITH_CYCLES_OSL:BOOL=OFF' CMakeCache.txt
+  '';
+
   nativeBuildInputs = [
     cmake
     cmake.configurePhaseHook
@@ -179,7 +199,7 @@ stdenv.mkDerivation (finalAttrs: {
     boost
     ceres-solver
     draco
-    ffmpeg
+    ffmpeg.v7
     fftw
     fftw.float
     freetype
@@ -271,7 +291,5 @@ stdenv.mkDerivation (finalAttrs: {
       "x86_64-linux"
     ];
     mainProgram = "blender";
-    # TODO: missing OpenShadingLanguage dependency
-    broken = true;
   };
 })
