@@ -27,6 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://www.netsurf-browser.org/projects/libwapcaplet/";
     description = "String internment library for netsurf browser";
     license = lib.licenses.mit;
-    inherit (netsurf-buildsystem.meta) maintainers platforms;
+    inherit (netsurf-buildsystem.meta) platforms;
   };
 })

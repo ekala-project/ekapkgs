@@ -34,6 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://www.netsurf-browser.org/";
     description = "NetSurf Parametric Logging Library";
     license = lib.licenses.isc;
-    inherit (netsurf-buildsystem.meta) maintainers platforms;
+    inherit (netsurf-buildsystem.meta) platforms;
   };
 })

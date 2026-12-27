@@ -28,6 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://www.netsurf-browser.org/";
     description = "Generalised utility library for netsurf browser";
     license = lib.licenses.mit;
-    inherit (netsurf-buildsystem.meta) maintainers platforms;
+    inherit (netsurf-buildsystem.meta) platforms;
   };
 })
