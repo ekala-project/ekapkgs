@@ -1,6 +1,6 @@
 {
   lib,
-  gcc15Stdenv,
+  gcc16Stdenv,
   fetchFromGitHub,
   pkg-config,
   makeWrapper,
@@ -37,6 +37,7 @@
   sdbus-cpp_2,
   systemdMinimal,
   tomlplusplus,
+  udis86,
   wayland,
   wayland-protocols,
   wayland-scanner,
@@ -52,28 +53,22 @@
   wrapRuntimeDeps ? true,
 }:
 let
-  inherit (lib.attrsets) mapAttrsToList;
   inherit (lib.lists) concatLists optionals;
-  inherit (lib.strings)
-    makeBinPath
-    optionalString
-    cmakeBool
-    ;
+  inherit (lib.strings) makeBinPath optionalString;
   inherit (lib.trivial) importJSON;
 
   info = importJSON ./info.json;
 
 in
-gcc15Stdenv.mkDerivation (finalAttrs: {
+gcc16Stdenv.mkDerivation (finalAttrs: {
   pname = "hyprland" + optionalString debug "-debug";
-  version = "0.57.1";
+  version = "0.57.2";
 
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "hyprland";
-    fetchSubmodules = true;
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ne6hx/5W1sl+IwFskGAySAwt/n+dRziUPgYKmhyrpyU=";
+    hash = "sha256-kzhNQmKtX7lH69fQTNYZckZgV35ZK3rs25/2W7FGlbQ=";
   };
 
   postPatch = ''
@@ -90,13 +85,6 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
     # Relax glaze version constraint — ekapkgs ships v9.x
     substituteInPlace start/CMakeLists.txt hyprpm/CMakeLists.txt \
       --replace-fail 'find_package(glaze 7...<8 QUIET)' 'find_package(glaze QUIET)'
-
-    # The following C++26 library features require GCC 16; use C++20 equivalents
-    substituteInPlace src/ipc/s1/S1.cpp \
-      --replace-fail 'request.subview(i, 2)' 'std::string_view(request).substr(i, 2)'
-    substituteInPlace src/helpers/MiscFunctions.cpp \
-      --replace-fail 'std::ranges::starts_with(str_view, prefixes)' \
-        '(std::ranges::mismatch(str_view, prefixes).in2 == std::ranges::end(prefixes))'
   '';
 
   env = {
@@ -160,6 +148,7 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
       readline
       sdbus-cpp_2
       tomlplusplus
+      udis86
       wayland
       wayland-protocols
       wayland-scanner
@@ -180,7 +169,7 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
-  cmakeFlags = mapAttrsToList cmakeBool {
+  cmakeEntries = {
     "BUILT_WITH_NIX" = true;
     "NO_XWAYLAND" = !enableXWayland;
     "NO_SYSTEMD" = !withSystemd;
