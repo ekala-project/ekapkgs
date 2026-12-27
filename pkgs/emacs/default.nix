@@ -21,10 +21,23 @@
   dbus,
   systemdLibs,
   harfbuzz,
+  giflib,
+  glib-networking,
+  gsettings-desktop-schemas,
+  gtk3,
+  libjpeg,
+  libpng,
+  librsvg,
+  libtiff,
+  libwebp,
+  libxpm,
+  wrapGAppsHook3,
+  runCommand,
+  withPgtk ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  pname = "emacs-nox";
+  pname = if withPgtk then "emacs-pgtk" else "emacs-nox";
   version = "31.1";
 
   src = fetchgit {
@@ -68,7 +81,8 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     pkg-config
     texinfo
-  ];
+  ]
+  ++ lib.optional withPgtk wrapGAppsHook3;
 
   buildInputs = [
     acl
@@ -83,6 +97,18 @@ stdenv.mkDerivation (finalAttrs: {
     sqlite
     systemdLibs
     zlib
+  ]
+  ++ lib.optionals withPgtk [
+    giflib
+    glib-networking
+    gsettings-desktop-schemas
+    gtk3
+    libjpeg
+    libpng
+    librsvg
+    libtiff
+    libwebp
+    libxpm
   ];
 
   hardeningDisable = [ "format" ];
@@ -110,6 +136,9 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--disable-build-details"
     "--with-modules"
+    (lib.withFeature withPgtk "pgtk")
+  ]
+  ++ lib.optionals (!withPgtk) [
     "--with-x-toolkit=no"
     "--without-xft"
     "--without-x"
@@ -119,18 +148,19 @@ stdenv.mkDerivation (finalAttrs: {
     "--without-gif"
     "--without-png"
     "--without-rsvg"
-    "--without-imagemagick"
-    "--without-xwidgets"
     "--without-toolkit-scroll-bars"
-    "--without-gconf"
     "--without-gsettings"
     "--without-cairo"
-    "--without-pgtk"
+    "--without-webp"
+  ]
+  ++ [
+    "--without-imagemagick"
+    "--without-xwidgets"
+    "--without-gconf"
     "--without-native-compilation"
     "--without-mailutils"
     "--without-tree-sitter"
     "--without-xinput2"
-    "--without-webp"
     "--without-small-ja-dic"
     "--with-compress-install"
     "--with-dbus"
@@ -161,11 +191,23 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
+  passthru.tests = lib.optionalAttrs (withPgtk && !stdenv.isCross) {
+    desktop = runCommand "emacs-pgtk-desktop" { emacs = finalAttrs.finalPackage; } ''
+      test -s "$emacs/share/applications/emacs.desktop"
+      "$emacs/bin/emacs" --quick --batch --eval '(princ system-configuration-features)' | grep -w PGTK
+      touch "$out"
+    '';
+  };
+
   meta = {
     homepage = "https://www.gnu.org/software/emacs/";
-    description = "Extensible, customizable GNU text editor (terminal-only)";
+    description =
+      if withPgtk then
+        "Extensible GNU text editor with native GTK 3 and Wayland support"
+      else
+        "Extensible, customizable GNU text editor (terminal-only)";
     license = lib.licenses.gpl3Plus;
-    platforms = lib.platforms.unix;
+    platforms = if withPgtk then lib.platforms.linux else lib.platforms.unix;
     mainProgram = "emacs";
   };
 })
