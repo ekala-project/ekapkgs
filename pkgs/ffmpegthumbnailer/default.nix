@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ffmpegthumbnailer";
-  version = "2.3.1";
+  version = "2.4.2";
 
   src = fetchFromGitHub {
     owner = "dirkvdb";
     repo = "ffmpegthumbnailer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1FM0jMzCdLLi91B4Vtcfa9Yiz23DPXRHi12lzgTurr0=";
+    hash = "sha256-dRZQPws0iBzO/nMHCZYuO02VRkoAFUWebq9B43beYvY=";
   };
 
   nativeBuildInputs = [
@@ -37,14 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     ENABLE_AUDIO_THUMBNAILER = true;
   };
 
-  # https://github.com/dirkvdb/ffmpegthumbnailer/issues/215
-  postPatch = ''
-    substituteInPlace libffmpegthumbnailer.pc.in \
-      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
-  '';
-
   postInstall = ''
-    substituteInPlace $out/share/thumbnailers/ffmpegthumbnailer.thumbnailer \
+    substituteInPlace $out/share/thumbnailers/ffmpegthumbnailer{,-audio}.thumbnailer \
       --replace-fail '=ffmpegthumbnailer' "=$out/bin/ffmpegthumbnailer"
   '';
 
