@@ -1,67 +1,57 @@
 {
   lib,
-  stdenvNoCC,
-  fetchurl,
+  stdenv,
+  buildGoModule,
+  fetchFromGitHub,
   installShellFiles,
   makeWrapper,
   versionCheckHook,
 }:
 
-let
-  platformMap = {
-    x86_64-linux = "linux_amd64";
-    aarch64-linux = "linux_arm64";
-    aarch64-darwin = "darwin_arm64";
-  };
-
-  system = stdenvNoCC.hostPlatform.system;
-  platform = platformMap.${system} or (throw "basecamp-cli: unsupported system ${system}");
-
-  hashes = {
-    x86_64-linux = "sha256-IziY+fHuT4fXS94WgYygeZxrd0TweOTlZBAQM3rsRQg=";
-    aarch64-linux = "sha256-ETBwf4CkRguuJ5V+uDEV2K/6/5wplkaLuIuwoB8hW2Y=";
-    aarch64-darwin = "sha256-Hx/deC5BCkWXRBkkz91FNxgwFNNtrnXWL9Kx4R5Csfs=";
-  };
-in
-stdenvNoCC.mkDerivation (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "basecamp-cli";
   version = "0.35.0";
 
-  src = fetchurl {
-    url = "https://github.com/basecamp/basecamp-cli/releases/download/v${finalAttrs.version}/basecamp_${finalAttrs.version}_${platform}.tar.gz";
-    hash = hashes.${system};
+  src = fetchFromGitHub {
+    owner = "basecamp";
+    repo = "basecamp-cli";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-tzkfik0uFIJmIIOAMA43Pxo1ODwpSEgZk7LqHQ1HVGY=";
   };
 
-  sourceRoot = ".";
+  vendorHash = "sha256-9bN/PxCIBLmOMAYi/dOnK39qaIa/g69SPw+7pqzm6RM=";
+
+  env.CGO_ENABLED = 0;
+
+  subPackages = [ "cmd/basecamp" ];
+
+  ldflags = [
+    "-s"
+    "-w"
+    "-X github.com/basecamp/basecamp-cli/internal/version.Version=${finalAttrs.version}"
+  ];
 
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
   ];
 
-  dontConfigure = true;
+  doCheck = true;
 
-  dontBuild = true;
+  checkPhase = ''
+    runHook preCheck
+    go test -p "$NIX_BUILD_CORES" ./internal/{completion,output,urlarg,version}
+    runHook postCheck
+  '';
 
-  dontStrip = true;
-
-  dontPatchELF = true;
-
-  installPhase = ''
-    runHook preInstall
-
-    install -Dm755 basecamp $out/lib/basecamp-cli/basecamp
-    makeWrapper $out/lib/basecamp-cli/basecamp $out/bin/basecamp \
-      --set-default BASECAMP_NO_UPDATE_CHECK 1
-
-    if [ -d completions ]; then
-      installShellCompletion --cmd basecamp \
-        --bash completions/basecamp.bash \
-        --fish completions/basecamp.fish \
-        --zsh completions/_basecamp
-    fi
-
-    runHook postInstall
+  postInstall = ''
+    wrapProgram "$out/bin/basecamp" --set-default BASECAMP_NO_UPDATE_CHECK 1
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd basecamp \
+      --bash <($out/bin/basecamp completion bash) \
+      --fish <($out/bin/basecamp completion fish) \
+      --zsh <($out/bin/basecamp completion zsh)
   '';
 
   doInstallCheck = true;
@@ -75,8 +65,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://github.com/basecamp/basecamp-cli";
     changelog = "https://github.com/basecamp/basecamp-cli/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    platforms = builtins.attrNames hashes;
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "aarch64-darwin"
+    ];
     mainProgram = "basecamp";
   };
 })
