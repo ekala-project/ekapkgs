@@ -4,17 +4,18 @@
   fetchurl,
   perl,
   libunwind,
+  bashNonInteractive,
   buildPackages,
   elfutils,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "strace";
-  version = "7.1";
+  version = "7.3";
 
   src = fetchurl {
     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
-    hash = "sha256-gXQ+zypbRBhrL1A4r9yL7aflxwrtFbT7+8xuns4kSQ8=";
+    hash = "sha256-UpY0xAkQiVqaHzxcHmXaLKntcvsVjfxLzInv3wXjm3I=";
   };
 
   separateDebugInfo = true;
@@ -30,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libunwind
+    bashNonInteractive
   ]
   ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform elfutils) elfutils;
 
