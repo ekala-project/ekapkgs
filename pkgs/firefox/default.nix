@@ -1,24 +1,24 @@
 {
   lib,
   stdenv,
-  callPackage,
   fetchurl,
   buildMozillaMach,
   wrapFirefox,
 }:
 
 let
+  version = "161.0";
   firefox-unwrapped = buildMozillaMach {
     pname = "firefox";
-    version = "157.0.1";
+    inherit version;
 
     src = fetchurl {
-      url = "mirror://mozilla/firefox/releases/157.0.1/source/firefox-157.0.1.source.tar.xz";
-      sha512 = "c019202b2f87d25b3605bbf7266f3bb4d59745e48536f297d3f00cc3524a1cd2eba416a5a3cd0ecee6b0762d0f35bf3c5fcce286ebc7bc741263bebd0f102858";
+      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+      sha512 = "d456b1cb9d514f5be90ec9b4104dc5545dfc3a4a8626e2d862fdc60b6e8c769abfb37045ffc7abd1f8afcdef4eecba67f7ab367d8496fbae374626abd756631d";
     };
 
     meta = {
-      changelog = "https://www.firefox.com/en-US/firefox/157.0.1/releasenotes/";
+      changelog = "https://www.firefox.com/en-US/firefox/${version}/releasenotes/";
       description = "Web browser built from Firefox source tree";
       homepage = "http://www.mozilla.com/en-US/firefox/";
       platforms = lib.platforms.unix;
