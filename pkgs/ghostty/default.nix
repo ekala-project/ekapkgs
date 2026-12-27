@@ -22,7 +22,6 @@
   removeReferencesTo,
   xorg,
   zig,
-  llvm,
   python3Packages,
 
   # Upstream recommends a non-default level
@@ -30,15 +29,11 @@
   optimizeLevel ? "ReleaseFast",
 }:
 let
-  # Workaround: zig needs llvm.dev for llvm-config but corepkgs zig
-  # only lists llvm (not llvm.dev) in nativeBuildInputs.
-  zig_0_15 = zig.v0_15.overrideAttrs (old: {
-    nativeBuildInputs = old.nativeBuildInputs ++ [ llvm.v20.pkgs.llvm.dev ];
-  });
+  zig_0_17 = zig.v0_17;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ghostty";
-  version = "1.3.1";
+  version = "1.4.0";
 
   outputs = [
     "out"
@@ -51,10 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "ghostty-org";
     repo = "ghostty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+ddMmUe9Jjkun4qqW8XFXVgwVZdVHsGWcQzndgIlBjQ=";
+    hash = "sha256-ywmIjwix0P5TC8kD/zTmt82CNrLXMFETaWZj0NirpoM=";
   };
 
   deps = callPackage ./deps.nix {
+    inherit zig_0_17;
     name = "${finalAttrs.pname}-cache-${finalAttrs.version}";
   };
 
@@ -64,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     pkg-config
     removeReferencesTo
-    zig_0_15
+    zig_0_17
 
     # GTK frontend
     glib # Required for `glib-compile-schemas`
@@ -116,9 +112,9 @@ stdenv.mkDerivation (finalAttrs: {
     zig build \
       --system "${finalAttrs.deps}" \
       -Dversion-string=${finalAttrs.version} \
+      -Dinstalled-exe-path="$out/bin/ghostty" \
       -Dcpu=baseline \
       -Doptimize=${optimizeLevel} \
-      -Dpie=true \
       -Demit-docs=false \
       -fsys=glslang --search-prefix ${lib.getLib glslang}
     runHook postBuild
@@ -129,11 +125,15 @@ stdenv.mkDerivation (finalAttrs: {
     zig build install --prefix "$out" \
       --system "${finalAttrs.deps}" \
       -Dversion-string=${finalAttrs.version} \
+      -Dinstalled-exe-path="$out/bin/ghostty" \
       -Dcpu=baseline \
       -Doptimize=${optimizeLevel} \
-      -Dpie=true \
       -Demit-docs=false \
       -fsys=glslang --search-prefix ${lib.getLib glslang}
+    # The GUI does not use the static VT library. Avoid retaining the
+    # compiler and dependency cache in the terminal closure.
+    rm -r "$out"/include/ghostty/{vt.h,vt}
+    rm "$out"/lib/libghostty-vt.* "$out"/share/pkgconfig/libghostty-vt*.pc
     runHook postInstall
   '';
 
