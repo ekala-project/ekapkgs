@@ -57,21 +57,17 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-studio";
-  version = "32.2.2";
+  version = "33.0.3";
 
   src = fetchFromGitHub {
     owner = "obsproject";
     repo = "obs-studio";
     tag = finalAttrs.version;
-    hash = "sha256-JAV3UvM89asUj6P5pD9a+6/Qfa2kFIVQqVfMOZn5MJE=";
+    hash = "sha256-171bpL3Mn/3RFqu1ATE+3u8xoVHqhCPQYM9HdqWv5OY=";
     fetchSubmodules = true;
   };
 
   separateDebugInfo = true;
-
-  patches = [
-    ./fix-nix-plugin-path.patch
-  ];
 
   nativeBuildInputs = [
     addDriverRunpath
@@ -137,6 +133,9 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeEntries = {
     OBS_VERSION_OVERRIDE = "${finalAttrs.version}";
     ECM_DIR = "${extra-cmake-modules}/share/ECM/cmake";
+    # OBS resolves the module directory relative to its executable.
+    CMAKE_INSTALL_LIBDIR = "lib";
+    ENABLE_QSV11 = stdenv.hostPlatform.isx86_64;
     ENABLE_JACK = true;
     ENABLE_WEBRTC = true;
     ENABLE_LIBFDK = withFdk;
@@ -153,7 +152,6 @@ stdenv.mkDerivation (finalAttrs: {
     "--preset"
     "nixpkgs-linux"
     "-Wno-dev"
-    (lib.cmakeBool "ENABLE_QSV11" stdenv.hostPlatform.isx86_64)
   ];
 
   env.NIX_CFLAGS_COMPILE = toString [
@@ -180,7 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     addDriverRunpath $out/lib/lib*.so
-    addDriverRunpath $out/lib/obs-plugins/*.so
+    addDriverRunpath $out/lib/obs-modules/core/*.so
   '';
 
   meta = {
