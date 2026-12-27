@@ -250,29 +250,57 @@ let
   # ---- Crubit (Rust/C++ interop tool) ----
   _crubit =
     {
-      "154" = {
-        rev = "69b85cba43f85a6439dc0be86a6fe424bb07a100";
-        hash = "sha256-hSN4ZW3LsN3cerv3h3whAYLDZuoE6YaLuR9WY48P3E0=";
-        cargoHash = "sha256-xJWYE0gfEkf0WvrkaDkXiOYwvrlQGqa7QxkosXKH6UQ=";
-      };
-      "155" = {
+      "156" = {
+        version = "0-unstable-2026-09-09";
         rev = "a355b02da81bc9f350925c73ec0322ce4d5140f1";
         hash = "sha256-Z2wsYe2Tln+CeAV9naC1QRnmvrz3HZXF06cNIp1RqU4=";
         cargoHash = "sha256-5EB6yTk+eGffjUK/TXf6ZxCU0p05Dh1nL8q3Nl6TiiY=";
+      };
+      "157" = {
+        version = "0-unstable-2026-09-30";
+        rev = "20dc640430bd60ff2f7f8dbf69c311c5f807adde";
+        hash = "sha256-rfqmDsqdABuUIDHOu+pLjExbWMbhdvB5U82oxvCTBHA=";
+        cargoHash = "sha256-oTuGEb0NK+pC9X6kwt6C6qFW6sIWp6j+m5ySv3VXgVA=";
+      };
+      "158" = {
+        version = "0-unstable-2026-10-15";
+        rev = "d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae";
+        hash = "sha256-0I3zO0Kit6Cu2AuEXJ7Gr1wa5tVlvS+b8kw3NUBfvns=";
+        cargoHash = "sha256-yp57PHbCMy4YDXfsqdt9ZPSL5ZDYylM2DQxQYJng7fA=";
       };
     }
     .${lib.versions.major upstream-info.version};
 
   crubit = rustPlatform.buildRustPackage (finalAttrs: {
     pname = "crubit";
-    version = "0-unstable-2026-09-11";
+
+    inherit (_crubit) version cargoHash;
 
     src = fetchFromGitiles {
       url = "https://chromium.googlesource.com/external/github.com/google/crubit.git";
+      # https://chromium.googlesource.com/chromium/src/+/154.0.8037.57/tools/rust/update_rust.py#48
       inherit (_crubit) rev hash;
     };
 
-    inherit (_crubit) cargoHash;
+    patches =
+      lib.optionals (!chromiumVersionAtLeast "157") [
+        (fetchpatch {
+          # needed for patch below
+          name = "partial-rustfmt.patch";
+          # https://github.com/google/crubit/pull/2151
+          url = "https://github.com/google/crubit/commit/3ed0fa613223e09172e22363953f6587fe5d8bb7.patch";
+          includes = [ "cc_bindings_from_rs/rustversion_impl.rs" ];
+          hash = "sha256-+JMYo6ujPF4lQNUUAXwV6D2A4Ss39y8fh+V9lv8BZ2I=";
+        })
+      ]
+      ++ lib.optionals (!chromiumVersionAtLeast "158") [
+        (fetchpatch {
+          name = "fix-rust-1.99-compat.patch";
+          # https://github.com/google/crubit/pull/2204
+          url = "https://github.com/google/crubit/commit/943b515b25ca3868050b3ea3410b0b979ccc28a2.patch";
+          hash = "sha256-pgoAX+pjliRM230w2GS07hbrR2USe5heQP4ETjiacrA=";
+        })
+      ];
 
     buildInputs = [
       buildPackages.rustc.llvmPackages.llvm
@@ -294,7 +322,9 @@ let
     version = "0-unstable";
 
     src = chromiumDeps."src";
-    sourceRoot = "tools/crates/gnrt";
+    sourceRoot =
+      lib.optionalString (!finalAttrs.src.unpack or false) "${finalAttrs.src.name}/"
+      + "tools/crates/gnrt";
 
     cargoDeps = rustPlatform.fetchCargoVendor {
       inherit (finalAttrs)
@@ -304,7 +334,7 @@ let
         sourceRoot
         ;
       nativeBuildInputs = [ zstd ];
-      hash = "sha256-RO1fJ4Qgt5CxcEwtZT+7SZx7XqiaAmURK3DdEnzIP2k=";
+      hash = "sha256-hb/HSco4PeudjnZFGb2+IHw4rQ7ShI42XWqKOwdgrb4=";
     };
 
     nativeBuildInputs = [
@@ -320,34 +350,20 @@ let
   });
 
   # ---- esbuild (bundled version matching chromium's node_modules) ----
-  _esbuild =
-    {
-      "154" = {
-        version = "0.25.1";
-        hash = "sha256-vrhtdrvrcC3dQoJM6hWq6wrGJLSiVww/CNPlL1N5kQ8=";
-      };
-      "155" = {
-        version = "0.28.2";
-        hash = "sha256-I1u+9U5Oj/KzxSjCxwyitwSuDKimatkbC3R2OtaUsfM=";
-      };
-    }
-    .${lib.versions.major upstream-info.version};
-
   esbuild = buildGoModule (finalAttrs: {
     pname = "esbuild";
-    inherit (_esbuild) version;
+    version = "0.28.2";
 
     src = fetchFromGitHub {
       owner = "evanw";
       repo = "esbuild";
       tag = "v${finalAttrs.version}";
-      inherit (_esbuild) hash;
+      hash = "sha256-I1u+9U5Oj/KzxSjCxwyitwSuDKimatkbC3R2OtaUsfM=";
     };
 
     vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
   });
 
-  # ---- Architecture mapping ----
   chromiumRosettaStone = {
     cpu =
       platform:
@@ -423,12 +439,14 @@ let
     ) chromiumDeps
   );
 
-  # ---- bidi module for chromedriver (not used by chromium browser, but included for completeness) ----
-  bidi = fetchzip {
-    url = "https://commondatastorage.googleapis.com/chromium-nodejs/chromium-bidi/e7aab7e5ac29d62f5c023d7e8ba5eedc09a11945a88b0e174fc42f64c0820071";
+  # FIXME: We can't use fetchNpmDeps for third_party/devtools-frontend because of:
+  # "warning: 755 out of 759 packages (99.5%) are missing 'resolved' URLs and will not be cached."
+  npmDeps_devtools-frontend = fetchzip {
+    # https://chromium.googlesource.com/devtools/devtools-frontend/+/047c90eca37c7170d826d72245d5df9281989cf3/DEPS#273
+    url = "https://commondatastorage.googleapis.com/chromium-nodejs/devtools-frontend/c67f72622077f8d20a0d641e63f95772120577b846ace3e3d434db9f13188350";
     extension = "tar.gz";
     stripRoot = false;
-    hash = "sha256-Td9MpgNDdHTlqvmlu7v2JwkhCbN9NvSlzcbnHSSjieA=";
+    hash = "sha256-mNnTa+1IcJzCDV7rrpgQ2XabvcO6b/ltr8o09UXeZhY=";
   };
 
   # ---- LLVM tools for chromium ----
@@ -484,8 +502,11 @@ let
 
       use_clang_modules = false;
     }
-    // lib.optionalAttrs (chromiumVersionAtLeast "155") {
+    // lib.optionalAttrs (versionRange "155" "157") {
       v8_use_metagen_instance_types = false;
+    }
+    // lib.optionalAttrs (chromiumVersionAtLeast "157") {
+      v8_use_metagen = false;
     }
     // lib.optionalAttrs (chromiumVersionAtLeast "150") {
       use_unified_system_module = false;
@@ -762,7 +783,7 @@ let
   ++ lib.optionals (chromiumVersionAtLeast "155" && lib.versionOlder llvmVersion "23") [
     ./patches/chromium-155-llvm-22.patch
   ]
-  ++ lib.optionals (chromiumVersionAtLeast "149" && llvmStdenv.hostPlatform.isAarch64) [
+  ++ lib.optionals (versionRange "149" "158" && llvmStdenv.hostPlatform.isAarch64) [
     ./patches/chromium-149-use-of-undeclared-identifier-ERROR.patch
   ]
   ++ lib.optionals (versionRange "148" "149") [
@@ -793,7 +814,7 @@ let
   ++ lib.optionals (chromiumVersionAtLeast "151") [
     ./patches/chromium-151-dawn-use-Go-from-PATH.patch
   ]
-  ++ lib.optionals (chromiumVersionAtLeast "151.0.7922.169" && !ungoogled) [
+  ++ lib.optionals (versionRange "151.0.7922.169" "157" && !ungoogled) [
     (fetchpatch {
       name = "chromium-151-revert-Show-Linux-first-run-terms-of-service-dialog-by-default.patch";
       url = "https://chromium.googlesource.com/chromium/src/+/ae9b17ac975d4b10af762e9344083d858f1347ce^!?format=TEXT";
@@ -937,22 +958,6 @@ let
 
     patchShebangs .
   ''
-  + lib.optionalString (chromiumVersionAtLeast "155") ''
-    # Fix TS9025 errors with --isolatedDeclarations in TypeScript 7.0:
-    # optional parameters need explicit undefined union types for declaration emit.
-    substituteInPlace third_party/devtools-frontend/src/front_end/core/host/DispatchHttpRequestClient.ts \
-      --replace-fail \
-        'readonly response?: DispatchHttpRequestResult, options?: ErrorOptions' \
-        'readonly response?: DispatchHttpRequestResult | undefined, options?: ErrorOptions | undefined'
-    substituteInPlace third_party/devtools-frontend/src/front_end/ui/legacy/ARIAUtils.ts \
-      --replace-fail \
-        'container: HTMLElement = document.body, role: AnnouncerRole, opts?' \
-        'container: HTMLElement | undefined = document.body, role: AnnouncerRole, opts?'
-    substituteInPlace third_party/devtools-frontend/src/front_end/ui/legacy/Widget.ts \
-      --replace-fail \
-        'readonly widgetParams?: Partial<WidgetT>)' \
-        'readonly widgetParams?: Partial<WidgetT> | undefined)'
-  ''
   + lib.optionalString ungoogled ''
     ${ungoogler}/utils/prune_binaries.py . ${ungoogler}/pruning.list || echo "some errors"
   ''
@@ -1012,6 +1017,14 @@ let
 
     ${lib.getExe buildPackages.rustc} -V > third_party/rust-toolchain/VERSION
   ''
+  + lib.optionalString (chromiumVersionAtLeast "158") ''
+    cp -r ${npmDeps_devtools-frontend} third_party/devtools-frontend/src/node_modules
+    patchShebangs third_party/devtools-frontend/src/node_modules
+  ''
+  + lib.optionalString (chromiumVersionAtLeast "157") ''
+    substituteInPlace third_party/node/package-lock.json \
+      --replace-fail "http://airlock-proxy.uplink.goog:999/npm/artifact-foundry-prod/ah-3p-staging-npm/" "https://registry.npmjs.org/"
+  ''
   +
     lib.optionalString
       (llvmStdenv.hostPlatform == llvmStdenv.buildPlatform && llvmStdenv.hostPlatform.isAarch64)
@@ -1043,10 +1056,17 @@ let
   npmDeps =
     (fetchNpmDeps {
       src = chromiumDeps."src";
-      sourceRoot = "third_party/node";
+      sourceRoot =
+        lib.optionalString (!chromiumDeps."src".unpack or false) "${chromiumDeps."src".name}/"
+        + "third_party/node";
       hash = upstream-info.deps.npmHash;
     }).overrideAttrs
       (p: {
+        # TODO: npmRegistryOverridesString does not appear to work for airlock-proxy.uplink.goog:999
+        postPatch = lib.optionalString (chromiumVersionAtLeast "157") ''
+          substituteInPlace package-lock.json \
+            --replace-fail "http://airlock-proxy.uplink.goog:999/npm/artifact-foundry-prod/ah-3p-staging-npm/" "https://registry.npmjs.org/"
+        '';
         nativeBuildInputs = p.nativeBuildInputs or [ ] ++ [ zstd ];
       });
 
