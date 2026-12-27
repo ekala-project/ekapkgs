@@ -87,7 +87,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pipewire";
-  version = "1.6.8";
+  version = "1.6.11";
 
   outputs = [
     "out"
@@ -103,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "pipewire";
     repo = "pipewire";
     tag = finalAttrs.version;
-    hash = "sha256-sxS6+LtvpEWCKoKLDUSYkW4+rrcIXPjWPBglReIDh/k=";
+    hash = "sha256-QNEU3nPvn//TOoN984TlH6zT59HYTS4UDyzZW9/SgCQ=";
   };
 
   patches = [
@@ -236,6 +236,7 @@ stdenv.mkDerivation (finalAttrs: {
     pipewire-v4l2 = stdenv.hostPlatform.isLinux;
     libsystemd = enableSystemd;
     systemd-system-service = enableSystemd;
+    systemd-user-service = enableSystemd;
     udev = stdenv.hostPlatform.isLinux;
     ffmpeg = true;
     pw-cat-ffmpeg = true;
