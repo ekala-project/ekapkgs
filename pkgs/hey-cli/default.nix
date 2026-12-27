@@ -1,61 +1,50 @@
 {
   lib,
-  stdenvNoCC,
-  fetchurl,
+  stdenv,
+  buildGoModule,
+  fetchFromGitHub,
   installShellFiles,
   versionCheckHook,
 }:
 
-let
-  platformMap = {
-    x86_64-linux = "linux_amd64";
-    aarch64-linux = "linux_arm64";
-    aarch64-darwin = "darwin_arm64";
-  };
-
-  system = stdenvNoCC.hostPlatform.system;
-  platform = platformMap.${system} or (throw "hey-cli: unsupported system ${system}");
-
-  hashes = {
-    x86_64-linux = "sha256-riSHOP8SmHYB/qUtBLtZCsCm5qEvXF8QJjPulhrSnXA=";
-    aarch64-linux = "sha256-3hd+JdBpy9AYV5ZsdwAz9he7iEPqel8Td6Fodu7NXCM=";
-    aarch64-darwin = "sha256-yRf78+TvTsOhr3O6QWjf2xAFgHXDEEqM+Vt2mH1Atv0=";
-  };
-in
-stdenvNoCC.mkDerivation (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "hey-cli";
   version = "1.15.0";
 
-  src = fetchurl {
-    url = "https://github.com/basecamp/hey-cli/releases/download/v${finalAttrs.version}/hey_${finalAttrs.version}_${platform}.tar.gz";
-    hash = hashes.${system};
+  src = fetchFromGitHub {
+    owner = "basecamp";
+    repo = "hey-cli";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-hpTyNu+VxrjjZxrDgkDLU8EBOQcSWueT9Hi74m6UFwE=";
   };
 
-  sourceRoot = ".";
+  vendorHash = "sha256-UiD4Zu2i8CuuW+zTqr5ZLtyhQh0ZRGBaTSgZrkZVzx0=";
+
+  env.CGO_ENABLED = 0;
+
+  subPackages = [ "cmd/hey" ];
+
+  ldflags = [
+    "-s"
+    "-w"
+    "-X github.com/basecamp/hey-cli/internal/version.Version=${finalAttrs.version}"
+  ];
 
   nativeBuildInputs = [ installShellFiles ];
 
-  dontConfigure = true;
+  doCheck = true;
 
-  dontBuild = true;
+  checkPhase = ''
+    runHook preCheck
+    go test -p "$NIX_BUILD_CORES" ./internal/{mail,output,version}
+    runHook postCheck
+  '';
 
-  dontStrip = true;
-
-  dontPatchELF = true;
-
-  installPhase = ''
-    runHook preInstall
-
-    install -Dm755 hey $out/bin/hey
-
-    if [ -d completions ]; then
-      installShellCompletion --cmd hey \
-        --bash completions/hey.bash \
-        --fish completions/hey.fish \
-        --zsh completions/_hey
-    fi
-
-    runHook postInstall
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd hey \
+      --bash <($out/bin/hey shell-completion generate bash) \
+      --fish <($out/bin/hey shell-completion generate fish) \
+      --zsh <($out/bin/hey shell-completion generate zsh)
   '';
 
   doInstallCheck = true;
@@ -69,8 +58,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://github.com/basecamp/hey-cli";
     changelog = "https://github.com/basecamp/hey-cli/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    platforms = builtins.attrNames hashes;
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "aarch64-darwin"
+    ];
     mainProgram = "hey";
   };
 })
