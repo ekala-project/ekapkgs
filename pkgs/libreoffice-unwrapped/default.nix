@@ -276,9 +276,6 @@ stdenv.mkDerivation (finalAttrs: {
     ./dont-detect-qt-paths-from-qmake.patch
     # Revert part of a commit that broke zlib linking
     ./readd-explicit-zlib-link.patch
-  ]
-  ++ lib.optionals (lib.versionAtLeast version "26.8" && lib.versionOlder version "26.8.999") [
-    ./26.8-add-dir-prereq.patch
   ];
 
   postPatch = ''
