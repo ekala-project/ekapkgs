@@ -43,11 +43,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "kdenlive";
-  version = "26.08.2";
+  version = "26.08.3";
 
   src = fetchurl {
-    url = "mirror://kde/stable/release-service/26.08.2/src/kdenlive-${finalAttrs.version}.tar.xz";
-    hash = "sha256-EBnNojQppSbjotvdLsk0Bv7wyJyiQ68W36Fqya6Ka/g=";
+    url = "mirror://kde/stable/release-service/${finalAttrs.version}/src/kdenlive-${finalAttrs.version}.tar.xz";
+    hash = "sha256-S/o9yFbsq9Hxsyg3QVkTUOM/0BQfh4vPYzFFDuStyu4=";
   };
 
   patches = [
