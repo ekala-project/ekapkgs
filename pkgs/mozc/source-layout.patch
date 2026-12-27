@@ -1,0 +1,129 @@
+--- a/base/CMakeLists.txt
++++ b/base/CMakeLists.txt
+@@ -64,7 +64,7 @@
+ mozc_library(init_mozc.cc DEPENDS absl::flags mozc::base::file_util mozc::base::system_util mozc::base::log_file absl::flags_parse)
+ mozc_library(vlog.cc DEPENDS absl::log_flags absl::base absl::log)
+ mozc_library(process_mutex.cc DEPENDS mozc::base::vlog absl::log absl::status absl::strings mozc::base::system_util)
+-mozc_library(clock.cc DEPENDS absl::time)
++mozc_library(clock.cc SOURCES date_util.cc DEPENDS absl::time)
+ mozc_library(cpu_stats.cc DEPENDS absl::log)
+ mozc_library(hash.cc DEPENDS absl::log absl::check)
+ mozc_library(number_util.cc DEPENDS absl::strings absl::str_format absl::log mozc::base::util)
+@@ -114,6 +114,7 @@
+     strings/internal/utf8_internal.cc
+     strings/japanese.cc
+     strings/unicode.cc
++    strings/strip.cc
+     DEPENDS absl::strings absl::log
+ )
+ mozc_library(util.cc
+--- a/config/CMakeLists.txt
++++ b/config/CMakeLists.txt
+@@ -6,8 +6,9 @@
+     mozc::base::hash
+     mozc::base::config_file_stream
+     mozc::base::system_util)
+-mozc_library(stats_config_util.cc DEPENDS absl::base)
++mozc_library(stats_config_util SOURCES ../gui/base/stats_config_util.cc DEPENDS absl::base)
+ mozc_library(character_form_manager.cc DEPENDS
++    mozc::prediction::user_history_predictor_pb
+     mozc::protocol::protocol
+     absl::raw_hash_set
+     absl::log
+--- a/data_manager/oss/CMakeLists.txt
++++ b/data_manager/oss/CMakeLists.txt
+@@ -102,6 +102,13 @@
+ )
+ set_target_properties(dataset-oss-pos_list PROPERTIES EXCLUDE_FROM_ALL TRUE)
+
++mozc_python_gen_file(dictionary/gen_pos_id_map.py
++    OUTPUTS pos_id_map.data
++    INPUTS ${ID_DEF}
++    ARGS --id_file=${ID_DEF}
++         --output=${CMAKE_CURRENT_BINARY_DIR}/pos_id_map.data
++)
++
+ mozc_python_gen_file(dictionary/gen_pos_matcher_code.py
+     OUTPUTS ${POS_MATCHER_DATA}
+     INPUTS ${ID_DEF}
+@@ -419,6 +426,7 @@
+ mozc_binary_gen_file(mozc::data_manager::dataset_writer_main
+     OUTPUTS ${MOZC_DATA}
+     INPUTS ${CMAKE_CURRENT_BINARY_DIR}/${POS_MATCHER_DATA}
++    ${CMAKE_CURRENT_BINARY_DIR}/pos_id_map.data
+     ${CMAKE_CURRENT_BINARY_DIR}/${TOKEN_ARRAY_DATA}
+     ${CMAKE_CURRENT_BINARY_DIR}/${STRING_ARRAY_DATA}
+     ${CMAKE_CURRENT_BINARY_DIR}/${COLLOCATION_DATA}
+@@ -475,6 +483,7 @@
+     ARGS --magic="\\xEF\\x4D\\x4F\\x5A\\x43\\x0D\\x0A"
+          --output=${CMAKE_CURRENT_BINARY_DIR}/${MOZC_DATA}
+         "pos_matcher:32:${CMAKE_CURRENT_BINARY_DIR}/${POS_MATCHER_DATA}"
++        "pos_id_map:32:${CMAKE_CURRENT_BINARY_DIR}/pos_id_map.data"
+         "user_pos_token:32:${CMAKE_CURRENT_BINARY_DIR}/${TOKEN_ARRAY_DATA}"
+         "user_pos_string:32:${CMAKE_CURRENT_BINARY_DIR}/${STRING_ARRAY_DATA}"
+         "coll:32:${CMAKE_CURRENT_BINARY_DIR}/${COLLOCATION_DATA}"
+--- a/dictionary/CMakeLists.txt
++++ b/dictionary/CMakeLists.txt
+@@ -7,6 +7,7 @@
+ add_custom_target(pos_matcher_impl DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/pos_matcher_impl.inc)
+ set_target_properties(pos_matcher_impl PROPERTIES EXCLUDE_FROM_ALL TRUE)
+
++mozc_library(pos_id_map.cc DEPENDS absl::strings)
+ mozc_library(pos_matcher.h)
+ target_include_directories(dictionary-pos_matcher INTERFACE ${PROJECT_BINARY_DIR})
+ add_dependencies(dictionary-pos_matcher pos_matcher_impl)
+@@ -18,7 +19,7 @@
+         mozc::base::config_file_stream
+         mozc::base::text_normalizer
+ )
+-mozc_library(user_dictionary_storage.cc
++mozc_library(user_dictionary_storage SOURCES ../client/user_dictionary/user_dictionary_storage.cc
+     DEPENDS
+         mozc::protocol::protocol
+         mozc::dictionary::user_dictionary_util
+@@ -35,7 +36,7 @@
+ )
+ add_custom_target(pos_map DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/pos_map.inc)
+ set_target_properties(pos_map PROPERTIES EXCLUDE_FROM_ALL TRUE)
+-mozc_library(user_dictionary_importer.cc
++mozc_library(user_dictionary_importer SOURCES ../client/user_dictionary/user_dictionary_importer.cc
+     DEPENDS
+         mozc::protocol::protocol
+         mozc::base::mmap
+--- a/engine/CMakeLists.txt
++++ b/engine/CMakeLists.txt
+@@ -2,6 +2,7 @@
+     mozc::protocol::protocol
+     mozc::converter::segments)
+ mozc_library(modules.cc DEPENDS
++    mozc::dictionary::pos_id_map
+     mozc::protocol::protocol
+     mozc::converter::connector
+     mozc::converter::segmenter
+--- a/prediction/CMakeLists.txt
++++ b/prediction/CMakeLists.txt
+@@ -1,5 +1,6 @@
+ mozc_library(user_history_predictor.proto)
+ mozc_library(user_history_storage.cc DEPENDS
++    mozc::config::character_form_manager
+     mozc::prediction::user_history_predictor_pb
+     mozc::base::config_file_stream
+     mozc::base::hash
+@@ -35,7 +36,7 @@
+     mozc::request::conversion_request
+     mozc::composer::composer
+ )
+-mozc_library(dictionary_prediction_aggregator.cc DEPENDS
++mozc_library(dictionary_decoder.cc SOURCES decoder_util.cc DEPENDS
+     mozc::protocol::protocol
+     mozc::base::util
+     mozc::base::number_util
+@@ -96,7 +97,7 @@
+     mozc::prediction::suggestion_filter
+     mozc::prediction::result
+     mozc::dictionary::single_kanji_dictionary
+-    mozc::prediction::dictionary_prediction_aggregator)
++    mozc::prediction::dictionary_decoder)
+ mozc_library(predictor.cc DEPENDS
+     mozc::protocol::protocol
+     mozc::composer::composer

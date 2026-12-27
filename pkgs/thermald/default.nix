@@ -7,6 +7,7 @@
   docbook-xml-dtd,
   docbook-xsl-nons,
   fetchFromGitHub,
+  glib,
   gtk-doc,
   libevdev,
   libtool,
@@ -19,7 +20,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "thermald";
-  version = "2.5.12";
+  version = "2.5.13";
 
   outputs = [
     "out"
@@ -30,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "intel";
     repo = "thermal_daemon";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-pppza3HVKl27K/dM4G5h9095N9Fw4a/7FZD95/2Llu8=";
+    sha256 = "sha256-SFVQQzWOG8vdxiWV9lFnz9niVJB5QaclWGENzGgqZCk=";
   };
 
   nativeBuildInputs = [
@@ -39,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     automake
     docbook-xsl-nons
     docbook-xml-dtd.v4_1_2
+    glib.dev
     gtk-doc
     libtool
     pkg-config
@@ -47,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     dbus
     dbus-glib
+    gtk-doc
     libevdev
     libxml2
     upower
@@ -56,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--sysconfdir=${placeholder "out"}/etc"
     "--localstatedir=/var"
     "--enable-gtk-doc"
+    "--enable-doc"
     "--with-dbus-sys-dir=${placeholder "out"}/share/dbus-1/system.d"
     "--with-systemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
   ];
