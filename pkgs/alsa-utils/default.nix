@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   alsa-lib,
+  bashNonInteractive,
   gettext,
   makeWrapper,
   pkg-config,
@@ -17,11 +18,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "alsa-utils";
-  version = "1.2.14";
+  version = "1.2.16";
 
   src = fetchurl {
     url = "mirror://alsa/utils/alsa-utils-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-B5THTTP+2UPnxQYJwTCJ5AkxK2xAPWromE/EKcCWB0E=";
+    hash = "sha256-CSOZ1eh0mh1eGI45MVdSHOxLdWk7YOu3m7znKM/yIyw=";
   };
 
   nativeBuildInputs = [
@@ -32,9 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     alsa-lib
+    bashNonInteractive
     ncurses
     libsamplerate
-    fftw
+    fftw.float
   ];
 
   configureFlags = [
