@@ -1,24 +1,20 @@
 {
   lib,
-  stdenv,
+  gcc16Stdenv,
   fetchFromGitHub,
   cmake,
   makeWrapper,
   pkg-config,
-  # TODO: Qt6 packages not yet available in ekapkgs
-  # wrapQtAppsHook,
-  hyprland,
+  grim,
   hyprland-protocols,
   hyprlang,
+  hyprtoolkit,
   hyprutils,
   hyprwayland-scanner,
   libdrm,
   libgbm,
+  libuuid,
   pipewire,
-  # TODO: Qt6 packages not yet available
-  # qtbase,
-  # qttools,
-  # qtwayland,
   sdbus-cpp_2,
   slurp,
   wayland,
@@ -26,15 +22,15 @@
   wayland-scanner,
   debug ? false,
 }:
-stdenv.mkDerivation (finalAttrs: {
+gcc16Stdenv.mkDerivation (finalAttrs: {
   pname = "xdg-desktop-portal-hyprland";
-  version = "1.3.12";
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "xdg-desktop-portal-hyprland";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-B7nwX0PE0KBo1/ZtuwJtA7dBG6gdPW5tSBb0skY8DHA=";
+    hash = "sha256-uyd3OAvtB2TJ9Y1RooCyLr6dlFUZKDmac5QtMbbPq4c=";
   };
 
   depsBuildBuild = [
@@ -46,21 +42,18 @@ stdenv.mkDerivation (finalAttrs: {
     cmake.configurePhaseHook
     makeWrapper
     pkg-config
-    # TODO: wrapQtAppsHook (Qt6 not yet available)
     hyprwayland-scanner
   ];
 
   buildInputs = [
     hyprland-protocols
     hyprlang
+    hyprtoolkit
     hyprutils
     libdrm
     libgbm
+    libuuid
     pipewire
-    # TODO: Qt6 packages not yet available
-    # qtbase
-    # qttools
-    # qtwayland
     sdbus-cpp_2
     wayland
     wayland-protocols
@@ -70,13 +63,22 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeBuildType = if debug then "Debug" else "RelWithDebInfo";
 
   dontStrip = debug;
+  separateDebugInfo = !debug;
 
-  # TODO: re-enable when Qt6 is available
-  # dontWrapQtApps = true;
+  doCheck = true;
 
   postInstall = ''
+    wrapProgramShell $out/bin/hyprland-share-picker \
+      --prefix PATH ":" ${lib.makeBinPath [ slurp ]}
+
     wrapProgramShell $out/libexec/xdg-desktop-portal-hyprland \
-      --prefix PATH ":" ${lib.makeBinPath [ (placeholder "out") ]}
+      --prefix PATH ":" ${
+        lib.makeBinPath [
+          (placeholder "out")
+          grim
+          slurp
+        ]
+      }
   '';
 
   meta = {
