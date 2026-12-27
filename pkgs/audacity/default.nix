@@ -1,175 +1,142 @@
 {
-  stdenv,
   lib,
-  fetchFromGitHub,
+  stdenv,
+  fetchurl,
+
+  # nativeBuildInputs
   cmake,
-  makeWrapper,
+  git,
+  gtk3,
+  linuxHeaders,
+  ninja,
   pkg-config,
   python3,
-  gettext,
-  file,
-  libvorbis,
-  libmad,
+  qt6,
+
+  # buildInputs
+  alsa-lib,
+  expat,
+  ffmpeg,
+  flac,
+  freetype,
+  harfbuzz,
+  lame,
   libjack2,
-  lv2,
-  lilv,
+  libogg,
+  libopus,
+  libsndfile,
+  libvorbis,
   mpg123,
   opusfile,
-  rapidjson,
-  serd,
-  sord,
-  sqlite,
-  sratom,
-  suil,
-  libsndfile,
-  soxr,
-  flac,
-  lame,
-  twolame,
-  expat,
-  libid3tag,
-  libopus,
-  libuuid,
-  ffmpeg,
-  soundtouch,
   portaudio,
-  portmidi,
-  linuxHeaders,
-  alsa-lib,
-  at-spi2-core,
-  dbus,
-  libepoxy,
-  libxdmcp,
-  libxtst,
-  libpthread-stubs,
-  libsbsms_2_3_0 ? null,
-  libselinux,
-  libsepol,
-  libxkbcommon,
-  util-linux,
+  pugixml,
+  utf8cpp,
   wavpack,
-  wxwidgets,
-  gtk3,
+  wxwidgets_3_2,
+  zlib,
 }:
-
 let
-  # Use ffmpeg without libaom to avoid nasm build issues
-  ffmpegFixed = ffmpeg.override { withAom = false; };
+  wxwidgets = wxwidgets_3_2.override { withWebKit = false; };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "audacity";
-  version = "3.7.8";
+  version = "4.0.0";
 
-  src = fetchFromGitHub {
-    owner = "audacity";
-    repo = "audacity";
-    tag = "Audacity-${finalAttrs.version}";
-    hash = "sha256-Vp3Nx3LuNu5fqeLF6dvZ9/hhkoUCu0eCAdIEDtS1IwU=";
+  src = fetchurl {
+    url = "https://github.com/audacity/audacity/releases/download/Audacity-${finalAttrs.version}/audacity-sources-${finalAttrs.version}.tar.xz";
+    hash = "sha256-spB2+Z+l0vUi0AHbRyqJbbgfnv/v0VlIyUBXF1OFgFg=";
   };
 
-  patches = [
-    ./rapidjson.patch
-  ];
-
   postPatch = ''
-    mkdir src/private
-    substituteInPlace libraries/lib-files/FileNames.cpp \
+    # Unity builds cause a name clash with Qt 6.12's generated QML code.
+    substituteInPlace muse/framework/extensions/qml/Muse/Extensions/CMakeLists.txt \
+      --replace-fail 'ALIAS muse::extensions_qml' 'NO_UNITY ALIAS muse::extensions_qml'
+    substituteInPlace au3/libraries/au3-files/FileNames.cpp \
       --replace-fail /usr/include/linux/magic.h ${linuxHeaders}/include/linux/magic.h
   '';
 
   nativeBuildInputs = [
     cmake
     cmake.configurePhaseHook
-    gettext
-    pkg-config
-    python3
-    makeWrapper
+    git
     gtk3.wrapGAppsHook
     linuxHeaders
+    ninja
+    pkg-config
+    python3
+    qt6.qttools
+    qt6.wrapQtAppsHook
+    wxwidgets
   ];
 
   buildInputs = [
+    alsa-lib
     expat
-    ffmpegFixed
-    file
+    ffmpeg
     flac
-    gtk3
+    freetype
+    harfbuzz
     lame
-    libid3tag
     libjack2
-    libmad
+    libogg
     libopus
     libsndfile
     libvorbis
-    lilv
-    lv2
     mpg123
     opusfile
-    portmidi
-    rapidjson
-    serd
-    sord
-    soundtouch
-    soxr
-    sqlite
-    sratom
-    suil
-    twolame
     portaudio
+    pugixml
+    qt6.qt5compat
+    qt6.qtbase
+    qt6.qtdeclarative
+    qt6.qtnetworkauth
+    qt6.qtshadertools
+    qt6.qtsvg
+    qt6.qtwayland
+    utf8cpp
     wavpack
-    alsa-lib
-    at-spi2-core
-    dbus
-    libepoxy
-    libxdmcp
-    libxtst
-    libpthread-stubs
-    libxkbcommon
-    libselinux
-    libsepol
-    libuuid
-    util-linux
-  ]
-  ++ lib.optionals (libsbsms_2_3_0 != null) [ libsbsms_2_3_0 ]
-  ++ [ wxwidgets ];
+    wxwidgets
+    zlib
+  ];
 
   cmakeEntries = {
-    AUDACITY_BUILD_LEVEL = "2";
-    AUDACITY_REV_LONG = "nixpkgs";
-    AUDACITY_REV_TIME = "nixpkgs";
-    DISABLE_DYNAMIC_LOADING_FFMPEG = true;
-    audacity_conan_enabled = "Off";
-    audacity_use_ffmpeg = "loaded";
-    audacity_has_vst3 = "Off";
-    audacity_has_crashreports = "Off";
-    CMAKE_SKIP_BUILD_RPATH = true;
-    CMAKE_INSTALL_LIBDIR = "lib";
+    AU4_BUILD_MODE = "release";
+    EXTDEPS_OVERRIDE_ALL = "SYSTEM";
+    MUSE_COMPILE_USE_CCACHE = false;
+    MUSE_ENABLE_UNIT_TESTS = false;
+    MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT = false;
   };
 
-  preBuild = ''
-    export LD_LIBRARY_PATH=$PWD/Release/lib/audacity
+  preConfigure = ''
+    setCMakeEntry EXTDEPS_CACHE "$PWD/offline-deps"
   '';
+
+  qtWrapperArgs = [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    (lib.makeLibraryPath [
+      ffmpeg
+      libjack2
+    ])
+  ];
 
   dontWrapGApps = true;
-
-  postFixup = ''
-    wrapProgram "$out/bin/audacity" \
-      "''${gappsWrapperArgs[@]}" \
-      --prefix LD_LIBRARY_PATH : "$out/lib/audacity":${lib.makeLibraryPath [ ffmpegFixed ]} \
-      --suffix AUDACITY_MODULES_PATH : "$out/lib/audacity/modules" \
-      --suffix AUDACITY_PATH : "$out/share/audacity" \
-      --set-default GDK_BACKEND x11
+  preFixup = ''
+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
+
+  strictDeps = true;
 
   meta = {
     description = "Sound editor with graphical UI";
     mainProgram = "audacity";
     homepage = "https://www.audacityteam.org";
-    changelog = "https://github.com/audacity/audacity/releases";
-    license = with lib.licenses; [
-      gpl2Plus
-      gpl3
-      cc-by-30
+    changelog = "https://github.com/audacity/audacity/releases/tag/Audacity-${finalAttrs.version}";
+    license = lib.licenses.AND [
+      lib.licenses.gpl2Plus
+      lib.licenses.gpl3Only
+      lib.licenses.cc-by-30
     ];
     platforms = lib.platforms.linux;
   };
