@@ -76,7 +76,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gimp";
-  version = "3.2.4";
+  version = "3.2.8";
 
   outputs = [
     "out"
@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://download.gimp.org/gimp/v${lib.versions.majorMinor finalAttrs.version}/gimp-${finalAttrs.version}.tar.xz";
-    hash = "sha256-cxK8U+nG0tAFbKe5PxxrmHB5Rt2TT3FMIbh0bstgFYg=";
+    hash = "sha256-FqJpbK3J4Dou+XzLiV4GL2VMsrghH7VwdNuF8mZGyEc=";
   };
 
   patches = [
@@ -199,7 +199,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   mesonEntries = {
-    bug-report-url = "https://github.com/NixOS/nixpkgs/issues/new";
+    bug-report-url = "https://github.com/ekala-project/ekapkgs/issues/new";
     icc-directory = "/run/current-system/sw/share/color/icc";
     check-update = "no";
   };
