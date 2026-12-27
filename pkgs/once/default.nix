@@ -1,51 +1,57 @@
 {
   lib,
-  stdenvNoCC,
-  fetchurl,
+  stdenv,
+  buildGoModule,
+  fetchFromGitHub,
+  installShellFiles,
+  makeWrapper,
   versionCheckHook,
 }:
 
-let
-  platformMap = {
-    x86_64-linux = "linux-amd64";
-    aarch64-linux = "linux-arm64";
-    aarch64-darwin = "darwin-arm64";
-  };
-
-  system = stdenvNoCC.hostPlatform.system;
-  platform = platformMap.${system} or (throw "once: unsupported system ${system}");
-
-  hashes = {
-    x86_64-linux = "sha256-B0xHsYuHmnRz3YpmwcqxV2w7uCt4i3ZLJNErhoy2DQE=";
-    aarch64-linux = "sha256-TizMoApuTMQShFvjlYFP5Yr9d+p5JGORuSYGqy5ouxs=";
-    aarch64-darwin = "sha256-o0Szklo08xCUmp7oR+o2HkNxNrY5MBPlkGC7jNgRyeo=";
-  };
-in
-stdenvNoCC.mkDerivation (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "once";
   version = "0.3.4";
 
-  src = fetchurl {
-    url = "https://github.com/basecamp/once/releases/download/v${finalAttrs.version}/once-${platform}";
-    hash = hashes.${system};
+  src = fetchFromGitHub {
+    owner = "basecamp";
+    repo = "once";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-QJwNmMgtWC1sl2p3DY0mAGOuTKl7tVl/RpcYqepc1JA=";
   };
 
-  dontUnpack = true;
+  vendorHash = "sha256-33oUetPogx70ZxHYoKS5/fs7wicPdx4M4IlCZ/8157I=";
 
-  dontConfigure = true;
+  env.CGO_ENABLED = 0;
 
-  dontBuild = true;
+  subPackages = [ "cmd/once" ];
 
-  dontStrip = true;
+  ldflags = [
+    "-s"
+    "-w"
+    "-X github.com/basecamp/once/internal/version.Version=v${finalAttrs.version}"
+  ];
 
-  dontPatchELF = true;
+  nativeBuildInputs = [
+    installShellFiles
+    makeWrapper
+  ];
 
-  installPhase = ''
-    runHook preInstall
+  doCheck = true;
 
-    install -Dm755 "$src" "$out/bin/once"
+  checkPhase = ''
+    runHook preCheck
+    go test -p "$NIX_BUILD_CORES" ./internal/{background,command,version}
+    runHook postCheck
+  '';
 
-    runHook postInstall
+  postInstall = ''
+    wrapProgram "$out/bin/once" --set ONCE_NO_SELF_UPDATE 1
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd once \
+      --bash <($out/bin/once completion bash) \
+      --fish <($out/bin/once completion fish) \
+      --zsh <($out/bin/once completion zsh)
   '';
 
   doInstallCheck = true;
@@ -59,8 +65,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://github.com/basecamp/once";
     changelog = "https://github.com/basecamp/once/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    platforms = builtins.attrNames hashes;
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "aarch64-darwin"
+    ];
     mainProgram = "once";
   };
 })
