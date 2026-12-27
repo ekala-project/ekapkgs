@@ -1,0 +1,13 @@
+--- a/data_manager/oss/CMakeLists.txt
++++ b/data_manager/oss/CMakeLists.txt
+@@ -403,8 +403,7 @@
+         ${USAGE_ITEM_ARRAY_DATA}
+         ${USAGE_STRING_ARRAY_DATA}
+-        ${CFORMS}
+-        third_party/japanese_usage_dictionary/usage_dict.txt
+     INPUTS
+-
++        ${MOZC_SOURCE_DIR}/${CFORMS}
++        ${MOZC_SOURCE_DIR}/third_party/japanese_usage_dictionary/usage_dict.txt
+     ARGS
+         --usage_data_file=third_party/japanese_usage_dictionary/usage_dict.txt
