@@ -2,12 +2,8 @@
   stdenv,
   lib,
   nodejs,
-  pnpm,
   node-gyp,
-  fetchPnpmDeps,
-  pnpmConfigHook,
-  pnpmBuildHook,
-  electron_44,
+  npmHooks,
   python3,
   makeWrapper,
   callPackage,
@@ -16,40 +12,52 @@
   jq,
   makeDesktopItem,
   copyDesktopItems,
+  xcbuild,
   replaceVars,
   noto-fonts-color-emoji,
-
-  # Missing in ekapkgs -- needed by sub-packages
-  npmHooks ? throw "signal-desktop: npmHooks is not yet available in ekapkgs (needed by libsignal-node)",
-  dump_syms ? throw "signal-desktop: dump_syms is not yet available in ekapkgs (needed by signal-sqlcipher)",
-  gclient2nix ? throw "signal-desktop: gclient2nix is not yet available in ekapkgs (needed by webrtc)",
 
   # command line arguments which are always set e.g "--password-store=kwallet6"
   commandLineArgs ? "",
 
   withAppleEmojis ? false,
 }:
-assert lib.warnIf (commandLineArgs != "")
-  "`commandLineArgs` has been deprecated and will be removed in the future. Consider creating a wrapper script or a desktop entry with your desired flags."
-  true;
 let
-  electron = electron_44;
+  nodejs_24 = nodejs.v24;
+  inherit (callPackage ../../build-support/pnpm { })
+    pnpm_10
+    pnpm_11
+    fetchPnpmDeps
+    pnpmConfigHook
+    ;
+  pnpm = pnpm_11;
+  electron = (callPackage ../../build-support/electron-bin { }).electron_45;
+  gclient2nix = callPackage ../../build-support/gclient { };
 
-  libsignal-node = callPackage ./libsignal-node.nix { inherit nodejs npmHooks; };
+  libsignal-node = callPackage ./libsignal-node.nix {
+    nodejs = nodejs_24;
+    npmHooks = npmHooks.override { nodejs = nodejs_24; };
+  };
   signal-sqlcipher = callPackage ./signal-sqlcipher.nix {
-    inherit nodejs dump_syms;
+    pnpm = pnpm_10;
+    nodejs = nodejs_24;
+    inherit fetchPnpmDeps pnpmConfigHook;
   };
 
-  webrtc = callPackage ./webrtc.nix { inherit gclient2nix; };
+  webrtc = callPackage ./webrtc.nix {
+    inherit gclient2nix;
+    ringrtcSrc = ringrtc.src;
+  };
   ringrtc = callPackage ./ringrtc.nix { inherit webrtc; };
 
-  version = "8.29.0";
+  version = "8.36.0";
 
   src = fetchFromGitHub {
     owner = "signalapp";
     repo = "Signal-Desktop";
     tag = "v${version}";
-    hash = "sha256-QwI3OzZc1octWZZ7G4SNlG1Ohi7w2BManPFFN5gTorQ=";
+    hash = "sha256-DH5VuHCSlDfS+tnjx5nWmm6FAttEhli2Yf+ODk+XYTE=";
+    # Emoji font files will be added in `postFetch` if `withAppleEmojis` is enabled. They
+    # are fetched separately below.
     postFetch = ''
       rm $out/fonts/emoji.woff2
     '';
@@ -65,8 +73,9 @@ let
     pname = "signal-desktop-sticker-creator";
     inherit src version;
 
-    pnpmRoot = "sticker-creator";
+    strictDeps = true;
 
+    pnpmRoot = "sticker-creator";
     pnpmWorkspaces = [ "signal-art-creator" ];
 
     pnpmDeps = fetchPnpmDeps {
@@ -80,20 +89,21 @@ let
       prePnpmInstall = ''
         pnpm config set fetch-timeout 300000
       '';
-      # TODO: nixpkgs uses fetcherVersion 4; corepkgs only supports up to 3.
-      # Hash must be recomputed with: nix-build -A signal-desktop.passthru.sticker-creator.pnpmDeps
-      fetcherVersion = 3;
-      hash = lib.fakeHash;
+      fetcherVersion = 5;
+      hash = "sha256-NjEgZ8dXMBS6pWmUBq2j8MaxAZreB1Fs8CYs1p3zAls=";
     };
 
-    strictDeps = true;
-
     nativeBuildInputs = [
-      nodejs
+      nodejs_24
       pnpmConfigHook
-      pnpmBuildHook
       pnpm
     ];
+
+    buildPhase = ''
+      runHook preBuild
+      pnpm --filter=signal-art-creator run build
+      runHook postBuild
+    '';
 
     installPhase = ''
       runHook preInstall
@@ -107,15 +117,18 @@ stdenv.mkDerivation (finalAttrs: {
   inherit src version;
 
   strictDeps = true;
+
   nativeBuildInputs = [
     node-gyp
-    nodejs
+    nodejs_24
     pnpmConfigHook
-    pnpmBuildHook
     pnpm
     makeWrapper
     python3
     jq
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    xcbuild
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     copyDesktopItems
@@ -125,21 +138,44 @@ stdenv.mkDerivation (finalAttrs: {
     ./force-90-days-expiration.patch
   ]
   ++ lib.optional (!withAppleEmojis) (
+    # Signal ships the Apple emoji set without a licence and upstream
+    # does not seem terribly interested in fixing this; see:
+    #
+    # * <https://github.com/signalapp/Signal-Android/issues/5862>
+    # * <https://whispersystems.discoursehosting.net/t/signal-is-likely-violating-apple-license-terms-by-using-apple-emoji-in-the-sticker-creator-and-android-and-desktop-apps/52883>
+    #
+    # We work around this by replacing it with the Noto Color Emoji
+    # set, which is available under a FOSS licence. The Apple emoji are removed
+    # in `postFetch` to ensure that the build doesn’t cache the
+    # unlicensed emoji files.
     replaceVars ./replace-apple-emoji-with-noto-emoji.patch {
       inherit noto-fonts-color-emoji;
     }
   );
 
   postPatch = ''
+    # The spell checker dictionary URL interpolates the electron version,
+    # however, the official website only provides dictionaries for electron
+    # versions which they vendor into the binary releases. Since we unpin
+    # Electron to use the packaged version, the URL may point to a nonexistent
+    # resource if the packaged version differs. To fix this we hardcode
+    # the electron version to the declared one here instead of interpolating
+    # it at runtime.
     substituteInPlace app/updateDefaultSession.main.ts \
       --replace-fail "\''${process.versions.electron}" "`jq -r '.devDependencies.electron' < package.json`"
 
+    # Disable auto-updater https://github.com/signalapp/Signal-Desktop/issues/7667
     substituteInPlace config/production.json \
       --replace-fail '"updatesEnabled": true' '"updatesEnabled": false'
 
+    # pnpm 11 verifies node_modules before every `pnpm run`, which fails
+    # after we swap in the native modules below.
     substituteInPlace pnpm-workspace.yaml \
       --replace-fail "verifyDepsBeforeRun: prompt" "verifyDepsBeforeRun: false"
 
+    # Nix builds do not need upstream release hooks (notarization and
+    # language-pack postprocessing), and they expect a different macOS
+    # app layout than our Electron provides.
     substituteInPlace package.json \
       --replace-fail '"artifactBuildCompleted": "scripts/artifact-build-completed.mjs",' "" \
       --replace-fail '"afterSign": "scripts/after-sign.mjs",' "" \
@@ -162,20 +198,20 @@ stdenv.mkDerivation (finalAttrs: {
     prePnpmInstall = ''
       pnpm config set fetch-timeout 300000
     '';
-    # TODO: nixpkgs uses fetcherVersion 4; corepkgs only supports up to 3.
-    # Hash must be recomputed with: nix-build -A signal-desktop.pnpmDeps
-    fetcherVersion = 3;
-    hash = lib.fakeHash;
+    fetcherVersion = 5;
+    hash = "sha256-NjEgZ8dXMBS6pWmUBq2j8MaxAZreB1Fs8CYs1p3zAls=";
   };
 
   env = {
     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
     SIGNAL_ENV = "production";
-    SOURCE_DATE_EPOCH = 1790889255;
+    # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
+    # We set the source-changed date to match the corresponding upstream release date.
+    SOURCE_DATE_EPOCH = 1795099114;
   };
 
   preBuild = ''
-    if [ "`jq -r '.engines.node' < package.json | cut -d. -f1`" != "${lib.versions.major nodejs.version}" ]
+    if [ "`jq -r '.engines.node' < package.json | cut -d. -f1`" != "${lib.versions.major nodejs_24.version}" ]
     then
       die "nodejs version mismatch"
     fi
@@ -217,17 +253,25 @@ stdenv.mkDerivation (finalAttrs: {
     rm -r node_modules/@signalapp/sqlcipher
     cp -r ${signal-sqlcipher} node_modules/@signalapp/sqlcipher
 
+    # fs-xattr is required at runtime by preload.wrapper.js,
+    # but with npmRebuild disabled its native binding is missing.
+    # Build it explicitly against Electron headers ahead of packaging.
     export npm_config_nodedir=${electron.headers}
     pushd node_modules/fs-xattr
     node-gyp rebuild
     popd
     test -f node_modules/fs-xattr/build/Release/xattr.node
 
+    # @signalapp/windows-ucv is imported on all platforms, but its TypeScript
+    # output is normally produced by its preinstall script. pnpmConfigHook runs
+    # `pnpm install --ignore-scripts`, so build it explicitly.
     pushd packages/windows-ucv
     pnpm run build
     popd
     test -f node_modules/@signalapp/windows-ucv/dist/index.js
 
+    # @signalapp/types is required at runtime by preload.wrapper.js, but its
+    # output is normally produced by the prepare script.
     pushd packages/types
     pnpm run build
     popd
@@ -238,7 +282,11 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r ${sticker-creator} sticker-creator/dist
   '';
 
-  pnpmBuildScript = "generate";
+  buildPhase = ''
+    runHook preBuild
+    pnpm run generate
+    runHook postBuild
+  '';
 
   postBuild = ''
     pnpm exec electron-builder \

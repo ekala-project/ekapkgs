@@ -17,5 +17,14 @@
       "x86_64-linux": "sha256-oNmfPXU5Z7chJl7N1tU85Xh3YErdnmPjRVWaIuXSi/I="
     },
     "version": "44.13.3"
+  },
+  "45": {
+    "hashes": {
+      "aarch64-darwin": "d080c3b05a01bd16137f2c12ab9ebf083c577757fe846844ba325bafa8e8bdf4",
+      "aarch64-linux": "3da04c450fa682e3b80961e92a918a1c2a1a10796527a7e63dec7b8e466b6334",
+      "headers": "00xi69gfpgiwg9x10gnbv07fzbvzw6vjmyi124w092cng8pwgr8n",
+      "x86_64-linux": "e1d077c7a087d7e344350ea0c5cd2b7dc5af3d9bf7979474f38e0fc1a560b875"
+    },
+    "version": "45.4.1"
   }
 }
