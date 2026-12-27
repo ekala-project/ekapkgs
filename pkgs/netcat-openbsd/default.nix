@@ -3,35 +3,35 @@
   stdenv,
   fetchFromGitLab,
   pkg-config,
+  quilt,
   libbsd,
   installShellFiles,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "netcat-openbsd";
-  version = "1.234-2";
+  version = "1.238-1";
 
   src = fetchFromGitLab {
     domain = "salsa.debian.org";
     owner = "debian";
     repo = "netcat-openbsd";
     tag = "debian/${finalAttrs.version}";
-    hash = "sha256-kA9QzEI4nutQrKonHw+SxWYbuBLtn91edMAk8JBdAhU=";
+    hash = "sha256-CCxPZmZlTRNcQ985zf1RVYE4m3OHTM8FFWol1g8Osjc=";
   };
 
   strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config
+    quilt
     installShellFiles
   ];
 
   buildInputs = [ libbsd ];
 
   postPatch = ''
-    for file in $(cat debian/patches/series); do
-      patch -p1 < debian/patches/$file
-    done
+    QUILT_PATCHES=debian/patches quilt push -a
   '';
 
   installPhase = ''
@@ -50,7 +50,10 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "TCP/IP swiss army knife. OpenBSD variant";
     homepage = "https://salsa.debian.org/debian/netcat-openbsd";
-    license = lib.licenses.bsd3;
+    license = with lib.licenses; [
+      bsd2
+      bsd3
+    ];
     platforms = lib.platforms.unix;
     mainProgram = "nc";
     # never built on aarch64-darwin, x86_64-darwin since first introduction in nixpkgs
