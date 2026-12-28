@@ -6,14 +6,14 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "2.11.13";
+  version = "2.11.14";
   pname = "coinutils";
 
   src = fetchFromGitHub {
     owner = "coin-or";
     repo = "CoinUtils";
     tag = "releases/${finalAttrs.version}";
-    hash = "sha256-fxg6kbCY9cMdJhNGddR9/qUxiR6KamUSDyzW8JxFlbo=";
+    hash = "sha256-1+XwrLniczqcDT7U5TZ0dfShmLncHrIBLvM/ql1A6mM=";
   };
 
   doCheck = true;
