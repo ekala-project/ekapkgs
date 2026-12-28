@@ -229,6 +229,7 @@ final: prev: {
     }).overrideAttrs
       (old: {
         buildInputs = (old.buildInputs or [ ]) ++ [ final.qt6.qtbase ];
+        dontWrapQtApps = true;
         cmakeEntries = (old.cmakeEntries or { }) // {
           ENABLE_QT6 = true;
         };
