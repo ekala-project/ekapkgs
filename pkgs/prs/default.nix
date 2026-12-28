@@ -14,16 +14,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "prs";
-  version = "0.5.6";
+  version = "0.5.10";
 
   src = fetchFromGitLab {
     owner = "timvisee";
     repo = "prs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oV5i93+4+ZI1ngZX6A68vXQ3NtjChK8AzgjZC3URmBw=";
+    hash = "sha256-vMSrR/gxgrYi0aiOWWOeFoq77fQnbsyclHVYckLSPHw=";
   };
 
-  cargoHash = "sha256-430/6Ww+PUBwyDs5vWLsMyHDEfF9wxgYZd455G5sj/w=";
+  cargoHash = "sha256-L5aoZ3gt7+Nq71ZUCOSQgUAGojny46iUK1OokzzbjUw=";
 
   nativeBuildInputs = [
     gpgme
