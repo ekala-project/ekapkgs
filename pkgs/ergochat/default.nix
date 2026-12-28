@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "ergo";
-  version = "2.19.1";
+  version = "2.19.3";
 
   src = fetchFromGitHub {
     owner = "ergochat";
     repo = "ergo";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-yzGLOpECalSOv1zBpVkyDlHGaHSsQNsAoNa2jgLpsgM=";
+    sha256 = "sha256-K6TAKtQerOrOXnDCgIn7KPw+dY2MosMr5Xs+8/k+I78=";
   };
 
   vendorHash = null;
