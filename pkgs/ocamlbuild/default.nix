@@ -24,25 +24,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ ocaml ];
 
-  makeFlags = [
-    "OCAMLBUILD_PREFIX=$(out)"
-    "OCAMLBUILD_BINDIR=$(out)/bin"
-    "OCAMLBUILD_LIBDIR=$(out)/lib/ocaml"
-    "OCAMLBUILD_MANDIR=$(out)/share/man"
-  ];
-
-  buildPhase = ''
-    runHook preBuild
-    make configure
-    make
-    runHook postBuild
+  # Install dirs are baked into Makefile.config by `make configure`; otherwise
+  # they default to the (read-only) ocaml prefix / empty paths
+  configurePhase = ''
+    runHook preConfigure
+    make configure \
+      "OCAMLBUILD_PREFIX=$out" \
+      "OCAMLBUILD_BINDIR=$out/bin" \
+      "OCAMLBUILD_LIBDIR=$out/lib/ocaml" \
+      "OCAMLBUILD_MANDIR=$out/share/man"
+    runHook postConfigure
   '';
 
-  installPhase = ''
-    runHook preInstall
-    make install CHECK_IF_PREINSTALLED=false
-    runHook postInstall
-  '';
+  installFlags = [ "CHECK_IF_PREINSTALLED=false" ];
 
   meta = {
     description = "Generic build tool for building OCaml library and programs";
