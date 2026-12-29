@@ -9,7 +9,7 @@
   python3,
   bison,
   flex,
-  llvmPackages,
+  llvmPackages_22,
   ncurses,
   onetbb ? null,
   testedTargets ?
@@ -19,6 +19,10 @@
       [ "sse2-i32x4" ],
 }:
 
+let
+  # ispc 1.31 supports LLVM 20.1 - 22.1
+  llvmPackages = llvmPackages_22;
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ispc";
   version = "1.31.0";
