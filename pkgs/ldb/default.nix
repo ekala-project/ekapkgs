@@ -53,6 +53,14 @@ stdenv.mkDerivation (finalAttrs: {
     libxcrypt
   ];
 
+  # glibc 2.44 provides C23 memset_explicit(dest, ch, len); the bundled
+  # lib/replace wrongly called it with memset_s's 4-argument signature
+  # (fixed upstream in samba's lib/replace).
+  postPatch = ''
+    substituteInPlace lib/replace/replace.c \
+      --replace-fail "memset_explicit(dest, destsz, ch, count);" "memset_explicit(dest, ch, count);"
+  '';
+
   # otherwise the configure script fails with
   # PYTHONHASHSEED=1 missing! Don't use waf directly, use ./configure and make!
   preConfigure = ''
