@@ -17,7 +17,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "umockdev";
-  version = "0.20.0";
+  version = "0.21.0";
 
   outputs = [
     "bin"
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://github.com/martinpitt/umockdev/releases/download/${finalAttrs.version}/umockdev-${finalAttrs.version}.tar.xz";
-    hash = "sha256-xuokbEV9KdWJLGYiv0gSc3rul1FTSX80YsVy5hsEBL4=";
+    hash = "sha256-C1CVbVArfetFguQO7Y8OMpjJzQyX3bUlbraR/VR0qlc=";
   };
 
   patches = [
