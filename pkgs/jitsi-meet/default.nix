@@ -4,6 +4,7 @@
   fetchFromGitHub,
   libarchive,
   nodejs,
+  prefetch-npm-deps,
 }:
 
 let
@@ -28,10 +29,34 @@ buildNpmPackage {
 
   nativeBuildInputs = [
     libarchive
+    prefetch-npm-deps
   ];
 
   buildPhase = ''
     runHook preBuild
+
+    # buildNpmPackage only installs node_modules in its default buildPhase,
+    # so a custom buildPhase has to run `npm ci` itself. Scripts are skipped
+    # since git dependency prepare steps try to hit the network; of the
+    # postinstall script only patch-package matters for the web build.
+    # The lockfile mixes sha1 and sha512 integrities for the same tarballs
+    # while the npm cache only stores one, so rewrite them to match the cache.
+    export CACHE_MAP_PATH="$TMPDIR/cache-map"
+    npmDeps="$npm_config_cache" prefetch-npm-deps --map-cache
+    npmDeps="$npm_config_cache" prefetch-npm-deps --fixup-lockfile package-lock.json
+    # The git dependencies are react-native (mobile only) modules whose
+    # "prepare" would run a networked `npm install`; tell pacote to skip it.
+    export _PACOTE_NO_PREPARE_=$(node -e '
+      const lock = require("./package-lock.json");
+      console.log(Object.values(lock.packages)
+        .map((p) => p.resolved)
+        .filter((r) => r && r.startsWith("git+"))
+        .join("\n"));
+    ')
+    npm ci --offline --ignore-scripts --cache=$npm_config_cache
+    patchShebangs node_modules
+    ./node_modules/.bin/patch-package --error-on-fail
+
     make source-package
     runHook postBuild
   '';
