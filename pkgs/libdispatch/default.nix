@@ -28,6 +28,9 @@ clangStdenv.mkDerivation (finalAttrs: {
     cmake.configurePhaseHook
   ];
 
+  # clang 23 -Wunused-but-set-global under the project's -Werror
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-global";
+
   # Tags are swift-X.Y.Z-RELEASE; skip snapshot and branch tags
   passthru.ekapkgs-update.version-regex = "^swift-([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)-RELEASE$";
 
