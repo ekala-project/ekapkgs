@@ -35,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
     mbedtls
   ];
 
+  # glibc 2.43 const-preserving string functions
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
+
   meta = {
     description = "Library that can be used to easily add the RIST protocol to your application";
     homepage = "https://code.videolan.org/rist/librist";
