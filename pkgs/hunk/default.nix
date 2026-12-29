@@ -7,7 +7,7 @@
 }:
 
 let
-  version = "0.26.0";
+  version = "0.27.0";
 in
 bun.buildPackage {
   pname = "hunk";
@@ -17,10 +17,10 @@ bun.buildPackage {
     owner = "modem-dev";
     repo = "hunk";
     tag = "v${version}";
-    hash = "sha256-z0M+va2IluJVYh1qYGPmx77cKgJmp66gG45Bc0zdQvo=";
+    hash = "sha256-tzn+XpHCEm1exnofnBKhAhB/oErrLO+Fs3BChM8roRQ=";
   };
 
-  node_modulesHash = "sha256-oin+UxEPg78cR64yGVwp3vEeU4yEl83V/xZb0txtHAo=";
+  node_modulesHash = "sha256-GbBFWZB1/wUsTs1XfSsjKB1r5lO9wleQVACph28b3OY=";
 
   bunBuildCommand = ''
     bun build --compile --no-compile-autoload-bunfig \
