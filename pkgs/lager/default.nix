@@ -46,6 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
     lager_BUILD_TESTS = finalAttrs.finalPackage.doCheck;
   };
 
+  # Fix a typo that keeps the QML tests from being skipped without Qt
+  postPatch = ''
+    substituteInPlace test/CMakeLists.txt \
+      --replace-fail 'set(''${out_required} TRUE' 'set(''${out_qt_required} TRUE'
+  '';
+
   # remove BUILD file to avoid conflicts with the build directory
   preConfigure = ''
     rm BUILD
