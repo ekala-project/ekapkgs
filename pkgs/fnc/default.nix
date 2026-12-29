@@ -28,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     lib.optionals stdenv.cc.isGNU [
       # Needed with GCC 12
       "-Wno-error=maybe-uninitialized"
+      # glibc 2.43 const-preserving string functions (bundled sqlite)
+      "-Wno-error=discarded-qualifiers"
     ]
   );
 
