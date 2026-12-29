@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "chezmoi";
-  version = "2.75.0";
+  version = "2.75.1";
 
   src = fetchFromGitHub {
     owner = "twpayne";
     repo = "chezmoi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-W8CDei+y6pMmRzEai1jjF5W7gRA/b87jO4uErjshx/0=";
+    hash = "sha256-vu+5M4cI6aGZrYU3SkBW/Oq+5gDQEFLWh/FGAJ1Shvc=";
   };
 
-  vendorHash = "sha256-DiJtdmlmh+7hVtvagpSSGUOeE28lNxIg1yMGeIWcc5A=";
+  vendorHash = "sha256-4oyvaGZZkhjfjmUxei/FJBtwgI4rXwaqWC81CnQDNxU=";
 
   nativeBuildInputs = [
     installShellFiles
