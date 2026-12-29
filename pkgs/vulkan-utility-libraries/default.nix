@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vulkan-utility-libraries";
-  version = "1.4.313.0";
+  version = "1.4.370.0";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "Vulkan-Utility-Libraries";
     tag = "vulkan-sdk-${finalAttrs.version}";
-    hash = "sha256-MmC4UVa9P/0h7r8IBp1LhP9EztwyZv/ASWKKj8Gk1T8=";
+    hash = "sha256-31Rjnfr+oixRbp37SUTsUaug2J3EY/86b4ddUIQGJaI=";
   };
 
   nativeBuildInputs = [
