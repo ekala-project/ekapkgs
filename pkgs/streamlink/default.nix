@@ -7,12 +7,12 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "streamlink";
-  version = "8.6.1";
+  version = "8.7.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-Kbp27W1pE8nmm8cw/FhLWBsoYAIq8YZhodCMja7gNkI=";
+    hash = "sha256-enO3DlxcXSMw4oLfUW+8HBHmv6DCbbMC/7pqDq4ya0U=";
   };
 
   nativeBuildInputs = with python3Packages; [
