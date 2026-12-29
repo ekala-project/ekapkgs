@@ -47,7 +47,13 @@ stdenv.mkDerivation rec {
 
   preConfigure = "cd */";
 
-  buildInputs = [ lvm2 ];
+  buildInputs = [
+    # needs libdevmapper-event, which lvm2 only builds with dmeventd
+    (lvm2.override {
+      enableCmdlib = true;
+      enableDmeventd = true;
+    })
+  ];
 
   # Hand-written Makefile does not have full dependencies to survive
   # parallel build:
