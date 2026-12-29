@@ -8,6 +8,11 @@
   nodejs,
 }:
 
+let
+  # pnpm 11's offline install fails its supply-chain policy check against the
+  # fetcherVersion 3 store (ERR_PNPM_NO_OFFLINE_META); stick with pnpm 10.
+  pnpm' = pnpm.v10;
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "tsx";
   version = "4.23.12";
@@ -25,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
       version
       src
       ;
-    inherit pnpm;
+    pnpm = pnpm';
     fetcherVersion = 3;
     hash = "sha256-KysktlAKCChQW0CwI8qsVJu2rEmMwF+eVNvxuzAYLis=";
   };
@@ -33,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
-    pnpm
+    pnpm'
   ];
 
   buildInputs = [
