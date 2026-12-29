@@ -9,16 +9,16 @@
 
 bun.buildPackage {
   pname = "gno";
-  version = "2.22.0";
+  version = "2.24.0";
 
   src = fetchFromGitHub {
     owner = "gmickel";
     repo = "gno";
-    tag = "v2.22.0";
-    hash = "sha256-nn4UMM80/6u85b7HzgWNmxb4n52SJGKlnMNpqwjoYWQ=";
+    tag = "v2.24.0";
+    hash = "sha256-ZqFICqIY34o987h9lVnw+NtDr87lPlEAPVnG012cAg0=";
   };
 
-  node_modulesHash = "sha256-2dieMS/ACCOw4Ps2ELrBfQ3raXQx1fi7auj4OILVcyE=";
+  node_modulesHash = "sha256-jJOukeOF7PKIGhBcw4eXkBDNaf7pUzQU3DJvGDblYfw=";
 
   node_modulesAttrs.buildPhase = ''
     runHook preBuild
