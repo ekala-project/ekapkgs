@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    doxygen
+    gperf
     perl
     pkg-config
   ];
@@ -30,8 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     boost
     cppunit
-    doxygen
-    gperf
     icu
     lcms2
     librevenge
