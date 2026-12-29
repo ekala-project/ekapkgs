@@ -18,7 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1ldz1lyl1aml5ci1mpnys8dg6n7khpcs4zpycak3spcpgdsnypm7";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    pkg-config
+    # configure runs libmcrypt-config from PATH
+    libmcrypt
+  ];
 
   buildInputs = [
     zlib
