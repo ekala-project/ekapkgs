@@ -43,6 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  # scons does not pass the environment through by default, so the cc-wrapper
+  # never sees NIX_CFLAGS_COMPILE/NIX_LDFLAGS (needed for zlib, openldap, ...)
+  postPatch = ''
+    substituteInPlace SConstruct \
+      --replace-fail "tools=('default', 'textfile',)," "ENV=os.environ, tools=('default', 'textfile',),"
+  '';
+
   prefixKey = "PREFIX=";
 
   preConfigure = ''
