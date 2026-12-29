@@ -5,14 +5,14 @@
 }:
 python3Packages.buildPythonApplication rec {
   pname = "cruft";
-  version = "2.16.0";
+  version = "2.17.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cruft";
     repo = "cruft";
     tag = version;
-    hash = "sha256-hUucSfgDBlT5jVk/oF8JjbcYhjHgkprfGRwsSNfgjfg=";
+    hash = "sha256-oqrd8Bw6hAkrB92ab/Al7zG4w4RC6Yzl3xC5j2V7OPc=";
   };
 
   postPatch = ''
