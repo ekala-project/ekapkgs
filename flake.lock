@@ -7,11 +7,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798411685,
-        "narHash": "sha256-c+Re4Tq7vI/oivuOZdhJQR+0xqav1PUYFMCM+UbkLvs=",
+        "lastModified": 1798567048,
+        "narHash": "sha256-yuZX+DwJtf4lF3D3C8qpADPrZVSpA8sOeNSAdRgCLKg=",
         "owner": "ekala-project",
         "repo": "corepkgs",
-        "rev": "c6a5f6895f594d02c1317775c6517dbf27a56573",
+        "rev": "0fbab732b16ba642504b5433013210f4af16ab43",
         "type": "github"
       },
       "original": {
