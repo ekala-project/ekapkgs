@@ -26,13 +26,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gvm-libs";
-  version = "23.22.1";
+  version = "23.24.0";
 
   src = fetchFromGitHub {
     owner = "greenbone";
     repo = "gvm-libs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5g1dOYEGNqMGrITJovAztGrqoxi1XQH3W6YlEnkFhqs=";
+    hash = "sha256-p+a87Jv6p6zOyKzMepk4Xyvae0rv4x/ALciRBPLUFt0=";
   };
 
   postPatch = ''
