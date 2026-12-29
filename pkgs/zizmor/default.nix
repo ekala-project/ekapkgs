@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zizmor";
-  version = "1.33.1";
+  version = "1.34.0";
 
   src = fetchFromGitHub {
     owner = "zizmorcore";
     repo = "zizmor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3XRSwP+uuRTlJWmpf+LzpmtgxG9LlL20Q38k/uoYuv4=";
+    hash = "sha256-LLrG7A76EMjTodPDPyFZmcnnaKslMRTvJH9rPfQmdvA=";
   };
 
-  cargoHash = "sha256-/vECumn81Dw0R6Q7hpB44HLUHH70+MPaxb06wzMhThQ=";
+  cargoHash = "sha256-jlVoQAsoGNZNG8AJmxNZcSB1l/RSSJ4UvgBn4igGqDE=";
 
   buildInputs = [
     rust-jemalloc-sys
