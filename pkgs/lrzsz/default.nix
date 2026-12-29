@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [ "AR:=$(AR)" ];
 
+  # install-exec-local links sz/rz before they are installed
+  enableParallelInstalling = false;
+
   nativeBuildInputs = [ gettext ];
 
   hardeningDisable = [ "format" ];
