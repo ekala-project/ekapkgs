@@ -1,22 +1,19 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
-  autoreconfHook,
+  fetchurl,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libquvi-scripts";
   version = "0.9.20131130";
 
-  src = fetchFromGitHub {
-    owner = "guendto";
-    repo = "libquvi-scripts";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-t8xSt7hsoN8ZdZknbsPW4z/7e+qOKzyTBlUHMmgMjnU=";
+  # The release tarball ships the VERSION file and pre-built man page that the
+  # git tree lacks (the latter otherwise requires asciidoc's a2x).
+  src = fetchurl {
+    url = "mirror://sourceforge/quvi/libquvi-scripts-${finalAttrs.version}.tar.xz";
+    hash = "sha256-F/Ifn6wQz2CvJ0HyyGqP/YAHqjNNHreP9uzhMMs3d+M=";
   };
-
-  nativeBuildInputs = [ autoreconfHook ];
 
   meta = {
     description = "Scripts for libquvi, a library for parsing video download links";
