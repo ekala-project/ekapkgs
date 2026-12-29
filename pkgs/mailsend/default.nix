@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "muquit";
     repo = "mailsend";
-    tag = finalAttrs.version;
+    tag = "v${finalAttrs.version}";
     hash = "sha256-3GJ0tS9Oc/4V356aRx9tZtJ8GaC73N2821E1Ftm5m/A=";
   };
 
