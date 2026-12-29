@@ -22,7 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     cmake.configurePhaseHook
   ];
 
-  nativeCheckInputs = [
+  # gtest is a library; it must be in checkInputs to be found by find_package
+  checkInputs = [
     gtest
   ];
 
