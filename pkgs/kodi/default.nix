@@ -166,7 +166,7 @@ let
   };
 
   apache_commons_lang = fetchzip {
-    url = "mirror://apache/commons/lang/binaries/commons-lang3-3.21.0-bin.zip";
+    url = "https://archive.apache.org/dist/commons/lang/binaries/commons-lang3-3.21.0-bin.zip";
     hash = "sha256-cquzHkNRL3jpTuLwkqSGZn/8isMXhaSpAdfPh34BaZw=";
   };
 
