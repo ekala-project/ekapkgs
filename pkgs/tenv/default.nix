@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "tenv";
-  version = "4.16.9";
+  version = "4.18.0";
 
   src = fetchFromGitHub {
     owner = "tofuutils";
     repo = "tenv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9ypMB9cCqCpqh/8xd/cp38qyGqaIiCYG+2HKqk94mOI=";
+    hash = "sha256-9kWrW5qKrx1GWb+wiZNHxMUhNtkWUt64N4/2dIJukOs=";
   };
 
-  vendorHash = "sha256-HRBkamzY1SPC/Wz+z2aXzwOwniWE90PbIH2GRee3Y3I=";
+  vendorHash = "sha256-nSLWoCq9imK7hCuBAz/kNe3hErqyyJeAzMbM7nmfPoA=";
 
   excludedPackages = [ "tools" ];
 
