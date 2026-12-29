@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gst123";
-  version = "0.4.1-unstable-2025-11-28";
+  version = "0.5.1";
 
   src = fetchFromGitHub {
     owner = "swesterfeld";
     repo = "gst123";
-    rev = "3680535cb5ab12d9bfba8f7de8cf9a83fb01fe22";
-    hash = "sha256-+thGzcmBQanj7fGRImWk4PVRFBFLVHYQIP1HYoUzglk=";
+    rev = "${finalAttrs.version}";
+    hash = "sha256-BRxISOn8+LavD+AyAa5I/i018kQ4e618ZLKdBffsoUE=";
   };
 
   nativeBuildInputs = [
