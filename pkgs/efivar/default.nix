@@ -37,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace Makefile --replace-fail "docs" ""
   '';
 
+  # glibc 2.43 const-preserving bsearch/strchr
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
+
   makeFlags = [
     "prefix=$(out)"
     "libdir=$(out)/lib"
