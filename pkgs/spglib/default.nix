@@ -22,8 +22,11 @@ stdenv.mkDerivation rec {
     cmake
     cmake.configurePhaseHook
     gfortran
-    gtest
   ];
+
+  # gtest is a host library; it must be in buildInputs for CMake's
+  # find_package to locate it instead of FetchContent cloning via git
+  buildInputs = [ gtest ];
 
   cmakeEntries = {
     SPGLIB_WITH_Fortran = "On";
