@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "aliyun-cli";
-  version = "3.7.0";
+  version = "3.7.7";
 
   src = fetchFromGitHub {
     owner = "aliyun";
     repo = "aliyun-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Kx640hiO1l1EyK7dfYnWMdNtRVXEIxSl4fApKtegB1E=";
+    hash = "sha256-jvvLc+h9TznippsotkB2o62icZKvRYW8PVjs984VgPI=";
     fetchSubmodules = true;
   };
 
