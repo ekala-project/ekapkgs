@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "unrar-free";
-  version = "0.8.0";
+  version = "0.8.1";
 
   src = fetchFromGitLab {
     owner = "bgermann";
     repo = "unrar-free";
     tag = finalAttrs.version;
-    hash = "sha256-FpOzed1QT31ataUDI9yhcPzHrwXOU3TtB47cja9XRNQ=";
+    hash = "sha256-h6z6IhL9CvvzbvkgfbjvyITU0mPtASMuiGRLczVwZxc=";
   };
 
   nativeBuildInputs = [
