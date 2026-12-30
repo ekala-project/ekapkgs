@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "netbird";
-  version = "0.85.2";
+  version = "0.86.1";
 
   src = fetchFromGitHub {
     owner = "netbirdio";
     repo = "netbird";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XNaP3e31k7KJhheHUU0s37l9INj3FRqK+N19H1hEYL8=";
+    hash = "sha256-ghOBJe9WTpTyDSZU47XghbI5CIa0/rIhbnEmO0GyOqo=";
   };
 
   proxyVendor = true;
