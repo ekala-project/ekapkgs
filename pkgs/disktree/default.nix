@@ -15,6 +15,7 @@
   wayland,
   gitMinimal,
   glib,
+  util-linux,
   xdg-utils,
 }:
 
@@ -48,7 +49,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wayland
   ];
 
-  nativeCheckInputs = [ glib ];
+  nativeCheckInputs = [
+    glib
+    util-linux # findmnt, used by the generated delete scripts
+  ];
+
+  # disktree-core's tests call rustix::process::geteuid, but the crate only
+  # enables rustix's "fs" feature; a workspace-wide build gets "process" via
+  # feature unification, testing the crate on its own does not.
+  postPatch = ''
+    substituteInPlace crates/disktree-core/Cargo.toml \
+      --replace-fail 'rustix = { version = "1.1", features = ["fs"] }' \
+                     'rustix = { version = "1.1", features = ["fs", "process"] }'
+  '';
 
   cargoBuildFlags = [ "--package=disktree-app" ];
   cargoTestFlags = [ "--package=disktree-core" ];
