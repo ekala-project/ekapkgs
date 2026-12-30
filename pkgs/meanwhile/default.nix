@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchurl,
+  fetchFromGitHub,
   autoreconfHook,
   glib,
   pkg-config,
@@ -11,9 +11,11 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "meanwhile";
   version = "1.1.1";
 
-  src = fetchurl {
-    url = "mirror://sourceforge/meanwhile/meanwhile-${finalAttrs.version}.tar.gz";
-    hash = lib.fakeHash;
+  src = fetchFromGitHub {
+    owner = "obriencj";
+    repo = "meanwhile";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-A5857YxRFQt8E045CU6gF4A1fy6J1Npq8KDOGHrdL8w=";
   };
 
   nativeBuildInputs = [
@@ -22,6 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ glib ];
+
+  # doxygen docs default to on in the git tree
+  configureFlags = [ "--disable-doxygen" ];
 
   meta = {
     description = "Library for the Lotus Sametime Community Client protocol";
