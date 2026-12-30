@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  fetchurl,
   tcl,
   openssl,
 }:
@@ -10,11 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "tcltls";
   version = "1.7.22";
 
-  src = fetchFromGitHub {
-    owner = "tcltls";
-    repo = "tcltls";
-    tag = "v${finalAttrs.version}";
-    hash = lib.fakeHash;
+  src = fetchurl {
+    url = "https://core.tcl-lang.org/tcltls/uv/tcltls-${finalAttrs.version}.tar.gz";
+    hash = "sha256-6E4reideyCxKqp0bH5eG2+Q1jIFekXU5/+f2Z/9Lw7Q=";
   };
 
   nativeBuildInputs = [ tcl ];
@@ -31,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "TLS extension for Tcl";
-    homepage = "https://github.com/tcltls/tcltls";
+    homepage = "https://core.tcl-lang.org/tcltls";
     license = lib.licenses.tcl;
     platforms = lib.platforms.unix;
   };
