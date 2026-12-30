@@ -109,6 +109,7 @@ let
     pkgs.runCommand "initrd-utils"
       {
         nativeBuildInputs = [
+          pkgs.buildPackages.glibc.bin
           pkgs.buildPackages.nukeReferences
           pkgs.buildPackages.patchelf
         ];
@@ -134,24 +135,38 @@ let
         # Helper to copy a dynamically-linked binary and all its libraries
         copy_bin_and_libs() {
           local BIN="$1"
-          cp "$BIN" $out/bin/
-          chmod u+w "$out/bin/$(basename "$BIN")"
+          local DEST="$out/bin/$(basename "$BIN")"
+          rm -f "$DEST"
+          cp "$BIN" "$DEST"
+          chmod u+w "$DEST"
 
-          # Copy the dynamic linker
+          # Copy the dynamic linker and shared libraries for dynamically-linked binaries
           local INTERP=$(patchelf --print-interpreter "$BIN" 2>/dev/null) || INTERP=""
-          if [ -n "$INTERP" ] && [ -f "$INTERP" ]; then
+          if [ -n "$INTERP" ]; then
+            if [ ! -f "$INTERP" ]; then
+              echo "copy_bin_and_libs: missing interpreter $INTERP for $BIN" >&2
+              exit 1
+            fi
             cp -n "$INTERP" $out/lib/
             chmod u+w "$out/lib/$(basename "$INTERP")"
-          fi
 
-          # Copy shared libraries by resolving via ldd
-          local LIBS=$(ldd "$BIN" 2>/dev/null | grep -o '/nix/store/[^ ]*') || LIBS=""
-          for lib in $LIBS; do
-            if [ -f "$lib" ]; then
-              cp -n "$lib" $out/lib/
-              chmod u+w "$out/lib/$(basename "$lib")"
+            local LDD_OUT
+            if ! LDD_OUT=$(ldd "$BIN"); then
+              echo "copy_bin_and_libs: ldd failed for $BIN" >&2
+              exit 1
             fi
-          done
+            if echo "$LDD_OUT" | grep -q '=> not found'; then
+              echo "copy_bin_and_libs: unresolved libraries for $BIN:" >&2
+              echo "$LDD_OUT" >&2
+              exit 1
+            fi
+            for lib in $(echo "$LDD_OUT" | grep -o '/nix/store/[^ ]*'); do
+              if [ -f "$lib" ]; then
+                cp -n "$lib" $out/lib/
+                chmod u+w "$out/lib/$(basename "$lib")"
+              fi
+            done
+          fi
         }
 
         # Copy blkid for UUID-based root device lookup (no udev needed)
@@ -189,6 +204,11 @@ let
             if [ -n "$ldso" ]; then
               patchelf --set-interpreter "$ldso" --set-rpath $out/lib "$bin"
             fi
+          done
+          for so in $out/lib/*.so*; do
+            [ -f "$so" ] && [ ! -L "$so" ] || continue
+            [ "$so" = "$ldso" ] && continue
+            patchelf --set-rpath "$out/lib" "$so"
           done
         }
 
