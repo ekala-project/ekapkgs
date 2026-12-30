@@ -157,7 +157,7 @@ in
         account   sufficient  pam_unix.so
         password  required    pam_deny.so
         session   required    pam_env.so
-        session   optional    pam_systemd.so
+        session   optional    ${config.systemd.package}/lib/security/pam_systemd.so
         session   optional    pam_keyinit.so force revoke
         session   optional    pam_permit.so
       '';
