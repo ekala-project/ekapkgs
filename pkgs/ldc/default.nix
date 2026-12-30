@@ -62,7 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
     ldcBootstrap
     lit
     lit.python
-    llvm.v18.pkgs.llvm.dev
+    # ldc 1.43 supports LLVM 18 - 22; LLVM 18 no longer builds with GCC 15
+    llvm.v22.pkgs.llvm.dev
     makeWrapper
     ninja
     unzip
