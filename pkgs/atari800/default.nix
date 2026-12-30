@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "atari800";
-  version = "7.2.1";
+  version = "7.3.2";
 
   src = fetchFromGitHub {
     owner = "atari800";
     repo = "atari800";
     tag = "ATARI800_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-    hash = "sha256-cDiEFPE9JPonLdlBcKWZ1FGDMAQwuVihYtshcd8bcyM=";
+    hash = "sha256-GJ3p6VmmLJ0toj4f+wNfuaTSP6UTaQET0y5jmaE0AlI=";
   };
 
   nativeBuildInputs = [
