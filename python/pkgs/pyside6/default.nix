@@ -13,6 +13,7 @@
   packaging,
   setuptools,
   qt6,
+  pkgs,
 }:
 let
   packages = [
@@ -82,6 +83,7 @@ toPythonModule (
 
     nativeBuildInputs = [
       cmake
+      pkgs.cmake.configurePhaseHook
       ninja
       python
       pythonImportsCheckHook
@@ -104,7 +106,7 @@ toPythonModule (
     postInstall = ''
       cd ../../..
       chmod +w .
-      ${python.pythonOnBuildForHost.interpreter} setup.py egg_info --build-type=pyside6
+      ${python.pythonOnBuildForHost.interpreter} setup.py egg_info --build-type=pyside6 --qtpaths=${qt6.qtbase}/bin/qtpaths
       cp -r PySide6.egg-info $out/${python.sitePackages}/
 
       mkdir -p "$devtools"
