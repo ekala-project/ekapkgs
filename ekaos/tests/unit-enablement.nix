@@ -30,7 +30,7 @@ let
       lib.makeBinPath [
         pkgs.coreutils
         pkgs.grep
-        pkgs.systemd
+        pkgs.systemdMinimal
       ]
     }
     sys=/etc/systemd/system

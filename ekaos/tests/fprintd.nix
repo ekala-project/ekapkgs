@@ -66,7 +66,7 @@ let
       lib.makeBinPath [
         pkgs.coreutils
         pkgs.gnugrep
-        pkgs.systemd
+        pkgs.systemdMinimal
       ]
     }
     failures=0
