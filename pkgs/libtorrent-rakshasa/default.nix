@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libtorrent-rakshasa";
-  version = "0.16.29";
+  version = "0.16.33";
 
   src = fetchFromGitHub {
     owner = "rakshasa";
     repo = "libtorrent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fazM2qQPEqgjoS2s8jfkPSiBqtqNEUelFwrI71+Cx20=";
+    hash = "sha256-hWFm15FGKSnTDEDk2Ey+r/pPl3nMMZF/YudqPJlNIR8=";
   };
 
   strictDeps = true;
