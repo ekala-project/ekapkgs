@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "comrak";
-  version = "1.4.0";
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "kivikakk";
     repo = "comrak";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-S6XD580ak0/N42o6m6kgcahU2h3gZ9vPR7sWY5f+5aA=";
+    sha256 = "sha256-AO5VbyO/MHt4NdKZRf73HTK+BL98p1oQ8JsDT2rUDvk=";
   };
 
-  cargoHash = "sha256-7Lq5wBcFBPuCRcOWSUro1Y4BRIKGInLgN530yV2GMgs=";
+  cargoHash = "sha256-d0bfXbKq5YohpKBqC/wsEO0FVErsunqTttlOFmt+Zg4=";
 
   meta = {
     description = "CommonMark-compatible GitHub Flavored Markdown parser and formatter";
