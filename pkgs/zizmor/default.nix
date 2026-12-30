@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  cacert,
   rust-jemalloc-sys,
   installShellFiles,
   rustPlatform,
@@ -27,6 +28,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
     installShellFiles
   ];
+
+  # reqwest client construction requires system CA certificates
+  nativeCheckInputs = [ cacert ];
 
   checkFlags = [
     # need network
