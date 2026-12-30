@@ -10,13 +10,13 @@
 }:
 
 let
-  version = "0.34.110";
+  version = "0.34.133";
 
   src = fetchFromGitHub {
     owner = "letta-ai";
     repo = "letta-code";
     tag = "v${version}";
-    hash = "sha256-su1wstFakbiGL7mhwy+Q6ycFQweFTGuP0LNr5j2wpvk=";
+    hash = "sha256-g9w2cO07kYbBl5+l/bxLbi4zFzI4CUTDtMvj3REhDN8=";
   };
 
   node_modules = stdenv.mkDerivation {
@@ -44,7 +44,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-SvszTPOi6+11n4EL6ysYf0aRAhbfIAMaG29Zi7/JTBE=";
+    outputHash = "sha256-jf827UBEzpWg9657ehvgeevg28JLICRoZnRh2Py2BxM=";
 
     outputHashAlgo = "sha256";
 
