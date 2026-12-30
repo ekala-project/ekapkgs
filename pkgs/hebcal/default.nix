@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "hebcal";
-  version = "5.20.0";
+  version = "5.20.2";
 
   src = fetchFromGitHub {
     owner = "hebcal";
     repo = "hebcal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Fy9Qf4I4i1t0GBz036R1v2ciVnoJK3NPaRet2iLV1j8=";
+    hash = "sha256-ZZZVcLQEJMn3AIcTBa3Yv07uMMOauMOCfqEUjhIFGZM=";
   };
 
   vendorHash = null;
