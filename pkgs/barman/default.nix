@@ -9,14 +9,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "barman";
-  version = "3.21.0";
+  version = "3.21.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "EnterpriseDB";
     repo = "barman";
     tag = "release/${finalAttrs.version}";
-    hash = "sha256-Qr1z+yqgXeDUs0f5ThROnhwYx/ngOVryGHIym0CWNNc=";
+    hash = "sha256-8KF2O8v0S7cbdvgpQJ4McGJmM/DM8exZDtlnwo4e3uU=";
   };
 
   patches = [
