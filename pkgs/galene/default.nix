@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "galene";
-  version = "1.0";
+  version = "1.2.3";
 
   src = fetchFromGitHub {
     owner = "jech";
     repo = "galene";
     tag = "galene-${finalAttrs.version}";
-    hash = "sha256-+ERoH2DsEMJNs3eGTBr4I+2+EdEKBfWnVRFKZ8igA6g=";
+    hash = "sha256-dt2wKKp04XzhkOLhhWcdU9hMbfSJqKC5ib0ufFidqgs=";
   };
 
-  vendorHash = "sha256-r9W/2Uead/EHKWnnJLL9bdA/MazLbe1UsgVXkPNFnxM=";
+  vendorHash = "sha256-v10z9i6sDTXmH6Dp+4O3uAl00dkr9Ig0EaQ2ydQX9as=";
 
   ldflags = [
     "-s"
