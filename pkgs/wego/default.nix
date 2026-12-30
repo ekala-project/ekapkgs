@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "wego";
-  version = "2.4";
+  version = "3.1";
 
   src = fetchFromGitHub {
     owner = "schachmat";
     repo = "wego";
     tag = finalAttrs.version;
-    sha256 = "sha256-RKVVOgM6eEWTHYb++AVTTjPLm/4R9SHFly4boRw9Ktw=";
+    sha256 = "sha256-2wQQCSG6i/R/ffoUVoIz+FO/B867kbkhMK4rZVWNh5w=";
   };
 
-  vendorHash = "sha256-PSl0bGzyG9XBZPi8+YzLNq3JEm7QtmfX0272xOgtbek=";
+  vendorHash = "sha256-5+CmThFRLRWSc6kJEY/eiQ6LwL7LM6BLTvaIBnLXxjY=";
 
   meta = {
     homepage = "https://github.com/schachmat/wego";
