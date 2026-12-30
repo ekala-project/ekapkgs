@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ft2-clone";
-  version = "2.32";
+  version = "2.33";
 
   src = fetchFromGitHub {
     owner = "8bitbubsy";
     repo = "ft2-clone";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AqnbGy8Sq9nxlu0VGqaXPxCPGYzAbnUbR98N9ilbuWI=";
+    hash = "sha256-+qFNjbpqjPbDvqhzfFEyjPePu5d/PCuFdVt3wqh2sYs=";
   };
 
   nativeBuildInputs = [
