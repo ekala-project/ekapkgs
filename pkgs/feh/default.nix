@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "feh";
-  version = "3.10.3";
+  version = "3.14";
 
   src = fetchFromGitHub {
     owner = "derf";
     repo = "feh";
     tag = finalAttrs.version;
-    hash = "sha256-FtaFoLjI3HTLAxRTucp5VDYS73UuWqw9r9UWKK6T+og=";
+    hash = "sha256-W1B33oNhbaryxqk6xtZxCtwV0yLFa6QFfc8XDDLr3Bc=";
   };
 
   outputs = [
