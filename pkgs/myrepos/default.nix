@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  fetchgit,
   perl,
   makeWrapper,
 }:
@@ -10,11 +10,10 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "myrepos";
   version = "1.20180726";
 
-  src = fetchFromGitHub {
-    owner = "joeyh";
-    repo = "myrepos";
+  src = fetchgit {
+    url = "git://myrepos.branchable.com/";
     tag = finalAttrs.version;
-    hash = lib.fakeHash;
+    hash = "sha256-RVdYX2Hw3MvlvtLkxeV+fTfY0zAaGiXpfAxVeoPh8Eo=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
