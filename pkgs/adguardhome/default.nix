@@ -21,10 +21,16 @@ buildGoModule (finalAttrs: {
   dashboard = buildNpmPackage {
     inherit (finalAttrs) src version;
     pname = "adguardhome-dashboard";
+    # ms-2.0.0 is locked with both a sha1 and a sha512 integrity; the npm
+    # cache only stores the sha512 entry, so `npm ci --offline` fails with
+    # ENOTCACHED for the sha1 one. Normalize to the sha512 integrity.
     postPatch = ''
       cd client
+      substituteInPlace package-lock.json --replace-fail \
+        '"integrity": "sha1-VgiurfwAvmwpAd9fmGF4jeDVl8g="' \
+        '"integrity": "sha512-Tpp60P6IUJDTuOq/5Z8cdskzJujfwqfOTkrwIwj7IRISpnkJnT6SyJ4PCPnGMoFjC9ddhal5KVIYtAt97ix05A=="'
     '';
-    npmDepsHash = "sha256-Yyv8dTKhZ9IlIW/x/57cl/+cpvjjycaFLSyOR0IiIPk=";
+    npmDepsHash = "sha256-PiOWo8mrTwVfSUbtFIoaHaZoSlZkqZTdldHXTDRTge0=";
     npmBuildScript = "build-prod";
     postBuild = ''
       mkdir -p $out/build/
