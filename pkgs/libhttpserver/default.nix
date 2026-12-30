@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libhttpserver";
-  version = "2.0.0";
+  version = "2.0.2";
 
   src = fetchFromGitHub {
     owner = "etr";
     repo = "libhttpserver";
     tag = finalAttrs.version;
-    hash = "sha256-x/JSjTjDHfknr1VB1uApGgSGTdDkhGCZQCYj8PQ2UUE=";
+    hash = "sha256-VXWyT4zSh4IHvnakSmwkRUfFK470Zm3H2pzVirmj5QY=";
   };
 
   nativeBuildInputs = [
