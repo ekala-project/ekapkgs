@@ -64,6 +64,14 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  # fontconfig 2.18 no longer exposes FcFreeTypeQuery via fontconfig.h
+  postPatch = ''
+    substituteInPlace compose/asc-font.c \
+      --replace-fail '#include <fontconfig/fontconfig.h>' \
+        '#include <fontconfig/fontconfig.h>
+    #include <fontconfig/fcfreetype.h>'
+  '';
+
   strictDeps = true;
 
   depsBuildBuild = [
