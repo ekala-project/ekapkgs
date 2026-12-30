@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitLab,
+  fetchzip,
   cmake,
 }:
 
@@ -9,12 +9,14 @@ stdenv.mkDerivation rec {
   pname = "olm";
   version = "3.2.16";
 
-  src = fetchFromGitLab {
-    domain = "gitlab.matrix.org";
-    owner = "matrix-org";
-    repo = "olm";
-    tag = version;
-    sha256 = "sha256-JX20mpuLO+UoNc8iQlXEHAbH9sfblkBbM1gE27Ve0ac=";
+  # gitlab.matrix.org rejects automated downloads (403); Fedora's lookaside
+  # cache holds the identical upstream archive.
+  src = fetchzip {
+    urls = [
+      "https://gitlab.matrix.org/matrix-org/olm/-/archive/${version}/olm-${version}.tar.bz2"
+      "https://src.fedoraproject.org/repo/pkgs/libolm/olm-${version}.tar.bz2/sha512/504ddc91297e7aef99e9b25f73b33bac29716ca33eb333bf1217b719d8862438e2cdaadd88cef3dc84e9f618bcc9eeeaf7e513f2d6909cc4a3d98a5dd79b0581/olm-${version}.tar.bz2"
+    ];
+    hash = "sha256-JX20mpuLO+UoNc8iQlXEHAbH9sfblkBbM1gE27Ve0ac=";
   };
 
   nativeBuildInputs = [
