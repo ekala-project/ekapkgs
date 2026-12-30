@@ -16,7 +16,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lychee";
-  version = "0.24.2";
+  version = "0.25.0";
 
   src = fetchFromGitHub {
     owner = "lycheeverse";
@@ -31,10 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
           '("cargo:rustc-env=GIT_DATE={}", "'$GIT_DATE'")'
       rm -rf $out/.git
     '';
-    hash = "sha256-fXuLeLwrE/CINQKqk87o0Dp+8nGOqCyUkS5gTr9YOXY=";
+    hash = "sha256-o9buLqiGkHruEH6+pU4itG5bQKeRbOuG0v6KDce+V6k=";
   };
 
-  cargoHash = "sha256-21J6eH2xSLK2VWnsrMk9WaKjPJiNP2UQGJuYkZUqsnM=";
+  cargoHash = "sha256-R65GuXb1GrcuOvhaUO7gr7QFs1qunmOfM35nGW6ipaA=";
 
   nativeBuildInputs = [
     installShellFiles
