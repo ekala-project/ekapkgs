@@ -5,22 +5,23 @@
   pkg-config,
   openssl,
   procps,
+  coreutils,
   testers,
   versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tokscale";
-  version = "4.26.1";
+  version = "4.30.0";
 
   src = fetchFromGitHub {
     owner = "junhoyeo";
     repo = "tokscale";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-23ORePnjVlaAzL4uU62o0HWhY+0AY+TUG2O1y2ayRs8=";
+    hash = "sha256-RWYeM7hle1lYoUkd+54nhVuUFdeDieLa6N/mRX61QJQ=";
   };
 
-  cargoHash = "sha256-M7CINwAAAoP488jxrZAMp7FodClduj0t9Qo4uhWdxdM=";
+  cargoHash = "sha256-sWSGvaGMjVP0ENGc9IZXW8IiLUA8kvO0Rq5PxJQEqxU=";
 
   env.OPENSSL_NO_VENDOR = "1";
 
@@ -30,6 +31,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # A report test checks with the `kill` program that a timed-out child is gone
   nativeCheckInputs = [ procps ];
+
+  # Tests run `sleep` and `cat` from /bin, either explicitly (the fake `amp`
+  # script) or through the default search path of a cleared environment (the
+  # antigravity CSRF sleeper); the sandbox has neither
+  postPatch = ''
+    substituteInPlace crates/tokscale-cli/src/antigravity.rs \
+      --replace-fail 'Command::new("sleep")' 'Command::new("${lib.getExe' coreutils "sleep"}")'
+    substituteInPlace crates/tokscale-cli/tests/amp_sync.rs \
+      --replace-fail /bin/sleep ${lib.getExe' coreutils "sleep"} \
+      --replace-fail /bin/cat ${lib.getExe' coreutils "cat"}
+  '';
+
+  # The autosubmit systemd spec tests create the config and log directories
+  # under $HOME
+  preCheck = ''
+    export HOME=$(mktemp -d)
+  '';
 
   # Tests share process-wide state without isolation: antigravity tests narrow
   # PATH to /usr/bin:/bin (so concurrent tests cannot find `kill`), and tests
