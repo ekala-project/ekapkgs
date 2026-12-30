@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation rec {
   pname = "sc-im";
-  version = "0.8.5";
+  version = "0.8.6";
 
   src = fetchFromGitHub {
     owner = "andmarti1424";
     repo = "sc-im";
     tag = "v${version}";
-    sha256 = "sha256-V2XwzZwn+plMxQuTCYxbeTaqdud69z77oMDDDi+7Jw0=";
+    sha256 = "sha256-mFJV5iUGM+6FJQ3YS8mpOEb7r5w6lNQ+zUH+J45Tc3s=";
   };
 
   sourceRoot = "${src.name}/src";
