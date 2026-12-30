@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gh-dash";
-  version = "4.27.0";
+  version = "4.28.1";
 
   src = fetchFromGitHub {
     owner = "dlvhdr";
     repo = "gh-dash";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1P0QuGBrOqdgFDZYrcEH4vxOB5lPt5aWP7pXUaJbsgk=";
+    hash = "sha256-P+tC4jCFvzsCjfo9oVbQSzIbG4hj/PgrTpSB73Z3+/I=";
   };
 
-  vendorHash = "sha256-edFzZpM1DIwFnMLQlOuh5c8CFzYm3X2YheGFDgOLZ0I=";
+  vendorHash = "sha256-KtX46koRoAJxhCRWO93BYW3CirpV4BJFATM03CAB83Y=";
 
   ldflags = [
     "-s"
