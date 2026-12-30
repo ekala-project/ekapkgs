@@ -22,8 +22,10 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.power-profiles-daemon or (throw "power-profiles-daemon package not available");
-      defaultText = lib.literalExpression "pkgs.power-profiles-daemon";
+      default =
+        pkgs.powerprofilesctl or pkgs.power-profiles-daemon
+          or (throw "power-profiles-daemon package not available");
+      defaultText = lib.literalExpression "pkgs.powerprofilesctl";
       description = "The power-profiles-daemon package to use.";
     };
   };
