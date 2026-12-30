@@ -31,13 +31,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon-settings-daemon";
-  version = "6.8.3";
+  version = "6.8.5";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "cinnamon-settings-daemon";
     tag = finalAttrs.version;
-    hash = "sha256-Hz5pwn8Fc9vNpHMXg133nRgnCS/Kefn7RuDMqt2dByo=";
+    hash = "sha256-pYAWigtDTbpcnR3wmnV1Ek9VjXWngaIxU19s1dAmSK0=";
   };
 
   buildInputs = [
