@@ -30,9 +30,12 @@ let
           format = "setuptools";
           pyproject = null;
           src = prev.src.override {
+            pname = "python-dateutil";
             inherit version;
             hash = "sha256-ASPKzBYnrhnd88J6XeW9Z+5FhvvdZEDZdI+Ku0g9PoY=";
           };
+          # 2.8.2 still requires six (dropped in later releases)
+          dependencies = [ final.six ];
           patches = [
             # https://github.com/dateutil/dateutil/pull/1285
             (fetchpatch {
@@ -50,14 +53,14 @@ in
 
 py.pkgs.buildPythonApplication (finalAttrs: {
   pname = "awscli2";
-  version = "2.44.5";
+  version = "2.44.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "aws-cli";
     tag = finalAttrs.version;
-    hash = "sha256-XYDZN1/WvWdbJzcIMR+z7gkXNIy8ziszWyFK8zZ+gik=";
+    hash = "sha256-MTf4UXf7I4v2F8CjyVncCPBf/Ohd/gwxOKeGfCBvK3s=";
   };
 
   postPatch = ''
