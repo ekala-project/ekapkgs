@@ -3,18 +3,20 @@
   python3,
   fetchFromGitHub,
   git,
+  procps,
+  tzdata,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "hermes-hud";
-  version = "0.5.0";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "joeynyc";
     repo = "hermes-hud";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Osn/+7qnRQORBJLWgngLT2BU0EVu2xyRN7De619IDNI=";
+    hash = "sha256-YMHMwESgj1zouneuUldN6KsEFtAOEFRwiLY5bU42kzQ=";
   };
 
   build-system = with python3.pkgs; [ setuptools ];
@@ -32,7 +34,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     python3.pkgs.pytestCheckHook
     # tests create git repos to exercise the projects collector
     git
+    # health collector checks pid liveness with `ps`
+    procps
   ];
+
+  # timezone tests switch TZ via time.tzset(), which needs libc to find zoneinfo
+  preCheck = ''
+    export TZDIR=${tzdata}/share/zoneinfo
+  '';
 
   meta = {
     description = "TUI consciousness monitor for Hermes Agent";
