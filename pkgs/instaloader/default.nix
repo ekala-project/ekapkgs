@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "instaloader";
-  version = "4.16.1";
+  version = "4.16.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "instaloader";
     repo = "instaloader";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1+lEU+IjG7eZM0wCr4//bGrm0idU70KrAj0lQb2KzMY=";
+    hash = "sha256-/EeKLO2kRf/SeBVQ2kWtbFJYu4lHsYR328c8wMchOEA=";
   };
 
   build-system = [
