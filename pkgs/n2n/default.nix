@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "n2n";
-  version = "3.0";
+  version = "3.1.0";
 
   # nixpkgs-update: no auto update
 
@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "ntop";
     repo = "n2n";
     tag = finalAttrs.version;
-    hash = "sha256-OXmcc6r+fTHs/tDNF3akSsynB/bVRKB6Fl5oYxmu+E0=";
+    hash = "sha256-dYeKbO9+DzenuGqWLpFJ+FyjRsGIGl8Euj3TsR82D8A=";
   };
 
   nativeBuildInputs = [
