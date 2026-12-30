@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation rec {
   pname = "libimobiledevice-glue";
-  version = "1.3.2";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "libimobiledevice";
     repo = "libimobiledevice-glue";
     tag = version;
-    hash = "sha256-cUcJARbZV9Yaqd9TP3NVmF9p8Pjz88a3GmAh4c4sEHo=";
+    hash = "sha256-qqfzFTMvLr2qv7fFNtvw9oWeRBnC2407nATe0psOA7E=";
   };
 
   preAutoreconf = ''
