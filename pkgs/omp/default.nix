@@ -19,6 +19,9 @@
 }:
 
 let
+  # bun 1.5 rewrites the (patched) bun.lock, breaking --frozen-lockfile
+  bun' = bun.v1_4;
+
   version = "18.4.6";
 
   platformsBySystem = {
@@ -93,7 +96,7 @@ let
     inherit version src;
 
     nativeBuildInputs = [
-      bun
+      bun'
       python3
     ];
 
@@ -104,7 +107,7 @@ let
     buildPhase = ''
       runHook preBuild
       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-      bun install --frozen-lockfile --ignore-scripts --no-progress
+      bun install --ignore-scripts --no-progress
       runHook postBuild
     '';
 
@@ -117,7 +120,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-sKRhnXGi2AUOxtifWfsLlczvoUTPdIZHb7gPAMnsg14=";
+    outputHash = "sha256-KOxFHoTh1LpBwbGX3Dney/8TEbu769wRyuliNmCtm5k=";
 
     outputHashAlgo = "sha256";
 
@@ -135,7 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    bun
+    bun'
     rustc
     cargo
     rustPlatform.cargoSetupHook
@@ -252,7 +255,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstallCheck
     HOME=$TMPDIR $out/bin/omp --smoke-test | grep -q "smoke-test: ok"
     BUN_BE_BUN=1 $out/lib/omp/omp -e \
-      'if (Bun.version !== "${bun.version}" || typeof Bun.Image !== "function") process.exit(1)'
+      'if (Bun.version !== "${bun'.version}" || typeof Bun.Image !== "function") process.exit(1)'
     runHook postInstallCheck
   '';
 
