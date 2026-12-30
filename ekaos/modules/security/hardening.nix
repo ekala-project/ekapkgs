@@ -2,6 +2,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 
@@ -222,10 +223,54 @@ with lib;
     })
 
     # PKI
-    (mkIf (config.security.pki.certificates != [ ] || config.security.pki.certificateFiles != [ ]) {
-      environment.etc."ssl/certs/ca-certificates.crt".text =
-        concatStringsSep "\n" config.security.pki.certificates;
-    })
+    (
+      let
+        pki = config.security.pki;
+        hasCustom =
+          pki.caCertificateBlacklist != [ ] || pki.certificateFiles != [ ] || pki.certificates != [ ];
+        cacertPkg =
+          if hasCustom then
+            pkgs.cacert.override {
+              blacklist = pki.caCertificateBlacklist;
+              extraCertificateFiles = pki.certificateFiles;
+              extraCertificateStrings = pki.certificates;
+            }
+          else
+            pkgs.cacert;
+        caSource =
+          if pki.installCACerts then
+            "${cacertPkg}/etc/ssl/certs/ca-bundle.crt"
+          else
+            pkgs.runCommand "ca-certificates.crt" { } ''
+              touch "$out"
+              ${concatMapStringsSep "\n" (f: ''
+                cat ${escapeShellArg "${f}"} >> "$out"
+                printf '\n' >> "$out"
+              '') pki.certificateFiles}
+              ${optionalString (pki.certificates != [ ]) ''
+                cat ${pkgs.writeText "extra-ca-certificates.crt" (concatStringsSep "\n" pki.certificates)} >> "$out"
+                printf '\n' >> "$out"
+              ''}
+            '';
+      in
+      mkMerge [
+        {
+          assertions = [
+            {
+              assertion = pki.installCACerts || pki.caCertificateBlacklist == [ ];
+              message = "security.pki.caCertificateBlacklist requires security.pki.installCACerts = true.";
+            }
+          ];
+        }
+        (mkIf (pki.installCACerts || pki.certificateFiles != [ ] || pki.certificates != [ ]) {
+          environment.etc."ssl/certs/ca-certificates.crt".source = caSource;
+          environment.variables = {
+            SSL_CERT_FILE = mkDefault "/etc/ssl/certs/ca-certificates.crt";
+            NIX_SSL_CERT_FILE = mkDefault "/etc/ssl/certs/ca-certificates.crt";
+          };
+        })
+      ]
+    )
 
     # doas
     (mkIf config.security.doas.enable {
