@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tokscale";
-  version = "4.26.1";
+  version = "4.30.0";
 
   src = fetchFromGitHub {
     owner = "junhoyeo";
     repo = "tokscale";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-23ORePnjVlaAzL4uU62o0HWhY+0AY+TUG2O1y2ayRs8=";
+    hash = "sha256-RWYeM7hle1lYoUkd+54nhVuUFdeDieLa6N/mRX61QJQ=";
   };
 
-  cargoHash = "sha256-M7CINwAAAoP488jxrZAMp7FodClduj0t9Qo4uhWdxdM=";
+  cargoHash = "sha256-sWSGvaGMjVP0ENGc9IZXW8IiLUA8kvO0Rq5PxJQEqxU=";
 
   env.OPENSSL_NO_VENDOR = "1";
 
