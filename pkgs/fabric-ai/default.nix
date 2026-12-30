@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "fabric-ai";
-  version = "1.4.620";
+  version = "1.4.695";
 
   src = fetchFromGitHub {
     owner = "danielmiessler";
     repo = "fabric";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vro+GDyJQMd28dTEDSxE7D9ARHNwQj+qc+CTBf95iHo=";
+    hash = "sha256-8iAY8bka4/2g73bsBGChKx6jQa2UIXSaYk4Mn058L4o=";
   };
 
-  vendorHash = "sha256-rx5lMRkx4QtQ0gZxS1goVocGlhO+AwOVM0gkR+bjcNE=";
+  vendorHash = "sha256-zDXzH/zXa3GwsIpnk05RPD2NTYpIJO+V/U0xmBEfv7Q=";
 
   # Fabric introduced plugin tests that fail in the nix build sandbox.
 
