@@ -7,13 +7,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "grml-zsh-config";
-  version = "0.21.1";
+  version = "0.21.2";
 
   src = fetchFromGitHub {
     owner = "grml";
     repo = "grml-etc-core";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-DlX0FBRco/ZrXNbZOm9KKc5UfDLpt38hapuriIUCpLs=";
+    sha256 = "sha256-auUhFEBmzbamldkwQSqyk4JqeNlrDZNRnF6NmSOWyeY=";
   };
 
   strictDeps = true;
