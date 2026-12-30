@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "doggo";
-  version = "1.4.0";
+  version = "1.5.1";
 
   src = fetchFromGitHub {
     owner = "mr-karan";
     repo = "doggo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w6znzdyY4XXI3lqZnF5NSe/0FLDRGvyTgDsZ00JS174=";
+    hash = "sha256-yzMQYMuQ2wescfjaZk0Ft4V0GoYbHxpT/FBZXyRkbPE=";
   };
 
-  vendorHash = "sha256-pIPIK2IYultYXzMw/cTwrDhNNOHfelniY+pQL52tI34=";
+  vendorHash = "sha256-L1TNirp8cecWk8xpqG2n05/a9QHcdE0XqbuVn/VeLts=";
 
   nativeBuildInputs = [ installShellFiles ];
 
