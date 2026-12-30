@@ -2,6 +2,7 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  gitMinimal,
   procps,
   testers,
   versionCheckHook,
@@ -9,26 +10,29 @@
 
 buildGoModule (finalAttrs: {
   pname = "multica";
-  version = "0.17.0";
+  version = "0.19.1";
 
   src = fetchFromGitHub {
     owner = "multica-ai";
     repo = "multica";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xMFYGU8K8wB1PqRBOCmQ8f1oJRgRlMo1oRhvYIafLfk=";
+    hash = "sha256-VBSZIr82qASfmbQglDLx7/pkY2R8E0GQwDwE5MgpCYk=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/server";
 
   subPackages = [ "cmd/multica" ];
 
-  vendorHash = "sha256-wO9Oebm5/AFBgtS/W9WnxID+4af+4leQR/lXab92VjE=";
+  vendorHash = "sha256-aVfJq9P4a/RB9dYwT9Wrtc9I1lcDWy+FzjDoa+q7OPg=";
 
   ldflags = [ "-X main.version=${finalAttrs.version}" ];
 
   # The daemon stop tests inspect processes with `ps` and spawn `/bin/sleep`,
-  # which does not exist in the sandbox.
-  nativeCheckInputs = [ procps ];
+  # which does not exist in the sandbox. The gh proxy tests run `git`.
+  nativeCheckInputs = [
+    gitMinimal
+    procps
+  ];
 
   postPatch = ''
     substituteInPlace cmd/multica/cmd_daemon_stop_completion_unix_test.go \
