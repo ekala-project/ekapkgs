@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libpff";
-  version = "20231205";
+  version = "20261030";
 
   src = fetchzip {
     url = "https://github.com/libyal/libpff/releases/download/${finalAttrs.version}/libpff-alpha-${finalAttrs.version}.tar.gz";
-    hash = "sha256-VrdfZRC2iwTfv3YrObQvIH9QZPTi9pUQoAyUcBVJyes=";
+    hash = "sha256-GFaL20Kj3W0J1B6pjUYRVYXVeOEq9WiPZg3biUkvYA4=";
   };
 
   nativeBuildInputs = [
