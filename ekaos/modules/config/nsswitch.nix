@@ -30,10 +30,7 @@ with lib;
 
     hosts = mkOption {
       type = types.listOf types.str;
-      default = [
-        "files"
-        "dns"
-      ];
+      default = [ ];
       description = "NSS hosts database entries for /etc/nsswitch.conf.";
     };
 
@@ -45,6 +42,11 @@ with lib;
   };
 
   config = {
+    system.nssDatabases.hosts = mkMerge [
+      (mkOrder 500 [ "files" ])
+      (mkOrder 1500 [ "dns" ])
+    ];
+
     environment.etc."nsswitch.conf".text =
       let
         cfg = config.system.nssDatabases;
