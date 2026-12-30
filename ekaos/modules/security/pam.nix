@@ -468,6 +468,15 @@ in
       '';
     };
 
+    # Wrap unix_chkpwd with setuid root to match linux-pam's hardcoded
+    # /run/wrappers/bin/unix_chkpwd helper path (needed by non-root pam_unix).
+    security.wrappers.unix_chkpwd = {
+      source = mkDefault "${pkgs.linux-pam}/sbin/unix_chkpwd";
+      owner = mkDefault "root";
+      group = mkDefault "root";
+      setuid = mkDefault true;
+    };
+
     # Add linux-pam package for PAM libraries
     environment.systemPackages = [ pkgs.linux-pam ] ++ optional u2fCfg.enable u2fCfg.package;
   };
