@@ -24,8 +24,14 @@ python3Packages.buildPythonApplication rec {
     hatchling
   ];
 
+  # pytest.warns(None) was removed in pytest 8
+  preCheck = ''
+    substituteInPlace tests/test_utils.py \
+      --replace-fail 'pytest.warns(None)' 'pytest.warns(Warning)'
+  '';
+
   nativeCheckInputs = with python3Packages; [
-    pytest7CheckHook
+    pytestCheckHook
   ];
 
   dependencies =
