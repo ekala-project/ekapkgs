@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  fetchurl,
   openssl,
   ncurses,
   libidn,
@@ -9,13 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "s-nail";
-  version = "14.9.26";
+  version = "14.9.25";
 
-  src = fetchFromGitHub {
-    owner = "sdaoden";
-    repo = "s-nail";
-    tag = "v${finalAttrs.version}";
-    hash = lib.fakeHash;
+  src = fetchurl {
+    url = "https://ftp.sdaoden.eu/s-nail-${finalAttrs.version}.tar.xz";
+    hash = "sha256-IP8FW+mCm2nUbrxADf5RakDSh9fOgQx0NV1r3Boo2Kk=";
   };
 
   buildInputs = [
