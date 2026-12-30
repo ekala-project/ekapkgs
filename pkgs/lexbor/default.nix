@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lexbor";
-  version = "3.0.0";
+  version = "3.0.1";
 
   src = fetchFromGitHub {
     owner = "lexbor";
     repo = "lexbor";
-    rev = "de1d07a7765aad37090cc36f7fac3bb59e21467d";
-    hash = "sha256-e8NcTvLCbyCLeGdmmZBM4fmTirWYrQ/46nNqAjAnDzM=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-s3+1bTry5BVFBx61hh0tknYUITwv0lFhnzGMzB3jOc8=";
   };
 
   nativeBuildInputs = [
