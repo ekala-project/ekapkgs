@@ -20,16 +20,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gliff";
-  version = "0.5.1";
+  version = "0.5.3";
 
   src = fetchFromGitHub {
     owner = "omacom";
     repo = "gliff";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j4BW8qNqBx39H4c1uqcYHs/OuGeC1laMuEXWFtc8UBA=";
+    hash = "sha256-ofll5xBsWVcWsxrqgwl/m5Ft12Q9oyk/Zl9RSnPlonM=";
   };
 
-  cargoHash = "sha256-9QdsqnSy9dttYUhASP8UaD2RB4U8BBFCBD1q4nNB/Lk=";
+  cargoHash = "sha256-uWzuxxjTOe82X9PXw2Ly5YO/f0cqvc/x4fd8Le7ckuw=";
 
   nativeBuildInputs = [
     pkg-config
