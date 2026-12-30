@@ -1,31 +1,26 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
-  autoreconfHook,
+  fetchurl,
   pkg-config,
   curl,
   lua,
   libquvi-scripts,
   libproxy,
   glib,
+  libgcrypt,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libquvi";
   version = "0.9.4";
 
-  src = fetchFromGitHub {
-    owner = "nickhutchinson";
-    repo = "libquvi";
-    tag = "${finalAttrs.version}";
-    hash = lib.fakeHash;
+  src = fetchurl {
+    url = "mirror://sourceforge/quvi/libquvi-${finalAttrs.version}.tar.xz";
+    hash = "sha256-LT/iiVSmjtl1h+e5IK2lCVxFAQXpk86t6FYG2t+agbI=";
   };
 
-  nativeBuildInputs = [
-    autoreconfHook
-    pkg-config
-  ];
+  nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
     curl
@@ -33,11 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
     libquvi-scripts
     libproxy
     glib
+    libgcrypt
   ];
+
+  # AM_PATH_LIBGCRYPT looks up libgcrypt-config on PATH
+  configureFlags = [ "LIBGCRYPT_CONFIG=${lib.getDev libgcrypt}/bin/libgcrypt-config" ];
 
   meta = {
     description = "Library for parsing video download links";
-    homepage = "https://github.com/nickhutchinson/libquvi";
+    homepage = "https://quvi.sourceforge.net/";
     license = lib.licenses.lgpl21Plus;
     platforms = lib.platforms.unix;
   };
