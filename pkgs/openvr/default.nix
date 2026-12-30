@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvr";
-  version = "2.19.6";
+  version = "2.18.4";
 
   src = fetchFromGitHub {
     owner = "ValveSoftware";
