@@ -21,13 +21,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ibus-table";
-  version = "1.19.1";
+  version = "1.19.2";
 
   src = fetchFromGitHub {
     owner = "kaio";
     repo = "ibus-table";
     tag = finalAttrs.version;
-    hash = "sha256-erC0NRR7hd8BxRlQx2pafTAxrzsXQMLsKVz1FMsTnks=";
+    hash = "sha256-LBBXeT14PeS2FCVP56PEerpA/ob+Pmb59hcYEO4pi2Y=";
   };
 
   postPatch = ''
