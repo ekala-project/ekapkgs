@@ -22,6 +22,14 @@ let
   # ekaos currently runs.
   udev = config.systemd.package;
 
+  # Use the target systemd-hwdb when executable on the build host; when
+  # cross-compiling, build a native systemdMinimal with hwdb enabled.
+  hwdbTool =
+    if pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform then
+      udev
+    else
+      pkgs.buildPackages.systemdMinimal.override { withHwdb = true; };
+
   # Combine udev rules from all listed packages into a single directory
   combinedRules = pkgs.runCommand "udev-rules" { preferLocalBuild = true; } ''
     mkdir -p $out/etc/udev/rules.d
@@ -74,7 +82,7 @@ let
 
         echo "Generating hwdb database..."
         # systemd-hwdb update does not return an error code on parse errors
-        res="$(${pkgs.buildPackages.systemd}/bin/systemd-hwdb --root=$(pwd) update 2>&1)"
+        res="$(${hwdbTool}/bin/systemd-hwdb --root=$(pwd) update 2>&1)"
         echo "$res"
         [ -z "$(echo "$res" | grep -E '^Error')" ]
         mv etc/udev/hwdb.bin $out
