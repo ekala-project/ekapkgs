@@ -36,6 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  # doxygen 1.18 warns on unresolved \ref targets, which the Doxyfile makes fatal
+  postPatch = lib.optionalString withDoc ''
+    substituteInPlace doc/Doxyfile.in \
+      --replace-fail "WARN_AS_ERROR          = FAIL_ON_WARNINGS_PRINT" "WARN_AS_ERROR          = NO"
+  '';
+
   outputs = [
     "out"
   ]
