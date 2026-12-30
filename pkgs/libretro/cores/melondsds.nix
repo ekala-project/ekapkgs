@@ -10,7 +10,7 @@
   mkLibretroCore,
   cmake,
   span-lite,
-  srcOnly,
+  runCommand,
   zlib,
 }:
 let
@@ -46,6 +46,10 @@ let
     rev = "4e015a7e8eb0d61c34e6928676c8c78881a72d73";
     hash = "sha256-J5wAqF5yQ5KYArJJyKzaqscWsXq+KAPKXybYfVgasXs=";
   };
+  zlib-src = runCommand "zlib-${zlib.version}-source" { } ''
+    mkdir -p $out
+    tar -xf ${zlib.src} -C $out --strip-components=1
+  '';
 in
 mkLibretroCore (finalAttrs: {
   core = "melondsds";
@@ -83,7 +87,7 @@ mkLibretroCore (finalAttrs: {
     FETCHCONTENT_SOURCE_DIR_LIBRETRO-COMMON = "${libretro-common-src}";
     FETCHCONTENT_SOURCE_DIR_EMBED-BINARIES = "${embed-binaries-src}";
     FETCHCONTENT_SOURCE_DIR_GLM = "${glm.src}";
-    FETCHCONTENT_SOURCE_DIR_ZLIB = "${srcOnly zlib}";
+    FETCHCONTENT_SOURCE_DIR_ZLIB = "${zlib-src}";
     FETCHCONTENT_SOURCE_DIR_LIBSLIRP = "${libslirp.src}";
     FETCHCONTENT_SOURCE_DIR_PNTR = "${pntr-src}";
     FETCHCONTENT_SOURCE_DIR_FMT = "${fmt.src}";
