@@ -3,6 +3,7 @@
   rustPlatform,
   fetchFromGitHub,
   installShellFiles,
+  writableTmpDirAsHomeHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -20,6 +21,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     installShellFiles
+  ];
+
+  # integration tests spawn btm in a pty, which defaults its cwd to $HOME
+  nativeCheckInputs = [
+    writableTmpDirAsHomeHook
   ];
 
   env = {
