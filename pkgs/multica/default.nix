@@ -2,6 +2,7 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  gitMinimal,
   procps,
   testers,
   versionCheckHook,
@@ -27,8 +28,11 @@ buildGoModule (finalAttrs: {
   ldflags = [ "-X main.version=${finalAttrs.version}" ];
 
   # The daemon stop tests inspect processes with `ps` and spawn `/bin/sleep`,
-  # which does not exist in the sandbox.
-  nativeCheckInputs = [ procps ];
+  # which does not exist in the sandbox. The gh proxy tests run `git`.
+  nativeCheckInputs = [
+    gitMinimal
+    procps
+  ];
 
   postPatch = ''
     substituteInPlace cmd/multica/cmd_daemon_stop_completion_unix_test.go \
