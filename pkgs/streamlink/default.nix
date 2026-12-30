@@ -26,6 +26,8 @@ python3Packages.buildPythonApplication rec {
     freezegun
     pytest-trio
     pytest-cov-stub
+    # build_backend/ tests import setuptools
+    setuptools
   ];
 
   disabledTests = [
