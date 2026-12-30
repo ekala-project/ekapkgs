@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   configurePhase = ''
     runHook preConfigure
 
-    make $makeFlags config SUB_FEATURES="${lib.concatStringsSep " " subFeatures}"
+    make "''${makeFlags[@]}" config SUB_FEATURES="${lib.concatStringsSep " " subFeatures}"
 
     runHook postConfigure
   '';
