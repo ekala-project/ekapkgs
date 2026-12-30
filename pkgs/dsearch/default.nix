@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "dsearch";
-  version = "2.2.1";
+  version = "2.2.2";
 
   src = fetchFromGitHub {
     owner = "AvengeMedia";
     repo = "danksearch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ArFmwc9zkU9XXVNuNIlnuUolahhMDUIhG0/sSJ//m/E=";
+    hash = "sha256-tC9ie2mz2bu0j3chQeBaWzAEk4TRJMfXagOnT9hGGWQ=";
   };
 
   vendorHash = "sha256-MkRBJPsHHgH2z/hTt8Z6SM/+KNQ8PuipBALW8qbJldE=";
