@@ -2,9 +2,10 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  bashInteractive,
 }:
 
-buildGoModule rec {
+buildGoModule (finalAttrs: {
   pname = "vale";
   version = "3.33.2";
 
@@ -13,7 +14,7 @@ buildGoModule rec {
   src = fetchFromGitHub {
     owner = "errata-ai";
     repo = "vale";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-tVwx/le3YFp8dXDM7g8wwFiu0KWXgcZUiX21sICmDwo=";
   };
 
@@ -21,7 +22,17 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-X main.version=${version}"
+    "-X main.version=${finalAttrs.version}"
+  ];
+
+  # TestBashCompletion sources the completion script, which needs the
+  # `complete`/`compgen` builtins only present in interactive bash
+  nativeCheckInputs = [ bashInteractive ];
+
+  checkFlags = [
+    "-skip"
+    # require network access
+    "^(TestNoPkgFound|TestLibrary)$"
   ];
 
   meta = {
@@ -30,4 +41,4 @@ buildGoModule rec {
     mainProgram = "vale";
     license = lib.licenses.mit;
   };
-}
+})
