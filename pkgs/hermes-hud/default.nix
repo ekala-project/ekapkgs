@@ -3,6 +3,8 @@
   python3,
   fetchFromGitHub,
   git,
+  procps,
+  tzdata,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
@@ -32,7 +34,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     python3.pkgs.pytestCheckHook
     # tests create git repos to exercise the projects collector
     git
+    # health collector checks pid liveness with `ps`
+    procps
   ];
+
+  # timezone tests switch TZ via time.tzset(), which needs libc to find zoneinfo
+  preCheck = ''
+    export TZDIR=${tzdata}/share/zoneinfo
+  '';
 
   meta = {
     description = "TUI consciousness monitor for Hermes Agent";
