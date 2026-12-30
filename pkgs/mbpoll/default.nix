@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mbpoll";
-  version = "1.5.9";
+  version = "1.5.10";
 
   src = fetchFromGitHub {
     owner = "epsilonrt";
     repo = "mbpoll";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j/HZYW+Pxasip0Xpb/9+VOCUPXjPJ4imaNiM2LrnBuY=";
+    hash = "sha256-ZXhuIUJF+wdfuNRF85QA2aG2iLm4rPl0o+8o1z1PcAY=";
   };
 
   buildInputs = [ libmodbus ];
