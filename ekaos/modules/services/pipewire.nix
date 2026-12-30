@@ -30,9 +30,10 @@ in
     };
 
     command = mkOption {
-      type = types.str;
+      type = types.nullOr types.str;
+      default = null;
       internal = true;
-      description = "Command to run (set automatically).";
+      description = "Command to run (set automatically for non-systemd service managers).";
     };
 
     args = mkOption {
@@ -114,16 +115,12 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Define the PipeWire service using cross-platform interface
-    services.pipewire = {
+    # Only emit the cross-platform system command for runit; systemd runs
+    # PipeWire via systemd.user.services.pipewire below.
+    services.pipewire = mkIf (config.serviceManager.runit.enable or false) {
       command = "${cfg.package}/bin/pipewire";
       args = [ ];
       restartPolicy = "on-failure";
-
-      systemd = {
-        after = [ "graphical-session.target" ];
-        wantedBy = [ "default.target" ];
-      };
     };
 
     environment.systemPackages = [
