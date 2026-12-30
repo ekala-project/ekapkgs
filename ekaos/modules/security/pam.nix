@@ -173,7 +173,7 @@ let
         # Session management
         session   required    pam_unix.so
         session   required    pam_limits.so
-        session   optional    pam_systemd.so
+        session   optional    ${config.systemd.package}/lib/security/pam_systemd.so
       '';
 
   # Get all PAM services as /etc files
@@ -364,7 +364,7 @@ in
 
           session   required    pam_unix.so
           session   required    pam_limits.so
-          session   optional    pam_systemd.so
+          session   optional    ${config.systemd.package}/lib/security/pam_systemd.so
           session   optional    pam_lastlog.so
         '';
       };
@@ -383,7 +383,7 @@ in
 
           session   required    pam_unix.so
           session   required    pam_limits.so
-          session   optional    pam_systemd.so
+          session   optional    ${config.systemd.package}/lib/security/pam_systemd.so
         '';
       };
 
@@ -395,7 +395,7 @@ in
 
           session   required    pam_unix.so
           session   required    pam_limits.so
-          session   optional    pam_systemd.so
+          session   optional    ${config.systemd.package}/lib/security/pam_systemd.so
         '';
       };
 

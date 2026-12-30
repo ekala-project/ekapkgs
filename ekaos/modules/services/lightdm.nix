@@ -91,7 +91,7 @@ in
         password  required    pam_unix.so sha512 shadow
         session   required    pam_unix.so
         session   required    pam_limits.so
-        session   optional    pam_systemd.so
+        session   optional    ${config.systemd.package}/lib/security/pam_systemd.so
         session   optional    pam_loginuid.so
       '';
     };
@@ -103,7 +103,7 @@ in
         account   required    pam_permit.so
         password  required    pam_deny.so
         session   required    pam_unix.so
-        session   optional    pam_systemd.so
+        session   optional    ${config.systemd.package}/lib/security/pam_systemd.so
       '';
     };
 
