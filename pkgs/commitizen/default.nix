@@ -5,6 +5,7 @@
   gitMinimal,
   stdenv,
   installShellFiles,
+  writableTmpDirAsHomeHook,
 }:
 
 python3Packages.buildPythonPackage (finalAttrs: {
@@ -55,6 +56,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     gitMinimal
+    writableTmpDirAsHomeHook
   ]
   ++ (with python3Packages; [
     argcomplete
@@ -85,6 +87,9 @@ python3Packages.buildPythonPackage (finalAttrs: {
     "test_get_commits_with_signature"
     # fatal: not a git repository (or any of the parent directories): .git
     "test_commitizen_debug_excepthook"
+    # pytest 9 generates index-based ids for multi-line parameters, so the
+    # pytest-regressions data files named after the message are not found
+    "test_breaking_change_content_v1_beta"
   ];
 
   postInstall =
