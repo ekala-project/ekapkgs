@@ -8,16 +8,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "libetebase";
-  version = "0.6.0";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "etesync";
     repo = "libetebase";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FZAl6+lbKRHotyNuswR1V52HnW9mICn4IGDShAaIbQc=";
+    hash = "sha256-6tucrZYciewyo0rBn+Hv1BQYMYRmAOnTvZVoY5u8SwA=";
   };
 
-  cargoHash = "sha256-hSD9e979p4CPDLSsYe2rL8zm7fD+JEBn+WmNa86pDLA=";
+  cargoHash = "sha256-4ewzLyy92Et82U99USUkeS3Iej45YqmjHUl01X4Uz5s=";
 
   nativeBuildInputs = [ pkg-config ];
 
