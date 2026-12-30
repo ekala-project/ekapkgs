@@ -7,12 +7,12 @@
 }:
 
 stdenvNoCC.mkDerivation rec {
-  version = "14.5.0";
+  version = "14.6.0";
   pname = "checkstyle";
 
   src = fetchurl {
     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
-    sha256 = "sha256-fAJE50m1JlsO4MWvF7nu3+ictnIkt7JUA5U9D6mPKwE=";
+    sha256 = "sha256-TUEsig4/IL0FD/f6nkAuwYRl2vfWfeXEZt3ZWR6RCJE=";
   };
 
   nativeBuildInputs = [ makeBinaryWrapper ];
