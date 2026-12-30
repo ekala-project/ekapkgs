@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openxr-loader";
-  version = "1.1.63";
+  version = "1.1.67";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "OpenXR-SDK-Source";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-LQ27i1hOKt9Zylgw6Wn8cpOF81EVepS6p99ur+CNmyM=";
+    hash = "sha256-dOzXG7rXADz/P+VK04VnjuichWoKRTrjF6cl6pQ0kr8=";
   };
 
   nativeBuildInputs = [
