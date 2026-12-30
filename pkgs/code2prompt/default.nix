@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "code2prompt";
-  version = "4.2.0";
+  version = "5.0.0";
 
   src = fetchFromGitHub {
     owner = "mufeedvh";
     repo = "code2prompt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Gh8SsSTZW7QlyyC3SWJ5pOK2x85/GT7+LPJn2Jeczpc=";
+    hash = "sha256-xaYwQpE5FYRZ+bKsZsHSXL3NAWOVg/9/AaLDpFntNf4=";
   };
 
-  cargoHash = "sha256-t4HpGqojIkw9OBUAYz4ZEaB7XyHQxkFB2HtlkGKbe2s=";
+  cargoHash = "sha256-BmQWANSGPwfot6mYdCKr4ic/nbCTLGRK8DMlsMErPLc=";
 
   nativeBuildInputs = [
     pkg-config
