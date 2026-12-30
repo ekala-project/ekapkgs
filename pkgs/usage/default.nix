@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "usage";
-  version = "7.6.1";
+  version = "8.0.0";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "usage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DvrkyYNqOyGWtJ+FJohZX2TK571jKnNZciyT34Xzzuk=";
+    hash = "sha256-fOPAkjIMw1MyP2EBEHJgv69RE8qzHjNdemgHqael0fE=";
   };
 
-  cargoHash = "sha256-pS4GRb0SLfE8LJaRLCV+vmsuJOjWH5ZP19F0938TXr0=";
+  cargoHash = "sha256-wgcuDYpnKfY4OuQE37925iZEI03DsfRF2NSr4n632AE=";
 
   nativeBuildInputs = [ installShellFiles ];
 
