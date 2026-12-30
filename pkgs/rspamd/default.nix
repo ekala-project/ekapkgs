@@ -34,13 +34,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rspamd";
-  version = "4.3.4";
+  version = "4.3.5";
 
   src = fetchFromGitHub {
     owner = "rspamd";
     repo = "rspamd";
     tag = finalAttrs.version;
-    hash = "sha256-cYSUm4B2c2CAuBIFFcYnBgthdrd08owlkuNI+ZK5odU=";
+    hash = "sha256-eA0uJhiJy/a7rWNPcWKfuLqZKOmSYgHahwmJIKSLhtk=";
   };
 
   nativeBuildInputs = [
