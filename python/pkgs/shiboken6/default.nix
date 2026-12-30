@@ -11,6 +11,7 @@
   packaging,
   setuptools,
   qt6,
+  pkgs,
 }:
 
 let
@@ -25,6 +26,7 @@ toPythonModule (
 
     nativeBuildInputs = [
       cmake
+      pkgs.cmake.configurePhaseHook
       ninja
       shiboken6-generator
       (python.pythonOnBuildForHost.withPackages (ps: [
@@ -58,7 +60,7 @@ toPythonModule (
     postInstall = ''
       cd ../../..
       chmod +w .
-      python3 setup.py egg_info --build-type=shiboken6
+      python3 setup.py egg_info --build-type=shiboken6 --qtpaths=${qt6.qtbase}/bin/qtpaths
       cp -r shiboken6.egg-info $out/${python.sitePackages}/
     '';
 

@@ -11,6 +11,7 @@
   packaging,
   setuptools,
   qt6,
+  pkgs,
 }:
 
 let
@@ -19,12 +20,12 @@ in
 toPythonModule (
   stdenv'.mkDerivation (finalAttrs: {
     pname = "shiboken6-generator";
-    version = "6.11.1";
+    version = "6.12.0";
 
     src = fetchgit {
       url = "https://code.qt.io/pyside/pyside-setup.git";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-m1vBGIUOgjx+0/MkiCASP6HaX5YM2B/txnbww7dKjCk=";
+      hash = "sha256-RZUcY1Os6xlFWQ54XJw0BMUGOw8Pe9uevHAqA34PZZQ=";
     };
 
     patches = [
@@ -35,6 +36,7 @@ toPythonModule (
 
     nativeBuildInputs = [
       cmake
+      pkgs.cmake.configurePhaseHook
       ninja
       (python.withPackages (ps: [
         ps.packaging
@@ -58,7 +60,7 @@ toPythonModule (
     postInstall = ''
       cd ../../..
       chmod +w .
-      python3 setup.py egg_info --build-type=shiboken6-generator
+      python3 setup.py egg_info --build-type=shiboken6-generator --qtpaths=${qt6.qtbase}/bin/qtpaths
       cp -r shiboken6_generator.egg-info $out/${python.sitePackages}/
     '';
 
