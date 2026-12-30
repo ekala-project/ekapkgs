@@ -10,13 +10,13 @@
 }:
 
 let
-  version = "1.33.1";
+  version = "1.34.0";
 
   src = fetchFromGitHub {
     owner = "AltanS";
     repo = "collie";
     tag = "v${version}";
-    hash = "sha256-TRjvmJ9rZt6i2A3OlDmXjn+rpsxSgi4/jRHovvGjN24=";
+    hash = "sha256-NPjDSo11xQqWHDl+iiv/VwBB0pdpaGgQCG/Aas58lv8=";
   };
 
   node_modules = stdenv.mkDerivation {
@@ -54,7 +54,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-7r4BQWuH33z4dr6keF8hYf7gMj+LcI4BK75loIOEyMw=";
+    outputHash = "sha256-5PFvpWlisyuplROJjL+LHaQ1JG77kdnRpnmYZfrRlgs=";
 
     outputHashAlgo = "sha256";
 
