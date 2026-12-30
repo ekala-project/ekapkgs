@@ -119,7 +119,10 @@ stdenv.mkDerivation (finalAttrs: {
         missionCenterCargoDeps
         magpieCargoDeps
       ];
+      # lndir (used by symlinkJoin) skips dot-directories, so .cargo/ may
+      # not exist in $out; create it before copying the merged config.
       postBuild = ''
+        mkdir -p $out/.cargo
         rm -f $out/.cargo/config.toml
         cp ${magpieCargoDeps}/.cargo/config.toml $out/.cargo/config.toml
       '';
