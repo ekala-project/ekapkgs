@@ -7,16 +7,16 @@
 
 bun.buildPackage {
   pname = "ralph-tui";
-  version = "0.12.0";
+  version = "0.12.2";
 
   src = fetchFromGitHub {
     owner = "subsy";
     repo = "ralph-tui";
-    tag = "v0.12.0";
-    hash = "sha256-FqGniyxbOMMbDN/S0gYcdHiOr+nNQuuBgQ8M7M1UP6k=";
+    tag = "v0.12.2";
+    hash = "sha256-vH+jDWlVrDq2bBgXnrmllc9CCDngNAOz8iZm0oMydUQ=";
   };
 
-  node_modulesHash = "sha256-iClXVYxu2bKqRtp1VNTTYSsMM77LP+leRPgzX6q0xo4=";
+  node_modulesHash = "sha256-xXgFvDvFgi6q7PMY+zy9RpfSCJYqY/xHlZeFYBvnps8=";
 
   bunBuildCommand = ''
     bun run build
