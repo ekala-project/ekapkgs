@@ -79,6 +79,13 @@ let
     builder = lib.makeOverridable buildRebar3;
 
     overrides = final: prev: {
+      # Erlang/OTP 29 deprecates `catch Expr`; jose builds with
+      # warnings_as_errors, so silence that specific deprecation warning.
+      jose = prev.jose.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace rebar.config --replace-fail "warnings_as_errors" "warnings_as_errors, nowarn_deprecated_catch"
+        '';
+      });
       cache_tab = prev.cache_tab.override { buildPlugins = [ beamPackages.pc ]; };
       mqtree = prev.mqtree.override { buildPlugins = [ beamPackages.pc ]; };
       stringprep = prev.stringprep.override { buildPlugins = [ beamPackages.pc ]; };
