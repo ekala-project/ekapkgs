@@ -5,6 +5,7 @@
   pkg-config,
   openssl,
   procps,
+  coreutils,
   testers,
   versionCheckHook,
 }:
@@ -30,6 +31,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # A report test checks with the `kill` program that a timed-out child is gone
   nativeCheckInputs = [ procps ];
+
+  # Tests run `sleep` and `cat` from /bin, either explicitly (the fake `amp`
+  # script) or through the default search path of a cleared environment (the
+  # antigravity CSRF sleeper); the sandbox has neither
+  postPatch = ''
+    substituteInPlace crates/tokscale-cli/src/antigravity.rs \
+      --replace-fail 'Command::new("sleep")' 'Command::new("${lib.getExe' coreutils "sleep"}")'
+    substituteInPlace crates/tokscale-cli/tests/amp_sync.rs \
+      --replace-fail /bin/sleep ${lib.getExe' coreutils "sleep"} \
+      --replace-fail /bin/cat ${lib.getExe' coreutils "cat"}
+  '';
+
+  # The autosubmit systemd spec tests create the config and log directories
+  # under $HOME
+  preCheck = ''
+    export HOME=$(mktemp -d)
+  '';
 
   # Tests share process-wide state without isolation: antigravity tests narrow
   # PATH to /usr/bin:/bin (so concurrent tests cannot find `kill`), and tests
