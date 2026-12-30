@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation rec {
   pname = "OpenIPMI";
-  version = "2.0.39";
+  version = "2.0.40";
 
   src = fetchurl {
     url = "mirror://sourceforge/openipmi/OpenIPMI-${version}.tar.gz";
-    sha256 = "sha256-rUVlryz54AYB5AXoZ6FTNckS4x1sy9O23wQQFkVqnIs=";
+    sha256 = "sha256-2A7PkGMh2I7eTNRBMIVWi994BxljLzD+iUiQ0yJMVjc=";
   };
 
   nativeBuildInputs = [ python3 ];
