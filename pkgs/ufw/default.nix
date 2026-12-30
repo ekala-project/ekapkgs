@@ -2,6 +2,8 @@
   lib,
   python3Packages,
   fetchurl,
+  gettext,
+  grep,
   iptables,
   nftables,
   procps,
@@ -12,6 +14,7 @@ python3Packages.buildPythonApplication rec {
   pname = "ufw";
   version = "0.36.2";
   pyproject = false;
+  dontBuild = true;
 
   src = fetchurl {
     url = "https://launchpad.net/ufw/${lib.versions.majorMinor version}/${version}/+download/ufw-${version}.tar.gz";
@@ -19,27 +22,32 @@ python3Packages.buildPythonApplication rec {
   };
 
   postPatch = ''
-    # Remove Makefile so buildPythonApplication uses setup.py directly
-    rm -f Makefile
-
     substituteInPlace setup.py \
-      --replace "/etc" "$out/etc" \
-      --replace "/lib/ufw" "$out/lib/ufw" \
-      --replace "/usr/sbin" "$out/bin"
-
-    substituteInPlace src/ufw-init \
-      --replace "/lib/ufw" "$out/lib/ufw" \
-      --replace "/etc/ufw" "$out/etc/ufw" \
-      --replace "/usr/sbin/iptables" "${iptables}/bin/iptables" \
-      --replace "/usr/sbin/ip6tables" "${iptables}/bin/ip6tables"
+      --replace-fail "from distutils.command.install import install as _install" $'import setuptools\nfrom distutils.command.install import install as _install' \
+      --replace-fail "real_statedir = os.path.join('/lib', 'ufw')" "real_statedir = os.path.join(self.prefix, 'lib', 'ufw')" \
+      --replace-fail "confdir = real_confdir" "confdir = os.path.join(self.prefix, 'etc')" \
+      --replace-fail "script = os.path.join(prefix, 'sbin', 'ufw')" "script = os.path.join(prefix, 'bin', 'ufw')" \
+      --replace-fail "'/usr/sbin', '/sbin'" "'${iptables}/bin'"
 
     substituteInPlace src/util.py \
-      --replace "/sbin/iptables" "${iptables}/bin/iptables" \
-      --replace "/sbin/ip6tables" "${iptables}/bin/ip6tables" \
-      --replace "/bin/ss" "${iproute2}/bin/ss"
+      --replace-fail '"/sbin", "/bin"' '"${iptables}/bin"'
+
+    substituteInPlace src/ufw-init-functions \
+      --replace-fail 'PATH="/sbin:/bin:/usr/sbin:/usr/bin"' \
+        'PATH="${
+          lib.makeBinPath [
+            iptables
+            iproute2
+            procps
+            grep
+          ]
+        }:$PATH:/sbin:/bin:/usr/sbin:/usr/bin"'
   '';
 
-  build-system = [ python3Packages.setuptools ];
+  nativeBuildInputs = [
+    gettext
+    python3Packages.setuptools
+  ];
 
   propagatedBuildInputs = [
     iptables
@@ -47,6 +55,10 @@ python3Packages.buildPythonApplication rec {
     procps
     iproute2
   ];
+
+  installPhase = ''
+    python3 setup.py install --prefix="$out"
+  '';
 
   meta = {
     description = "Uncomplicated Firewall — easy-to-use frontend for iptables";
