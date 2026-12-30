@@ -13,20 +13,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lean-ctx";
-  version = "3.12.25";
+  version = "3.12.32";
 
   src = fetchFromGitHub {
     owner = "yvgude";
     repo = "lean-ctx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ydZLKuHu8nlyMgRfzDQtYBsCU07PzgRengiQh12HkKQ=";
+    hash = "sha256-vTEfo5wQa42xbqmJiatYJmnygk21zJnZOoCaS1A6h4w=";
   };
 
   cargoRoot = "rust";
 
   buildAndTestSubdir = "rust";
 
-  cargoHash = "sha256-UkGVDYZnODjiOzoylWCspnV32YF0gBlnp0bYPH7a/Rc=";
+  cargoHash = "sha256-gV58CBJIAhFuLoj/AmxxzINYzYb9CGhqncuPCWsx3m8=";
 
   nativeBuildInputs = [
     cmake
@@ -74,6 +74,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # Waits a fixed time for two instances to see each other's workers; flaky
     # on a loaded builder
     "--skip=suite::cloud_bus_cross_instance::leases_and_handoffs_cross_machines_through_cloud"
+    # Downloads an embedding model from HuggingFace
+    "--skip=oneshot_semantic_terminates::oneshot_semantic_search_and_compose_answer_on_a_real_sized_project"
   ];
 
   doInstallCheck = true;
