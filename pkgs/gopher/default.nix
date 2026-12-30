@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gopher";
-  version = "3.0.19";
+  version = "4.0.0";
 
   src = fetchFromGitHub {
     owner = "jgoerzen";
     repo = "gopher";
     tag = "release/${finalAttrs.version}";
-    hash = "sha256-8J63TnC3Yq7+64PPLrlPEueMa9D/eWkPsb08t1+rPAA=";
+    hash = "sha256-Hgo6I7Wz49SKQ1QM3CvpNF+gi+O4XNxi8NHlXlp3d9o=";
   };
 
   buildInputs = [ ncurses ];
