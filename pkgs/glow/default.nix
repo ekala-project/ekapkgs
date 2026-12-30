@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "glow";
-  version = "3.0.0";
+  version = "3.1.1";
 
   src = fetchFromGitHub {
     owner = "charmbracelet";
     repo = "glow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JgFJwfLzw1DS5I2x75B0IFsotJF3W9ZDHVgl+VJXFps=";
+    hash = "sha256-yt0ZDaeEI8FsaEoTYW1Yo9RcpLRDi/ol0sih1y5IFSM=";
   };
 
-  vendorHash = "sha256-hxPwlWbmIFcKTtvmryFcYZbagLNFMGbkPMkXKRf95q8=";
+  vendorHash = "sha256-s9oteRuIhlDgDPt07jNYrrU+5hp1gMpo1Kg4jhbSNuE=";
 
   nativeBuildInputs = [ installShellFiles ];
 
