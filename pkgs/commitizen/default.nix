@@ -9,14 +9,14 @@
 
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "commitizen";
-  version = "4.20.5";
+  version = "4.21.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "commitizen-tools";
     repo = "commitizen";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yNViCYljuUq9vrBplzFps0bZbsxSefQ2r7x/d6UDQ0Q=";
+    hash = "sha256-CJJD1FQR1nqPi71qO3a3W/TeLU+be7qOC9p6Cweek/M=";
   };
 
   pythonRelaxDeps = [
