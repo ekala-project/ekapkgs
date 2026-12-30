@@ -9,13 +9,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tombi";
-  version = "1.12.1";
+  version = "1.12.11";
 
   src = fetchFromGitHub {
     owner = "tombi-toml";
     repo = "tombi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tuXTqGIDw1V+61aFOUCTZyNkEG8OgbGpLxZnzzq7Xh4=";
+    hash = "sha256-CDj80qevu8n1adupB50E+SA/dIeE7YdoBpV8GvAUZVg=";
   };
 
   # Tests relies on the presence of network
@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "tombi-cli"
   ];
 
-  cargoHash = "sha256-12EssIg614whrXQc1plvNBBKHuZdlzq8yNbZ0dUyaSE=";
+  cargoHash = "sha256-hOLFYl6NvlwE+eWNSquXGogbvavhkwl9TfgvUE4qW2o=";
 
   postPatch = ''
     substituteInPlace Cargo.toml \
