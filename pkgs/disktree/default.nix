@@ -15,21 +15,22 @@
   wayland,
   gitMinimal,
   glib,
+  util-linux,
   xdg-utils,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "disktree";
-  version = "0.11.0";
+  version = "1.6.0";
 
   src = fetchFromGitHub {
     owner = "tobi";
     repo = "disktree";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-b7VP3VgOS+zUTR2bhOh6JNcN5mIIeHL/fe3u/eHC+X4=";
+    hash = "sha256-9osklBZOayBxaYuL/P5H8VMi9e63385Hihn8QoIl3Kg=";
   };
 
-  cargoHash = "sha256-k+iLvOS+6o5oC+JcG9BJ3UUAzZAQpcpNelKCXsDx0Fw=";
+  cargoHash = "sha256-USfXoQcZsUXRULoyNIk3UAsjeDTmLUdr5u3HU8Ng8Y0=";
 
   nativeBuildInputs = [
     pkg-config
@@ -48,7 +49,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wayland
   ];
 
-  nativeCheckInputs = [ glib ];
+  nativeCheckInputs = [
+    glib
+    util-linux # findmnt, used by the generated delete scripts
+  ];
+
+  # disktree-core's tests call rustix::process::geteuid, but the crate only
+  # enables rustix's "fs" feature; a workspace-wide build gets "process" via
+  # feature unification, testing the crate on its own does not.
+  postPatch = ''
+    substituteInPlace crates/disktree-core/Cargo.toml \
+      --replace-fail 'rustix = { version = "1.1", features = ["fs"] }' \
+                     'rustix = { version = "1.1", features = ["fs", "process"] }'
+  '';
 
   cargoBuildFlags = [ "--package=disktree-app" ];
   cargoTestFlags = [ "--package=disktree-core" ];
