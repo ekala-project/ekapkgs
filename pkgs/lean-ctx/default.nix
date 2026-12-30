@@ -74,6 +74,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # Waits a fixed time for two instances to see each other's workers; flaky
     # on a loaded builder
     "--skip=suite::cloud_bus_cross_instance::leases_and_handoffs_cross_machines_through_cloud"
+    # Downloads an embedding model from HuggingFace
+    "--skip=oneshot_semantic_terminates::oneshot_semantic_search_and_compose_answer_on_a_real_sized_project"
   ];
 
   doInstallCheck = true;
