@@ -2,7 +2,7 @@
   lib,
   stdenv,
   autoreconfHook,
-  fetchFromGitea,
+  fetchurl,
   writeShellScript,
   glib,
   gobject-introspection,
@@ -21,12 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "lasso";
   version = "2.9.0";
 
-  src = fetchFromGitea {
-    domain = "git.entrouvert.org";
-    owner = "entrouvert";
-    repo = "lasso";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-fDMM9DJBzxz6DX4cNK3DEE28FBT8gCF9C9DQfUNNFaY=";
+  # git.entrouvert.org rejects automated downloads (403); use the release tarball
+  src = fetchurl {
+    url = "https://dev.entrouvert.org/releases/lasso/lasso-${finalAttrs.version}.tar.gz";
+    hash = "sha256-Y4FsghnfSM3v7MsayzXgQBTKY5W1Jjxwqs1UcOqVw1E=";
   };
 
   postPatch =
