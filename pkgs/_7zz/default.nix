@@ -45,7 +45,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "7zz";
-  version = "26.04";
+  version = "26.07";
 
   src = fetchFromGitHub {
     owner = "ip7z";
@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
       if enableUnfree then
         "sha256-JLLbkrptKzC4UuEaA0X9rXBFPH5v4n6a2jSF2E3yEv8="
       else
-        "sha256-DDe8nMgzzciZ+SroHYqaEtOXg/MoT3RYnXvN1YC1Znc=";
+        "sha256-l+P3HdqSQPkaI6Fw7MEDIlitT93vm0/Tx79gr7SyasE=";
     # remove the unRAR related code from the src drv
     # > the license requires that you agree to these use restrictions,
     # > or you must remove the software (source and binary) from your hard disks
