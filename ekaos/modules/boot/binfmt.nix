@@ -97,7 +97,9 @@ let
         + optionalString reg.matchCredentials "C"
         + optionalString reg.fixBinary "F";
     in
-    ":${name}:${type}:${offset}:${reg.magicOrExtension}:${reg.mask or ""}:${reg.interpreter}:${flags}";
+    ":${name}:${type}:${offset}:${reg.magicOrExtension}:${
+      optionalString (reg.mask != null) reg.mask
+    }:${reg.interpreter}:${flags}";
 
 in
 
@@ -146,7 +148,7 @@ in
   config = mkMerge [
     # Register explicit binfmt entries
     (mkIf (cfg.registrations != { }) {
-      environment.etc."binfmt.d/ekaos.conf".text = concatStringsSep "\n" (
+      environment.etc."binfmt.d/ekaos.conf".text = concatLines (
         mapAttrsToList mkRegistration cfg.registrations
       );
 
@@ -161,7 +163,7 @@ in
 
         # Register formats
         if [ -f /etc/binfmt.d/ekaos.conf ]; then
-          while IFS= read -r line; do
+          while IFS= read -r line || [ -n "$line" ]; do
             [ -n "$line" ] && echo "$line" > /proc/sys/fs/binfmt_misc/register 2>/dev/null || true
           done < /etc/binfmt.d/ekaos.conf
         fi
