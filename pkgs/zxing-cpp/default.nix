@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zxing-cpp";
-  version = "3.2.2";
+  version = "3.2.3";
 
   src = fetchFromGitHub {
     owner = "zxing-cpp";
     repo = "zxing-cpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pqLMDFoqbq8OFrk3w5hVBy4804L0Jzyb8b+WKgpVyys=";
+    hash = "sha256-7R1cvdmG9E+oiJfLFMNgz1rfP2mynXKLl+Np87gpxJo=";
   };
 
   nativeBuildInputs = [
