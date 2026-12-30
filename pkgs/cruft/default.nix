@@ -5,14 +5,14 @@
 }:
 python3Packages.buildPythonApplication rec {
   pname = "cruft";
-  version = "2.16.0";
+  version = "2.17.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cruft";
     repo = "cruft";
     tag = version;
-    hash = "sha256-hUucSfgDBlT5jVk/oF8JjbcYhjHgkprfGRwsSNfgjfg=";
+    hash = "sha256-oqrd8Bw6hAkrB92ab/Al7zG4w4RC6Yzl3xC5j2V7OPc=";
   };
 
   postPatch = ''
@@ -24,8 +24,14 @@ python3Packages.buildPythonApplication rec {
     hatchling
   ];
 
+  # pytest.warns(None) was removed in pytest 8
+  preCheck = ''
+    substituteInPlace tests/test_utils.py \
+      --replace-fail 'pytest.warns(None)' 'pytest.warns(Warning)'
+  '';
+
   nativeCheckInputs = with python3Packages; [
-    pytest7CheckHook
+    pytestCheckHook
   ];
 
   dependencies =
