@@ -173,6 +173,7 @@ if stdenv.hostPlatform.isLinux then
         libdrm
         libgbm
         stdenv.cc.cc
+        alsa-lib
         at-spi2-core
         cairo
         cups
