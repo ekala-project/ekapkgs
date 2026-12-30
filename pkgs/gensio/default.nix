@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gensio";
-  version = "3.0.5";
+  version = "3.0.6";
 
   src = fetchFromGitHub {
     owner = "cminyard";
     repo = "gensio";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-UCbdppquGXTpRRlMZ+botSd1OZ+ztqudV8Bd/7Lk51I=";
+    sha256 = "sha256-k6YAQDrGwmZoq0bx+WzXHMPh/1Zi8JQ9bTDxyJLcIJA=";
   };
 
   configureFlags = [
