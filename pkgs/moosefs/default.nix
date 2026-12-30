@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "moosefs";
-  version = "4.59.2";
+  version = "4.59.3";
 
   src = fetchFromGitHub {
     owner = "moosefs";
     repo = "moosefs";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-kWJI0lsVy4KmCIUbuIHswuN/lnMgG/eR6goya+keoy0=";
+    sha256 = "sha256-lLt0f7npCKZQhom7+aca/Le2bCm4Hy7yANRMaDu8B84=";
   };
 
   nativeBuildInputs = [
