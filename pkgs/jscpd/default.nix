@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  git,
   testers,
   versionCheckHook,
   writableTmpDirAsHomeHook,
@@ -28,6 +29,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   # Workspace tests exercise fixtures outside the rust/ source root.
+
+  # blame/walker tests shell out to git.
+  nativeCheckInputs = [ git ];
 
   doInstallCheck = true;
 
