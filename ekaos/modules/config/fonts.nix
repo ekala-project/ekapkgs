@@ -177,6 +177,60 @@ in
     })
 
     (mkIf cfg.fontconfig.enable {
+      environment.etc."fonts/conf.d/52-ekaos-default-fonts.conf".text = ''
+        <?xml version="1.0"?>
+        <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+        <fontconfig>
+          <!-- Default font families -->
+          ${concatMapStringsSep "\n" (family: ''
+            <alias>
+              <family>serif</family>
+              <prefer><family>${family}</family></prefer>
+            </alias>
+          '') cfg.fontconfig.defaultFonts.serif}
+
+          ${concatMapStringsSep "\n" (family: ''
+            <alias>
+              <family>sans-serif</family>
+              <prefer><family>${family}</family></prefer>
+            </alias>
+          '') cfg.fontconfig.defaultFonts.sansSerif}
+
+          ${concatMapStringsSep "\n" (family: ''
+            <alias>
+              <family>monospace</family>
+              <prefer><family>${family}</family></prefer>
+            </alias>
+          '') cfg.fontconfig.defaultFonts.monospace}
+
+          ${concatMapStringsSep "\n" (family: ''
+            <alias>
+              <family>emoji</family>
+              <prefer><family>${family}</family></prefer>
+            </alias>
+          '') cfg.fontconfig.defaultFonts.emoji}
+        </fontconfig>
+      '';
+
+      # Link upstream fontconfig conf.d rules into /etc/fonts/conf.d without
+      # shadowing entries declared via environment.etc."fonts/conf.d/*".
+      environment.etcBuildCommands = ''
+        mkdir -p "$out/etc/fonts/conf.d"
+        for conf in ${pkgs.fontconfig.out}/etc/fonts/conf.d/*.conf; do
+          [ -e "$conf" ] || continue
+          name=''${conf##*/}
+          ${optionalString (!cfg.fontconfig.includeUserConf) ''
+            [ "$name" = "50-user.conf" ] && continue
+          ''}
+          ${optionalString cfg.fontconfig.allowBitmaps ''
+            [ "$name" = "70-no-bitmaps-except-emoji.conf" ] && continue
+          ''}
+          if [ ! -e "$out/etc/fonts/conf.d/$name" ] && [ ! -L "$out/etc/fonts/conf.d/$name" ]; then
+            ln -s "$conf" "$out/etc/fonts/conf.d/$name"
+          fi
+        done
+      '';
+
       environment.etc."fonts/fonts.conf".text = ''
         <?xml version="1.0"?>
         <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
@@ -184,6 +238,10 @@ in
           <!-- Font directories -->
           ${concatMapStringsSep "\n" (p: "<dir>${p}/share/fonts</dir>") cfg.packages}
           ${concatMapStringsSep "\n" (p: "<dir>${p}/lib/X11/fonts</dir>") cfg.packages}
+          <dir prefix="xdg">fonts</dir>
+
+          <cachedir prefix="xdg">fontconfig</cachedir>
+          <cachedir>/var/cache/fontconfig</cachedir>
 
           <!-- Antialiasing -->
           <match target="font">
@@ -231,32 +289,8 @@ in
             </selectfont>
           ''}
 
-          <!-- Default font families -->
-          ${concatMapStringsSep "\n" (family: ''
-            <alias>
-              <family>serif</family>
-              <prefer><family>${family}</family></prefer>
-            </alias>
-          '') cfg.fontconfig.defaultFonts.serif}
-
-          ${concatMapStringsSep "\n" (family: ''
-            <alias>
-              <family>sans-serif</family>
-              <prefer><family>${family}</family></prefer>
-            </alias>
-          '') cfg.fontconfig.defaultFonts.sansSerif}
-
-          ${concatMapStringsSep "\n" (family: ''
-            <alias>
-              <family>monospace</family>
-              <prefer><family>${family}</family></prefer>
-            </alias>
-          '') cfg.fontconfig.defaultFonts.monospace}
-
-          <!-- User config -->
-          ${optionalString cfg.fontconfig.includeUserConf ''
-            <include ignore_missing="yes" prefix="xdg">fontconfig/fonts.conf</include>
-          ''}
+          <!-- Standard, distro, and user conf.d rules in lexical order -->
+          <include ignore_missing="yes">conf.d</include>
 
           ${cfg.fontconfig.localConf}
         </fontconfig>
