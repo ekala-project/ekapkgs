@@ -31,16 +31,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "luvus";
-  version = "0.14.2";
+  version = "0.15.1";
 
   src = fetchFromGitHub {
     owner = "RizRiyz";
     repo = "luvus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QhiPA1oV/WRgPrAeR+PlbFxKfquMkyKsjjPLLRzPiDw=";
+    hash = "sha256-rXDF6jHjl4B7FYgHwQPLy3qMJAxjR1RrNrET2upaCrs=";
   };
 
-  cargoHash = "sha256-yqfN+zngeryaPxKbVW4UihOvdjHw/toXBAX7yEbr6MY=";
+  cargoHash = "sha256-bWfm3nnZME+5fFR1HQbIGiAMKZN0ZugX7PaDfnz4N98=";
 
   nativeBuildInputs = [
     makeWrapper
