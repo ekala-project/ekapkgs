@@ -21,6 +21,12 @@ stdenv.mkDerivation rec {
       owner = "Skollsoft-Public";
       repo = "Remind";
       tag = version;
+      # the archive endpoint serves a bot-check page instead of the tarball
+      forceFetchGit = true;
+      # match the tarball contents: drop paths marked export-ignore in .gitattributes
+      postFetch = ''
+        rm -rf $out/{.gitignore,.gitattributes,remind.php,sync-to-dianne-git,php}
+      '';
       hash = "sha256-+5ms52n5W2fmW7YhloB67vI0gF4+q8i1CyciSvY5lg0=";
     };
 
