@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bkcrack";
-  version = "1.8.1";
+  version = "1.8.3";
 
   src = fetchFromGitHub {
     owner = "kimci86";
     repo = "bkcrack";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VZOHQzTsA/yfVhmrr4ISWnFif0o5an9w4gpRWS85ySU=";
+    hash = "sha256-ZJ4hon2n62eyPOy95Tl6P+weitph6MR9Eh6ozOufJQw=";
   };
 
   nativeBuildInputs = [
