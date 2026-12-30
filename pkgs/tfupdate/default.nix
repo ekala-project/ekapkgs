@@ -21,6 +21,13 @@ buildGoModule (finalAttrs: {
   # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
   __darwinAllowLocalNetworking = true;
 
+  # These tests build a zip in memory and compare its sha256 against hardcoded
+  # values; newer Go compress/flate output differs, so the hashes no longer match.
+  checkFlags = [
+    "-skip"
+    "^(TestShaSumsDataToZhHash|TestProviderIndexGetOrCreateProviderVersion|TestBuildProviderVersionFromDownload|TestProviderLockClientProviderDownload|TestValidateSHA256Sum)$"
+  ];
+
   meta = {
     description = "Update version constraints in your Terraform configurations";
     mainProgram = "tfupdate";
