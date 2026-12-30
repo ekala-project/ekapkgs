@@ -18,15 +18,15 @@
   zlib,
 }:
 
-stdenv.mkDerivation {
-  version = "3.10.42";
+stdenv.mkDerivation (finalAttrs: {
+  version = "3.10.52";
   pname = "xcircuit";
 
   src = fetchFromGitHub {
     owner = "RTimothyEdwards";
     repo = "XCircuit";
-    rev = "8a0429250abbd2b70c4d3fbfe2e2c20b4c43be81";
-    sha256 = "sha256-ijJYppWuEYcb2RLVsvGHu+7YRp027MNDDcqxSKLHORU=";
+    rev = "${finalAttrs.version}";
+    sha256 = "sha256-vlydbyiECWHAYPKeGNHAp+G1Ov2wDh7VjAoio56Lr2I=";
   };
 
   nativeBuildInputs = [
@@ -63,4 +63,4 @@ stdenv.mkDerivation {
     license = lib.licenses.gpl2;
     platforms = lib.platforms.linux;
   };
-}
+})
