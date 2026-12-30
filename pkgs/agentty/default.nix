@@ -20,8 +20,9 @@ llvm.v22.pkgs.stdenv.mkDerivation (finalAttrs: {
   version = "0.9.73";
 
   src = fetchFromGitHub {
-    owner = "1ay1";
-    repo = "agentty";
+    # upstream moved and renamed the project to xibe; the old repo is a stub
+    owner = "xibe-ai";
+    repo = "xibe";
     tag = "v${finalAttrs.version}";
     hash = "sha256-i3K0inGhga0Rwhda0Ose/ffShhXGb6f3lWkW5RLLK2Y=";
     fetchSubmodules = true;
@@ -62,7 +63,7 @@ llvm.v22.pkgs.stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Terminal-native AI coding agent";
-    homepage = "https://github.com/1ay1/agentty";
+    homepage = "https://github.com/xibe-ai/xibe";
     changelog = "https://github.com/1ay1/agentty/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     sourceProvenance = [ lib.sourceTypes.fromSource ];
