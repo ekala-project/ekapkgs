@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sipsak";
-  version = "4.5.12.1";
+  version = "5.0.2.1";
 
   nativeBuildInputs = [ autoreconfHook ];
 
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "sipwise";
     repo = "sipsak";
     tag = "mr${finalAttrs.version}";
-    hash = "sha256-j4KF87krXvY2pcepEYRRxtadV8QxHRGICK6VrmXw5BQ=";
+    hash = "sha256-WB3IHr8UJ1dcOkUqXkf+GJernpm3Eyvz8kUkMVYR+Ss=";
   };
 
   meta = {
