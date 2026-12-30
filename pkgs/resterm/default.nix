@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "resterm";
-  version = "1.19.0";
+  version = "1.20.1";
 
   src = fetchFromGitHub {
     owner = "unkn0wn-root";
     repo = "resterm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-K3SNYWzQ0zistUMqmX/vvoe5P48dYXIu283tLVgv2LY=";
+    hash = "sha256-YqYzMDiTpJPGBmksB319U0TaKKPTCqaA43XO2ogRFIQ=";
   };
 
-  vendorHash = "sha256-zkMcKNQPjM6IlnkttYfCwLhttVV9d56/DPN03JUen8E=";
+  vendorHash = "sha256-qk8d/KfcyCqns4VpiuDVQcIjCULjl3bR3x/Bs0V6tcM=";
 
   # modernc.org/libc (via modernc.org/sqlite) tries to read /etc/protocols
   modPostBuild = ''
