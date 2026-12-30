@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-make";
-  version = "0.37.24";
+  version = "0.38.2";
 
   src = fetchFromGitHub {
     owner = "sagiegurari";
     repo = "cargo-make";
     tag = finalAttrs.version;
-    hash = "sha256-hrUd4J15cDyd78BVVzi8jiDqJI1dE35WUdOo6Tq8gH8=";
+    hash = "sha256-69qjao78tbcUpkysclfWk7r6uIje21OI1c9bR8EEuwE=";
   };
 
-  cargoHash = "sha256-ml/OW4S4fIMLmm7vVPgsXB7CigDYORGFpN3jZRp1f8c=";
+  cargoHash = "sha256-SyLX3XD5ziJV7FyHPZRfSqp8t2Eh8mh5vNU9r3LK7Nk=";
 
   nativeBuildInputs = [
     pkg-config
