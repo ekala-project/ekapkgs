@@ -14,10 +14,10 @@
 
 let
   versionData = {
-    version = "0.2.11";
-    hash = "sha256-QsbJ3DW6fsGg9Tyre/bMh4WrHWfLdZdPQNfpHtx5u7g=";
-    pnpmDepsHash = "sha256-231sRyDAntTejGhJbxCBnEHUHuVZFM5yYEkztDWKveE=";
-    vendorHash = "sha256-9TK51JZvK+kW4IIrcdw1GANLndPBa+nrmB74GtPsYRU=";
+    version = "0.2.33";
+    hash = "sha256-hHmXcOGQtp6LTJbgnE22otkZOi0tBGLBPJoSTW/QVtE=";
+    pnpmDepsHash = "sha256-U1S8yQryo96/ILRBbHiQG79CdZvh4IvtTgbK1DSqItw=";
+    vendorHash = "sha256-7Hx2IHplQ85GReDOT815IXqoE5psdm/0/JztKtDVmlk=";
   };
   inherit (versionData)
     version
