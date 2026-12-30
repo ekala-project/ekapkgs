@@ -31,11 +31,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "qtractor";
-  version = "1.6.4";
+  version = "1.7.2";
 
   src = fetchurl {
     url = "mirror://sourceforge/qtractor/qtractor-${finalAttrs.version}.tar.gz";
-    hash = "sha256-rXjiDytSXb+aSZZVASSkzGvqvkxaCFduBSQWUXEKku8=";
+    hash = "sha256-e7TICs894jVokXevWyQ2gwS8OgUo412CB0aKPuJX+zs=";
   };
 
   nativeBuildInputs = [
