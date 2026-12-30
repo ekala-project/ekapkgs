@@ -49,6 +49,10 @@ stdenv.mkDerivation rec {
   ];
 
   postPatch = ''
+    # GCC 15 libstdc++ no longer transitively includes <cstdint>
+    sed -i '/#include <thrift\/TNonCopyable.h>/a #include <cstdint>' \
+      lib/cpp/src/thrift/concurrency/Mutex.h
+
     substituteInPlace test/py/RunClientServer.py \
       --replace "'FastbinaryTest.py'," "" \
       --replace "'TestEof.py'," "" \
