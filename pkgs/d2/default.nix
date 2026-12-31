@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "d2";
-  version = "0.9.0";
+  version = "0.12.2";
 
   src = fetchFromGitHub {
     owner = "terrastruct";
     repo = "d2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HhCktLU43Y/uje038axwO7tNqO353mV/JID223sBtd8=";
+    hash = "sha256-w8pP34+NYwP89VD1k9wvKXdFzK8RI2UJApqtiXdNxio=";
   };
 
-  vendorHash = "sha256-LRvQ4diXmoZNnRomVv6HTni6jrJ8e0IHqxVmJhEFR/w=";
+  vendorHash = "sha256-1G+nVpkqNmt9Pes/KH0OrFtuUnscEcHEjnsL1FD4gCw=";
 
   excludedPackages = [ "./e2etests" ];
 
