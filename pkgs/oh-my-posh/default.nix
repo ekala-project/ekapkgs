@@ -5,16 +5,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "oh-my-posh";
-  version = "33.4.2";
+  version = "33.7.0";
 
   src = fetchFromGitHub {
     owner = "jandedobbeleer";
     repo = "oh-my-posh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fRTIktlA4EFV37M3capuD4KsHki9kXQ3NtgMtMXZ/Jk=";
+    hash = "sha256-H29zqtNHXyIq+Edctcx7BrEkIwwaSj096PfgxJYEBmc=";
   };
 
-  vendorHash = "sha256-Oq5S3zlhryG22dM03ymEtammorrdg+TGNcml2/21OEY=";
+  vendorHash = "sha256-/3Xs6sPkCHuNHZsDtc8Niv14e6FArDYUisNC/E9iCsE=";
 
   sourceRoot = "${finalAttrs.src.name}/src";
 
