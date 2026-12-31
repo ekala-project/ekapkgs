@@ -17,7 +17,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libnvme";
-  version = "1.17";
+  version = "1.17.1";
 
   outputs = [
     "out"
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "linux-nvme";
     repo = "libnvme";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jVQpJ6Tv0XL4evJlmTFgdKsRGDkvju4X2lhHwWRaivs=";
+    hash = "sha256-rZfzY9aFeJyTG5NI6teS7neXoiD3crBchnISSh2NeCE=";
   };
 
   postPatch = ''
