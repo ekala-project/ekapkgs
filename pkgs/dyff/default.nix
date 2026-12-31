@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "dyff";
-  version = "1.13.0";
+  version = "1.13.1";
 
   src = fetchFromGitHub {
     owner = "homeport";
     repo = "dyff";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-cmPy9VTNukSzv3q+2DP1uWpTOIE58TRgUaDkTwIhw4A=";
+    sha256 = "sha256-nYdrEbb3H2h4Wkb3x86G/I2PnAM1Ck7BH1bZE71nsrs=";
   };
 
-  vendorHash = "sha256-8SUsdmY2qltZeFDPV/Tw4ryu0fqy2s935EkzoZbWb30=";
+  vendorHash = "sha256-BtD3glMb8b7Ymv7TTOnDIM/ChjIPMNLtyzz7YerGuHM=";
 
   subPackages = [
     "cmd/dyff"
