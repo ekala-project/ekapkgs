@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "xh";
-  version = "0.26.2";
+  version = "0.26.4";
 
   src = fetchFromGitHub {
     owner = "ducaale";
     repo = "xh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EiwK5/+mAQc8P120E6gQa/6h5t4tijy7PcdF3RYQ10U=";
+    hash = "sha256-xHoRfhNii+to2JK5Ihs+Uwyz3fXMTj9U+40p5eob/yM=";
   };
 
-  cargoHash = "sha256-fdqHUblEL9YFiYdWkonOWCdYCS9pZ+9uoiBoyK2qWB4=";
+  cargoHash = "sha256-WO/1tNv1046g/b6RB5vqdLBxpxCyECth7iItsg5hWTk=";
 
   buildFeatures = lib.optional withNativeTls "native-tls";
 
