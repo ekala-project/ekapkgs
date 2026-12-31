@@ -20,14 +20,14 @@ let
   platform = platformMap.${system} or (throw "freebuff: unsupported system ${system}");
 
   hashes = {
-    x86_64-linux = "sha256-g4SIA1/Jrw/D8DIIjbQzS1oUk+NHYznmwKRF1IgPoW0=";
-    aarch64-linux = "sha256-gS3Yv3113t6ltmPmCt3IqBYyC+naCF4QbgonIoqL9hw=";
-    aarch64-darwin = "sha256-7L/lpskmNRScS4ahXvihuHKYr0u5+aOvJ1Hc+SjyQvM=";
+    x86_64-linux = "sha256-bkbwAahjTKI0Zi6SyrQHm1RaU4KQWWkA2hxlZ9urTOc=";
+    aarch64-linux = "sha256-G13WDhBay8WLJbJYKSdBfB0DC7u9kopHQ/rl1au9Z14=";
+    aarch64-darwin = "sha256-28cgCXMA5CtxCxHM4tZk/ct53Z8UDyAfCo6k7UdEjRA=";
   };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "freebuff";
-  version = "0.2.39";
+  version = "0.2.40";
 
   src = fetchurl {
     url = "https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-v${finalAttrs.version}/freebuff-${platform}.tar.gz";
