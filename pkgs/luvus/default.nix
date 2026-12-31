@@ -11,6 +11,7 @@
   openssh,
   bashInteractive,
   coreutils,
+  python3,
   procps,
   sqlite,
   tzdata,
@@ -31,16 +32,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "luvus";
-  version = "0.14.2";
+  version = "0.15.1";
 
   src = fetchFromGitHub {
     owner = "RizRiyz";
     repo = "luvus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QhiPA1oV/WRgPrAeR+PlbFxKfquMkyKsjjPLLRzPiDw=";
+    hash = "sha256-rXDF6jHjl4B7FYgHwQPLy3qMJAxjR1RrNrET2upaCrs=";
   };
 
-  cargoHash = "sha256-yqfN+zngeryaPxKbVW4UihOvdjHw/toXBAX7yEbr6MY=";
+  cargoHash = "sha256-bWfm3nnZME+5fFR1HQbIGiAMKZN0ZugX7PaDfnz4N98=";
 
   nativeBuildInputs = [
     makeWrapper
@@ -54,6 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeCheckInputs = [
     curl
     gitMinimal
+    python3
   ];
 
   checkFlags = [
@@ -69,12 +71,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=app::diff::tests::dashboard_diff_click_opens_a_tab_then_reuses_it"
     "--skip=platform::tests::unix_stoppable_pid_accepts_a_luvus_executable_with_arguments"
     "--skip=app::files::tests::files_show_hidden_defaults_on_and_the_setting_persists"
+    # the switcher filter also matches the workspace cwd, which contains "/build"
+    "--skip=app::switcher::tests::filter_narrows_and_scope_isolates_sections"
+    # hardcode /usr/bin/env
+    "--skip=integration::tests::hook_script_reports_claude_but_never_a_devin_host"
+    "--skip=orch::worker::tests::direct_launch_delivers_a_multiline_briefing_beyond_canonical_tty_limits"
   ];
 
   preCheck = ''
     export HOME=$(mktemp -d)
     export LUVUS_HOME=$(mktemp -d)
     export TZDIR=${tzdata}/share/zoneinfo
+    # several tests expect to run from inside a git checkout
+    git init -q
   '';
 
   postFixup = ''
