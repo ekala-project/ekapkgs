@@ -13,7 +13,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = if tde2eOnly then "tde2e" else "tdlib";
-  version = "1.8.71";
+  version = "1.8.72";
 
   src = fetchFromGitHub {
     owner = "tdlib";
@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     # external programs depending on tdlib constrain the minor
     # version, hence we set a specific commit with a known version.
     rev = "v${finalAttrs.version}";
-    hash = "sha256-9UoMrFPePFy2SqFn9EKpZc8k91edBztBt2RHGJodOkA=";
+    hash = "sha256-8oanIJP+Dxgbl/Q5yFHAISa/aAAplQm4xfElXZytGaM=";
   };
 
   buildInputs = [
