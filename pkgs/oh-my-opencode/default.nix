@@ -11,13 +11,13 @@
 }:
 
 let
-  version = "5.1.205";
+  version = "5.1.207";
 
   src = fetchFromGitHub {
     owner = "code-yeongyu";
     repo = "oh-my-openagent";
     tag = "v${version}";
-    hash = "sha256-5IHJGO+Yv5sa4xZkh5SlzpUvJNcG7SPBigSQo38vgQU=";
+    hash = "sha256-j364Dm50j1a3w/dONMzVXZFktxgT3mFbOeWBxkWV4Zs=";
     fetchSubmodules = true;
   };
 
@@ -60,7 +60,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-5tPlRtV7McXEfk1Bltk4HKFdYGqjLUqFSpbutwVDerU=";
+    outputHash = "sha256-CJDroKETZnKrBbP0201kap1FYhUC+6V9Xa5whn3K7Sc=";
 
     outputHashAlgo = "sha256";
 
