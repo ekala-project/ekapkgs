@@ -7,7 +7,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ggml";
-  version = "1.3.0";
+  version = "1.4.0";
 
   strictDeps = true;
 
@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "ggml-org";
     repo = "ggml";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QIipC+EVgUcr/F7mJHTAi3qRr2A7F/teC2GHFLykxSM=";
+    hash = "sha256-r4gKcHGMUg5Vf61qo4WjzFlZlRzXl5TTAQh6RlQOpFA=";
   };
 
   # The cmake package does not handle absolute CMAKE_INSTALL_LIBDIR and CMAKE_INSTALL_INCLUDEDIR
