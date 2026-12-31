@@ -9,17 +9,17 @@
 
 buildGoModule rec {
   pname = "ollama";
-  version = "0.40.25";
+  version = "0.40.26";
 
   src = fetchFromGitHub {
     owner = "ollama";
     repo = "ollama";
     tag = "v${version}";
-    hash = "sha256-oLco1kukcbqOFHXA2uEacrK2PgUupjJYtIL3f1gjLSw=";
+    hash = "sha256-U00MvCO7sHbWi5V2oaHwRmPgMTBoW35XYhaLeMNduog=";
     fetchSubmodules = true;
   };
 
-  vendorHash = "sha256-93XlKHCiJzDgj+9uxvLzKrIjhVRx4c/Vtw6ksbQv6gk=";
+  vendorHash = "sha256-r7voIKiuKrnbbokCSFLjz7ymRMZtmYzOpANWHSQIUKQ=";
 
   # Ollama has complex build with CGo and llama.cpp
   # For simplicity, this builds the basic CPU-only version
