@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "simdjson";
-  version = "5.6.0";
+  version = "5.6.1";
 
   src = fetchFromGitHub {
     owner = "simdjson";
     repo = "simdjson";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RTT+OpCNqiOH3464hRkNbAwOjNaKDP89j2YP3tX8XbQ=";
+    hash = "sha256-YcNnPsjMYq0pPO+5yQDHNZcAlLIBwdK9lKNQCsrsXUE=";
   };
 
   nativeBuildInputs = [
