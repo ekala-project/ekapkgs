@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "par2cmdline";
-  version = "2.0.0";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "Parchive";
     repo = "par2cmdline";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-C5iS/ZscoNHdwIMnoEUPYvRy2M4y21n/2f7KmdrzObc=";
+    hash = "sha256-XEY4Q9gA6uIphMQiXfiDH1qutf5rbfHm/Z9VjDs+6UI=";
   };
 
   nativeBuildInputs = [
