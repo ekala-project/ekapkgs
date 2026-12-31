@@ -20,6 +20,10 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-Mj5JH5VsjKKrsSyZjjUGcJMKMjF7+WYrBhXdSzkiuDE=";
   };
 
+  postPatch = ''
+    sed -i '1i #include <cstdint>' src/OdfGenerator.cxx
+  '';
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
