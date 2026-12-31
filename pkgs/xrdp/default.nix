@@ -73,7 +73,7 @@ let
 
   xrdp = stdenv.mkDerivation rec {
     pname = "xrdp";
-    version = "0.10.7";
+    version = "0.10.8";
 
     src = applyPatches {
       inherit version;
@@ -84,7 +84,7 @@ let
         repo = "xrdp";
         tag = "v${version}";
         fetchSubmodules = true;
-        hash = "sha256-VL+Ds/wnBRtN/EoQ7mvFc6sAM1qEuRPVIQHWTNCeXA4=";
+        hash = "sha256-kjOqCTj4xmoR7K28F6tTe6zxw8J0Kulb2NjY+SVNwDY=";
       };
     };
 
