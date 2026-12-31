@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "liquidprompt";
-  version = "2.3.0";
+  version = "2.3.1";
 
   src = fetchFromGitHub {
     owner = "liquidprompt";
     repo = "liquidprompt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vLGbaYp1AFmM2wlVfeYDzZ4DU37ejNroJkam4mzULpU=";
+    hash = "sha256-ved1MfxvpQHqY6lJER7nxjaIrgXVigwBRQsPzogyWuk=";
   };
 
   strictDeps = true;
