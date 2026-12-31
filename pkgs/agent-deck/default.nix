@@ -1,5 +1,6 @@
 {
   lib,
+  bashInteractive,
   buildGoModule,
   fetchFromGitHub,
   git,
@@ -17,16 +18,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "agent-deck";
-  version = "1.16.46";
+  version = "1.16.48";
 
   src = fetchFromGitHub {
     owner = "asheshgoplani";
     repo = "agent-deck";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OjxunyXi7+yIzf4NehdImgqJiT+PjV6tBXbx7DbltKk=";
+    hash = "sha256-j13/N5LOU6Dmu8Jrlgi3B9yA9epkNl0VoIKNKjIF47U=";
   };
 
-  vendorHash = "sha256-4/rlOh8+4XE/hCdAJp5BBWCH1w3bvD49LmcE2AiIKwk=";
+  vendorHash = "sha256-L+RZ9yCC8Bmhk82jErhaaa7gp4ZQNymfadEOn03hU7g=";
 
   subPackages = [ "cmd/agent-deck" ];
 
@@ -54,8 +55,19 @@ buildGoModule (finalAttrs: {
   # The test fixtures, and the example provider the tests embed and install,
   # use #!/usr/bin/env, which the sandbox does not have. go test recompiles the
   # embedded files, so the installed binary keeps the original provider.
+  # The CLI tests also write fake agents with #!/bin/bash, start /bin/sleep and
+  # copy /bin/sh under other names to fake tmux and claude processes, which
+  # breaks when the sandbox's /bin/sh is a multi-call busybox. Shell sessions
+  # run $SHELL in their pane, and stdenv's bash has no line editing, so the
+  # echo of a typed message is not what agent-deck's prompt reader expects.
   preCheck = ''
     patchShebangs cmd/agent-deck/testdata internal/session/testdata skills examples/providers
+    export SHELL=${lib.getExe bashInteractive}
+    sed -i \
+      -e 's|#!/bin/bash|#!${lib.getExe bashInteractive}|' \
+      -e 's|os.ReadFile("/bin/sh")|os.ReadFile("${lib.getExe bashInteractive}")|' \
+      -e 's|exec.Command("/bin/sleep"|exec.Command("sleep"|' \
+      cmd/agent-deck/*_test.go
   '';
 
   checkFlags =
@@ -67,6 +79,9 @@ buildGoModule (finalAttrs: {
         # Runs its fake codex with PATH=<dir>:/usr/bin:/bin, which has no `cat`
         # in the sandbox.
         "TestIssue2388_CapabilitiesCarryProbe"
+        # The fake codex in its pane never receives the kickoff message in the
+        # sandbox (fails with 1.16.46 too).
+        "TestLaunchCodexLongMessageFile"
         # Drive agents and secret prompts through live tmux panes and time out
         # or find leftover sessions of the same name in the sandbox.
         "TestAskDeliverAcceptsMacAppStdinBytes"
