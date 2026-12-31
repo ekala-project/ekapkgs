@@ -7,6 +7,7 @@
   pkg-config,
   rustPlatform,
   bashInteractive,
+  coreutils,
   python3,
   git,
   ncurses,
@@ -16,16 +17,25 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "atuin";
-  version = "18.29.0";
+  version = "18.30.0";
 
   src = fetchFromGitHub {
     owner = "atuinsh";
     repo = "atuin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ViD00kcxumxRiemerHPudtRfXId6fEM3lSKgDaZ9Iyo=";
+    hash = "sha256-M8pQ8lpGGuSf6Hh3LLFb74IebgbPUiH4lo9De3G9QIo=";
   };
 
-  cargoHash = "sha256-flLBYaDAOBFKqLPIJq812Ba4zAMF+PQqctUUKRoZk2w=";
+  cargoHash = "sha256-jN2OvADW5tKX95Dfuo+sZ3jur+7hceRUjWAitTcGfoI=";
+
+  postPatch = ''
+    # Some tests stand in for programs with symlinks to /usr/bin/false or run
+    # /bin/bash, neither of which exists in the sandbox.
+    substituteInPlace crates/atuin/tests/e2e_ai_sessions.rs \
+      --replace-fail '"/usr/bin/false"' '"${lib.getExe' coreutils "false"}"'
+    substituteInPlace crates/atuin/tests/e2e_smolqlite.rs \
+      --replace-fail '"/bin/bash"' '"${lib.getExe bashInteractive}"'
+  '';
 
   # atuin's default features include 'check-updates', which do not make sense
   # for distribution builds. List all other default features.
