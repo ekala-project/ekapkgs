@@ -40,7 +40,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fastfetch";
-  version = "2.73.1";
+  version = "2.74.0";
 
   strictDeps = true;
 
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "fastfetch-cli";
     repo = "fastfetch";
     tag = finalAttrs.version;
-    hash = "sha256-M2wZ4CwqFPqsiJMLA86a/OlUuqx27di2svQcJNkYjFc=";
+    hash = "sha256-+QcZBac+syuwFKtWUWIOXz4cBKm/0F2ZLr340keux+o=";
   };
 
   nativeBuildInputs = [
