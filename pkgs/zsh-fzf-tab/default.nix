@@ -12,13 +12,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "zsh-fzf-tab";
-  version = "1.3.0";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "Aloxaf";
     repo = "fzf-tab";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8atbysoOyCBW2OYKmdc91x9V/Mk3eyg3hvzvhJpQ32w=";
+    hash = "sha256-ABTER5lGe9GJto2flWzBlkINogUrYYUqi6ik1WgOWtE=";
   };
 
   strictDeps = true;
