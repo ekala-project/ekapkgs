@@ -3,11 +3,13 @@
   buildGoModule,
   fetchFromGitHub,
   dolt,
+  gitMinimal,
   icu,
   makeWrapper,
   pkg-config,
   testers,
   versionCheckHook,
+  writableTmpDirAsHomeHook,
 }:
 
 buildGoModule (finalAttrs: {
@@ -41,6 +43,36 @@ buildGoModule (finalAttrs: {
   };
 
   subPackages = [ "cmd/bd" ];
+
+  nativeCheckInputs = [
+    gitMinimal
+    writableTmpDirAsHomeHook
+  ];
+
+  checkFlags =
+    let
+      skippedTests = [
+        # The sandbox's / is owned by nobody, which bd's CA-file ownership
+        # check refuses to trust.
+        "TestAuthStatusURLForTheWorkspaceServerKeepsItsCA"
+        "TestLogoutLeavesTheURLSignedOut"
+        "TestNamedRemoteLoginRefusesAConflictingCAEnv"
+        "TestRemoteLoginRefusesASidecarCAInsideTheWorkspace"
+        # Installed git hooks use a `#!/usr/bin/env sh` shebang, which does
+        # not exist in the sandbox.
+        "TestInstallHooksBeads_WorktreeAccess"
+        "TestPreCommitHook_PathspecCommitKeepsStagedDeletion"
+        "TestPreCommitHook_PathspecCommitLeavesIndexClean"
+        # Probe for a running local Dolt server / bd-managed processes.
+        "TestExternallyManagedFreshStartAllowsExistingDatabase"
+        "TestInitRemoteCloneOnAConfigPort"
+      ];
+    in
+    [
+      # The cmd/bd suite takes longer than go test's default 10m timeout.
+      "-timeout=60m"
+      "-skip=^(${lib.concatStringsSep "|" skippedTests})$"
+    ];
 
   postInstall = ''
     wrapProgram $out/bin/bd \
