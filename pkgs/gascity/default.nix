@@ -68,6 +68,7 @@ buildGoModule (finalAttrs: {
 
   passthru.tests.version = testers.testVersion {
     package = finalAttrs.finalPackage;
+    command = "gc version";
     version = finalAttrs.version;
   };
 
