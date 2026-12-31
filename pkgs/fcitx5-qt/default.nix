@@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
       --replace \$"{CMAKE_INSTALL_QT${majorVersion}PLUGINDIR}" $out/${qt6.qtbase.qtPluginPrefix}
   '';
 
+  cmakeEntries = {
+    ECM_DIR = "${kdePackages.extra-cmake-modules}/share/ECM/cmake";
+  };
+
   cmakeFlags = [
     "-DENABLE_QT4=OFF"
     "-DENABLE_QT5=OFF"

@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
     gettext
   ];
 
+  cmakeEntries = {
+    ECM_DIR = "${kdePackages.extra-cmake-modules}/share/ECM/cmake";
+  };
+
   buildInputs = [
     fcitx5
     libhangul
