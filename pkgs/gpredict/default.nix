@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpredict";
-  version = "2.6";
+  version = "2.8";
 
   src = fetchFromGitHub {
     owner = "csete";
     repo = "gpredict";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OlE0NycV/4h6LA+BnRxfBo0+9yWMM4qEHrs+mVx04do=";
+    hash = "sha256-NbImlmYcE8TiTJvEZlxWE78k9YqhdNVSg7eqWTM1nHY=";
   };
 
   strictDeps = true;
