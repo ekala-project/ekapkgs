@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "scaleway-cli";
-  version = "2.69.0";
+  version = "2.70.0";
 
   src = fetchFromGitHub {
     owner = "scaleway";
     repo = "scaleway-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tscQEKEoprQGsYpZpE1k/GAteGE9S2u+t3QZTEp9NVk=";
+    hash = "sha256-xZVci+l1ijeJUizxoRSeu3QIzGpiux5vnFUFrixEJfs=";
   };
 
-  vendorHash = "sha256-pUfdFZ3RbiK2E/eEiPKhPG9BHfmgHSsIPMkGoIiLEZA=";
+  vendorHash = "sha256-yo17ZFVPdZCXFllau2jvJOun6PLxF2ZBnxtKzesB/Yk=";
 
   env.CGO_ENABLED = 0;
 
