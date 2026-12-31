@@ -21,14 +21,14 @@ let
   platform = platformMap.${system} or (throw "qwen-code: unsupported system ${system}");
 
   hashes = {
-    x86_64-linux = "sha256-Nu1KxG5iH+gNzoenQzBiyvZeqorORh58577SLIIfuh4=";
-    aarch64-linux = "sha256-o53WYmSNZfVJF7PfaBBx676NfjKYt7UuVg0rxnxo9GU=";
-    aarch64-darwin = "sha256-lRMdNAvvPm5zn/la/Jdt+Rr5aD7Vi+Z6Lof2+Ot3hHQ=";
+    x86_64-linux = "sha256-IN/nu6RFBgPWnTm5giUdH9E07gA8YO/JBg/Fjrj4Qn0=";
+    aarch64-linux = "sha256-qKCc6TIOWCqQ3a6wHjUKe0VaS9IVusrsrC7eAuajEe4=";
+    aarch64-darwin = "sha256-PZMkWuR/OA9RyBGamEzrHWfcDoKK+FSmIJqnPpaSs0E=";
   };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "qwen-code";
-  version = "0.35.0";
+  version = "0.35.1";
 
   src = fetchurl {
     url = "https://github.com/QwenLM/qwen-code/releases/download/v${finalAttrs.version}/qwen-code-${platform}.tar.gz";
