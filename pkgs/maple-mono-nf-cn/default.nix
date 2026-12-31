@@ -7,11 +7,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "maple-mono-nf-cn";
-  version = "7.9";
+  version = "8.0";
 
   src = fetchurl {
     url = "https://github.com/subframe7536/maple-font/releases/download/v${finalAttrs.version}/MapleMono-NF-CN.zip";
-    hash = "sha256-r5E7YyKQU0iz9Q5Dl/7cNbOogNte/8znlpADBR3NPpQ=";
+    hash = "sha256-P/GEZ/D/5yfJN3ElbbjYzQoaMphKeP7rg6XhEvahQaA=";
   };
 
   sourceRoot = ".";
