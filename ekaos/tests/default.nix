@@ -96,6 +96,9 @@
   # Redis default instance and named servers
   redis = pkgs.ekaosTest ./redis.nix;
 
+  # PostgreSQL extensions, initdb args and pg_hba/pg_ident precedence
+  postgresql = pkgs.ekaosTest ./postgresql.nix;
+
   # ekapkgs-serve binary cache behind Caddy
   ekapkgs-serve = pkgs.ekaosTest ./ekapkgs-serve.nix;
 
