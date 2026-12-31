@@ -9,6 +9,7 @@
   openssl,
   git,
   tzdata,
+  util-linux,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -35,7 +36,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # disable warnings as errors for aws-lc-sys in checkPhase
   env.NIX_CFLAGS_COMPILE = "-Wno-error";
 
-  nativeCheckInputs = [ git ];
+  nativeCheckInputs = [
+    git
+  ]
+  # A nix_backend interrupt test detaches a grandchild with setsid.
+  ++ lib.optional stdenv.hostPlatform.isLinux util-linux;
 
   # The tests share one fixture tree (upstream runs each in its own process
   # with nextest), so they race each other when run as threads.
@@ -56,6 +61,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # and not group/world writable, which the sandbox's /build is not.
     "plugins::system_plugins::tests::"
     "config::config_file::typed_consent::tests::ownership_checks_"
+    # Same check for the Nix backend's store root, installation parents and
+    # launcher directories: the sandbox's / belongs to the overflow uid.
+    "backend::nix_backend::flake::run::tests::"
+    "backend::nix_backend::install::tests::standalone_retirement_excludes_collection_until_the_prefix_is_gone"
+    "backend::nix_backend::roots::"
+    "packages::nix::tests::"
+    "cli::flake_args::tests::build_hook_command_skips_excluded_wrapper_dir_after_hook"
     # Sets the setuid bit, which the sandbox forbids.
     "system_install::tests::archive_boundary"
     # Finds the vendored-sources registry cargoSetupHook writes to
@@ -65,6 +77,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # (also skipped by upstream's own Nix build for spm).
     "backend::gem::tests::unix_wrapper_quotes_paths_with_shell_metacharacters"
     "backend::spm::tests::test_inline_install_command_uses_install_environment"
+    # Run the generated jar launcher (#!/bin/sh, needs readlink) with
+    # PATH=<stub dir>:/usr/bin:/bin.
+    "backend::aqua::lock_candidate_tests::test_wrap_jar_bins_launcher_finds_its_jar_from_another_directory"
+    "backend::aqua::lock_candidate_tests::test_wrap_jar_bins_launcher_resolves_nested_links_physically"
     # Runs its completers with PATH=<stub dir>:/usr/bin:/bin, so their `awk`
     # is missing.
     "cli::completion::shell_name_tests::a_run_completer_does_not_evaluate_the_words_it_is_given"
