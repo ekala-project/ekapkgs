@@ -21,6 +21,10 @@
   xclip,
   libnotify,
   pciutils,
+  python3,
+  curl,
+  dbus,
+  which,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -72,7 +76,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     export CMAKE_BUILD_PARALLEL_LEVEL=$NIX_BUILD_CORES
   '';
 
-  # Audio/voice tests need hardware and downloaded models.
+  nativeCheckInputs = [
+    curl # announce tests fetch a file:// URL with curl
+    dbus # tray tests run under dbus-run-session
+    python3 # waveform tests use a python fake ffmpeg
+    which # daemon history test symlinks `which` into a fake PATH
+  ];
 
   postInstall = ''
     install -Dm644 packaging/completions/voxtype.bash \
