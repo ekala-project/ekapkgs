@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "cli-proxy-api";
-  version = "8.1.41";
+  version = "8.1.43";
 
   src = fetchFromGitHub {
     owner = "router-for-me";
     repo = "CLIProxyAPI";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-88TaQ5OKrIis48Cppn9cXNB3CfpJAv5buzSQAc550/I=";
+    hash = "sha256-3bXE1+gnu9fP8kWtKQyoTbOL+r8E8ylytoF/eMAq0F4=";
   };
 
   vendorHash = "sha256-0Z+YLc70yYGHhsEqqLoHCsZe5n9lIFLiRQ+yzejqDfg=";
