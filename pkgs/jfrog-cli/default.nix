@@ -8,18 +8,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "jfrog-cli";
-  version = "2.134.0";
+  version = "2.140.0";
 
   src = fetchFromGitHub {
     owner = "jfrog";
     repo = "jfrog-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PE0p3j7Yl9JyS2aB9WuMBBX+Pq+7gznjqOg4BEM9R0I=";
+    hash = "sha256-vCJd2Muz2g2KHvac61GmE86R3eCiCGdB9xLTlJ9m/4c=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-Agx9hR3Ab7AQCbT0y5lWwSZRSiluV1YhiJd45KT9Mkc=";
+  vendorHash = "sha256-DZZ1B4/VPGrMvLVob6E/cB9KAa6st3THgPbUwqBwreY=";
 
   checkFlags = "-skip=^(TestReleaseBundle|TestVisibilitySendUsage_RtCurl_E2E)";
 
