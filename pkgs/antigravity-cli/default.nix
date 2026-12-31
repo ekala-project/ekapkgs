@@ -18,14 +18,14 @@ let
   platform = platformMap.${system} or (throw "antigravity-cli: unsupported system ${system}");
 
   hashes = {
-    x86_64-linux = "sha256-igjDHFOSE96icFD3L8LLBAwiyYx60Woh08OStv12oWM=";
-    aarch64-linux = "sha256-WynqkDsxFnLz/JzTb1OGmkzY/mHMMfRoI5S/gEJenN0=";
-    aarch64-darwin = "sha256-H9OvIaJu6jtDhD5lBHzHvj2P5rSruTfuVhGEvLF0XIo=";
+    x86_64-linux = "sha256-W5d2FAAcy5RjdTuJBzx4rSo4yx8o9BFRL58XZOjX9Zc=";
+    aarch64-linux = "sha256-ZOa0oRs1Hmuae90XdjZxzA7Ru0mkOcLQOV1gV5gbEgA=";
+    aarch64-darwin = "sha256-tz7IfqFo3uqDPJA0lN+w22tcv4wGEflSXMqr1gTYAbg=";
   };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "antigravity-cli";
-  version = "1.6.6";
+  version = "1.6.7";
 
   src = fetchurl {
     url = "https://github.com/google-antigravity/antigravity-cli/releases/download/${finalAttrs.version}/agy_cli_${platform}.tar.gz";
