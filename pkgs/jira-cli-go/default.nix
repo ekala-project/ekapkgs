@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "jira-cli-go";
-  version = "1.7.0";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "ankitpokhrel";
     repo = "jira-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NJXLB2N8Kc8Ow6kb2EtPSG+iZ7O4yrhAMi3NFrUuocA=";
+    hash = "sha256-xgHywVzEUsvRYRQ4ZPSk7qr2hi8qaN1DYm5bTUOQ0fc=";
   };
 
-  vendorHash = "sha256-cl+Sfi9WSPy8qOtB13rRiKtQdDC+HC0+FMKpsWbtU2w=";
+  vendorHash = "sha256-ahBc8LTs2kol6BtQYuDXU6qa3hDzrB8Cnlr2aDXEsbc=";
 
   nativeBuildInputs = [ installShellFiles ];
 
