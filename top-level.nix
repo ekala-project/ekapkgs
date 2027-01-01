@@ -526,6 +526,12 @@ final: prev: {
   buildMozillaMach = opts: final.callPackage (import ./build-support/buildMozillaMach opts) { };
   wrapFirefox = final.callPackage ./build-support/buildMozillaMach/wrapFirefox.nix { };
 
+  # lychee >= 0.25 wants include_fragments as a string; corepkgs' tester still
+  # writes a bool. Also brings the relocatable and extraArgs parameters.
+  testers = prev.testers // {
+    inherit (final.callPackage ./build-support/testers/lychee.nix { }) lycheeLinkCheck;
+  };
+
   # speechd-minimal: alias to speechd (ekapkgs speechd lacks libsOnly option)
   speechd-minimal = final.speechd;
 
