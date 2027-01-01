@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ibus-table-chinese";
-  version = "1.8.15";
+  version = "1.8.17";
 
   src = fetchFromGitHub {
     owner = "mike-fabian";
     repo = "ibus-table-chinese";
     tag = finalAttrs.version;
-    hash = "sha256-DjAgtCnGxF8fS38xow9GHggUotoO8prpWKBNJo/a4aQ=";
+    hash = "sha256-Q+QfxkAbHLSFoDcmOb+zCkQjgu4axLiOEsKmRQziVnU=";
   };
 
   nativeBuildInputs = [
