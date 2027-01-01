@@ -314,6 +314,7 @@
   ./programs/rxvt-unicode.nix
   ./programs/screen.nix
   ./programs/smartmontools.nix
+  ./programs/ssh.nix
   ./programs/sshguard.nix
   ./programs/starship.nix
   ./programs/steam.nix
