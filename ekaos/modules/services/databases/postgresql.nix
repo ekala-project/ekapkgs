@@ -47,6 +47,12 @@ let
     ${cfg.settings.extraConfig}
   '';
 
+  port = toString cfg.settings.port;
+
+  # Quote a name as an SQL identifier / string literal.
+  sqlIdent = name: ''"${replaceStrings [ ''"'' ] [ ''""'' ] name}"'';
+  sqlLit = name: "'${replaceStrings [ "'" ] [ "''" ] name}'";
+
 in
 
 {
@@ -86,6 +92,13 @@ in
       type = types.str;
       default = "always";
       description = "Restart policy.";
+    };
+
+    postStart = mkOption {
+      type = types.lines;
+      default = "";
+      internal = true;
+      description = "Post-start script (set automatically).";
     };
 
     systemd = mkOption {
@@ -216,7 +229,7 @@ in
         "myapp"
         "gitea"
       ];
-      description = "Databases to ensure exist after startup.";
+      description = "Databases to create, if missing, once the server has started.";
     };
 
     ensureUsers = mkOption {
@@ -230,13 +243,13 @@ in
             ensureDBOwnership = mkOption {
               type = types.bool;
               default = false;
-              description = "Ensure the user owns a database with the same name.";
+              description = "Make the user the owner of the database with the same name (which must be listed in ensureDatabases).";
             };
           };
         }
       );
       default = [ ];
-      description = "Users to ensure exist after startup.";
+      description = "Login roles to create, if missing, once the server has started.";
     };
   };
 
@@ -260,14 +273,49 @@ in
         openFirewall = cfg.settings.listenAddresses != "localhost";
       };
 
+      # ExecStartPost runs as cfg.user, so psql connects over the Unix
+      # socket with peer authentication as the superuser created by initdb.
+      postStart = mkIf (cfg.ensureDatabases != [ ] || cfg.ensureUsers != [ ]) ''
+        PSQL="${cfg.package}/bin/psql --port=${port} -X -v ON_ERROR_STOP=1 -tA"
+
+        # The service is Type=simple, so wait until the server accepts connections.
+        while ! ${cfg.package}/bin/pg_isready -q --port=${port}; do
+          sleep 0.1
+        done
+
+        ${concatMapStrings (db: ''
+          $PSQL -d postgres -c ${escapeShellArg "SELECT 1 FROM pg_database WHERE datname = ${sqlLit db}"} \
+            | ${pkgs.grep}/bin/grep -q 1 \
+            || $PSQL -d postgres -c ${escapeShellArg "CREATE DATABASE ${sqlIdent db}"}
+        '') cfg.ensureDatabases}
+
+        ${concatMapStrings (user: ''
+          $PSQL -d postgres -c ${escapeShellArg "SELECT 1 FROM pg_roles WHERE rolname = ${sqlLit user.name}"} \
+            | ${pkgs.grep}/bin/grep -q 1 \
+            || $PSQL -d postgres -c ${escapeShellArg "CREATE ROLE ${sqlIdent user.name} LOGIN"}
+          ${optionalString user.ensureDBOwnership ''
+            $PSQL -d postgres -c ${escapeShellArg "ALTER DATABASE ${sqlIdent user.name} OWNER TO ${sqlIdent user.name}"}
+          ''}
+        '') cfg.ensureUsers}
+      '';
+
       systemd = {
         after = [
           "network.target"
           "local-fs.target"
         ];
         wantedBy = [ "multi-user.target" ];
+        # The package's default unix_socket_directories is /run/postgresql;
+        # the server cannot create its socket (and psql cannot connect)
+        # unless that directory exists and is owned by cfg.user.
+        serviceConfig.RuntimeDirectory = "postgresql";
       };
     };
+
+    assertions = map (user: {
+      assertion = user.ensureDBOwnership -> elem user.name cfg.ensureDatabases;
+      message = "services.postgresql.ensureUsers: ensureDBOwnership for '${user.name}' requires '${user.name}' in services.postgresql.ensureDatabases.";
+    }) cfg.ensureUsers;
 
     # Create postgres user and group
     users.users.${cfg.user} = {
@@ -304,11 +352,6 @@ in
               su -s /bin/sh ${cfg.user} -c '${cfg.package}/bin/pg_ctl -D ${cfg.dataDir} -w stop'
             ''}
           fi
-
-          ${optionalString (cfg.ensureDatabases != [ ] || cfg.ensureUsers != [ ]) ''
-            # Ensure databases and users (run after service starts)
-            # This is handled by a post-start hook
-          ''}
         '';
 
     environment.systemPackages = [ cfg.package ];
