@@ -3,6 +3,7 @@
   buildGoModule,
   fetchFromGitHub,
   installShellFiles,
+  gitMinimal,
 }:
 
 buildGoModule (finalAttrs: {
@@ -18,12 +19,30 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-1G+nVpkqNmt9Pes/KH0OrFtuUnscEcHEjnsL1FD4gCw=";
 
-  excludedPackages = [ "./e2etests" ];
+  # ci/ holds release tooling whose tests need a full coreutils PATH
+  excludedPackages = [
+    "./ci"
+    "./e2etests"
+  ];
 
   ldflags = [
     "-s"
     "-w"
     "-X oss.terrastruct.com/d2/lib/version.Version=v${finalAttrs.version}"
+  ];
+
+  # Golden-file tests shell out to git diff
+  nativeCheckInputs = [ gitMinimal ];
+
+  checkFlags = [
+    "-skip=^(${
+      lib.concatStringsSep "|" [
+        # Writes a fake ffmpeg script that calls /bin/sleep
+        "TestVideoEncoderFailuresPreserveDestination"
+        # Runs go list for other platforms, which needs the module proxy
+        "TestRasterPackageHasNoIOCapabilities"
+      ]
+    })$"
   ];
 
   nativeBuildInputs = [
