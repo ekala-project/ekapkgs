@@ -7,7 +7,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "vale";
-  version = "3.33.2";
+  version = "3.34.0";
 
   subPackages = [ "cmd/vale" ];
 
@@ -15,7 +15,7 @@ buildGoModule (finalAttrs: {
     owner = "errata-ai";
     repo = "vale";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tVwx/le3YFp8dXDM7g8wwFiu0KWXgcZUiX21sICmDwo=";
+    hash = "sha256-UFZbaTH9R7aF1q54POrCUn+1UrizVszVgE4hQy0ulPI=";
   };
 
   vendorHash = "sha256-j3uOiSOy9pFz3QWUo0qVWA8hUKDNq78vnzIAzVqTr+g=";
