@@ -74,8 +74,10 @@ in
       helpLine = mkOption {
         type = types.lines;
         default = "";
+        example = "Press <Alt-F2> for another console.";
         description = ''
           Additional help text to show on the login screen after the issue text.
+          It is appended to /etc/issue, so agetty's backslash escapes apply.
         '';
       };
     };
@@ -113,6 +115,13 @@ in
         "systemd/system/systemd-user-sessions.service".source =
           "${config.systemd.package}/example/systemd/system/systemd-user-sessions.service";
       }
+
+      # Shown by agetty below the greeting in /etc/issue
+      (mkIf (cfg.helpLine != "") {
+        "issue".text = mkAfter ''
+          ${cfg.helpLine}
+        '';
+      })
     ];
 
     # Pull each getty into multi-user.target
