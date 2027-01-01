@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "simdutf";
-  version = "9.6.0";
+  version = "9.7.0";
 
   src = fetchFromGitHub {
     owner = "simdutf";
     repo = "simdutf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JJLfLXs9Hpd2anCDfJ17pLvbbDrarYFK7NxDohxHR6Y=";
+    hash = "sha256-tT+DRSOZTj5y4NYH/FnkNJeoP5BLdfrybhM/DfopOfc=";
   };
 
   cmakeEntries = {
