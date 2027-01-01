@@ -2,21 +2,20 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   cmake,
   soapysdr,
   avahi,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "soapyremote";
-  version = "0.5.2-unstable-2024-01-24";
+  version = "0.5.5";
 
   src = fetchFromGitHub {
     owner = "pothosware";
     repo = "SoapyRemote";
-    rev = "54caa5b2af348906607c5516a112057650d0873d";
-    sha256 = "sha256-uekElbcbX2P5TEufWEoP6tgUM/4vxgSQZu8qaBCSo18=";
+    tag = "soapy-remote-${finalAttrs.version}";
+    hash = "sha256-wsMHIjkrKq+1UmkLwraCZdh80Os12RcjAr9yaZ2Efcw=";
   };
 
   nativeBuildInputs = [
@@ -27,13 +26,6 @@ stdenv.mkDerivation {
   buildInputs = [
     soapysdr
     avahi
-  ];
-
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/pothosware/SoapyRemote/commit/40c3ef9053b63885b7444ce7e9ef00d2c7964c9d.patch";
-      hash = "sha256-kEx4gge+AQW/LSUyo+aWXlqDzXjoxCfn3pi2mk5xsNI=";
-    })
   ];
 
   cmakeEntries = {
@@ -51,4 +43,4 @@ stdenv.mkDerivation {
     platforms = lib.platforms.unix;
     mainProgram = "SoapySDRServer";
   };
-}
+})
