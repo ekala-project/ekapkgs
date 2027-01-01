@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cimg";
-  version = "4.1.1";
+  version = "4.1.2";
 
   src = fetchFromGitHub {
     owner = "GreycLab";
     repo = "CImg";
     tag = "v.${finalAttrs.version}";
-    hash = "sha256-tHjE4e7qUv1kbwzBHCbB4dh7UIzcGQhUS5rFQbbmxEE=";
+    hash = "sha256-12JSR6NdwOrIVHaaTH3pJlOhCANy8g1IE8MzifAKrE4=";
   };
 
   outputs = [
