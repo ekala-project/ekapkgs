@@ -93,6 +93,9 @@
   # Caddy reverse proxy
   caddy = pkgs.ekaosTest ./caddy.nix;
 
+  # Redis default instance and named servers
+  redis = pkgs.ekaosTest ./redis.nix;
+
   # ekapkgs-serve binary cache behind Caddy
   ekapkgs-serve = pkgs.ekaosTest ./ekapkgs-serve.nix;
 
