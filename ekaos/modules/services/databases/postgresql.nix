@@ -11,14 +11,45 @@ with lib;
 let
   cfg = config.services.postgresql;
 
-  # Generate pg_hba.conf
+  # PostgreSQL with the configured extensions. The package is patched to
+  # resolve its share/lib directories relative to the (symlinked) binary, so a
+  # plain buildEnv is enough to make extensions visible to the server.
+  extensions = cfg.extensions cfg.package.pkgs;
+  finalPackage =
+    if extensions == [ ] then
+      cfg.package
+    else
+      pkgs.buildEnv {
+        name = "${cfg.package.pname}-and-plugins-${cfg.package.version}";
+        paths = extensions ++ [
+          cfg.package
+          (getMan cfg.package)
+        ];
+        pathsToLink = [
+          "/"
+          "/bin"
+          "/share/postgresql/extension"
+          "/share/postgresql/timezonesets"
+          "/share/postgresql/tsearch_data"
+        ];
+        passthru = {
+          inherit (cfg.package) pkgs psqlSchema version;
+          installedExtensions = extensions;
+        };
+      };
+
+  # Generate pg_hba.conf. Rules from `authentication` come first: pg_hba.conf
+  # is first-match, so they take precedence over the built-in defaults.
   pgHbaConf = pkgs.writeText "pg_hba.conf" ''
+    ${cfg.authentication}
     # TYPE  DATABASE        USER            ADDRESS                 METHOD
     local   all             all                                     ${cfg.settings.authentication.local}
     host    all             all             127.0.0.1/32            ${cfg.settings.authentication.host}
     host    all             all             ::1/128                 ${cfg.settings.authentication.host}
     ${cfg.settings.authentication.extraRules}
   '';
+
+  pgIdentConf = pkgs.writeText "pg_ident.conf" cfg.identMap;
 
   # Generate postgresql.conf
   pgConf = pkgs.writeText "postgresql.conf" ''
@@ -32,6 +63,7 @@ let
 
     # Authentication
     hba_file = '${pgHbaConf}'
+    ${optionalString (cfg.identMap != "") "ident_file = '${pgIdentConf}'"}
 
     # Logging
     log_destination = '${cfg.settings.logDestination}'
@@ -119,6 +151,69 @@ in
       type = types.package;
       default = pkgs.postgresql;
       description = "PostgreSQL package to use.";
+    };
+
+    extensions = mkOption {
+      type = with types; coercedTo (listOf path) (path: _ignorePg: path) (functionTo (listOf path));
+      default = _: [ ];
+      example = literalExpression "ps: with ps; [ postgis pgvector ]";
+      description = ''
+        PostgreSQL extensions to install alongside the server. Takes a list
+        of packages or a function receiving the extension scope of
+        {option}`package` (`package.pkgs`).
+      '';
+    };
+
+    finalPackage = mkOption {
+      type = types.package;
+      readOnly = true;
+      default = finalPackage;
+      defaultText = "config.services.postgresql.package with config.services.postgresql.extensions";
+      description = "The PostgreSQL package with {option}`extensions` included (read-only).";
+    };
+
+    authentication = mkOption {
+      type = types.lines;
+      default = "";
+      example = ''
+        local   all  all                peer map=superuser_map
+        hostssl app  app  10.0.0.0/8    scram-sha-256
+      '';
+      description = ''
+        pg_hba.conf rules placed *before* the default rules generated from
+        {option}`settings.authentication`. pg_hba.conf is first-match, so
+        these rules take precedence over the defaults (unlike
+        {option}`settings.authentication.extraRules`, which is appended
+        after them).
+      '';
+    };
+
+    identMap = mkOption {
+      type = types.lines;
+      default = "";
+      example = ''
+        superuser_map  root      postgres
+        superuser_map  postgres  postgres
+      '';
+      description = ''
+        User name maps written to pg_ident.conf (`MAPNAME SYSTEM-USERNAME
+        PG-USERNAME`), referenced from pg_hba.conf rules with `map=`.
+        pg_ident.conf is only configured when this is non-empty.
+      '';
+    };
+
+    initdbArgs = mkOption {
+      type = types.listOf types.str;
+      default = [ ];
+      example = [
+        "--data-checksums"
+        "--encoding=UTF8"
+        "--locale=C.UTF-8"
+      ];
+      description = ''
+        Extra arguments passed to `initdb` when the data directory is first
+        initialised. Changing this has no effect on an existing cluster.
+      '';
     };
 
     dataDir = mkOption {
@@ -256,7 +351,7 @@ in
   config = mkIf cfg.enable {
     # Define the PostgreSQL service
     services.postgresql = {
-      command = "${cfg.package}/bin/postgres";
+      command = "${finalPackage}/bin/postgres";
       args = [
         "-D"
         cfg.dataDir
@@ -276,10 +371,10 @@ in
       # ExecStartPost runs as cfg.user, so psql connects over the Unix
       # socket with peer authentication as the superuser created by initdb.
       postStart = mkIf (cfg.ensureDatabases != [ ] || cfg.ensureUsers != [ ]) ''
-        PSQL="${cfg.package}/bin/psql --port=${port} -X -v ON_ERROR_STOP=1 -tA"
+        PSQL="${finalPackage}/bin/psql --port=${port} -X -v ON_ERROR_STOP=1 -tA"
 
         # The service is Type=simple, so wait until the server accepts connections.
-        while ! ${cfg.package}/bin/pg_isready -q --port=${port}; do
+        while ! ${finalPackage}/bin/pg_isready -q --port=${port}; do
           sleep 0.1
         done
 
@@ -343,17 +438,25 @@ in
           # Initialize database if not already done
           if [ ! -f ${cfg.dataDir}/PG_VERSION ]; then
             echo "Initializing PostgreSQL database..."
-            su -s /bin/sh ${cfg.user} -c '${cfg.package}/bin/initdb -D ${cfg.dataDir}'
+            su -s /bin/sh ${cfg.user} -c ${escapeShellArg "${finalPackage}/bin/initdb ${
+              escapeShellArgs (
+                [
+                  "-D"
+                  cfg.dataDir
+                ]
+                ++ cfg.initdbArgs
+              )
+            }"}
 
             ${optionalString (cfg.initialScript != null) ''
               echo "Running initial script..."
-              su -s /bin/sh ${cfg.user} -c '${cfg.package}/bin/pg_ctl -D ${cfg.dataDir} -w start'
-              su -s /bin/sh ${cfg.user} -c '${cfg.package}/bin/psql -f ${cfg.initialScript}'
-              su -s /bin/sh ${cfg.user} -c '${cfg.package}/bin/pg_ctl -D ${cfg.dataDir} -w stop'
+              su -s /bin/sh ${cfg.user} -c '${finalPackage}/bin/pg_ctl -D ${cfg.dataDir} -w start'
+              su -s /bin/sh ${cfg.user} -c '${finalPackage}/bin/psql -f ${cfg.initialScript}'
+              su -s /bin/sh ${cfg.user} -c '${finalPackage}/bin/pg_ctl -D ${cfg.dataDir} -w stop'
             ''}
           fi
         '';
 
-    environment.systemPackages = [ cfg.package ];
+    environment.systemPackages = [ finalPackage ];
   };
 }
