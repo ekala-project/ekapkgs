@@ -6,13 +6,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "witr";
-  version = "0.4.0";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "pranshuparmar";
     repo = "witr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QWavAUfjVAQnD7ld5piS9iNd+J5r9lFLcsKdBc7bysc=";
+    hash = "sha256-zc7g3DW4hiX4G2bELgRLeUXNaChjZ+tzuUAewKe88bk=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
