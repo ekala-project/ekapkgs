@@ -11,13 +11,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "crit";
-  version = "0.25.1";
+  version = "0.26.0";
 
   src = fetchFromGitHub {
     owner = "tomasz-tomczyk";
     repo = "crit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EI20ADIkU7PnxPVCiHV6D4pIev3ab+vWZAfQcML+CCs=";
+    hash = "sha256-Ry5zxc2xddxjXi8IE8lxqPm/HTn7cDI0/vgDk/fNU6Q=";
   };
 
   vendorHash = "sha256-WUTBKcMEnOnMnHsABjP2iKr1pNJcHfG7RNw7cBx0Hl4=";
