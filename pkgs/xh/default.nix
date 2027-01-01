@@ -7,6 +7,7 @@
   withNativeTls ? true,
   stdenv,
   openssl,
+  cacert,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -30,6 +31,32 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = lib.optionals (withNativeTls && !stdenv.hostPlatform.isDarwin) [ openssl ];
+
+  # The HTTP client loads a CA bundle even for plain-HTTP tests
+  nativeCheckInputs = [ cacert ];
+
+  checkFlags = map (t: "--skip=${t}") [
+    # Require network access
+    "compress_request_body_online"
+    "digest_auth_with_response_meta"
+    "http1_0"
+    "http1_1"
+    "http2"
+    "native_tls_works"
+    "successful_digest_auth"
+    "unsuccessful_digest_auth"
+    "unsupported_tls_version_rustls"
+    "use_ipv4"
+    # Expect warnings on stderr, which xh does not print in the sandbox
+    # (they do appear when running the built binary)
+    "cases::compress_request_body::dont_compress_request_body_if_content_encoding_have_value"
+    "cases::download::it_refuses_to_combine_continue_and_range"
+    "cases::logging::checked_status_is_printed_with_single_quiet"
+    "cases::logging::warning_for_invalid_redirect"
+    "cases::logging::warning_for_non_utf8_redirect"
+    "check_status_warning"
+    "warn_for_filename_tag_on_body"
+  ];
 
   env = {
     OPENSSL_NO_VENDOR = 1;
