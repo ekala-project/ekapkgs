@@ -137,7 +137,15 @@ in
       extraConfig = mkOption {
         type = types.lines;
         default = "";
-        description = "Additional lines appended to libvirtd.conf.";
+        example = ''
+          unix_sock_group = "libvirt"
+          unix_sock_rw_perms = "0770"
+        '';
+        description = ''
+          Contents of the libvirtd.conf passed to libvirtd with `--config`.
+          When empty, libvirtd reads /var/lib/libvirt/libvirtd.conf (the
+          package's sysconfdir) as before.
+        '';
       };
     };
 
@@ -235,6 +243,10 @@ in
       # In the foreground: with --daemon the main process exits at once and
       # systemd treats the service as stopped.
       command = "${cfg.package}/bin/libvirtd";
+      args = optionals (cfg.extraConfig != "") [
+        "--config"
+        "${pkgs.writeText "libvirtd.conf" cfg.extraConfig}"
+      ];
       user = "root";
       restartPolicy = "on-failure";
 
