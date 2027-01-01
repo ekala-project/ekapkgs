@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ibus-m17n";
-  version = "1.4.42";
+  version = "1.4.43";
 
   src = fetchFromGitHub {
     owner = "ibus";
     repo = "ibus-m17n";
     tag = finalAttrs.version;
-    hash = "sha256-esGSwGxf+8eMwaQ1quJRRn9jlui98oDRrTy4lrejCTM=";
+    hash = "sha256-9Sx/6BDGnT0fy59MLhRIR++rqP8pdvVwOI5gnEWvqjM=";
   };
 
   nativeBuildInputs = [
