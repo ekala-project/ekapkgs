@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "latex2html";
-  version = "2026";
+  version = "2027";
 
   src = fetchFromGitHub {
     owner = "latex2html";
     repo = "latex2html";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qsCmq4ZMnOIiHBIU3LjbWlAI+hDf2CUhMszXkh2+RhY=";
+    hash = "sha256-4qUG21mGxqLOXDCp0lL/IYvWdpZqo8qgEg2rfyuVayE=";
   };
 
   buildInputs = [
