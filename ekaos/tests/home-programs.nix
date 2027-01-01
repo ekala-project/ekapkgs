@@ -75,7 +75,19 @@ let
 
         programs.obs-studio.enable = true;
 
-        programs.vscode.enable = true;
+        programs.vscode = {
+          enable = true;
+          userSettings = {
+            "editor.fontSize" = 14;
+            "files.trimTrailingWhitespace" = true;
+          };
+          keybindings = [
+            {
+              key = "ctrl+shift+t";
+              command = "workbench.action.terminal.new";
+            }
+          ];
+        };
 
         programs.xdg = {
           enable = true;
@@ -84,6 +96,14 @@ let
           dataHome = "$HOME/.local/share";
           stateHome = "$HOME/.local/state";
         };
+      };
+
+      # VSCodium in an FHS wrapper: config dir follows the package
+      home.users.carol.programs.vscode = {
+        enable = true;
+        package = pkgs.vscodium;
+        fhs.enable = true;
+        userTasks.version = "2.0.0";
       };
 
       # Disabled modules should produce no files
@@ -104,6 +124,7 @@ let
 
   alice = result.config.home.users.alice;
   bob = result.config.home.users.bob;
+  carol = result.config.home.users.carol;
 
 in
 {
@@ -148,6 +169,32 @@ in
     check_contains "waybar: config has layer" "$waybar_config" "top"
     check_contains "waybar: config has clock" "$waybar_config" "clock"
     check_contains "waybar: style" "$waybar_style" "font-size: 13px"
+
+    # ── vscode ──
+    vscode_settings=${lib.escapeShellArg alice.file.".config/Code/User/settings.json".text}
+    vscode_keys=${lib.escapeShellArg alice.file.".config/Code/User/keybindings.json".text}
+    check_contains "vscode: settings.json" "$vscode_settings" '"editor.fontSize":14'
+    check_contains "vscode: keybindings.json" "$vscode_keys" '"command":"workbench.action.terminal.new"'
+    ${
+      let
+        ok =
+          carol.file ? ".config/VSCodium/User/tasks.json"
+          && !(carol.file ? ".config/VSCodium/User/settings.json")
+          && !(alice.file ? ".config/Code/User/tasks.json")
+          && carol.packages != [ ]
+          && (lib.head carol.packages).name != pkgs.vscodium.name;
+      in
+      if ok then
+        ''
+          echo "PASS: vscode: vscodium dir, fhs wrapper, unset files absent" >> "$results"
+          pass=$((pass + 1))
+        ''
+      else
+        ''
+          echo "FAIL: vscode: vscodium dir, fhs wrapper, unset files absent" >> "$results"
+          fail=$((fail + 1))
+        ''
+    }
 
     # ── neovim aliases ──
     ${
