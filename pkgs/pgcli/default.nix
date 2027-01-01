@@ -6,12 +6,12 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "pgcli";
-  version = "4.7.1";
+  version = "4.8.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-GV0ArplMidQ+2OVw3foKn7YQXmt4Pfwets6psybcM0Y=";
+    hash = "sha256-Yg5FVPNFe1XbFpSSJDSbWqfA6Wju+rnYfGIfMyvr9Vc=";
   };
 
   pythonRelaxDeps = [
