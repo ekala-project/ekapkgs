@@ -10,6 +10,103 @@ with lib;
 
 let
   cfg = config.services.syncthing;
+
+  jsonFormat = pkgs.formats.json { };
+
+  guiPort = toInt (last (splitString ":" cfg.guiAddress));
+
+  # REST API representation of the declarative settings
+  devices = mapAttrsToList (
+    _: d:
+    removeAttrs d [ "id" ]
+    // {
+      deviceID = d.id;
+    }
+  ) cfg.settings.devices;
+
+  folders = mapAttrsToList (
+    _: f:
+    removeAttrs f [ "enable" ]
+    // {
+      devices = map (name: { deviceID = cfg.settings.devices.${name}.id; }) f.devices;
+    }
+  ) (filterAttrs (_: f: f.enable) cfg.settings.folders);
+
+  hasSettings =
+    cfg.settings.devices != { }
+    || cfg.settings.folders != { }
+    || cfg.settings.options != { }
+    || cfg.settings.gui != { };
+
+  jq = "${pkgs.jq}/bin/jq";
+
+  jsonFile = name: value: pkgs.writeText "syncthing-${name}.json" (builtins.toJSON value);
+
+  # Push `items` to /rest/config/<kind> one object at a time (POST adds or
+  # replaces), then, when overriding, delete entries that are not declared.
+  # The local device is never deleted.
+  syncItems =
+    kind: idKey: items: override:
+    let
+      file = jsonFile kind items;
+    in
+    ''
+      ${jq} -c '.[]' ${file} | while read -r item; do
+        curl -X POST -d "$item" "$base/config/${kind}" >/dev/null
+      done
+    ''
+    + optionalString override ''
+      curl "$base/config/${kind}" |
+        ${jq} -r --slurpfile new ${file} --arg me "$myID" \
+          '.[].${idKey} | select(. != $me and (. as $id | $new[0] | map(.${idKey}) | index($id)) == null)' |
+        while read -r id; do
+          curl -X DELETE "$base/config/${kind}/$id" >/dev/null
+        done
+    '';
+
+  patchSection =
+    section: value:
+    optionalString (value != { }) ''
+      curl -X PATCH -d @${jsonFile section value} "$base/config/${section}" >/dev/null
+    '';
+
+  # Applies cfg.settings through the REST API once syncthing is up
+  initScript = pkgs.writeShellScript "syncthing-init" ''
+    set -euo pipefail
+
+    configXml=${escapeShellArg "${cfg.configDir}/config.xml"}
+    until [ -s "$configXml" ]; do sleep 1; done
+    apiKey=$(${pkgs.sed}/bin/sed -n 's:.*<apikey>\(.*\)</apikey>.*:\1:p' "$configXml")
+
+    curl() {
+      ${pkgs.curl}/bin/curl -sSfL -H "X-API-Key: $apiKey" \
+        --retry 1000 --retry-delay 1 --retry-all-errors "$@"
+    }
+    base=${escapeShellArg "http://${cfg.guiAddress}/rest"}
+
+    myID=$(curl "$base/system/status" | ${jq} -r .myID)
+
+    ${syncItems "devices" "deviceID" devices cfg.overrideDevices}
+    ${syncItems "folders" "id" folders cfg.overrideFolders}
+    ${patchSection "options" cfg.settings.options}
+    ${patchSection "gui" cfg.settings.gui}
+
+    if curl "$base/config/restart-required" | ${jq} -e .requiresRestart >/dev/null; then
+      curl -X POST "$base/system/restart" >/dev/null
+    fi
+  '';
+
+  installFile = src: dest: ''
+    ${pkgs.coreutils}/bin/install -D -m 400 -o ${escapeShellArg cfg.user} -g ${escapeShellArg cfg.group} \
+      ${escapeShellArg src} ${escapeShellArg "${cfg.configDir}/${dest}"}
+  '';
+
+  # Runs as root (ExecStartPre=+) so cert/key may be root-only
+  installKeys = pkgs.writeShellScript "syncthing-install-keys" ''
+    set -eu
+    ${optionalString (cfg.cert != null) (installFile cfg.cert "cert.pem")}
+    ${optionalString (cfg.key != null) (installFile cfg.key "key.pem")}
+  '';
 in
 
 {
@@ -41,6 +138,7 @@ in
 
     user = mkOption {
       type = types.str;
+      default = "syncthing";
       description = "User to run Syncthing as.";
     };
 
@@ -104,6 +202,161 @@ in
       default = false;
       description = "Whether to open the firewall for Syncthing sync and discovery ports.";
     };
+
+    extraFlags = mkOption {
+      type = types.listOf types.str;
+      default = [ ];
+      example = [ "--reset-deltas" ];
+      description = "Extra flags passed to `syncthing serve`.";
+    };
+
+    cert = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      description = ''
+        Path to the device certificate (`cert.pem`), copied into configDir
+        at start. Together with `key` it determines the device ID.
+      '';
+    };
+
+    key = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      description = ''
+        Path to the device private key (`key.pem`), copied into configDir
+        at start. Read as root, so it may be root-only.
+      '';
+    };
+
+    overrideDevices = mkOption {
+      type = types.bool;
+      default = true;
+      description = ''
+        Whether to delete devices that are not declared in
+        `settings.devices`, such as ones added through the web GUI. The
+        local device is always kept. Only takes effect when `settings` is
+        non-empty.
+      '';
+    };
+
+    overrideFolders = mkOption {
+      type = types.bool;
+      default = true;
+      description = ''
+        Whether to delete folders that are not declared in
+        `settings.folders`, such as ones added through the web GUI. Only
+        takes effect when `settings` is non-empty.
+      '';
+    };
+
+    settings = mkOption {
+      default = { };
+      description = ''
+        Declarative Syncthing configuration, applied through the REST API by
+        `syncthing-init.service` after Syncthing starts. Names mirror the
+        REST config objects, see https://docs.syncthing.net/users/config.html.
+      '';
+      type = types.submodule {
+        options = {
+          options = mkOption {
+            type = types.attrsOf jsonFormat.type;
+            default = { };
+            example = {
+              relaysEnabled = false;
+              urAccepted = -1;
+            };
+            description = "Global options (`/rest/config/options`).";
+          };
+
+          gui = mkOption {
+            type = types.attrsOf jsonFormat.type;
+            default = { };
+            example = {
+              theme = "black";
+            };
+            description = "GUI options (`/rest/config/gui`).";
+          };
+
+          devices = mkOption {
+            default = { };
+            description = "Peer devices, keyed by name.";
+            type = types.attrsOf (
+              types.submodule (
+                { name, ... }:
+                {
+                  freeformType = jsonFormat.type;
+                  options = {
+                    id = mkOption {
+                      type = types.str;
+                      description = "Device ID.";
+                    };
+                    name = mkOption {
+                      type = types.str;
+                      default = name;
+                      description = "Device name.";
+                    };
+                    autoAcceptFolders = mkOption {
+                      type = types.bool;
+                      default = false;
+                      description = "Whether to automatically accept folders this device shares.";
+                    };
+                  };
+                }
+              )
+            );
+          };
+
+          folders = mkOption {
+            default = { };
+            description = "Shared folders, keyed by name.";
+            type = types.attrsOf (
+              types.submodule (
+                { name, ... }:
+                {
+                  freeformType = jsonFormat.type;
+                  options = {
+                    enable = mkOption {
+                      type = types.bool;
+                      default = true;
+                      description = "Whether to share this folder.";
+                    };
+                    path = mkOption {
+                      type = types.str;
+                      description = "Local path of the folder.";
+                    };
+                    id = mkOption {
+                      type = types.str;
+                      default = name;
+                      description = "Folder ID; must match on all devices.";
+                    };
+                    label = mkOption {
+                      type = types.str;
+                      default = name;
+                      description = "Folder label shown in the GUI.";
+                    };
+                    type = mkOption {
+                      type = types.enum [
+                        "sendreceive"
+                        "sendonly"
+                        "receiveonly"
+                        "receiveencrypted"
+                      ];
+                      default = "sendreceive";
+                      description = "Folder type.";
+                    };
+                    devices = mkOption {
+                      type = types.listOf types.str;
+                      default = [ ];
+                      description = "Names of devices from `settings.devices` to share with.";
+                    };
+                  };
+                }
+              )
+            );
+          };
+        };
+      };
+    };
   };
 
   config = mkIf cfg.enable {
@@ -116,7 +369,8 @@ in
         "--config=${cfg.configDir}"
         "--data=${cfg.dataDir}"
         "--gui-address=${cfg.guiAddress}"
-      ];
+      ]
+      ++ cfg.extraFlags;
       restartPolicy = "on-failure";
 
       environment = {
@@ -126,7 +380,7 @@ in
 
       ports = {
         gui = {
-          port = 8384;
+          port = guiPort;
           protocol = "tcp";
           transport = "http";
           hostname = null;
@@ -184,6 +438,42 @@ in
       systemd = {
         after = [ "network.target" ];
         wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          # Exit codes 3 and 4 request a restart (e.g. after a config change
+          # through the REST API); with --no-restart systemd does it.
+          SuccessExitStatus = "3 4";
+          RestartForceExitStatus = "3 4";
+        }
+        // optionalAttrs (cfg.cert != null || cfg.key != null) {
+          ExecStartPre = "+${installKeys}";
+        };
+      };
+    };
+
+    assertions = flatten (
+      mapAttrsToList (
+        fname: f:
+        map (dev: {
+          assertion = cfg.settings.devices ? ${dev};
+          message = "services.syncthing.settings.folders.${fname}.devices references unknown device '${dev}'.";
+        }) f.devices
+      ) cfg.settings.folders
+    );
+
+    # Internal helper unit (like NixOS's syncthing-init)
+    systemd.services.syncthing-init = mkIf hasSettings {
+      description = "Apply declarative Syncthing configuration";
+      after = [ "syncthing.service" ];
+      wantedBy = [
+        "multi-user.target"
+        "syncthing.service"
+      ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        User = cfg.user;
+        Group = cfg.group;
+        ExecStart = "${initScript}";
       };
     };
 
@@ -200,10 +490,19 @@ in
 
     environment.systemPackages = [ cfg.package ];
 
-    system.activationScripts.syncthing = stringAfter [ "etc" "users" ] ''
-      mkdir -p ${cfg.configDir}
-      chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}
-      chmod 700 ${cfg.dataDir}
-    '';
+    tmpfiles.rules = [
+      {
+        type = "directory";
+        path = cfg.dataDir;
+        mode = "0700";
+        inherit (cfg) user group;
+      }
+      {
+        type = "directory";
+        path = cfg.configDir;
+        mode = "0700";
+        inherit (cfg) user group;
+      }
+    ];
   };
 }
