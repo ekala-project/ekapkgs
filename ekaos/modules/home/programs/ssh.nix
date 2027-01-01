@@ -4,6 +4,11 @@
 # Generates ~/.ssh/config from matchBlocks, global options, and
 # extraConfig.
 #
+# ssh uses the first value it finds for each option, so the file is
+# ordered from most to least specific: Host blocks (alphabetically),
+# then Match blocks, then "Host *" blocks, and finally a trailing
+# "Host *" section holding the global options and extraConfig.
+#
 # Usage:
 #   home.users.alice.programs.ssh = {
 #     enable = true;
@@ -22,7 +27,7 @@
 #       VisualHostKey yes
 #     '';
 #   };
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 let
   inherit (lib)
@@ -33,9 +38,22 @@ let
     concatStringsSep
     mapAttrsToList
     optional
-    optionalString
     literalExpression
+    partition
     ;
+
+  boolToYesNo = b: if b then "yes" else "no";
+
+  # Values for ControlMaster
+  controlMasterType = types.nullOr (
+    types.enum [
+      "yes"
+      "no"
+      "ask"
+      "auto"
+      "autoask"
+    ]
+  );
 
   # SSH match block submodule
   matchBlockOpts =
@@ -46,6 +64,82 @@ let
           type = types.str;
           default = name;
           description = "Host pattern for this block. Defaults to the attribute name.";
+        };
+
+        match = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "host *.corp exec \"test -f ~/.vpn-up\"";
+          description = ''
+            Criteria for a `Match` block. When set, the block is written
+            as `Match <criteria>` and `host` is ignored.
+          '';
+        };
+
+        certificateFile = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "~/.ssh/id_ed25519-cert.pub";
+          description = "Path to the user certificate for this host.";
+        };
+
+        sendEnv = mkOption {
+          type = types.listOf types.str;
+          default = [ ];
+          example = [
+            "LANG"
+            "LC_*"
+          ];
+          description = "Environment variables to send to the server (SendEnv).";
+        };
+
+        setEnv = mkOption {
+          type = types.attrsOf types.str;
+          default = { };
+          example = {
+            TERM = "xterm-256color";
+          };
+          description = "Environment variables to set on the server (SetEnv).";
+        };
+
+        dynamicForwards = mkOption {
+          type = types.listOf (
+            types.submodule {
+              options = {
+                address = mkOption {
+                  type = types.str;
+                  default = "localhost";
+                  description = "Bind address.";
+                };
+                port = mkOption {
+                  type = types.port;
+                  description = "Bind port.";
+                };
+              };
+            }
+          );
+          default = [ ];
+          example = literalExpression "[ { port = 1080; } ]";
+          description = "SOCKS proxies (DynamicForward).";
+        };
+
+        controlMaster = mkOption {
+          type = controlMasterType;
+          default = null;
+          description = "ControlMaster setting for this host.";
+        };
+
+        controlPath = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          description = "ControlPath setting for this host.";
+        };
+
+        controlPersist = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "10m";
+          description = "ControlPersist setting for this host.";
         };
 
         hostname = mkOption {
@@ -199,21 +293,29 @@ let
 
   # Format a single match block as SSH config text
   formatMatchBlock =
-    _: block:
+    block:
     let
-      boolToYesNo = b: if b then "yes" else "no";
       lines = [
-        "Host ${block.host}"
+        (if block.match != null then "Match ${block.match}" else "Host ${block.host}")
       ]
       ++ optional (block.hostname != null) "  HostName ${block.hostname}"
       ++ optional (block.user != null) "  User ${block.user}"
       ++ optional (block.port != null) "  Port ${toString block.port}"
       ++ optional (block.identityFile != null) "  IdentityFile ${block.identityFile}"
+      ++ optional (block.certificateFile != null) "  CertificateFile ${block.certificateFile}"
       ++ optional (block.identitiesOnly != null) "  IdentitiesOnly ${boolToYesNo block.identitiesOnly}"
       ++ optional (block.forwardAgent != null) "  ForwardAgent ${boolToYesNo block.forwardAgent}"
       ++ optional (block.forwardX11 != null) "  ForwardX11 ${boolToYesNo block.forwardX11}"
       ++ optional (block.proxyJump != null) "  ProxyJump ${block.proxyJump}"
       ++ optional (block.proxyCommand != null) "  ProxyCommand ${block.proxyCommand}"
+      ++ optional (block.controlMaster != null) "  ControlMaster ${block.controlMaster}"
+      ++ optional (block.controlPath != null) "  ControlPath ${block.controlPath}"
+      ++ optional (block.controlPersist != null) "  ControlPersist ${block.controlPersist}"
+      ++ optional (block.sendEnv != [ ]) "  SendEnv ${concatStringsSep " " block.sendEnv}"
+      ++
+        optional (block.setEnv != { })
+          "  SetEnv ${concatStringsSep " " (mapAttrsToList (k: v: "${k}=\"${v}\"") block.setEnv)}"
+      ++ map (fwd: "  DynamicForward ${fwd.address}:${toString fwd.port}") block.dynamicForwards
       ++ map (
         fwd:
         let
@@ -243,7 +345,12 @@ let
     let
       cfg = config.programs.ssh;
 
-      boolToYesNo = b: if b then "yes" else "no";
+      # Block order: specific Host patterns, Match blocks, then catch-alls
+      blocks = lib.attrValues cfg.matchBlocks;
+      isCatchAll = b: b.match == null && b.host == "*";
+      split1 = partition (b: b.match == null && !isCatchAll b) blocks;
+      split2 = partition (b: b.match != null) split1.wrong;
+      orderedBlocks = split1.right ++ split2.right ++ split2.wrong;
 
       # Global options
       globalLines =
@@ -257,7 +364,13 @@ let
         ++ optional (
           cfg.serverAliveCountMax != null
         ) "ServerAliveCountMax ${toString cfg.serverAliveCountMax}"
-        ++ optional (cfg.compression != null) "Compression ${boolToYesNo cfg.compression}";
+        ++ optional (cfg.compression != null) "Compression ${boolToYesNo cfg.compression}"
+        ++ optional (cfg.controlMaster != null) "ControlMaster ${cfg.controlMaster}"
+        ++ optional (cfg.controlPath != null) "ControlPath ${cfg.controlPath}"
+        ++ optional (cfg.controlPersist != null) "ControlPersist ${cfg.controlPersist}"
+        ++ optional (cfg.userKnownHostsFile != null) "UserKnownHostsFile ${cfg.userKnownHostsFile}";
+
+      defaultsLines = map (l: "  ${l}") globalLines ++ optional (cfg.extraConfig != "") cfg.extraConfig;
 
       # Assemble full config
       sshConfigContent = concatStringsSep "\n" (
@@ -269,17 +382,13 @@ let
 
         ++ optional (cfg.includes != [ ]) ""
 
-        # Global options
-        ++ globalLines
+        # Match blocks, most specific first
+        ++ lib.intersperse "" (map formatMatchBlock orderedBlocks)
 
-        ++ optional (globalLines != [ ]) ""
-
-        # Match blocks
-        ++ mapAttrsToList formatMatchBlock cfg.matchBlocks
-
-        # Extra config
-        ++ optional (cfg.extraConfig != "") ""
-        ++ optional (cfg.extraConfig != "") cfg.extraConfig
+        # Global defaults last, so per-host values take precedence
+        ++ optional (defaultsLines != [ ] && orderedBlocks != [ ]) ""
+        ++ optional (defaultsLines != [ ]) "Host *"
+        ++ defaultsLines
 
         ++ [ "" ]
       );
@@ -287,6 +396,16 @@ let
     {
       options.programs.ssh = {
         enable = mkEnableOption "per-user SSH client configuration";
+
+        package = mkOption {
+          type = types.nullOr types.package;
+          default = null;
+          example = literalExpression "pkgs.openssh";
+          description = ''
+            SSH client package to install for this user. When null, the
+            system ssh is used.
+          '';
+        };
 
         matchBlocks = mkOption {
           type = types.attrsOf (types.submodule matchBlockOpts);
@@ -348,6 +467,34 @@ let
           description = "Whether to enable compression.";
         };
 
+        controlMaster = mkOption {
+          type = controlMasterType;
+          default = null;
+          example = "auto";
+          description = "Global ControlMaster setting (connection sharing).";
+        };
+
+        controlPath = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "~/.ssh/master-%r@%n:%p";
+          description = "Global ControlPath setting.";
+        };
+
+        controlPersist = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "10m";
+          description = "Global ControlPersist setting.";
+        };
+
+        userKnownHostsFile = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "~/.ssh/known_hosts ~/.ssh/known_hosts.d/*";
+          description = "UserKnownHostsFile setting.";
+        };
+
         includes = mkOption {
           type = types.listOf types.str;
           default = [ ];
@@ -358,12 +505,17 @@ let
         extraConfig = mkOption {
           type = types.lines;
           default = "";
-          description = "Additional SSH config appended at the end.";
+          description = ''
+            Additional SSH config, placed in the trailing `Host *`
+            section after the global options. Values here apply only
+            where no earlier block has set them.
+          '';
         };
       };
 
       config = mkIf cfg.enable {
         file.".ssh/config".text = sshConfigContent;
+        packages = optional (cfg.package != null) cfg.package;
       };
     };
 in
