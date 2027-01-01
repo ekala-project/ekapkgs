@@ -14,16 +14,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.12.22";
+  version = "2026.12.23";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/bOEo681nROEiWxR0PszKhooXLVHt6egOuYlX6NOXPE=";
+    hash = "sha256-OHN+TbfOkTe9ocnzwrB6pX92W9zRSDSgs3XhJvCb4JE=";
   };
 
-  cargoHash = "sha256-FmT0mLklUlrX6VRlNXBDXcYmpFnybHbVNkHpmR7XFe8=";
+  cargoHash = "sha256-TijY1Oo+U9ypP5RawHg1NEUhvGAVtBJaRC1qxEiJ2RY=";
 
   nativeBuildInputs = [
     cmake
@@ -65,6 +65,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # launcher directories: the sandbox's / belongs to the overflow uid.
     "backend::nix_backend::flake::run::tests::"
     "backend::nix_backend::install::tests::standalone_retirement_excludes_collection_until_the_prefix_is_gone"
+    "backend::nix_backend::install::tests::an_installation_set_aside_gives_up_only_its_own_copy"
+    "backend::nix_backend::flake::develop::shared::tests::packages_are_found_whatever_the_length_of_the_root"
     "backend::nix_backend::roots::"
     "packages::nix::tests::"
     "cli::flake_args::tests::build_hook_command_skips_excluded_wrapper_dir_after_hook"
