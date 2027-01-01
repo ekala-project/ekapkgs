@@ -11,36 +11,55 @@ with lib;
 let
   cfg = config.services.transmission;
 
-  # Render settings to JSON for settings.json
-  settingsFile = pkgs.writeText "settings.json" (
-    builtins.toJSON (
-      {
-        # Directories
-        download-dir = "${cfg.home}/Downloads";
-        incomplete-dir = "${cfg.home}/.incomplete";
-        incomplete-dir-enabled = true;
+  # Effective settings.json contents (before credentialsFile is merged in)
+  finalSettings = {
+    # Directories
+    download-dir = "${cfg.home}/Downloads";
+    incomplete-dir = "${cfg.home}/.incomplete";
+    incomplete-dir-enabled = true;
 
-        # RPC / web interface
-        rpc-enabled = true;
-        rpc-bind-address = "0.0.0.0";
-        rpc-port = cfg.settings.rpcPort;
-        rpc-whitelist-enabled = cfg.settings.rpcWhitelistEnabled;
-        rpc-whitelist = cfg.settings.rpcWhitelist;
-        rpc-host-whitelist-enabled = false;
+    # RPC / web interface
+    rpc-enabled = true;
+    rpc-bind-address = "0.0.0.0";
+    rpc-port = cfg.settings.rpcPort;
+    rpc-whitelist-enabled = cfg.settings.rpcWhitelistEnabled;
+    rpc-whitelist = cfg.settings.rpcWhitelist;
+    rpc-host-whitelist-enabled = false;
 
-        # Peer settings
-        peer-port = cfg.settings.peerPort;
-        peer-port-random-on-start = false;
+    # Peer settings
+    peer-port = cfg.settings.peerPort;
+    peer-port-random-on-start = false;
 
-        # Protocol
-        dht-enabled = true;
-        pex-enabled = true;
-        utp-enabled = true;
-        encryption = 1;
-      }
-      // cfg.settings.extraSettings
-    )
-  );
+    # Protocol
+    dht-enabled = true;
+    pex-enabled = true;
+    utp-enabled = true;
+    encryption = 1;
+  }
+  // cfg.settings.extraSettings;
+
+  settingsFile = pkgs.writeText "settings.json" (builtins.toJSON finalSettings);
+
+  # Directories transmission expects to exist, derived from the effective
+  # settings so extraSettings overrides are honoured.
+  downloadDirs = [
+    finalSettings.download-dir
+  ]
+  ++ optional (finalSettings.incomplete-dir-enabled or false) finalSettings.incomplete-dir
+  ++ optional (
+    (finalSettings.watch-dir-enabled or false) && finalSettings ? watch-dir
+  ) finalSettings.watch-dir;
+
+  # Runs as root (ExecStartPre=+) so it can read a root-only credentialsFile.
+  # transmission rewrites settings.json when it exits, so it is regenerated
+  # on every start rather than once at activation.
+  writeSettings = pkgs.writeShellScript "transmission-settings" ''
+    set -eu
+    ${pkgs.jq}/bin/jq --slurp add ${settingsFile} ${escapeShellArg cfg.credentialsFile} |
+      ${pkgs.coreutils}/bin/install -D -m 600 \
+        -o ${escapeShellArg cfg.user} -g ${escapeShellArg cfg.group} \
+        /dev/stdin ${escapeShellArg "${cfg.home}/settings.json"}
+  '';
 
 in
 
@@ -131,6 +150,34 @@ in
       description = "Whether to open the peer port in the firewall.";
     };
 
+    openRPCPort = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Whether to open the RPC/web interface port in the firewall.";
+    };
+
+    credentialsFile = mkOption {
+      type = types.str;
+      default = "/dev/null";
+      example = "/var/lib/secrets/transmission/settings.json";
+      description = ''
+        Path to a JSON file merged into settings.json when the daemon starts,
+        for secrets such as `rpc-username` and `rpc-password` that should not
+        end up in the Nix store. Read as root, so it may be root-only.
+      '';
+    };
+
+    downloadDirPermissions = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      example = "0775";
+      description = ''
+        Mode applied to the download, incomplete and watch directories.
+        `null` leaves the default (0755 when created). You may also want to
+        set `umask` in `settings.extraSettings`.
+      '';
+    };
+
     settings = mkOption {
       type = types.submodule {
         options = {
@@ -194,7 +241,7 @@ in
           hostname = null;
           path = "/";
           internal = true;
-          openFirewall = false;
+          openFirewall = cfg.openRPCPort;
           tls = {
             enable = false;
             forceRedirect = true;
@@ -254,6 +301,7 @@ in
           "local-fs.target"
         ];
         wantedBy = [ "multi-user.target" ];
+        serviceConfig.ExecStartPre = "+${writeSettings}";
       };
     };
 
@@ -272,18 +320,20 @@ in
     # Add transmission CLI tools to system packages
     environment.systemPackages = [ cfg.package ];
 
-    # Initialize directories and write settings.json
-    system.activationScripts.transmission = stringAfter [ "etc" "users" ] ''
-      # Create home and download directories
-      mkdir -p ${cfg.home}
-      mkdir -p ${cfg.home}/Downloads
-      mkdir -p ${cfg.home}/.incomplete
-
-      # Write settings.json (transmission reads this on startup)
-      cp ${settingsFile} ${cfg.home}/settings.json
-      chown -R ${cfg.user}:${cfg.group} ${cfg.home}
-      chmod 750 ${cfg.home}
-      chmod 640 ${cfg.home}/settings.json
-    '';
+    # Created before the unit starts; settings.json is written by ExecStartPre
+    tmpfiles.rules = [
+      {
+        type = "directory";
+        path = cfg.home;
+        mode = "0750";
+        inherit (cfg) user group;
+      }
+    ]
+    ++ map (dir: {
+      type = "directory";
+      path = dir;
+      inherit (cfg) user group;
+      mode = cfg.downloadDirPermissions;
+    }) downloadDirs;
   };
 }

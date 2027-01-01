@@ -96,6 +96,9 @@
   # Redis default instance and named servers
   redis = pkgs.ekaosTest ./redis.nix;
 
+  # Transmission BitTorrent daemon
+  transmission = pkgs.ekaosTest ./transmission.nix;
+
   # ekapkgs-serve binary cache behind Caddy
   ekapkgs-serve = pkgs.ekaosTest ./ekapkgs-serve.nix;
 
