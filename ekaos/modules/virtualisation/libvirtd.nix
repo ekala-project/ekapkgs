@@ -115,7 +115,11 @@ in
           "start"
         ];
         default = "start";
-        description = "What to do with running VMs when the host boots.";
+        description = ''
+          Passed to libvirt-guests as ON_BOOT. `start` restarts the guests
+          that were running (or suspended) at the last shutdown; `ignore`
+          only starts guests marked for autostart.
+        '';
       };
 
       onShutdown = mkOption {
@@ -124,7 +128,10 @@ in
           "suspend"
         ];
         default = "suspend";
-        description = "What to do with running VMs when the host shuts down.";
+        description = ''
+          Passed to libvirt-guests as ON_SHUTDOWN: whether running guests are
+          suspended (managed save) or shut down when the host stops.
+        '';
       };
 
       extraConfig = mkOption {
@@ -182,6 +189,18 @@ in
     # libvirt's log and lock daemons, which the QEMU driver connects to.
     services.virtlogd = helperServiceOptions "libvirt logging daemon";
     services.virtlockd = helperServiceOptions "libvirt locking daemon";
+    services.libvirt-guests = helperServiceOptions "libvirt guests suspend/resume service" // {
+      environment = mkOption {
+        type = types.attrsOf types.str;
+        default = { };
+        description = "Environment variables for the service.";
+      };
+      path = mkOption {
+        type = types.listOf types.package;
+        default = [ ];
+        description = "Packages added to the service's PATH.";
+      };
+    };
   };
 
   config = mkIf cfg.enable {
@@ -253,6 +272,38 @@ in
 
     services.virtlogd = helperService "virtlogd";
     services.virtlockd = helperService "virtlockd";
+
+    # Suspends/shuts down guests when the host stops and brings them back at
+    # boot. The libvirt package patches the script to take these settings
+    # from the environment.
+    services.libvirt-guests = {
+      enable = true;
+      command = "${cfg.package}/libexec/libvirt-guests.sh";
+      args = [ "start" ];
+      user = "root";
+      restartPolicy = "never";
+      environment = {
+        ON_BOOT = cfg.onBoot;
+        ON_SHUTDOWN = cfg.onShutdown;
+      };
+      path = [
+        cfg.package
+        pkgs.gawk
+      ];
+      systemd = {
+        after = [ "libvirtd.service" ];
+        requires = [ "libvirtd.service" ];
+        wantedBy = [ "multi-user.target" ];
+        # A configuration switch must not suspend every running guest.
+        restartIfChanged = false;
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStop = "${cfg.package}/libexec/libvirt-guests.sh stop";
+          TimeoutStopSec = 0;
+        };
+      };
+    };
 
     services.dbus.packages = [ cfg.package ];
 
