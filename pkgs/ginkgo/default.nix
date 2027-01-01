@@ -17,6 +17,12 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-B3T1g6w35JKNXU600sD1c2dAIWvMBaUa8xtbCznjERU=";
 
+  # The watch DeltaTracker specs run go list in scratch modules without a
+  # vendor directory; the main module still builds vendored by default.
+  preCheck = ''
+    export GOFLAGS="''${GOFLAGS//-mod=vendor/}"
+  '';
+
   excludedPackages = [
     "integration"
     "types"
