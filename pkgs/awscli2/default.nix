@@ -53,14 +53,14 @@ in
 
 py.pkgs.buildPythonApplication (finalAttrs: {
   pname = "awscli2";
-  version = "2.44.10";
+  version = "2.44.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "aws-cli";
     tag = finalAttrs.version;
-    hash = "sha256-MTf4UXf7I4v2F8CjyVncCPBf/Ohd/gwxOKeGfCBvK3s=";
+    hash = "sha256-oDT8yc4PoAhnZPUuy4yezZr7Xmhnqg89TQ7wCSRAc0o=";
   };
 
   postPatch = ''
