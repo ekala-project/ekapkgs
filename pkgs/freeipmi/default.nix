@@ -10,11 +10,11 @@
 
 stdenv.mkDerivation rec {
   pname = "freeipmi";
-  version = "1.6.19";
+  version = "1.7.1";
 
   src = fetchurl {
     url = "mirror://gnu/freeipmi/${pname}-${version}.tar.gz";
-    sha256 = "sha256-+Vwrc3l8SgNBpCp7PEPvtglUxBMNCCrTSP1A2lVLToU=";
+    sha256 = "sha256-Y42gsvLA9DMuLke8+1ZiYJtaGh5ZiRiR6Qb+3tBcRTU=";
   };
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
