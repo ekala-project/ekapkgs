@@ -16,7 +16,12 @@ let
   settingsJson = pkgs.writeText "ipfs-config-overrides.json" (builtins.toJSON cfg.settings);
 
   # Build daemon args
-  daemonArgs = [ "daemon" ] ++ optional cfg.autoMount "--mount";
+  daemonArgs = [
+    "daemon"
+  ]
+  ++ optional cfg.autoMount "--mount"
+  ++ optional (cfg.defaultMode == "offline") "--offline"
+  ++ optional (cfg.defaultMode == "norouting") "--routing=none";
 
 in
 
@@ -83,12 +88,16 @@ in
       };
 
       defaultMode = mkOption {
-        type = types.str;
+        type = types.enum [
+          "online"
+          "offline"
+          "norouting"
+        ];
         default = "online";
         description = ''
-          Default IPFS daemon mode.
-
-          Common values: "online", "offline", "norouting".
+          Mode the daemon starts in: `online` (default), `offline` (no
+          network, `--offline`) or `norouting` (network but no content
+          routing, `--routing=none`).
         '';
       };
 
