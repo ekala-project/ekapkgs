@@ -25,13 +25,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openimageio";
-  version = "3.2.3.0";
+  version = "3.2.4.0";
 
   src = fetchFromGitHub {
     owner = "AcademySoftwareFoundation";
     repo = "OpenImageIO";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iUEr6w8RqMpVI2PXqTcJ+1ALRP6fUJlo6DI+b24vG9o=";
+    hash = "sha256-Lz4O93MyqgQoi+yYbLGWrD0ZCWQ0+eWzoiYgiBGdexg=";
   };
 
   outputs = [
