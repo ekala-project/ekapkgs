@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ginkgo";
-  version = "2.41.1";
+  version = "2.41.2";
 
   src = fetchFromGitHub {
     owner = "onsi";
     repo = "ginkgo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-T/x/hHwKs7zHt+LqAacknZfBTaV6RB0ELjUAS6Ryyhc=";
+    hash = "sha256-9flt76mIb1RbReeacbNjzLJar16j7r+bhReyUp+/5aA=";
   };
 
-  vendorHash = "sha256-CRtLjxm/EIlRHIOxinsHkSFQlB00jfoBj9QzvteLsqw=";
+  vendorHash = "sha256-B3T1g6w35JKNXU600sD1c2dAIWvMBaUa8xtbCznjERU=";
 
   excludedPackages = [
     "integration"
