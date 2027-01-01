@@ -2,24 +2,31 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  writableTmpDirAsHomeHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "nuclei";
-  version = "3.11.1";
+  version = "3.12.0";
 
   src = fetchFromGitHub {
     owner = "projectdiscovery";
     repo = "nuclei";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iXeMYiri3gwfjXnWgSgGOtcXFqZynSzGXnVIM6hOH5Y=";
+    hash = "sha256-VN4GJQX4oobGbAtsV23QkYzzir9zFKvnjgtGgkcWbpY=";
   };
 
-  vendorHash = "sha256-N7Oj55t5PO17sRkxafbG4UsejjpLBVAoSC5t0R2tD1k=";
+  vendorHash = "sha256-C45oDJvqMA+QvlG7sXfSkRQ0REpv+gP9zzbKdt9vQ3s=";
 
   proxyVendor = true; # hash mismatch between Linux and Darwin
 
   subPackages = [ "cmd/nuclei/" ];
+
+  # Tests create config and state directories under HOME
+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+
+  # Scans with the nuclei-templates repository, which is downloaded at runtime
+  checkFlags = [ "-skip=^TestCLIRunnerGoroutineLeak$" ];
 
   ldflags = [
     "-w"
