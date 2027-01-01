@@ -5,7 +5,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  version = "5.1.1";
+  version = "5.2";
   pname = "buku";
   pyproject = true;
 
@@ -13,7 +13,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "jarun";
     repo = "buku";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-7dxe1GUdBDP/mNfYKkJzKNTgzXLfVQxp4REEkFIh4Bs=";
+    sha256 = "sha256-jCyiNQdsVUxw1eviqbPORv7HgchArovm+49OSU4ktfc=";
   };
 
   nativeBuildInputs = with python3Packages; [
