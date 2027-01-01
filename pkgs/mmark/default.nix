@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "mmark";
-  version = "2.2.52";
+  version = "2.2.55";
 
   src = fetchFromGitHub {
     owner = "mmarkdown";
     repo = "mmark";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-WjsKYL9ipsLp3I3Yd8gxEnF0d7ix9bSZ/6UkUjNnGh0=";
+    hash = "sha256-GEAwqDshQc62naUs8EeYyS6U4tV8ttZ+/w3s9k8wELo=";
   };
 
   vendorHash = "sha256-yDX+y18BhZg3E1SMoHmRJgait3LQg5vdZweeTOh9Pjo=";
