@@ -29,13 +29,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "roxterm";
-  version = "3.18.2";
+  version = "3.18.4";
 
   src = fetchFromGitHub {
     owner = "realh";
     repo = "roxterm";
     tag = finalAttrs.version;
-    hash = "sha256-6izxSEGPu3svO3uRb2oPUm1Mcky9EogIrnadt6czyEk=";
+    hash = "sha256-3TQMiMg0GSumV/Moe7yQ2dWBWRYJOH17/vaY3b2901g=";
   };
 
   nativeBuildInputs = [
