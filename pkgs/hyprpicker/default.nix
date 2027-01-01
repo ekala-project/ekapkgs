@@ -39,6 +39,7 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     cairo
     hyprutils
+    hyprwayland-scanner
     libGL
     libjpeg
     libxkbcommon
