@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
+  gitMinimal,
   writableTmpDirAsHomeHook,
 }:
 buildGoModule (finalAttrs: {
@@ -29,6 +30,8 @@ buildGoModule (finalAttrs: {
   '';
 
   vendorHash = "sha256-sWsD5KtVewiBfAH7FNAj4F52Gj1GtIult69Wz40fFcA=";
+
+  nativeCheckInputs = [ gitMinimal ];
 
   ldflags = [
     "-s"
