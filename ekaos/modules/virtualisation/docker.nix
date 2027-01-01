@@ -10,6 +10,9 @@ with lib;
 
 let
   cfg = config.virtualisation.docker;
+
+  settingsFormat = pkgs.formats.json { };
+  daemonJson = settingsFormat.generate "daemon.json" cfg.daemon.settings;
 in
 
 {
@@ -85,6 +88,26 @@ in
         type = types.bool;
         default = true;
         description = "Whether containers should remain running when the daemon stops.";
+      };
+
+      daemon.settings = mkOption {
+        type = types.submodule { freeformType = settingsFormat.type; };
+        default = { };
+        example = {
+          ipv6 = true;
+          fixed-cidr-v6 = "fd00::/80";
+          log-opts.max-size = "10m";
+        };
+        description = ''
+          Configuration for dockerd, written to {file}`/etc/docker/daemon.json`
+          and passed with `--config-file`. See
+          <https://docs.docker.com/reference/cli/dockerd/#daemon-configuration-file>.
+
+          {option}`storageDriver`, {option}`logDriver` and
+          {option}`liveRestore` are set here with `mkDefault` (dockerd
+          rejects a directive given both as a flag and in the file), so
+          they can also be overridden through this option.
+        '';
       };
 
       extraOptions = mkOption {
@@ -184,17 +207,21 @@ in
 
     environment.systemPackages = [ cfg.package ] ++ cfg.extraPackages;
 
+    virtualisation.docker.daemon.settings = {
+      group = mkDefault "docker";
+      log-driver = mkDefault cfg.logDriver;
+      live-restore = mkDefault cfg.liveRestore;
+      storage-driver = mkIf (cfg.storageDriver != null) (mkDefault cfg.storageDriver);
+    };
+
+    environment.etc."docker/daemon.json".source = daemonJson;
+
     services.docker = {
       enable = true;
       command = "${cfg.package}/bin/dockerd";
-      args = [
-        "--group=docker"
-      ]
-      ++ optional (cfg.storageDriver != null) "--storage-driver=${cfg.storageDriver}"
-      ++ [
-        "--log-driver=${cfg.logDriver}"
-      ]
-      ++ optional cfg.liveRestore "--live-restore";
+      # The store path (not /etc/docker/daemon.json) so that changing the
+      # settings changes the unit.
+      args = [ "--config-file=${daemonJson}" ];
       user = "root";
       restartPolicy = "always";
       systemd = {

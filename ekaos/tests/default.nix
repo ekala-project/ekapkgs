@@ -96,6 +96,9 @@
   # Redis default instance and named servers
   redis = pkgs.ekaosTest ./redis.nix;
 
+  # Docker daemon.settings
+  docker = pkgs.ekaosTest ./docker.nix;
+
   # ekapkgs-serve binary cache behind Caddy
   ekapkgs-serve = pkgs.ekaosTest ./ekapkgs-serve.nix;
 
