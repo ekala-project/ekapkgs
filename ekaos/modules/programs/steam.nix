@@ -19,7 +19,21 @@ in
     package = mkOption {
       type = types.package;
       default = pkgs.steam;
-      description = "Steam package to use.";
+      defaultText = literalExpression "pkgs.steam";
+      # As on NixOS, the final value carries extraPackages, so anything
+      # referring to programs.steam.package gets the same FHS environment.
+      apply =
+        steam:
+        if cfg.extraPackages == [ ] then
+          steam
+        else
+          steam.override (prev: {
+            extraPkgs = p: cfg.extraPackages ++ (prev.extraPkgs or (_: [ ])) p;
+          });
+      description = ''
+        Steam package to use. Its FHS environment is extended with
+        {option}`programs.steam.extraPackages`.
+      '';
     };
 
     remotePlay.openFirewall = mkOption {
@@ -57,7 +71,11 @@ in
     extraPackages = mkOption {
       type = types.listOf types.package;
       default = [ ];
-      description = "Extra packages to include in the Steam FHS environment.";
+      example = literalExpression "[ pkgs.gamescope pkgs.mangohud ]";
+      description = ''
+        Extra packages to include in the Steam FHS environment (passed to
+        the steam package as `extraPkgs`).
+      '';
     };
   };
 
