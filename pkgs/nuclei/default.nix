@@ -25,6 +25,9 @@ buildGoModule (finalAttrs: {
   # Tests create config and state directories under HOME
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
+  # Scans with the nuclei-templates repository, which is downloaded at runtime
+  checkFlags = [ "-skip=^TestCLIRunnerGoroutineLeak$" ];
+
   ldflags = [
     "-w"
     "-s"
