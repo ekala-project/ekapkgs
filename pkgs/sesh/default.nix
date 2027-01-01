@@ -2,11 +2,12 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
+  gitMinimal,
   writableTmpDirAsHomeHook,
 }:
 buildGoModule (finalAttrs: {
   pname = "sesh";
-  version = "2.38.0";
+  version = "2.40.0";
 
   nativeBuildInputs = [
     writableTmpDirAsHomeHook
@@ -16,7 +17,7 @@ buildGoModule (finalAttrs: {
     owner = "joshmedeski";
     repo = "sesh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mcZzY8fTAAZvb7v3Z6Qj5gmK5KLWLZfykTp1tM/KEMg=";
+    hash = "sha256-2LrVqvDY+x6Ixnu/G9V627X9pGbqXOkxZoPyh9+9TUA=";
   };
 
   # NOTE: prevent crash when getting vendor deps/hash
@@ -28,7 +29,9 @@ buildGoModule (finalAttrs: {
     go tool mockery
   '';
 
-  vendorHash = "sha256-l7q2N97OYcb8ycUzyt2R40Tg6DXE1SQwjydUOlOgRZo=";
+  vendorHash = "sha256-sWsD5KtVewiBfAH7FNAj4F52Gj1GtIult69Wz40fFcA=";
+
+  nativeCheckInputs = [ gitMinimal ];
 
   ldflags = [
     "-s"
