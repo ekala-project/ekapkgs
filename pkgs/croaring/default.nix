@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "croaring";
-  version = "5.8.3";
+  version = "5.8.4";
 
   src = fetchFromGitHub {
     owner = "RoaringBitmap";
     repo = "CRoaring";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MbvjXn/TUFJTuKl7Tj2S1nF0zcs96Sm2vfVQV5+nCEw=";
+    hash = "sha256-PEQWbhGXsbkHwbZrNgsuhpC273uqs4LhDr8C0+IGAmA=";
   };
 
   # roaring.pc.in cannot handle absolute CMAKE_INSTALL_*DIRs, nor
