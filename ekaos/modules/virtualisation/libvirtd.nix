@@ -102,7 +102,11 @@ in
       allowedBridges = mkOption {
         type = types.listOf types.str;
         default = [ "virbr0" ];
-        description = "Bridge interfaces libvirt is allowed to use.";
+        description = ''
+          Bridge interfaces that unprivileged guests (qemu:///session) may
+          attach to through qemu-bridge-helper. Written to
+          /etc/qemu/bridge.conf as `allow` lines.
+        '';
       };
 
       onBoot = mkOption {
@@ -193,6 +197,19 @@ in
       cfg.package
       cfg.qemu.package
     ];
+
+    # qemu-bridge-helper (which libvirt is built to run from
+    # /run/wrappers/bin) reads its ACL from QEMU's sysconfdir, /etc.
+    environment.etc."qemu/bridge.conf".text = concatMapStrings (br: ''
+      allow ${br}
+    '') cfg.allowedBridges;
+
+    security.wrappers.qemu-bridge-helper = {
+      setuid = true;
+      owner = "root";
+      group = "root";
+      source = "${cfg.qemu.package}/libexec/qemu-bridge-helper";
+    };
 
     services.libvirtd = {
       enable = true;
