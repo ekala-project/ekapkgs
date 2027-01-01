@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "aws-nuke";
-  version = "3.68.3";
+  version = "3.70.0";
 
   src = fetchFromGitHub {
     owner = "ekristen";
     repo = "aws-nuke";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-loPyAMBmBdRhs0VSiiIA0fXgFBYOp2j8h4vyiJggHnE=";
+    hash = "sha256-I1EIXIppp6QEQ6hhccKez7DYIKJBy8anl0gv7iT/8So=";
   };
 
-  vendorHash = "sha256-DpgtvgU6IIWQKc6BWmJ7uAoNumuaqPqRLZG3tetl1qk=";
+  vendorHash = "sha256-cmWrp4gI1y/rkkmLaCySuwErEKWxyLME7QCNuKfCBPk=";
 
   subPackages = [ "." ];
 
