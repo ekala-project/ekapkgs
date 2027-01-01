@@ -10,18 +10,18 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "aws-vault";
-  version = "7.19.7";
+  version = "7.19.8";
 
   src = fetchFromGitHub {
     owner = "ByteNess";
     repo = "aws-vault";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sBK3hroA+qAAV3mIKHOeIRk59jZDyHRmhbAPI6NvsrI=";
+    hash = "sha256-w5i4LyT7BXzUWL0VJNbl7af7Nuq6aIR9eglLP8vAs3M=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-4ffPzQ6a1x5tVgHsU038LJATSLgGZfhS4A8V2XrljXw=";
+  vendorHash = "sha256-JbY32NkVr1tHcx4xxIKfmwKw246p7RZobiWKP99qTKY=";
 
   nativeBuildInputs = [
     installShellFiles
