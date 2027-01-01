@@ -4,6 +4,8 @@
 # Generates ~/.gnupg/gpg-agent.conf and systemd user units for
 # socket activation (gpg-agent.service, gpg-agent.socket, and
 # optionally gpg-agent-ssh.socket and gpg-agent-extra.socket).
+# Hooks into the per-user bash, zsh and fish configuration to export
+# GPG_TTY and, with SSH support, SSH_AUTH_SOCK.
 #
 # Usage:
 #   home.users.alice.programs.gpg-agent = {
@@ -13,6 +15,7 @@
 #     pinentryPackage = pkgs.pinentry-curses;
 #     defaultCacheTtl = 3600;
 #     maxCacheTtl = 7200;
+#     sshKeys = [ "0123456789ABCDEF0123456789ABCDEF01234567" ];
 #   };
 { lib, pkgs, ... }:
 
@@ -58,6 +61,46 @@ let
         ++ optional (cfg.extraConfig != "") cfg.extraConfig
         ++ [ "" ]
       );
+
+      gpgconf = "${pkgs.gnupg}/bin/gpgconf";
+      updateStartupTty = "${pkgs.gnupg}/bin/gpg-connect-agent --quiet updatestartuptty /bye > /dev/null";
+
+      # Shell integration, as in home-manager's services.gpg-agent. The
+      # gnupg_SSH_AUTH_SOCK_by guard leaves alone an agent that was started
+      # for this very shell (`gpg-agent --daemon <shell>`).
+      posixSshInit = ''
+        unset SSH_AGENT_PID
+        if [ "''${gnupg_SSH_AUTH_SOCK_by:-0}" -ne $$ ]; then
+          export SSH_AUTH_SOCK="$(${gpgconf} --list-dirs agent-ssh-socket)"
+        fi
+        ${updateStartupTty}
+      '';
+
+      bashInit = ''
+        GPG_TTY="$(tty)"
+        export GPG_TTY
+      ''
+      + optionalString cfg.enableSshSupport posixSshInit;
+
+      zshInit = ''
+        export GPG_TTY=$TTY
+      ''
+      + optionalString cfg.enableSshSupport posixSshInit;
+
+      fishInit = ''
+        set -gx GPG_TTY (tty)
+      ''
+      + optionalString cfg.enableSshSupport ''
+        set -e SSH_AGENT_PID
+        set -l gnupg_val 0
+        if set -q gnupg_SSH_AUTH_SOCK_by
+          set gnupg_val $gnupg_SSH_AUTH_SOCK_by
+        end
+        if test $gnupg_val -ne %self
+          set -gx SSH_AUTH_SOCK (${gpgconf} --list-dirs agent-ssh-socket)
+        end
+        ${updateStartupTty}
+      '';
 
       # --- systemd user units ---
 
@@ -201,6 +244,45 @@ let
           description = "Maximum time in seconds an SSH passphrase can be cached.";
         };
 
+        sshKeys = mkOption {
+          type = types.nullOr (types.listOf types.str);
+          default = null;
+          example = [ "0123456789ABCDEF0123456789ABCDEF01234567" ];
+          description = ''
+            Keygrips of the GPG keys to expose as SSH keys, written to
+            ~/.gnupg/sshcontrol. When null, sshcontrol is not managed and
+            gpg-agent may add keys to it itself.
+          '';
+        };
+
+        enableBashIntegration = mkOption {
+          type = types.bool;
+          default = true;
+          description = ''
+            Whether to export GPG_TTY from programs.bash.initExtra. With
+            enableSshSupport this also points SSH_AUTH_SOCK at the agent's
+            ssh socket and runs `gpg-connect-agent updatestartuptty`, so
+            pinentry prompts for ssh appear on the current terminal.
+            Only has an effect when programs.bash is enabled.
+          '';
+        };
+
+        enableZshIntegration = mkOption {
+          type = types.bool;
+          default = true;
+          description = ''
+            Like enableBashIntegration, for programs.zsh.initExtra.
+          '';
+        };
+
+        enableFishIntegration = mkOption {
+          type = types.bool;
+          default = true;
+          description = ''
+            Like enableBashIntegration, for programs.fish.interactiveShellInit.
+          '';
+        };
+
         extraConfig = mkOption {
           type = types.lines;
           default = "";
@@ -216,6 +298,16 @@ let
           file.".config/systemd/user/gpg-agent.service".text = serviceUnit;
           file.".config/systemd/user/gpg-agent.socket".text = socketUnit;
         }
+
+        # Shell integration
+        (mkIf cfg.enableBashIntegration { programs.bash.initExtra = bashInit; })
+        (mkIf cfg.enableZshIntegration { programs.zsh.initExtra = zshInit; })
+        (mkIf cfg.enableFishIntegration { programs.fish.interactiveShellInit = fishInit; })
+
+        # One keygrip per line; gpg-agent ignores an unterminated last line
+        (mkIf (cfg.sshKeys != null) {
+          file.".gnupg/sshcontrol".text = lib.concatMapStrings (k: k + "\n") cfg.sshKeys;
+        })
 
         # Conditionally: SSH agent socket
         (mkIf cfg.enableSshSupport {

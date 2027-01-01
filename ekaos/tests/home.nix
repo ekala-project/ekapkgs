@@ -711,6 +711,31 @@ let
       sshconfig = u.file.".ssh/config".text;
       gpgconf = u.file.".gnupg/gpg-agent.conf".text;
 
+      # gpg-agent shell integration and sshcontrol
+      gpgShellResult = evalHome [
+        {
+          home.users.carol = {
+            programs.bash.enable = true;
+            programs.zsh.enable = true;
+            programs.fish.enable = true;
+            programs.gpg-agent = {
+              enable = true;
+              enableSshSupport = true;
+              enableFishIntegration = false;
+              sshKeys = [
+                "AAAA0000AAAA0000AAAA0000AAAA0000AAAA0000"
+                "BBBB1111BBBB1111BBBB1111BBBB1111BBBB1111"
+              ];
+            };
+          };
+        }
+      ];
+      gpgShell = gpgShellResult.config.home.users.carol;
+      gpgBashrc = gpgShell.file.".bashrc".text;
+      gpgZshrc = gpgShell.file.".zshrc".text;
+      gpgFish = gpgShell.file.".config/fish/config.fish".text;
+      gpgSshcontrol = gpgShell.file.".gnupg/sshcontrol".text;
+
       # Test disabled programs produce no files
       disabledResult = evalHome [
         {
@@ -858,6 +883,39 @@ let
 
         check_contains "gpg: max-cache-ttl" \
           "$gpgconf" "max-cache-ttl 7200"
+
+        gpg_bashrc=${lib.escapeShellArg gpgBashrc}
+        gpg_zshrc=${lib.escapeShellArg gpgZshrc}
+        gpg_fish=${lib.escapeShellArg gpgFish}
+
+        check_contains "gpg: bash GPG_TTY" \
+          "$gpg_bashrc" 'export GPG_TTY'
+        check_contains "gpg: bash SSH_AUTH_SOCK" \
+          "$gpg_bashrc" 'export SSH_AUTH_SOCK="$('
+        check_contains "gpg: bash updatestartuptty" \
+          "$gpg_bashrc" 'updatestartuptty /bye'
+        check_contains "gpg: zsh GPG_TTY" \
+          "$gpg_zshrc" 'export GPG_TTY=$TTY'
+        check_contains "gpg: zsh SSH_AUTH_SOCK" \
+          "$gpg_zshrc" 'agent-ssh-socket'
+        check_not_contains "gpg: fish integration disabled" \
+          "$gpg_fish" 'GPG_TTY'
+
+        ${pkgs.bash}/bin/bash -n <(echo "$gpg_bashrc") \
+          && { echo "PASS: gpg: bashrc parses" >> "$results"; pass=$((pass + 1)); } \
+          || { echo "FAIL: gpg: bashrc does not parse" >> "$results"; fail=$((fail + 1)); }
+
+        ${
+          if
+            gpgSshcontrol == ''
+              AAAA0000AAAA0000AAAA0000AAAA0000AAAA0000
+              BBBB1111BBBB1111BBBB1111BBBB1111BBBB1111
+            ''
+          then
+            ''echo "PASS: gpg: sshcontrol keygrips" >> "$results"; pass=$((pass + 1))''
+          else
+            ''echo "FAIL: gpg: sshcontrol keygrips" >> "$results"; fail=$((fail + 1))''
+        }
 
         # ── Disabled programs produce no files ──
         ${
