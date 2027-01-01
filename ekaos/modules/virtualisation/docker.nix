@@ -13,6 +13,19 @@ let
 in
 
 {
+  # Checked whether or not virtualisation.docker.enable is set, since
+  # rootless Docker does not need the system daemon.
+  imports = [
+    {
+      assertions = [
+        {
+          assertion = !cfg.rootless.enable;
+          message = "virtualisation.docker.rootless.enable is not supported on ekaOS yet: it needs subordinate uid/gid ranges (/etc/subuid, /etc/subgid) and newuidmap/newgidmap setuid wrappers, which ekaOS does not provide.";
+        }
+      ];
+    }
+  ];
+
   options = {
     virtualisation.docker = {
       enable = mkOption {
@@ -114,7 +127,14 @@ in
         enable = mkOption {
           type = types.bool;
           default = false;
-          description = "Whether to enable rootless Docker.";
+          description = ''
+            Whether to enable rootless Docker.
+
+            Not supported yet: ekaOS has no subordinate uid/gid ranges
+            (/etc/subuid, /etc/subgid) and no newuidmap/newgidmap setuid
+            wrappers, both of which rootlesskit needs. Enabling this fails
+            evaluation instead of being silently ignored.
+          '';
         };
       };
     };
