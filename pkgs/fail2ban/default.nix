@@ -13,6 +13,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   build-system = [ python3.pkgs.setuptools ];
 
+  # systemd-python provides the journal backend (backend = systemd).
+  dependencies = [
+    python3.pkgs.pyinotify
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ python3.pkgs.systemd-python ];
+
   src = fetchFromGitHub {
     owner = "fail2ban";
     repo = "fail2ban";
