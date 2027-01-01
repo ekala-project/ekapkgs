@@ -8,6 +8,9 @@
 #
 # Upstreams may use h2c:// to speak cleartext HTTP/2 to the backend, which
 # gRPC services need.
+#
+# A site can instead use a certificate managed by security.acme (for
+# example a wildcard or DNS-01 certificate) with useACMEHost.
 {
   config,
   lib,
@@ -19,6 +22,13 @@ with lib;
 
 let
   cfg = config.services.caddy;
+
+  certs = config.security.acme.certs;
+  vhostCertNames = unique (
+    filter (n: n != null) (mapAttrsToList (_: v: v.useACMEHost) cfg.virtualHosts)
+  );
+
+  mkCertOwnershipAssertion = import ../security/acme-cert-ownership-assertion.nix lib;
 
   vhostOpts =
     { name, ... }:
@@ -39,6 +49,19 @@ let
           default = [ ];
           example = [ "www.example.org" ];
           description = "Further addresses for the same site.";
+        };
+
+        useACMEHost = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "example.org";
+          description = ''
+            Name of a {option}`security.acme.certs` certificate to serve this
+            site with, instead of letting Caddy obtain one itself. Useful
+            for DNS-01 or wildcard certificates. This does not create the
+            certificate or add names to it; declare it in
+            {option}`security.acme.certs`. Caddy is reloaded on renewal.
+          '';
         };
 
         reverseProxy = mkOption {
@@ -81,8 +104,10 @@ let
   mkVhost =
     vhost:
     let
+      certDir = certs.${vhost.useACMEHost}.directory;
       body = concatStringsSep "\n" (
-        optional (vhost.reverseProxy != null) (mkReverseProxy vhost)
+        optional (vhost.useACMEHost != null) "tls ${certDir}/cert.pem ${certDir}/key.pem"
+        ++ optional (vhost.reverseProxy != null) (mkReverseProxy vhost)
         ++ optional (vhost.extraConfig != "") (removeSuffix "\n" vhost.extraConfig)
       );
     in
@@ -190,6 +215,19 @@ in
       description = "Caddyfile to run. Overrides everything generated from the other options.";
     };
 
+    environmentFile = mkOption {
+      type = types.nullOr types.path;
+      default = null;
+      example = "/run/secrets/caddy.env";
+      description = ''
+        Environment file, as in {manpage}`systemd.exec(5)`, read when Caddy
+        starts. Use it to pass secrets such as DNS provider API tokens or
+        ACME EAB credentials without putting them in the Nix store, and
+        refer to them in the Caddyfile as `{$NAME}` (substituted when the
+        config is loaded) or `{env.NAME}` (at runtime).
+      '';
+    };
+
     openFirewall = mkOption {
       type = types.bool;
       default = false;
@@ -198,10 +236,19 @@ in
   };
 
   config = mkIf cfg.enable {
+    assertions = map (
+      name:
+      mkCertOwnershipAssertion {
+        cert = certs.${name};
+        groups = config.users.groups;
+        services = [ (config.systemd.services.caddy // { name = "caddy"; }) ];
+      }
+    ) vhostCertNames;
+
     systemd.services.caddy = {
       description = "Caddy web server";
-      after = [ "network-online.target" ];
-      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ] ++ map (n: "acme-${n}.service") vhostCertNames;
+      wants = [ "network-online.target" ] ++ map (n: "acme-${n}.service") vhostCertNames;
       wantedBy = [ "multi-user.target" ];
       # A changed Caddyfile is applied with a reload, not a restart
       reloadIfChanged = true;
@@ -223,6 +270,7 @@ in
         WorkingDirectory = cfg.dataDir;
         ReadWritePaths = cfg.dataDir;
         LimitNOFILE = 1048576;
+        EnvironmentFile = mkIf (cfg.environmentFile != null) cfg.environmentFile;
 
         AmbientCapabilities = "CAP_NET_BIND_SERVICE";
         CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
@@ -263,6 +311,11 @@ in
     users.groups = mkIf (cfg.group == "caddy") {
       caddy.gid = mkDefault config.ids.gids.caddy;
     };
+
+    security.acme.certs = genAttrs vhostCertNames (_: {
+      group = mkDefault cfg.group;
+      reloadServices = [ "caddy.service" ];
+    });
 
     environment.systemPackages = [ cfg.package ];
 
