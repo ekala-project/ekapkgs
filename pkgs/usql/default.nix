@@ -4,6 +4,7 @@
   fetchFromGitHub,
   unixodbc,
   icu,
+  less,
   testers,
   usql,
 }:
@@ -53,7 +54,8 @@ buildGoModule (finalAttrs: {
     "-X github.com/xo/usql/text.CommandVersion=${finalAttrs.version}"
   ];
 
-  # All the checks currently require docker instances to run the databases.
+  # The default pager setting is "less" only when it is on PATH
+  nativeCheckInputs = [ less ];
 
   passthru = {
     tests.version = testers.testVersion {
