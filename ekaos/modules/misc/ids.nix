@@ -40,6 +40,7 @@
       redis = 181; # NixOS's, before it went dynamic
       plex = 193; # NixOS's
       grafana = 196; # NixOS's
+      nm-openvpn = 217; # NixOS's
       syncthing = 237; # NixOS's
       caddy = 239; # NixOS's
       prometheus = 255; # NixOS's
@@ -116,6 +117,8 @@
       redis = 181;
       plex = 193;
       grafana = 196; # NixOS leaves the group dynamic; reuse the uid
+      networkmanager = 57;
+      nm-openvpn = 217;
       syncthing = 237;
       caddy = 239;
       prometheus = 255;
