@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "valijson";
-  version = "1.1.5";
+  version = "1.1.6";
 
   src = fetchFromGitHub {
     owner = "tristanpenman";
     repo = "valijson";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xcmusREbcOc2O4WVsQtXD2sRFlbeJLjtnnZbHf7TCxg=";
+    hash = "sha256-wNSuCnaS5m7354cVApNDdvdMwuVmbsv0EgyxbaQzfPM=";
   };
 
   nativeBuildInputs = [
