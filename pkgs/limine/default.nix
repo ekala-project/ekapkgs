@@ -41,11 +41,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "limine";
-  version = "12.12.0";
+  version = "12.13.0";
 
   src = fetchurl {
     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
-    hash = "sha256-jCMfyN6bfon86boLmHavDQAAuCtBg2YmduTGGJ6mqiM=";
+    hash = "sha256-yK5RuHITIvPnmN8AH26fVFE18ibVoo0194Du6Bx72Vo=";
   };
 
   hardeningDisable = lib.optionals missingZerocallusedregs [
