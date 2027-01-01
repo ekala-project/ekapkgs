@@ -96,6 +96,9 @@
   # Redis default instance and named servers
   redis = pkgs.ekaosTest ./redis.nix;
 
+  # Syncthing with declarative devices/folders
+  syncthing = pkgs.ekaosTest ./syncthing.nix;
+
   # ekapkgs-serve binary cache behind Caddy
   ekapkgs-serve = pkgs.ekaosTest ./ekapkgs-serve.nix;
 
