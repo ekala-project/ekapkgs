@@ -19,22 +19,26 @@ assert lib.versionAtLeast dolt.version "2.1.0";
 
 buildGoModule (finalAttrs: {
   pname = "gascity";
-  version = "1.4.2";
+  version = "1.6.2";
 
   src = fetchFromGitHub {
     owner = "gastownhall";
     repo = "gascity";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cHKj7wvd2DjRXhCXoTqYPGB38yQqKYzZ9FCePdMJE3s=";
+    hash = "sha256-Ca8x28CMqC7W8RT+ftZ/H+eYQ0Mcg7FOqBwKpOi2EDw=";
   };
 
-  vendorHash = "sha256-1fzO7fhQgUTCdsjrmk0dY4XswdeTYoGrAKMwTEuTGIY=";
+  vendorHash = "sha256-Ce4c0IcyeiVZ/D4RIzk5OBHOn1q/Ta5anNaLXPzlnpw=";
 
   env.CGO_ENABLED = "0";
 
   nativeBuildInputs = [ makeWrapper ];
 
   subPackages = [ "cmd/gc" ];
+
+  # cmd/gc's suite takes about 50 minutes and drives real bd, dolt, tmux and
+  # flock processes plus host shebangs; over 160 tests fail in the sandbox.
+  doCheck = false;
 
   ldflags = [
     "-s"
@@ -68,6 +72,7 @@ buildGoModule (finalAttrs: {
 
   passthru.tests.version = testers.testVersion {
     package = finalAttrs.finalPackage;
+    command = "gc version";
     version = finalAttrs.version;
   };
 
