@@ -58,6 +58,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test_help_output"
     "test_exits_on_unsupported_target"
     "test_resolve_mounted_volume_failure"
+    # Expect sys.argv[0] to be an executable, but pytestCheckHook runs
+    # python -m pytest, so it is pytest's __main__.py
+    "TestBarmanSubProcess and test_init_args"
+    "TestBarmanSubProcess and test_init_minimal_cmd"
+    "TestBarmanSubProcess and test_simple_invocation"
   ];
 
   meta = {
