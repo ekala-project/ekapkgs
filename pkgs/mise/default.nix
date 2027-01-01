@@ -65,6 +65,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # launcher directories: the sandbox's / belongs to the overflow uid.
     "backend::nix_backend::flake::run::tests::"
     "backend::nix_backend::install::tests::standalone_retirement_excludes_collection_until_the_prefix_is_gone"
+    "backend::nix_backend::install::tests::an_installation_set_aside_gives_up_only_its_own_copy"
+    "backend::nix_backend::flake::develop::shared::tests::packages_are_found_whatever_the_length_of_the_root"
     "backend::nix_backend::roots::"
     "packages::nix::tests::"
     "cli::flake_args::tests::build_hook_command_skips_excluded_wrapper_dir_after_hook"
