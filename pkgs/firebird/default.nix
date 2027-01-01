@@ -16,7 +16,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "firebird";
-  version = "5.0.4";
+  version = "5.0.5";
 
   strictDeps = true;
 
@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "firebird";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-IJrfs8q7GtX4Y+Cmg4avT5QJmLpld38tyR3TR1CcgyE=";
+    hash = "sha256-w5ulrBvZKsTowyOrVDlQdKuQggVf2CebGw5FShSxq1c=";
   };
 
   # CMake is just used for libcds
