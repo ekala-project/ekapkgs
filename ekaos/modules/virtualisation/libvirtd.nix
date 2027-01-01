@@ -10,6 +10,58 @@ with lib;
 
 let
   cfg = config.virtualisation.libvirtd;
+
+  helperServiceOptions = description: {
+    enable = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Whether to enable the ${description}.";
+    };
+    description = mkOption {
+      type = types.str;
+      default = description;
+      description = "Service description.";
+    };
+    command = mkOption {
+      type = types.str;
+      internal = true;
+      description = "Command to run (set automatically).";
+    };
+    args = mkOption {
+      type = types.listOf types.str;
+      internal = true;
+      default = [ ];
+      description = "Command arguments (set automatically).";
+    };
+    user = mkOption {
+      type = types.str;
+      default = "root";
+      description = "User to run service as.";
+    };
+    restartPolicy = mkOption {
+      type = types.str;
+      default = "on-failure";
+      description = "Restart policy.";
+    };
+    systemd = mkOption {
+      type = types.attrsOf types.anything;
+      default = { };
+      description = "Systemd-specific options.";
+    };
+  };
+
+  # Daemons started without socket activation create their own sockets
+  # under /run/libvirt.
+  helperService = name: {
+    enable = true;
+    command = "${cfg.package}/bin/${name}";
+    user = "root";
+    restartPolicy = "on-failure";
+    systemd = {
+      wantedBy = [ "multi-user.target" ];
+      before = [ "libvirtd.service" ];
+    };
+  };
 in
 
 {
@@ -28,6 +80,17 @@ in
         default = pkgs.libvirt or (throw "libvirt package not available");
         defaultText = literalExpression "pkgs.libvirt";
         description = "The libvirt package to use.";
+      };
+
+      qemu.package = mkOption {
+        type = types.package;
+        default = pkgs.qemu;
+        defaultText = literalExpression "pkgs.qemu";
+        description = ''
+          QEMU package whose emulators libvirtd runs. Its binaries are linked
+          into /run/libvirt/nix-emulators, the stable path that the libvirt
+          package puts on libvirtd's PATH and that guest XML refers to.
+        '';
       };
 
       enableKVM = mkOption {
@@ -96,8 +159,14 @@ in
       };
       restartPolicy = mkOption {
         type = types.str;
-        default = "always";
+        default = "on-failure";
         description = "Restart policy.";
+      };
+      preStart = mkOption {
+        type = types.lines;
+        default = "";
+        internal = true;
+        description = "Pre-start script (set automatically).";
       };
       systemd = mkOption {
         type = types.attrsOf types.anything;
@@ -105,6 +174,10 @@ in
         description = "Systemd-specific options.";
       };
     };
+
+    # libvirt's log and lock daemons, which the QEMU driver connects to.
+    services.virtlogd = helperServiceOptions "libvirt logging daemon";
+    services.virtlockd = helperServiceOptions "libvirt locking daemon";
   };
 
   config = mkIf cfg.enable {
@@ -116,22 +189,53 @@ in
 
     users.groups.libvirt.gid = mkDefault config.ids.gids.libvirt;
 
-    environment.systemPackages = [ cfg.package ];
+    environment.systemPackages = [
+      cfg.package
+      cfg.qemu.package
+    ];
 
     services.libvirtd = {
       enable = true;
+      # In the foreground: with --daemon the main process exits at once and
+      # systemd treats the service as stopped.
       command = "${cfg.package}/bin/libvirtd";
-      args = [ "--daemon" ];
       user = "root";
-      restartPolicy = "always";
+      restartPolicy = "on-failure";
+
+      preStart = ''
+        # Stable emulator/helper paths (not the GC-able store paths), which
+        # the libvirt package searches and which end up in guest XML.
+        mkdir -p /run/libvirt/nix-emulators /run/libvirt/nix-helpers
+        for emulator in ${cfg.package}/libexec/libvirt_lxc ${cfg.qemu.package}/bin/qemu-kvm ${cfg.qemu.package}/bin/qemu-system-*; do
+          ln -sfn "$emulator" /run/libvirt/nix-emulators/
+        done
+        ln -sfn ${cfg.qemu.package}/bin/qemu-pr-helper /run/libvirt/nix-helpers/qemu-pr-helper
+      '';
+
       systemd = {
         after = [
           "network.target"
           "dbus.service"
+          "virtlogd.service"
+          "virtlockd.service"
         ];
+        requires = [ "virtlogd.service" ];
+        wants = [ "virtlockd.service" ];
         wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          Type = "notify";
+          # Running guests are QEMU processes in this cgroup; keep them
+          # alive when libvirtd restarts (as upstream's unit does).
+          KillMode = "process";
+          LimitNOFILE = "1024:524288";
+          TasksMax = "32768";
+          LimitMEMLOCK = "64M";
+        };
       };
     };
+
+    services.virtlogd = helperService "virtlogd";
+    services.virtlockd = helperService "virtlockd";
 
     services.dbus.packages = [ cfg.package ];
 
