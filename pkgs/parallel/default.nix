@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "parallel";
-  version = "20261122";
+  version = "20261222";
 
   src = fetchurl {
     url = "mirror://gnu/parallel/parallel-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-ldP2ikglYcaPvBoTa34QCYtwaEk0UbUzgLMiOIQDqm8=";
+    hash = "sha256-Ev/yTx540NfIrmiJeQUWIiYJhyPA5eWPqsvsBg6oTX8=";
   };
 
   outputs = [
