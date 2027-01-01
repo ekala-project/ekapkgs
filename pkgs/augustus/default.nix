@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "augustus";
-  version = "4.0.0";
+  version = "5.0.0";
 
   src = fetchFromGitHub {
     owner = "Keriew";
     repo = "augustus";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-UWJmxirRJJqvL4ZSjBvFepeKVvL77+WMp4YdZuFNEkg=";
+    sha256 = "sha256-oW4/Rggn1jsxSMLT/aCEtElMCFgorogCeJtD5B2ByNg=";
   };
 
   patches = [ ./darwin-fixes.patch ];
