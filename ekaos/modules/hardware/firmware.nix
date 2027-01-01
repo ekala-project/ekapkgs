@@ -20,6 +20,16 @@ let
     ignoreCollisions = true;
   };
 
+  bluetoothIni = pkgs.formats.ini { };
+
+  # Defaults matching NixOS; user settings are merged on top.
+  bluetoothMainConf = bluetoothIni.generate "main.conf" (
+    recursiveUpdate {
+      General.ControllerMode = "dual";
+      Policy.AutoEnable = cfg.bluetooth.powerOnBoot;
+    } cfg.bluetooth.settings
+  );
+
 in
 
 {
@@ -115,7 +125,10 @@ in
       powerOnBoot = mkOption {
         type = types.bool;
         default = true;
-        description = "Whether to power on Bluetooth adapters at boot.";
+        description = ''
+          Whether to power on Bluetooth adapters at boot. Sets
+          `Policy.AutoEnable` in {file}`/etc/bluetooth/main.conf`.
+        '';
       };
 
       package = mkOption {
@@ -126,7 +139,7 @@ in
       };
 
       settings = mkOption {
-        type = types.attrsOf (types.attrsOf types.anything);
+        type = bluetoothIni.type;
         default = { };
         example = literalExpression ''
           {
@@ -135,7 +148,12 @@ in
             };
           }
         '';
-        description = "BlueZ configuration settings (INI format sections).";
+        description = ''
+          BlueZ configuration written to {file}`/etc/bluetooth/main.conf`
+          (INI sections). Merged over the defaults
+          `General.ControllerMode = "dual"` and
+          `Policy.AutoEnable` (from {option}`hardware.bluetooth.powerOnBoot`).
+        '';
       };
     };
 
@@ -187,11 +205,20 @@ in
       boot.kernelModules = [ "bluetooth" ];
       environment.systemPackages = [ cfg.bluetooth.package ];
 
+      environment.etc."bluetooth/main.conf".source = bluetoothMainConf;
+
       services.bluetooth = {
         enable = true;
         description = "Bluetooth Service";
         command = "${cfg.bluetooth.package}/libexec/bluetooth/bluetoothd";
-        args = [ "--nodetach" ];
+        # bluetoothd reads /etc/bluetooth/main.conf through a symlink in
+        # the bluez output; name it explicitly, as NixOS does, so a
+        # change to the package cannot silently drop the configuration.
+        args = [
+          "--nodetach"
+          "-f"
+          "/etc/bluetooth/main.conf"
+        ];
         user = "root";
         restartPolicy = "always";
         systemd = {
