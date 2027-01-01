@@ -75,9 +75,13 @@ in
       };
 
       extraOptions = mkOption {
-        type = types.lines;
+        type = types.separatedString " ";
         default = "";
-        description = "Extra command-line options for the Docker daemon.";
+        example = "--default-ulimit nofile=4096:8192 --dns 1.1.1.1";
+        description = ''
+          Extra command-line options for the Docker daemon, appended to its
+          command line. Definitions are joined with spaces.
+        '';
       };
 
       extraPackages = mkOption {
@@ -174,7 +178,9 @@ in
       ++ [
         "--log-driver=${cfg.logDriver}"
       ]
-      ++ optional cfg.liveRestore "--live-restore";
+      ++ optional cfg.liveRestore "--live-restore"
+      # Newlines would split ExecStart; systemd word-splits the rest.
+      ++ optional (cfg.extraOptions != "") (replaceStrings [ "\n" ] [ " " ] cfg.extraOptions);
       user = "root";
       restartPolicy = "always";
       systemd = {
