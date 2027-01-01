@@ -36,6 +36,10 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/gc" ];
 
+  # cmd/gc's suite takes about 50 minutes and drives real bd, dolt, tmux and
+  # flock processes plus host shebangs; over 160 tests fail in the sandbox.
+  doCheck = false;
+
   ldflags = [
     "-s"
     "-w"
