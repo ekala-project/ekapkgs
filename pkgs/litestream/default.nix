@@ -5,13 +5,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "litestream";
-  version = "0.5.21";
+  version = "0.5.22";
 
   src = fetchFromGitHub {
     owner = "benbjohnson";
     repo = "litestream";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zOTgqUa1+2SG2IlkPe/ujx3RZxfZ/LTqSyWT6pAci5U=";
+    hash = "sha256-QqH0SxEUT2riDFCpWyZOhGC2zEvdqtFQ7o0nDChbP6E=";
   };
 
   ldflags = [
@@ -20,7 +20,7 @@ buildGoModule (finalAttrs: {
     "-X main.Version=${finalAttrs.version}"
   ];
 
-  vendorHash = "sha256-DwOwa/dbkiVgZ7kaHbLpAyHMmnjeCIpIAzYGV4z1DWY=";
+  vendorHash = "sha256-aeM/oSaAzjTlrT3rzfufTwawaUta/c4fpNXahAlrPtU=";
 
   meta = {
     description = "Streaming replication for SQLite";
