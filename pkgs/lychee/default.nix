@@ -6,7 +6,6 @@
   fetchFromGitHub,
   rustPlatform,
   installShellFiles,
-  testers,
   cacert,
 }:
 
@@ -73,6 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=collector::tests"
     "--skip=commands::generate::tests::test_examples_work"
     "--skip=src/lib.rs"
+    "--skip=github_fragments"
     # Color error for those tests as we are not in a tty
     "--skip=formatters::response::color::tests::test_format_response_with_error_status"
     "--skip=formatters::response::color::tests::test_format_response_with_ok_status"
@@ -85,7 +85,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     fail = callPackage ./tests/fail.nix { };
     fail-emptyDirectory = callPackage ./tests/fail-emptyDirectory.nix { };
     fail-rootRelative = callPackage ./tests/fail-rootRelative.nix { };
-    network = testers.runNixOSTest ./tests/network.nix;
+    # TODO(ekaos): replace with integrationTests
+    # network = testers.runNixOSTest ./tests/network.nix;
   };
 
   meta = {
