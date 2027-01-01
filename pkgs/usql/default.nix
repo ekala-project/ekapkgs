@@ -4,19 +4,20 @@
   fetchFromGitHub,
   unixodbc,
   icu,
+  less,
   testers,
   usql,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "usql";
-  version = "0.21.6";
+  version = "0.22.2";
 
   src = fetchFromGitHub {
     owner = "xo";
     repo = "usql";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GBCu2zPQNRMuP6uispht9Cuff+e1lpQuu+qG1Ndzc9M=";
+    hash = "sha256-qLhJsdE8EFoVLwZWLqNp9y+aCXkbsfZuVxGhxCBp2k0=";
   };
 
   buildInputs = [
@@ -24,7 +25,7 @@ buildGoModule (finalAttrs: {
     icu
   ];
 
-  vendorHash = "sha256-JuM/SRYjkuGTHQmA3aqugACr7VUmxUuvd8Cl1ywb1HM=";
+  vendorHash = "sha256-As0pgAMwaIroXCEzd75WoTtJ7kW1uKIDU+7iCYVoktc=";
 
   proxyVendor = true;
 
@@ -53,7 +54,8 @@ buildGoModule (finalAttrs: {
     "-X github.com/xo/usql/text.CommandVersion=${finalAttrs.version}"
   ];
 
-  # All the checks currently require docker instances to run the databases.
+  # The default pager setting is "less" only when it is on PATH
+  nativeCheckInputs = [ less ];
 
   passthru = {
     tests.version = testers.testVersion {
