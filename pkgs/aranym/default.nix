@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "aranym";
-  version = "2.1.0";
+  version = "2.3.0";
 
   src = fetchFromGitHub {
     owner = "aranym";
     repo = "aranym";
     tag = "ARANYM_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-    hash = "sha256-32XU4hgeQ29BvU5pd422heF2x4KzWZyTNdpEERKTIGE=";
+    hash = "sha256-ROonEUYk2EeaducqUR0wYLPpOnxou4F//0Sis9Kp7PM=";
   };
 
   nativeBuildInputs = [
