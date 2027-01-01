@@ -6,13 +6,13 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "noto-fonts";
-  version = "2026.12.01";
+  version = "2027.01.01";
 
   src = fetchFromGitHub {
     owner = "notofonts";
     repo = "notofonts.github.io";
     tag = "noto-monthly-release-${version}";
-    hash = "sha256-0bS6kF41V8Tm/E8DykcQdFX3lGTsB1d1KbfYkD7vRCs=";
+    hash = "sha256-qykuG4wwbMekrOL08nG7JWZ02+EGQ25VF84kJd7cRpA=";
   };
 
   outputs = [
