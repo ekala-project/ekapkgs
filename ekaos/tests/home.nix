@@ -694,6 +694,12 @@ let
               matchBlocks."github.com" = {
                 identityFile = "~/.ssh/github_ed25519";
               };
+              controlMaster = "auto";
+              matchBlocks."*".user = "fallback";
+              matchBlocks.corp = {
+                match = "host *.corp";
+                proxyJump = "bastion";
+              };
             };
             programs.gpg-agent = {
               enable = true;
@@ -846,6 +852,29 @@ let
 
         check_contains "ssh: IdentityFile github" \
           "$sshconfig" "IdentityFile ~/.ssh/github_ed25519"
+
+        check_contains "ssh: Match block" \
+          "$sshconfig" "Match host *.corp"
+
+        check_contains "ssh: global ControlMaster" \
+          "$sshconfig" "ControlMaster auto"
+
+        # Most specific first: Host blocks, Match, "Host *" block, then the
+        # global defaults, so per-host values win over global ones
+        ${
+          let
+            lines = lib.splitString "\n" sshconfig;
+            idx = l: lib.lists.findFirstIndex (x: x == l) null lines;
+            ordered =
+              idx "Host work" < idx "Match host *.corp"
+              && idx "Match host *.corp" < idx "  User fallback"
+              && idx "  User fallback" < idx "  ControlMaster auto";
+          in
+          if ordered then
+            ''echo "PASS: ssh: block order" >> "$results"; pass=$((pass + 1))''
+          else
+            ''echo "FAIL: ssh: block order" >> "$results"; fail=$((fail + 1))''
+        }
 
         # ── GPG agent tests ──
         gpgconf=${lib.escapeShellArg gpgconf}
