@@ -120,7 +120,12 @@ in
     trustInterface = mkOption {
       type = types.bool;
       default = true;
-      description = "Whether to trust the Tailscale network interface in the firewall.";
+      description = ''
+        Whether to add the Tailscale interface to
+        {option}`networking.firewall.trustedInterfaces`, accepting all
+        traffic arriving over the tailnet. Set to `false` to filter tailnet
+        traffic like any other interface.
+      '';
     };
   };
 
@@ -159,6 +164,21 @@ in
         wantedBy = [ "multi-user.target" ];
       };
     };
+
+    networking.firewall.trustedInterfaces = mkIf cfg.trustInterface [ cfg.interfaceName ];
+
+    assertions = [
+      {
+        # Trusted interfaces are accepted before identity policies run.
+        assertion =
+          !(
+            cfg.trustInterface
+            && config.networking.firewall.identityPolicies != [ ]
+            && config.networking.firewall.meshInterface == cfg.interfaceName
+          );
+        message = "services.tailscale.trustInterface would accept all traffic on ${cfg.interfaceName} before networking.firewall.identityPolicies are checked on it; set services.tailscale.trustInterface = false.";
+      }
+    ];
 
     environment.systemPackages = [ cfg.package ];
 
