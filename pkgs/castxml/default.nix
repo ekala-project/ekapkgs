@@ -19,13 +19,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "castxml";
-  version = "0.9.1";
+  version = "0.9.2";
 
   src = fetchFromGitHub {
     owner = "CastXML";
     repo = "CastXML";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-G0AdUFfB2KbXgKpkMLBn9UKMwTt2yBgmJmlTakh4S6o=";
+    hash = "sha256-mG/ICHI6sfrBpwdDZQgMycDdYg+XiuJcivOieETte5c=";
   };
 
   nativeBuildInputs = [
