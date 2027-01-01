@@ -13,7 +13,7 @@
 }:
 
 let
-  version = "0.0.44";
+  version = "0.0.46";
 
   platformMap = {
     x86_64-linux = "x86_64-unknown-linux-gnu";
@@ -25,9 +25,9 @@ let
       or (throw "Unsupported system for auv: ${stdenv.hostPlatform.system}");
 
   hashes = {
-    x86_64-linux = "sha256-lgRSGkrZJSmsiv2tVZA8f7Pnoe1jUaBb2vymMM+t3XE=";
-    aarch64-linux = "sha256-uzmMCcuejAPY0UqmJ7z3bg/pEr527BykmR6OZzrlyIs=";
-    aarch64-darwin = "sha256-PYWHeDlcNW5Xw+sd2sHvzzNMCfrYrGR10QVIgMXCWIU=";
+    x86_64-linux = "sha256-VXTKL34C7L3XIasbEUs8a6JTjT1AJ+Cn8j/TwdMsEeg=";
+    aarch64-linux = "sha256-HZtjTbEN4NjzIYQ5Qp+GR/jWs5P78NHTLvs09zaFqGc=";
+    aarch64-darwin = "sha256-BP5mqqoeZ4F4b5JcMkiMWAeXLeEP19lsjOIvtMcLs7I=";
   };
 
   leptonicaSonameAlias = stdenvNoCC.mkDerivation {
