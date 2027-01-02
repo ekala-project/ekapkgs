@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "ghorg";
-  version = "1.11.22";
+  version = "1.11.23";
 
   src = fetchFromGitHub {
     owner = "gabrie30";
     repo = "ghorg";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-H4tkWwwW0sfBZ5GDwBvXieH633f11clJRNppHNrNM9g=";
+    sha256 = "sha256-IyjZ7UpSdIZo+iBVThyz5JuEsJSF7lh/8KIll5nYkCc=";
   };
 
   vendorHash = null;
