@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "frei0r-plugins";
-  version = "3.8.0";
+  version = "3.10.0";
 
   src = fetchFromGitHub {
     owner = "dyne";
     repo = "frei0r";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5iB5Y8PA70VcXdabyBXu68AeUaEQ/VKqwCQdsDCLdKI=";
+    hash = "sha256-uHLCwMzmTluPZRBaEmpgPmQH+HkkFo+CiULdptoLP/s=";
   };
 
   nativeBuildInputs = [
