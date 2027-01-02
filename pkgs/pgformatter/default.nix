@@ -6,13 +6,13 @@
 
 perlPackages.buildPerlPackage rec {
   pname = "pgformatter";
-  version = "5.11";
+  version = "6.0";
 
   src = fetchFromGitHub {
     owner = "darold";
     repo = "pgFormatter";
     tag = "v${version}";
-    hash = "sha256-ibWRkQlKKOvmqEdl1gVaZmE7bsyA9Mmo234LBTGEHa8=";
+    hash = "sha256-+d+19xp0ihH+LxjBdIr3YkK60kEBZXgfZEWD2lO+h2U=";
   };
 
   strictDeps = true;
