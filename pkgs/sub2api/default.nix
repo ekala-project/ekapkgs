@@ -14,8 +14,8 @@
 
 let
   versionData = {
-    version = "0.2.34";
-    hash = "sha256-0YFMfa1ouvc7tKAXpRiM6kU+PRlLczjkRTi8Tpf/Gs4=";
+    version = "0.2.35";
+    hash = "sha256-LFyIfoTc60amaaAAvIwSX+qRfcUHYhkbYLTnczUIxO4=";
     pnpmDepsHash = "sha256-U1S8yQryo96/ILRBbHiQG79CdZvh4IvtTgbK1DSqItw=";
     vendorHash = "sha256-7Hx2IHplQ85GReDOT815IXqoE5psdm/0/JztKtDVmlk=";
   };
