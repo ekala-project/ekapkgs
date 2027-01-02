@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tex-fmt";
-  version = "0.5.8";
+  version = "0.6.1";
 
   src = fetchFromGitHub {
     owner = "WGUNDERWOOD";
     repo = "tex-fmt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bXLElbxiu3+o3045LAByrEAAvJAI2mzXtC40M+IC2po=";
+    hash = "sha256-DDdiUfhNgi0KBcpyqGUqGH6TXroTiK9yX8d2RVLraQo=";
   };
 
-  cargoHash = "sha256-72uA+zA3FX/6MpqjWH88DZJZiqdOv7nzTSDzQEklygM=";
+  cargoHash = "sha256-daKfzfL8Jbt7bS2wGdGNoZo7gOP5xqQVXDVUXjkc9NA=";
 
   nativeBuildInputs = [ installShellFiles ];
 
