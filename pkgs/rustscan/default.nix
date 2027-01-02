@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rustscan";
-  version = "2.4.1";
+  version = "4.0.1";
 
   src = fetchFromGitHub {
     owner = "RustScan";
     repo = "RustScan";
     tag = finalAttrs.version;
-    hash = "sha256-+qPSeDpOeCq+KwZb5ANXx6z+pYbgdT1hVgcrSzxyGp0=";
+    hash = "sha256-7jsrzUxCDzcmcMBNh/fU/vtHWvTehxWa5vLO7hEyeZk=";
   };
 
-  cargoHash = "sha256-cUuInYCT2jzen9gswfFGtKum6w2X/SiKA2ccdmxk38A=";
+  cargoHash = "sha256-Djsje+tz1ASSTrXyg2oLO35YPbUlmC/BpIFyTyKE6og=";
 
   postPatch = ''
     substituteInPlace src/scripts/mod.rs \
