@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "sidecar";
-  version = "1.18.0";
+  version = "1.19.0";
 
   src = fetchFromGitHub {
     owner = "marcus";
     repo = "sidecar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w7cyj9gpIpTtYAyisEo+LtYM8YSoP5ktJ7bcC/QDNaE=";
+    hash = "sha256-qPX5IdHMYlz9klXx4TY3t+kUJJgUlu2Cngam02z61zs=";
   };
 
-  vendorHash = "sha256-v0RmWWYKO/baIltn/Is5/PWyX3Lbn7FKz8pFFGfCrpw=";
+  vendorHash = "sha256-9lFpx8BxS01OLbIC0BGj5LpPZc/9yxM3W4aDcngxvWs=";
 
   subPackages = [ "cmd/sidecar" ];
 
