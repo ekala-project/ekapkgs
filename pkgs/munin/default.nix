@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "munin";
-  version = "2.0.79";
+  version = "2.0.81";
 
   src = fetchFromGitHub {
     owner = "munin-monitoring";
     repo = "munin";
     tag = finalAttrs.version;
-    sha256 = "sha256-44092VWR2NLqmStC7sPd9OhMLuhmr2w+oeICnhZXQRc=";
+    sha256 = "sha256-OEoSffiOP1fVuW15A9atIfGsOn/+jHV/F0OPHQxMPgM=";
   };
 
   nativeBuildInputs = [
