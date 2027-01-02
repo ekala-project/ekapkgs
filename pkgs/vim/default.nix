@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vim";
-  version = "9.2.1653";
+  version = "9.2.1659";
 
   src = fetchFromGitHub {
     owner = "vim";
     repo = "vim";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y6rOev7zdy0TyOhtM7VyOchKfem2uxjvR2oBsPIbRoY=";
+    hash = "sha256-C9cfRDW0qS3YHBDlHKYuCqdcp+F5U5yXiETkLy67JIQ=";
   };
 
   outputs = [
