@@ -9,13 +9,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "mardi-gras";
-  version = "0.37.1";
+  version = "0.37.2";
 
   src = fetchFromGitHub {
     owner = "quietpublish";
     repo = "mardi-gras";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-359WXMGMVGAeIMXEcy1bTyqwRCiQ6pcN6+n5Lt8kqLU=";
+    hash = "sha256-hu1MbeZRVbCjUV14EDumar2e1xKSJ5MxG5HH49C+pfc=";
   };
 
   vendorHash = "sha256-odLTQpKlRXb13SD1VhUxhNf7kJaAnuSwhFCzTCMMTmQ=";
