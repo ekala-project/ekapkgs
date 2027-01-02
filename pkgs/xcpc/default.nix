@@ -10,14 +10,14 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "0.55.0";
+  version = "0.56.0";
   pname = "xcpc";
 
   src = fetchFromGitHub {
     owner = "ponceto";
     repo = "xcpc-emulator";
     tag = "xcpc-${finalAttrs.version}";
-    hash = "sha256-GFnZlKUmEmxfGojq2dta6+TwBFCH1z2j8Knyd9Zta/I=";
+    hash = "sha256-X0wWy5WoL3pqtbBETMZUocjysuGXyDQPV/JWbg1pXlw=";
   };
 
   nativeBuildInputs = [
