@@ -10,13 +10,13 @@
 }:
 
 let
-  version = "0.34.143";
+  version = "0.34.146";
 
   src = fetchFromGitHub {
     owner = "letta-ai";
     repo = "letta-code";
     tag = "v${version}";
-    hash = "sha256-dEaMNIacSpIWuDvjQtNoKHK2lpdH0DNbhgxcYP5vZbQ=";
+    hash = "sha256-EeeXAXpZr9iXfZm5cDiXArTILulb+jCViM8GqGfOzHU=";
   };
 
   node_modules = stdenv.mkDerivation {
