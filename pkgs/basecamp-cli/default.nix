@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "basecamp-cli";
-  version = "0.35.0";
+  version = "0.37.0";
 
   src = fetchFromGitHub {
     owner = "basecamp";
     repo = "basecamp-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tzkfik0uFIJmIIOAMA43Pxo1ODwpSEgZk7LqHQ1HVGY=";
+    hash = "sha256-ZRztsZ9DBY3o5pHexJfgteGwlIk4G7BIjGamC4o53ec=";
   };
 
-  vendorHash = "sha256-9bN/PxCIBLmOMAYi/dOnK39qaIa/g69SPw+7pqzm6RM=";
+  vendorHash = "sha256-WpVRdHdnC9do1i9hVZhWouW1tOdS8A44VNrtCXC9ci4=";
 
   env.CGO_ENABLED = 0;
 
