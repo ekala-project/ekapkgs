@@ -13,13 +13,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "starship";
-  version = "1.28.1";
+  version = "1.28.2";
 
   src = fetchFromGitHub {
     owner = "starship";
     repo = "starship";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-W4XTvZo9SfHh27HcFdyWoySlqjQLY305W6tLAHkcv+w=";
+    hash = "sha256-Zz4u+4li6oFMzYk4HyNNdi/SnZwsfXigMjrVpj2X8kQ=";
   };
 
   nativeBuildInputs = [ installShellFiles ];
@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ''
   );
 
-  cargoHash = "sha256-70m+l9ZSwvQa3FRCaj9dB/bnFrzNLp0bGISw2wVJI+Q=";
+  cargoHash = "sha256-+TTNhDI8gQVfAzSyJW9xSowzLF8dc9ODCvxYI7MMSdU=";
 
   nativeCheckInputs = [
     # utils::tests::bash_draws_a_prompt_as_the_terminal_is_given_it expands
