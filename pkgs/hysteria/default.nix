@@ -5,16 +5,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "hysteria";
-  version = "2.14.1";
+  version = "2.14.2";
 
   src = fetchFromGitHub {
     owner = "apernet";
     repo = "hysteria";
     tag = "app/v${finalAttrs.version}";
-    hash = "sha256-qsVYWf8yZvASLbid37Gw5IT7jyIctNC9q1xZHr2PYiE=";
+    hash = "sha256-Yu7Z/m9mC8oG6yiYCsQTi/pddMz2iYfZfLwp0pinpiA=";
   };
 
-  vendorHash = "sha256-JZyBaXuZ7ial8RpYIJ7b15Pdc3YPjgQ6s9POT5AEXkE=";
+  vendorHash = "sha256-v5+KtGOBYk63YtaYhg2dOc9RIE2klw7fVG4EKNXSasw=";
 
   proxyVendor = true;
 
