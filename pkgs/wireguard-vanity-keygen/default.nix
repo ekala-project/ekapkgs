@@ -6,16 +6,16 @@
 
 buildGoModule rec {
   pname = "wireguard-vanity-keygen";
-  version = "1.1.0";
+  version = "1.2.0";
 
   src = fetchFromGitHub {
     owner = "axllent";
     repo = "wireguard-vanity-keygen";
     tag = "v${version}";
-    hash = "sha256-G6uEgJ0e7AVCLSWVxnhJPCx/a6Yu3a+q8jHIsvdb2xU=";
+    hash = "sha256-y6uaguqg2Z20vVxXDp8dZwrK+2ZL+JI6L1sbAQ1RB/A=";
   };
 
-  vendorHash = "sha256-UCL7eOaZE+LU/AIXHZdEYY1Ea+DzwfJ31jsVDocllcY=";
+  vendorHash = "sha256-Nx7Q9kP49s2jmWT/plSiUOKUyMbjVdukqyc60hfUL0w=";
 
   ldflags = [
     "-s"
