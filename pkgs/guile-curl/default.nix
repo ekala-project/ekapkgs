@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "guile-curl";
-  version = "1.0.1";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "spk121";
     repo = "guile-curl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sZonIClwyBFyL8XYsUeC6elsh86FAot6CjgE/aQWKxg=";
+    hash = "sha256-JnsQLEuo3ESZ92GcDKYNLUlBzy1pPZ838hloXWkVhIg=";
   };
 
   strictDeps = true;
